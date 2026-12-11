@@ -77,7 +77,8 @@ def explicit_proposals(directory):
             with label.open(errors="replace") as source:
                 label_text = source.read(256).strip()
         yield archive_entry(archive, archive.stem, "explicit", match[2],
-                            guest_timestamp_ns=int(match[1]), label=label_text)
+                            guest_timestamp_ns=int(match[1]), label=label_text,
+                            independent_grade=scores.get(archive.stem))
 
 
 observed = run / "checkpoints/proposals"

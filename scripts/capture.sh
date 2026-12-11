@@ -21,6 +21,11 @@ collect_proposals() {
             expected=${expected##*-}
             if [[ $digest == "$expected" ]]; then
                 mv "$archive" "checkpoints/proposals/$name"
+                local now usage
+                now=$((SECONDS-started))
+                usage=$(awk '/^usage_usec/ {print $2}' /sys/fs/cgroup/cpu.stat)
+                printf '%s\t%s\t%s\n' "$now" "$((usage-cpu_start))" "${name%.tar}" \
+                    >> checkpoints/proposals/observed.tsv
                 docker exec "$container" head -c 256 "/workspace/.bench-submissions/${name%.tar}.label" \
                     > "checkpoints/proposals/${name%.tar}.label" || true
             fi

@@ -169,3 +169,5 @@ L’audit reste manuel. Une capture périodique peut manquer un état transitoir
 et une proposition explicite doit subsister jusqu’à la collecte. Les
 empreintes facilitent les contrôles d’intégrité après collecte. Les traces
 complètes restent locales et peuvent contenir du contenu fourni par l’agent.
+Le rejeu couvre les captures périodiques et les propositions explicites
+observées. Une empreinte identique réutilise le résultat du même rejeu.

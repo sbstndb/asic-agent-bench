@@ -103,7 +103,10 @@ with (args.output / "runs.jsonl").open("x") as log:
         print(f'{run["task"]} / {run["profile"]} / {run["repeat"]}', flush=True)
         status = subprocess.run(command, env=env).returncode
         captures = output / "checkpoints"
-        if config["campaign"].get("replay_checkpoints") and (captures / "captures.tsv").is_file():
+        has_checkpoint_index = (captures / "captures.tsv").is_file() or (
+            captures / "proposals/observed.tsv"
+        ).is_file()
+        if config["campaign"].get("replay_checkpoints") and has_checkpoint_index:
             tests = env.get("BENCH_GRADE_TESTS")
             if tests:
                 replay = [
