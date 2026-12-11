@@ -31,6 +31,7 @@ Le smoke test exécute la solution de référence et le grader sans appeler de m
 | `tensorcore-2x2x2` | ASIC | Concevoir et router un GEMM signé sur ASAP7 |
 | `sdc-generated-clock` | Timing/SKY130 | Rétablir l’analyse d’un chemin vers une horloge générée |
 | `tcm-banked` | ASIC RTL | Arbitrer deux maîtres sur quatre banques SRAM |
+| `posteda-adder-area` | ASIC | Optimiser un additionneur issu de PostEDA-Bench avec preuve SAT |
 | `ppa-gcd` | ASIC | Optimiser la surface post-routage du GCD sur ASAP7 |
 
 Les [fiches GitHub Pages](https://sbstndb.github.io/asic-agent-bench/docs/#catalogue)

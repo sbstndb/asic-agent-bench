@@ -1,0 +1,6 @@
+{
+  "finish__design__instance__area__stdcell": 47.939,
+  "finish__timing__setup__ws": -74.228,
+  "finish__timing__hold__ws": 232.696,
+  "detailedroute__route__drc_errors": 0
+}
