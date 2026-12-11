@@ -34,3 +34,19 @@ Le dépôt est actuellement publié depuis la branche `main` à la racine.
 L'adresse `/asic-agent-bench/docs/` sert le catalogue et l'index racine le
 redirige vers cette adresse. Le workflow personnalisé reste déclenchable
 manuellement si la source Pages passe à GitHub Actions.
+
+Les courbes s’affichent lorsque les runs exportés contiennent des checkpoints.
+Dans une configuration de campagne, activer `replay_checkpoints = true`
+et fournir le dossier du grader indépendant avec `grader_root`. Exemple de
+mesure physique à minimiser :
+
+~~~toml
+[physical_metrics.ppa-gcd]
+key = "finish__design__instance__area__stdcell"
+label = "Surface des cellules (µm²)"
+direction = "min"
+~~~
+
+L’export reprend les points évalués et affiche la meilleure valeur validée
+en fonction du temps réel ou du CPU cumulé. La série réelle reste distincte
+de la série du meilleur résultat cumulé.

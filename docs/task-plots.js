@@ -145,9 +145,11 @@ function drawPlot(canvas, points) {
   }
 }
 
-for (const canvas of document.querySelectorAll("canvas.task-plot")) {
+const plotObservers = new WeakMap();
+
+function attachTaskPlot(canvas) {
   const points = readPoints(canvas.dataset.points);
-  if (!points.length) continue;
+  if (!points.length) return;
 
   const xLabel = canvas.dataset.x || "X";
   const yLabel = canvas.dataset.y || "Y";
@@ -161,6 +163,10 @@ for (const canvas of document.querySelectorAll("canvas.task-plot")) {
     canvas.setAttribute("aria-description", `Points dans l’ordre ${xLabel}, ${yLabel} : ${samples}`);
   }
 
+  plotObservers.get(canvas)?.disconnect();
   const observer = new ResizeObserver(() => drawPlot(canvas, points));
+  plotObservers.set(canvas, observer);
   observer.observe(canvas);
 }
+
+for (const canvas of document.querySelectorAll("canvas.task-plot")) attachTaskPlot(canvas);

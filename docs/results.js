@@ -17,6 +17,54 @@ function create(tag, text) {
   return element;
 }
 
+function renderTrajectory(run) {
+  const valid = run.trajectory.filter((point) =>
+    point.qualified && Number.isFinite(point.quality));
+  if (!valid.length) return null;
+  const details = create("details");
+  details.className = "run-trajectory";
+  details.append(create("summary", `${run.task} · ${run.harness} · ${run.model}`));
+  const options = create("label", "Axe horizontal ");
+  const axis = create("select");
+  for (const [value, title] of [["wall_seconds", "Temps réel (s)"], ["cpu_seconds", "CPU cumulé (s)"]]) {
+    const option = create("option", title);
+    option.value = value;
+    axis.append(option);
+  }
+  options.append(axis);
+  details.append(options);
+  const caption = create("figcaption",
+    `${valid.length} checkpoint(s) valide(s) sur ${run.trajectory.length}. Points validés et meilleur résultat cumulé.`);
+  const figure = create("figure");
+  const actual = create("canvas");
+  const best = create("canvas");
+  actual.className = best.className = "task-plot";
+  figure.append(actual, best, caption);
+  details.append(figure);
+  const axisTitle = run.metric_label || "Score";
+  const refresh = () => {
+    const key = axis.value;
+    const points = valid.filter((point) => Number.isFinite(point[key]))
+      .map((point) => [point[key], point.quality]);
+    const compare = run.metric_direction === "min" ? Math.min : Math.max;
+    let extremum = points[0]?.[1];
+    const record = points.map(([t, quality]) => [t, extremum = compare(extremum, quality)]);
+    for (const [plot, rows, label] of [[actual, points, axisTitle], [best, record, `Meilleur · ${axisTitle}`]]) {
+      plot.dataset.points = rows.map((row) => row.join(",")).join(";");
+      plot.dataset.x = axis.selectedOptions[0].textContent;
+      plot.dataset.y = label;
+      plot.dataset.step = String(plot === best);
+      plot.textContent = "";
+      plot.removeAttribute("aria-label");
+      plot.removeAttribute("aria-description");
+      attachTaskPlot(plot);
+    }
+  };
+  axis.addEventListener("change", refresh);
+  refresh();
+  return details;
+}
+
 function renderCampaign(campaign) {
   const section = create("section");
   section.className = "campaign";
@@ -48,6 +96,11 @@ function renderCampaign(campaign) {
   table.append(body);
   tableWrapper.append(table);
   section.append(tableWrapper);
+  for (const run of campaign.runs) {
+    if (!Array.isArray(run.trajectory) || !run.trajectory.length) continue;
+    const plot = renderTrajectory(run);
+    if (plot) section.append(plot);
+  }
 
   if (campaign.source) {
     const source = new URL(campaign.source, window.location.href);

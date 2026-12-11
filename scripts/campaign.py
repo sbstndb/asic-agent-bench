@@ -37,9 +37,14 @@ for p in profiles:
         parser.error("each model profile must pin its harness version")
 if not profiles:
     parser.error("at least one profile is required")
+metrics = config.get("physical_metrics", {})
+for task, spec in metrics.items():
+    if task not in tasks or not spec.get("key") or spec.get("direction") not in {"min", "max"}:
+        parser.error("physical metric must select a campaign task, a report key and min/max direction")
 
 plan = [
-    dict(task=task, profile=p["name"], harness=p["harness"], model=p["model"], repeat=i)
+    dict(task=task, profile=p["name"], harness=p["harness"], model=p["model"], repeat=i,
+         physical_metric=metrics.get(task))
     for task in tasks for p in profiles for i in range(1, repeats + 1)
 ]
 if args.dry_run:
@@ -92,9 +97,9 @@ with (args.output / "runs.jsonl").open("x") as log:
                     sys.executable, root / "scripts" / "replay.py", run["task"],
                     captures, output / "replay", "--tests", tests,
                 ]
-                metric = config.get("physical_metrics", {}).get(run["task"])
+                metric = run["physical_metric"]
                 if metric:
-                    replay.extend(["--physical-metric", metric])
+                    replay.extend(["--physical-metric", metric["key"]])
                 replay_status = subprocess.run(replay).returncode
                 if status == 0:
                     status = replay_status

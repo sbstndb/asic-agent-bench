@@ -48,6 +48,7 @@ with (args.campaign / "runs.jsonl").open() as records:
                         "qualified": point["qualified"],
                         "quality": point.get("quality"),
                     })
+        metric = run.get("physical_metric") or {}
         rows.append({
             "task": run["task"],
             "harness": run["harness"],
@@ -61,6 +62,8 @@ with (args.campaign / "runs.jsonl").open() as records:
             "model_requests": data.get("model_requests"),
             "tool_calls": data.get("tool_calls"),
             "trajectory": trajectory,
+            "metric_label": metric.get("label") or metric.get("key") or "Verdict",
+            "metric_direction": metric.get("direction", "max"),
         })
 campaign = {"name": args.name, "runs": rows}
 if args.source:
