@@ -134,6 +134,13 @@ function renderCampaign(campaign) {
   tableWrapper.append(table);
   section.append(tableWrapper);
   for (const run of campaign.runs) {
+    if (Number.isFinite(run.helper_route_attempts)) {
+      const completedTime = run.helper_route_wall_seconds;
+      const duration = Number.isFinite(completedTime) ? ` · ${display(completedTime)} s recorded` : "";
+      section.append(create("p", `${run.task} · ${run.harness} · ${run.model} #${run.repeat} · ${run.helper_route_attempts} routing attempts via the supplied helper · ${run.helper_route_attempts_without_end} without an end event${duration}`));
+    }
+  }
+  for (const run of campaign.runs) {
     if (!Array.isArray(run.trajectory) || !run.trajectory.length) continue;
     section.append(renderTrajectory(run));
   }

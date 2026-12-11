@@ -25,6 +25,9 @@ name, a list of runs, and an optional link to detailed data.
 | runs[].verdict | Grader verdict |
 | runs[].wall_seconds | Wall time in seconds |
 | runs[].grader_wall_seconds | Independent grader elapsed time in seconds |
+| runs[].helper_route_attempts | Full routing attempts recorded by the supplied PPA helper |
+| runs[].helper_route_attempts_without_end | Recorded attempts without an end event |
+| runs[].helper_route_wall_seconds | Sum of durations from recorded end events, including failed builds |
 | runs[].cpu_seconds | Measured CPU time in seconds |
 | runs[].cost_usd | Measured cost in USD |
 | runs[].turns | Count of agent steps in the Harbor trajectory |

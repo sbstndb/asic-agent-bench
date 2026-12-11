@@ -4,6 +4,8 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import time
+import uuid
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("candidate", type=Path)
@@ -36,5 +38,24 @@ command = [
     f"PLACE_DENSITY={params['place_density']}",
     f"SETUP_SLACK_MARGIN={params['setup_margin']}",
 ]
-subprocess.run(command + [args.stage], check=True)
+# Write one event per append so parallel candidates retain separate records.
+# Logs are exported with the final workspace and excluded from checkpoints.
+telemetry = Path(__file__).parent / "logs" / "eda-flow.jsonl"
+telemetry.parent.mkdir(exist_ok=True)
+attempt = uuid.uuid4().hex
+
+def record(event, **details):
+    row = json.dumps({"attempt": attempt, "stage": args.stage, "event": event, **details})
+    with telemetry.open("ab", buffering=0) as stream:
+        stream.write((row + "\n").encode())
+
+record("start")
+started = time.monotonic()
+status = None
+try:
+    result = subprocess.run(command + [args.stage])
+    status = result.returncode
+    result.check_returncode()
+finally:
+    record("end", wall_seconds=time.monotonic() - started, exit_status=status)
 subprocess.run(command + ["metadata-generate"], check=True)

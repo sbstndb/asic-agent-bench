@@ -11,7 +11,7 @@ mkdir -p "$directory"
 temporary=$(mktemp "$directory/.proposal.XXXXXX")
 trap 'rm -f -- "$temporary"' EXIT
 tar --sort=name --mtime=@0 --owner=0 --group=0 \
-    --exclude='./.git' --exclude='./.bench-submissions' \
+    --exclude='./.git' --exclude='./.bench-submissions' --exclude='./logs/eda-flow.jsonl' \
     -cf "$temporary" .
 read -r digest _ < <(sha256sum "$temporary")
 stamp=$(date -u +%s%N)

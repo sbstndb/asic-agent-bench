@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime
 import json
+import math
 from pathlib import Path
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -30,6 +31,35 @@ reward_path = args.grade / "reward.txt" if args.grade else None
 final = float(reward_path.read_text().strip()) if reward_path and reward_path.is_file() else None
 timing_path = args.grade / "timing.json" if args.grade else None
 timing = json.loads(timing_path.read_text()) if timing_path and timing_path.is_file() else {}
+# These logs describe calls to the supplied helper. A custom build command
+# or missing workspace telemetry cannot be counted from this source.
+flow_path = args.trial / "artifacts/workspace/logs/eda-flow.jsonl"
+routes = {}
+if (
+    not any(path.is_symlink() for path in (flow_path, *flow_path.parents)
+            if path.is_relative_to(args.trial) and path != args.trial)
+    and flow_path.is_file()
+    and flow_path.stat().st_size <= 4 * 1024 * 1024
+):
+    with flow_path.open(encoding="utf-8", errors="replace") as records:
+        for record in records:
+            try:
+                entry = json.loads(record)
+            except ValueError:
+                continue
+            if not isinstance(entry, dict) or entry.get("stage") != "finish":
+                continue
+            attempt = entry.get("attempt")
+            if not isinstance(attempt, str) or len(attempt) != 32:
+                continue
+            if entry.get("event") == "start":
+                routes.setdefault(attempt, None)
+            elif attempt in routes and entry.get("event") == "end":
+                seconds = entry.get("wall_seconds")
+                if type(seconds) in (int, float) and 0 <= seconds < math.inf:
+                    routes[attempt] = seconds
+route_times = [seconds for seconds in routes.values() if seconds is not None]
+
 data = {
     "task": trial.get("task_name"),
     "harness": agent.get("name"),
@@ -37,6 +67,9 @@ data = {
     "model": agent.get("model_info"),
     "wall_seconds": wall,
     "grader_wall_seconds": timing.get("wall_seconds"),
+    "helper_route_attempts": len(routes) if routes else None,
+    "helper_route_attempts_without_end": len(routes) - len(route_times) if routes else None,
+    "helper_route_wall_seconds": sum(route_times) if route_times else None,
     "input_tokens": usage.get("n_input_tokens"),
     "cached_tokens": usage.get("n_cache_tokens"),
     "output_tokens": usage.get("n_output_tokens"),
