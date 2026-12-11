@@ -13,9 +13,11 @@ test "$(cat /logs/verifier/reward.txt)" = 1 || exit 44
 """
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--physical", action="store_true", help="Run the physical-tool exercises")
+group = parser.add_mutually_exclusive_group()
+group.add_argument("--systemc", action="store_true", help="Run the SystemC TLM exercises")
+group.add_argument("--physical", action="store_true", help="Run the physical-tool exercises")
 args = parser.parse_args()
-kind = "physical" if args.physical else "rtl"
+kind = "physical" if args.physical else "systemc" if args.systemc else "rtl"
 image = f"asic-agent-bench-{kind}:local"
 
 for task in sorted((ROOT / "tasks").iterdir()):

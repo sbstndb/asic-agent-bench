@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 346" role="img" aria-labelledby="title desc">
+<title id="title">Masked write · mask period two</title><desc id="desc">The mask repeats from the first transfer byte, even when the start address is unaligned.</desc>
+<style>text{font:17px monospace;fill:#16344a} .title{font:bold 23px sans-serif} .note{font:17px sans-serif} .head{font:bold 16px monospace;fill:#165e64}</style>
+<rect width="100%" height="100%" fill="#f7fafb"/>
+<text x="22.0" y="33" text-anchor="start" class="title">Masked write · mask period two</text>
+<text x="259.2" y="71" text-anchor="middle" class="head">0</text>
+<text x="377.5" y="71" text-anchor="middle" class="head">1</text>
+<text x="495.8" y="71" text-anchor="middle" class="head">2</text>
+<text x="614.2" y="71" text-anchor="middle" class="head">3</text>
+<text x="732.5" y="71" text-anchor="middle" class="head">4</text>
+<text x="850.8" y="71" text-anchor="middle" class="head">5</text>
+<text x="22.0" y="113" text-anchor="start" class="head">Input</text>
+<rect x="200.0" y="84" width="115.3" height="46" fill="#e6edf3"/>
+<text x="259.2" y="113" text-anchor="middle" class="">A</text>
+<rect x="318.3" y="84" width="115.3" height="46" fill="#e6edf3"/>
+<text x="377.5" y="113" text-anchor="middle" class="">B</text>
+<rect x="436.7" y="84" width="115.3" height="46" fill="#e6edf3"/>
+<text x="495.8" y="113" text-anchor="middle" class="">C</text>
+<rect x="555.0" y="84" width="115.3" height="46" fill="#e6edf3"/>
+<text x="614.2" y="113" text-anchor="middle" class="">D</text>
+<rect x="673.3" y="84" width="115.3" height="46" fill="#e6edf3"/>
+<text x="732.5" y="113" text-anchor="middle" class="">E</text>
+<rect x="791.7" y="84" width="115.3" height="46" fill="#e6edf3"/>
+<text x="850.8" y="113" text-anchor="middle" class="">F</text>
+<text x="22.0" y="163" text-anchor="start" class="head">Enable</text>
+<rect x="200.0" y="134" width="115.3" height="46" fill="#d7efe9"/>
+<text x="259.2" y="163" text-anchor="middle" class="">FF</text>
+<rect x="318.3" y="134" width="115.3" height="46" fill="#e6edf3"/>
+<text x="377.5" y="163" text-anchor="middle" class="">00</text>
+<rect x="436.7" y="134" width="115.3" height="46" fill="#d7efe9"/>
+<text x="495.8" y="163" text-anchor="middle" class="">FF</text>
+<rect x="555.0" y="134" width="115.3" height="46" fill="#e6edf3"/>
+<text x="614.2" y="163" text-anchor="middle" class="">00</text>
+<rect x="673.3" y="134" width="115.3" height="46" fill="#d7efe9"/>
+<text x="732.5" y="163" text-anchor="middle" class="">FF</text>
+<rect x="791.7" y="134" width="115.3" height="46" fill="#e6edf3"/>
+<text x="850.8" y="163" text-anchor="middle" class="">00</text>
+<text x="22.0" y="213" text-anchor="start" class="head">Old memory</text>
+<rect x="200.0" y="184" width="115.3" height="46" fill="#e6edf3"/>
+<text x="259.2" y="213" text-anchor="middle" class="">u</text>
+<rect x="318.3" y="184" width="115.3" height="46" fill="#e6edf3"/>
+<text x="377.5" y="213" text-anchor="middle" class="">v</text>
+<rect x="436.7" y="184" width="115.3" height="46" fill="#e6edf3"/>
+<text x="495.8" y="213" text-anchor="middle" class="">w</text>
+<rect x="555.0" y="184" width="115.3" height="46" fill="#e6edf3"/>
+<text x="614.2" y="213" text-anchor="middle" class="">x</text>
+<rect x="673.3" y="184" width="115.3" height="46" fill="#e6edf3"/>
+<text x="732.5" y="213" text-anchor="middle" class="">y</text>
+<rect x="791.7" y="184" width="115.3" height="46" fill="#e6edf3"/>
+<text x="850.8" y="213" text-anchor="middle" class="">z</text>
+<text x="22.0" y="263" text-anchor="start" class="head">New memory</text>
+<rect x="200.0" y="234" width="115.3" height="46" fill="#d7efe9"/>
+<text x="259.2" y="263" text-anchor="middle" class="">A</text>
+<rect x="318.3" y="234" width="115.3" height="46" fill="#e6edf3"/>
+<text x="377.5" y="263" text-anchor="middle" class="">v</text>
+<rect x="436.7" y="234" width="115.3" height="46" fill="#d7efe9"/>
+<text x="495.8" y="263" text-anchor="middle" class="">C</text>
+<rect x="555.0" y="234" width="115.3" height="46" fill="#e6edf3"/>
+<text x="614.2" y="263" text-anchor="middle" class="">x</text>
+<rect x="673.3" y="234" width="115.3" height="46" fill="#d7efe9"/>
+<text x="732.5" y="263" text-anchor="middle" class="">E</text>
+<rect x="791.7" y="234" width="115.3" height="46" fill="#e6edf3"/>
+<text x="850.8" y="263" text-anchor="middle" class="">z</text>
+<text x="22.0" y="323" text-anchor="start" class="note">The mask repeats from the first transfer byte, even when the start address is unaligned.</text>
+</svg>

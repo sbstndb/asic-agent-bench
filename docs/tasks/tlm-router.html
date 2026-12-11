@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two-window TLM router · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Medium · SystemC / TLM</p>
+    <h1>Two-window TLM router</h1>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/tlm-router.svg" alt="Address translation · 64-bit byte addresses">
+      </div>
+      <figcaption>Ranges are hexadecimal. All bytes must fit in a single window before forwarding.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Integrate a second peripheral into a pass-through blocking interconnect.</p>
+      <p>Map global addresses 0x1000–0x10FF to the ram initiator socket and 0x8000–0x801F to io. Both windows use inclusive byte addresses. Accept contiguous READ or WRITE requests of 1–8 bytes with no byte enables. Use the full 64-bit address.</p>
+      <p>Forward the original payload exactly once with the window base subtracted. Add 2 ns to the incoming delay before calling the target. Restore the global address on return, including downstream errors. Preserve the target’s data, status and additional delay. Never wait.</p>
+      <p>If any byte is unmapped or a burst crosses a window boundary, return TLM_ADDRESS_ERROR_RESPONSE without calling either target or changing data or delay.</p>
+      <p>Keep the public Device module and socket names in <code>model.hpp</code>. Deliver a self-contained header. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
+    </article>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">The controller compiles the submitted header with an independent SystemC initiator. Simulation time is separate from agent wall time.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
+          <tbody>
+          <tr><td>Routing</td><td>Socket, address and payload identity</td><td>Probe both destinations, including edge bursts and high address bits.</td></tr>
+          <tr><td>Timing and errors</td><td>Nanoseconds and status</td><td>Compare the delay at entry and return. Inject a target error and inspect the restored address.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Reference result</h2>
+      <figure class="technical-figure">
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/tlm-router.svg"><img src="../assets/reference/tlm-router.svg" alt="Reference sweep · accepted transfers" loading="lazy"></a>
+        </div>
+        <figcaption>Each length L has size − L + 1 valid starting offsets. The probes recorded 759 and 87 calls.</figcaption>
+      </figure>
+    </section>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-router">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+  </main>
+</body>
+</html>

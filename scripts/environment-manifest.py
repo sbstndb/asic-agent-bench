@@ -63,6 +63,10 @@ printf '%s\t%s\n' "yosys" "$yosys_version"
 yosys_sha=$(sha256sum "$(command -v "$yosys_path")")
 printf '%s\t%s\n' "yosys_executable_sha256" "${yosys_sha%% *}"
 version iverilog iverilog -V
+if [[ -f /usr/include/systemc ]]; then
+    version systemc dpkg-query -W libsystemc-dev
+    version g++ g++ --version
+fi
 if command -v verilator >/dev/null; then version verilator verilator --version; fi
 if [[ -n ${ORFS_FLOW:-} ]]; then
     version openroad "$ORFS_FLOW/../tools/install/OpenROAD/bin/openroad" -version

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accumulated transaction delay · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Very easy · SystemC / TLM</p>
+    <h1>Accumulated transaction delay</h1>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/tlm-delay.svg" alt="Blocking transport · local clock">
+      </div>
+      <figcaption>The initiator owns the local clock. The target adds service time without advancing the kernel.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Repair the time annotation in an existing blocking memory target.</p>
+      <p>The target stores 64 bytes, initially zero. Transactions use a valid buffer, READ or WRITE and a contiguous length of 1–8 bytes. Reads add 3 ns and writes add 5 ns to the incoming annotation. Set TLM_OK_RESPONSE on success. A transfer outside bytes 0–63 returns TLM_ADDRESS_ERROR_RESPONSE without changing memory, data or delay. Never call wait in b_transport.</p>
+      <p>The initiator can reuse the same delay across calls or replace it with a fractional number of nanoseconds. Byte enables are absent. Preserve the existing read and write behaviour.</p>
+      <p>Keep the public Device module and socket names in <code>model.hpp</code>. Deliver a self-contained header. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
+    </article>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">The controller compiles the submitted header with an independent SystemC initiator. Simulation time is separate from agent wall time.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
+          <tbody>
+          <tr><td>Delay</td><td>Exact SystemC time</td><td>Compare before and after each request, including fractional offsets.</td></tr>
+          <tr><td>State</td><td>Byte value and status</td><td>Read back writes and inspect the response to an invalid address.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Reference result</h2>
+      <figure class="technical-figure">
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/tlm-delay.svg"><img src="../assets/reference/tlm-delay.svg" alt="Reference trace · first two requests" loading="lazy"></a>
+        </div>
+        <figcaption>The second call starts with the delay returned by the first. Both execute at kernel time zero.</figcaption>
+      </figure>
+    </section>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-delay">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+  </main>
+</body>
+</html>

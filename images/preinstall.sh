@@ -11,11 +11,16 @@ do
     read -r name version cli package <<< "$spec"
     tag="$name-$version"
     rtl="asic-agent-bench-rtl:$tag"
-    docker build --progress plain --build-arg "PACKAGE=$package" --build-arg "VERSION=$version" \
-        -t "$rtl" - < harness.Dockerfile
-    physical="asic-agent-bench-physical:$tag"
-    docker build --progress plain --build-arg "RTL=$rtl" -t "$physical" - < harness-physical.Dockerfile
-    for image in "$rtl" "$physical"; do
+    if [[ ${1:-} != systemc ]]; then
+        docker build --progress plain --build-arg "PACKAGE=$package" --build-arg "VERSION=$version" \
+            -t "$rtl" - < harness.Dockerfile
+        physical="asic-agent-bench-physical:$tag"
+        docker build --progress plain --build-arg "RTL=$rtl" -t "$physical" - < harness-physical.Dockerfile
+    fi
+    systemc="asic-agent-bench-systemc:$tag"
+    docker build --progress plain --build-arg "RTL=$rtl" --build-arg BASE=asic-agent-bench-systemc:local \
+        -t "$systemc" - < harness-physical.Dockerfile
+    for image in "$rtl" "asic-agent-bench-physical:$tag" "$systemc"; do
         docker run --rm --network none --entrypoint "$cli" "$image" --version | grep -F "$version"
     done
 done

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repeating byte enables · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Easy · SystemC / TLM</p>
+    <h1>Repeating byte enables</h1>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/tlm-byte-enable.svg" alt="Masked write · mask period two">
+      </div>
+      <figcaption>The mask repeats from the first transfer byte, even when the start address is unaligned.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Extend a working memory target to support masked reads and writes.</p>
+      <p>The target stores 64 bytes, initially zero. Transactions use a valid buffer, READ or WRITE and a contiguous length of 1–8 bytes. Reads add 3 ns and writes add 5 ns to the incoming annotation. Set TLM_OK_RESPONSE on success. A transfer outside bytes 0–63 returns TLM_ADDRESS_ERROR_RESPONSE without changing memory, data or delay. Never call wait in b_transport.</p>
+      <p>A null byte-enable pointer enables every byte. Otherwise repeat the mask starting at index zero for each transfer. Values are 0xFF (enabled) or 0x00 (disabled). A disabled lane preserves the memory byte on write and the caller’s buffer byte on read. Charge the normal delay even for an all-disabled transfer.</p>
+      <p>Check address bounds first. A non-null mask of length zero returns TLM_BYTE_ENABLE_ERROR_RESPONSE with no side effects.</p>
+      <p>Keep the public Device module and socket names in <code>model.hpp</code>. Deliver a self-contained header. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
+    </article>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">The controller compiles the submitted header with an independent SystemC initiator. Simulation time is separate from agent wall time.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
+          <tbody>
+          <tr><td>Byte effects</td><td>Exact byte match</td><td>Compare masked operations with a separate array, then read the complete memory.</td></tr>
+          <tr><td>Error precedence</td><td>Status and delay</td><td>Inspect malformed masks and out-of-range bursts, including a combined fault.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Reference result</h2>
+      <figure class="technical-figure">
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/tlm-byte-enable.svg"><img src="../assets/reference/tlm-byte-enable.svg" alt="Reference readback · address 17" loading="lazy"></a>
+        </div>
+        <figcaption>The full readback after the masked write returns 01 00 in hexadecimal.</figcaption>
+      </figure>
+    </section>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-byte-enable">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+  </main>
+</body>
+</html>

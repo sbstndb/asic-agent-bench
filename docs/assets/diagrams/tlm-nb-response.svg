@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 346" role="img" aria-labelledby="title desc">
+<title id="title">Four phases · response exclusion</title><desc id="desc">A request can overlap an earlier response. The response channel reopens at the effective end time.</desc>
+<style>text{font:17px monospace;fill:#16344a} .title{font:bold 23px sans-serif} .note{font:17px sans-serif} .head{font:bold 16px monospace;fill:#165e64}</style>
+<rect width="100%" height="100%" fill="#f7fafb"/>
+<text x="22.0" y="33" text-anchor="start" class="title">Four phases · response exclusion</text>
+<text x="377.5" y="71" text-anchor="middle" class="head">Initiator → target</text>
+<text x="732.5" y="71" text-anchor="middle" class="head">Target → initiator</text>
+<text x="22.0" y="113" text-anchor="start" class="head">Request</text>
+<rect x="200.0" y="84" width="352.0" height="46" fill="#e6edf3"/>
+<text x="377.5" y="113" text-anchor="middle" class="">BEGIN_REQ</text>
+<rect x="555.0" y="84" width="352.0" height="46" fill="#d7efe9"/>
+<text x="732.5" y="113" text-anchor="middle" class="">END_REQ (return)</text>
+<text x="22.0" y="163" text-anchor="start" class="head">Ready after 5 ns</text>
+<rect x="200.0" y="134" width="352.0" height="46" fill="#e6edf3"/>
+<text x="377.5" y="163" text-anchor="middle" class="">—</text>
+<rect x="555.0" y="134" width="352.0" height="46" fill="#e6edf3"/>
+<text x="732.5" y="163" text-anchor="middle" class="">BEGIN_RESP</text>
+<text x="22.0" y="213" text-anchor="start" class="head">Held response</text>
+<rect x="200.0" y="184" width="352.0" height="46" fill="#d7efe9"/>
+<text x="377.5" y="213" text-anchor="middle" class="">END_RESP + delay</text>
+<rect x="555.0" y="184" width="352.0" height="46" fill="#e6edf3"/>
+<text x="732.5" y="213" text-anchor="middle" class="">—</text>
+<text x="22.0" y="263" text-anchor="start" class="head">Next response</text>
+<rect x="200.0" y="234" width="352.0" height="46" fill="#e6edf3"/>
+<text x="377.5" y="263" text-anchor="middle" class="">—</text>
+<rect x="555.0" y="234" width="352.0" height="46" fill="#e6edf3"/>
+<text x="732.5" y="263" text-anchor="middle" class="">After release</text>
+<text x="22.0" y="323" text-anchor="start" class="note">A request can overlap an earlier response. The response channel reopens at the effective end time.</text>
+</svg>

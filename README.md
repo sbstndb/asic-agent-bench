@@ -2,7 +2,7 @@
 
 <img src="assets/logo.png" width="120" alt="ASIC Agent Bench logo">
 
-A benchmark for RTL and ASIC development agents. Harbor orchestrates Claude Code,
+A benchmark for SystemC, RTL and ASIC development agents. Harbor orchestrates Claude Code,
 Codex, Pi, and OpenCode. OpenRouter provides a common model endpoint for
 comparisons between Pi and OpenCode.
 
@@ -16,6 +16,10 @@ test runs the reference solution and grader without calling a model.
 
 | Task | Format | Goal |
 |---|---|---|
+| [tlm-delay](docs/tasks/tlm-delay.html) | SystemC / TLM | Timing repair |
+| [tlm-byte-enable](docs/tasks/tlm-byte-enable.html) | SystemC / TLM | Memory extension |
+| [tlm-router](docs/tasks/tlm-router.html) | SystemC / TLM | Interconnect integration |
+| [tlm-nb-response](docs/tasks/tlm-nb-response.html) | SystemC / TLM | Non-blocking target design |
 | `signed-add` | RTL | Fix sign extension in an adder |
 | `axis-last` | RTL | Preserve the final packet byte under backpressure |
 | `yosys-top` | EDA | Produce the netlist for the correct top module |
@@ -115,6 +119,16 @@ in the VM. The host needs x86-64 QEMU, qemu-img, xorriso, SSH, and access to
 KVM. Set `BENCH_ACCEL=tcg` to use emulation. The guest uses host CPU
 features with KVM and QEMU's `max` CPU model with TCG. Override the CPU model
 with `BENCH_CPU_MODEL` when needed.
+
+### SystemC environment
+
+Run `make image systemc-image smoke-systemc` on the controller. With an existing
+RTL image, use `make systemc-image smoke-systemc`. New VM builds include the
+SystemC images. To extend a prepared VM that already has the four pinned
+harnesses, run `scripts/vm-run.sh --add-systemc FAST.qcow2 OUTPUT` and use
+`OUTPUT/base.qcow2` for campaigns. Keep its parent disk accessible.
+The grader compiles the submitted header against the Ubuntu package of
+[Accellera SystemC](https://github.com/accellera-official/systemc) 2.3.4.
 
 ### Preinstalled harnesses
 

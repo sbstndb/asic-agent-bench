@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Non-blocking response engine · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Hard · SystemC / TLM</p>
+    <h1>Non-blocking response engine</h1>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/tlm-nb-response.svg" alt="Four phases · response exclusion">
+      </div>
+      <figcaption>A request can overlap an earlier response. The response channel reopens at the effective end time.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Build a pipelined read target from a non-blocking socket skeleton.</p>
+      <p>Implement the four-phase TLM-2.0 base protocol for the following profile. The initiator issues one-byte reads at addresses 0–255. BEGIN_REQ arrives with zero delay. Immediately return TLM_UPDATED with END_REQ and zero delay. Multiple requests can be outstanding. The initiator owns the payload and buffer and keeps them alive through effective response completion.</p>
+      <p>Each request becomes ready 5 ns after arrival. Return responses in acceptance order at the earliest legal time, including ties. Pass the original payload to nb_transport_bw with BEGIN_RESP and zero delay. Set the byte to address XOR 0xA5 and the status to TLM_OK_RESPONSE. Only one response may be active.</p>
+      <p>On TLM_COMPLETED or TLM_UPDATED with END_RESP, release the response after the returned delay. On TLM_ACCEPTED, wait for a later END_RESP on the forward path, return TLM_COMPLETED and respect its annotated delay. Never block in transport callbacks. Support idle periods and repeated bursts. No reset, DMI, debug or other commands are required.</p>
+      <p>Keep the public Device module and socket names in <code>model.hpp</code>. Deliver a self-contained header. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
+    </article>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">The controller compiles the submitted header with an independent SystemC initiator. Simulation time is separate from agent wall time.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
+          <tbody>
+          <tr><td>Phase and identity</td><td>Ordered, exactly once</td><td>Record callback payloads, response bytes and phase transitions across several bursts.</td></tr>
+          <tr><td>Response timing</td><td>Simulation timestamp</td><td>Compare each callback with max(arrival + 5 ns, previous release) for all three return paths.</td></tr>
+          <tr><td>Progress</td><td>Completed requests</td><td>Check for missing, overlapping and repeated responses at the end of the simulation.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Reference result</h2>
+      <figure class="technical-figure">
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/tlm-nb-response.svg"><img src="../assets/reference/tlm-nb-response.svg" alt="Reference trace · burst of four reads" loading="lazy"></a>
+        </div>
+        <figcaption>Times in ns. Read 1 is ready at 6 ns but the previous response holds the channel until 9 ns.</figcaption>
+      </figure>
+    </section>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-nb-response">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+  </main>
+</body>
+</html>

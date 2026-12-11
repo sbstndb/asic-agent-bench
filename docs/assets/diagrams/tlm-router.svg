@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 296" role="img" aria-labelledby="title desc">
+<title id="title">Address translation · 64-bit byte addresses</title><desc id="desc">Ranges are hexadecimal. All bytes must fit in a single window before forwarding.</desc>
+<style>text{font:17px monospace;fill:#16344a} .title{font:bold 23px sans-serif} .note{font:17px sans-serif} .head{font:bold 16px monospace;fill:#165e64}</style>
+<rect width="100%" height="100%" fill="#f7fafb"/>
+<text x="22.0" y="33" text-anchor="start" class="title">Address translation · 64-bit byte addresses</text>
+<text x="318.3" y="71" text-anchor="middle" class="head">Global range</text>
+<text x="555.0" y="71" text-anchor="middle" class="head">Local range</text>
+<text x="791.7" y="71" text-anchor="middle" class="head">Socket</text>
+<text x="22.0" y="113" text-anchor="start" class="head">Memory</text>
+<rect x="200.0" y="84" width="233.7" height="46" fill="#e6edf3"/>
+<text x="318.3" y="113" text-anchor="middle" class="">1000–10FF</text>
+<rect x="436.7" y="84" width="233.7" height="46" fill="#d7efe9"/>
+<text x="555.0" y="113" text-anchor="middle" class="">00–FF</text>
+<rect x="673.3" y="84" width="233.7" height="46" fill="#e6edf3"/>
+<text x="791.7" y="113" text-anchor="middle" class="">ram</text>
+<text x="22.0" y="163" text-anchor="start" class="head">Peripheral</text>
+<rect x="200.0" y="134" width="233.7" height="46" fill="#e6edf3"/>
+<text x="318.3" y="163" text-anchor="middle" class="">8000–801F</text>
+<rect x="436.7" y="134" width="233.7" height="46" fill="#d7efe9"/>
+<text x="555.0" y="163" text-anchor="middle" class="">00–1F</text>
+<rect x="673.3" y="134" width="233.7" height="46" fill="#e6edf3"/>
+<text x="791.7" y="163" text-anchor="middle" class="">io</text>
+<text x="22.0" y="213" text-anchor="start" class="head">Unmapped</text>
+<rect x="200.0" y="184" width="233.7" height="46" fill="#e6edf3"/>
+<text x="318.3" y="213" text-anchor="middle" class="">Other</text>
+<rect x="436.7" y="184" width="233.7" height="46" fill="#e6edf3"/>
+<text x="555.0" y="213" text-anchor="middle" class="">—</text>
+<rect x="673.3" y="184" width="233.7" height="46" fill="#e6edf3"/>
+<text x="791.7" y="213" text-anchor="middle" class="">No call</text>
+<text x="22.0" y="273" text-anchor="start" class="note">Ranges are hexadecimal. All bytes must fit in a single window before forwarding.</text>
+</svg>

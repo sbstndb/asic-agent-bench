@@ -31,7 +31,7 @@
         <div>
           <p class="eyebrow">ASIC design benchmark</p>
           <h1>From RTL<br>to silicon.</h1>
-          <p class="intro">Reproducible test cases for evaluating agents on RTL design, verification, EDA tooling, and physical optimization.</p>
+          <p class="intro">Reproducible test cases for evaluating agents on SystemC/TLM, RTL design, verification, EDA tooling, and physical optimization.</p>
           <div class="actions">
             <a class="primary" href="#catalogue">Browse test cases <span aria-hidden="true">↓</span></a>
             <a class="spec" href="https://github.com/sbstndb/asic-agent-bench/blob/main/specs.md">Specification ↗</a>
@@ -57,6 +57,7 @@
           <select name="domain">
             <option value="">All</option>
             <option value="rtl">RTL</option>
+            <option value="systemc">SystemC / TLM</option>
             <option value="interconnect">Interconnect</option>
             <option value="memory">Memory</option>
             <option value="cpu">CPU</option>
@@ -90,6 +91,26 @@
         <p id="catalogue-count" role="status"></p>
       </form>
       <div class="cards" id="catalogue-cards">
+        <article class="card" data-domain="systemc" data-difficulty="hard" data-verification="simulation">
+          <p class="category">Hard · SystemC / TLM</p>
+          <h3><a href="tasks/tlm-nb-response.html">Non-blocking response engine <span aria-hidden="true">↗</span></a></h3>
+          <p>Build a pipelined read target from a non-blocking socket skeleton.</p>
+        </article>
+        <article class="card" data-domain="systemc" data-difficulty="medium" data-verification="simulation">
+          <p class="category">Medium · SystemC / TLM</p>
+          <h3><a href="tasks/tlm-router.html">Two-window TLM router <span aria-hidden="true">↗</span></a></h3>
+          <p>Integrate a second peripheral into a pass-through blocking interconnect.</p>
+        </article>
+        <article class="card" data-domain="systemc" data-difficulty="easy" data-verification="simulation">
+          <p class="category">Easy · SystemC / TLM</p>
+          <h3><a href="tasks/tlm-byte-enable.html">Repeating byte enables <span aria-hidden="true">↗</span></a></h3>
+          <p>Extend a working memory target to support masked reads and writes.</p>
+        </article>
+        <article class="card" data-domain="systemc" data-difficulty="very-easy" data-verification="simulation">
+          <p class="category">Very easy · SystemC / TLM</p>
+          <h3><a href="tasks/tlm-delay.html">Accumulated transaction delay <span aria-hidden="true">↗</span></a></h3>
+          <p>Repair the time annotation in an existing blocking memory target.</p>
+        </article>
         <article class="card" data-domain="rtl" data-difficulty="very-easy" data-verification="simulation">
           <p class="category">Very easy · RTL</p>
           <h3><a href="tasks/signed-add.html">Signed addition <span aria-hidden="true">↗</span></a></h3>

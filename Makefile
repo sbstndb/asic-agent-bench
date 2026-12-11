@@ -18,3 +18,10 @@ physical-image:
 .PHONY: smoke-physical
 smoke-physical:
 	python3 scripts/smoke.py --physical
+
+.PHONY: systemc-image smoke-systemc
+systemc-image:
+	docker build --platform linux/amd64 -t asic-agent-bench-systemc:local - < images/systemc.Dockerfile
+
+smoke-systemc:
+	python3 scripts/smoke.py --systemc
