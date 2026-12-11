@@ -132,7 +132,7 @@ for ((attempt=0; attempt<120; attempt++)); do
 done
 ssh "${options[@]}" -p "$port" "$guest" 'cloud-init status --wait'
 if (( prepare )); then
-    scp "${options[@]}" -P "$port" -r "$root/images" "$root/Makefile" "$guest:"
+    scp "${options[@]}" -P "$port" -r "$root/images" "$root/Makefile" "$root/scripts/environment-manifest.py" "$guest:"
     ssh "${options[@]}" -p "$port" "$guest" bash -s <<'PROVISION'
 set -eu
 sudo fstrim -av
@@ -146,6 +146,8 @@ sudo install -m 755 "$(command -v uv)" /usr/local/bin/uv
 sudo env UV_TOOL_DIR=/opt/bench-tools UV_TOOL_BIN_DIR=/usr/local/bin UV_PYTHON_INSTALL_DIR=/opt/bench-python make tools UV_TOOL_ARGS=--reinstall
 sudo make image
 sudo make physical-image
+sudo python3 environment-manifest.py asic-agent-bench-rtl:local
+sudo python3 environment-manifest.py asic-agent-bench-physical:local
 sudo apt-get clean
 sudo fstrim -av
 sudo cloud-init clean --logs
@@ -158,6 +160,10 @@ PROVISION
     exit 0
 fi
 ssh "${options[@]}" -p "$port" "$guest" 'docker info >/dev/null && harbor --version'
+read -r _ task_image _ < "$scratch/task/environment/Dockerfile"
+printf -v manifest_command 'python3 - %q' "$task_image"
+ssh "${options[@]}" -p "$port" "$guest" "$manifest_command" \
+    < "$root/scripts/environment-manifest.py" > "$output/environment.json"
 scp "${options[@]}" -P "$port" -r "$scratch/task" "$guest:task"
 # Copy only a dedicated benchmark credential file when supplied.
 extra=()

@@ -175,7 +175,11 @@ logs and checks that Harbor reported a completed installation.
 
 Each run retains the submitted workspace, available Harbor traces and
 outputs, console logs, and the independent verdict. The runner records Harbor
-completion separately in `RUN/trial-status.json`, including for trials that
+completion separately in `RUN/trial-status.json` and fingerprints the guest
+software, tool versions, platform file digests, and the task Docker base image
+in `RUN/environment.json`. The grader records its own container image ID
+in `RUN/grade/timing.json`.
+The controller keeps these records for trials that
 return a workspace after an interruption. Periodic checkpoints
 retain the distinct versions observed. In the VM,
 `bench-submit "candidate name"` captures the current version on demand.

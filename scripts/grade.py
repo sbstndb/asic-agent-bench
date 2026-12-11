@@ -20,6 +20,9 @@ candidate = args.candidate.resolve(strict=True)
 output = args.output.resolve()
 output.mkdir(parents=True, exist_ok=False)
 image = (task / "environment" / "Dockerfile").read_text().splitlines()[0].split()[1]
+image_id = subprocess.check_output(
+    ["docker", "image", "inspect", "--format", "{{.Id}}", image], text=True, timeout=30
+).strip()
 # Only submitted data is copied into the writable workspace. Tools, grader
 # sources and the starting image come from the controller.
 started = time.monotonic()
@@ -31,7 +34,7 @@ try:
             "-v", f"{candidate}:/candidate:ro",
             "-v", f"{tests}:/tests:ro",
             "-v", f"{output}:/logs/verifier",
-            image, "-ec", "set -o pipefail; mkdir -p /workspace; tar -C /candidate --exclude=./.bench-submissions -cf - . | tar -C /workspace -xf -; bash /tests/test.sh",
+            image_id, "-ec", "set -o pipefail; mkdir -p /workspace; tar -C /candidate --exclude=./.bench-submissions -cf - . | tar -C /workspace -xf -; bash /tests/test.sh",
         ],
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
@@ -45,5 +48,6 @@ except subprocess.TimeoutExpired as failure:
 (output / "timing.json").write_text(json.dumps({
     "wall_seconds": time.monotonic() - started,
     "exit_status": status,
+    "image": {"name": image, "id": image_id},
 }, indent=2) + "\n")
 raise SystemExit(status)
