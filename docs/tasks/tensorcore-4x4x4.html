@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tensor core INT8 et FP8 4×4×4 · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Difficile · ASIC · ASAP7</p>
+    <h1>Tensor core 4×4×4 INT8 et FP8</h1>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
+        <img src="../assets/diagrams/tensorcore-4x4x4.svg" alt="Quatre dépendances d’accumulation et exemple de deux tuiles de modes différents présentes sous backpressure.">
+      </div>
+      <figcaption>Pour une case de sortie, les termes s’enchaînent dans l’ordre de k. La frontière de transaction doit capturer le mode et découpler l’acceptation d’une tuile de la sortie précédente.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Implement module <code>mixed_tensor</code> in <code>mixed_tensor.sv</code>. Compute C + A×B for 4×4 matrices. Inputs are <code>clk</code>, <code>reset</code>, <code>in_valid</code>, <code>mode_fp8</code>, <code>a[127:0]</code>, <code>b[127:0]</code>, <code>c[511:0]</code>, and <code>out_ready</code>. Outputs are <code>in_ready</code>, <code>out_valid</code>, and <code>result[511:0]</code>. Flatten row-major with entry zero in the least significant bits. Capture the mode with the input handshake.</p>
+      <p>In INT8 mode each A and B element is signed two's complement. Accumulate into a signed INT32 bit pattern modulo 2³². In FP8 mode each A and B element is a finite OCP E4M3 encoding, with sign at bit 7, biased exponent E at bits 6:3 and fraction M at bits 2:0. For E = 0 the magnitude is M × 2⁻⁹. Otherwise the magnitude is (8 + M) × 2^(E−10). E = 15, M = 7 is excluded. C and result use finite binary32 including signed zeros and subnormals.</p>
+      <p>For each FP8 output entry, start with the corresponding binary32 C entry. In increasing order of k, from 0 to 3, add the exact product A[i,k] × B[k,j] to the current accumulator and round once to binary32 with round-to-nearest, ties-to-even. Each rounded value feeds the next term. An exact zero is positive except when both the accumulator and the product are negative zero. Product zero has the XOR sign of its operands.</p>
+      <p>Transfers occur on rising edges with valid and ready asserted. Keep out_valid and result stable under backpressure. Maintain order and accept at least one following tile before a blocked result is consumed. For an isolated tile in either mode, make the result valid within 128 cycles of acceptance. Synchronous active-high reset discards every accepted or buffered tile and clears out_valid.</p>
+      <p>Provide synthesizable SystemVerilog, verification and an executable <code>run-flow.sh</code> to synthesize and route on ASAP7. Use a 20 ns core clock and 2 ns input and output delays. The architecture and degree of arithmetic sharing are open.</p>
+    </article>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
+      <p class="task-assumptions">Mode par tuile. En FP8 E4M3, produit exact puis arrondi binary32 à chaque terme, dans l’ordre croissant de k. En INT8, accumulation modulo 2³².</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <tbody>
+          <tr><td>Arithmétique</td><td>Résultat bit exact pour les deux modes</td><td>Le modèle Python effectue les opérations en fractions exactes et arrondit chaque terme. Icarus compare les bits transportés.</td></tr>
+          <tr><td>Latence et lot</td><td>Première réponse et achèvement du lot, en cycles</td><td>Le scoreboard horodate les handshakes, contrôle la limite isolée et écrit functional.json.</td></tr>
+          <tr><td>Physique</td><td>Surface de cellules, slack setup et hold, violations de routage</td><td>Le grader reroute le RTL sur ASAP7 et combine le rapport ORFS avec les mesures Icarus dans physical.json.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tensorcore-4x4x4">Sources de la tâche</a> · <a href="https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1/">Référence OCP E4M3</a></p>
+  </main>
+</body>
+</html>
