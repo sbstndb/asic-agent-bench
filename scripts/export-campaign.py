@@ -16,7 +16,7 @@ metrics = Path(__file__).with_name("metrics.py")
 with (args.campaign / "runs.jsonl").open() as records:
     for line in records:
         run = json.loads(line)
-        if run["harness"] == "oracle" and not args.include_oracles:
+        if run.get("install_only") or (run["harness"] == "oracle" and not args.include_oracles):
             continue
         path = args.campaign / run["directory"]
         trials = sorted(path.glob("jobs/*/*/result.json"))

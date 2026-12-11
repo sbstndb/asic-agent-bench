@@ -159,8 +159,13 @@ the four harnesses with pinned CLI versions. Using the same OpenRouter ID
 in the Pi and OpenCode profiles makes it possible to compare them with a
 common provider. Credentials are stored outside the tasks and repository.
 
-Use the VM runner's installation-only mode to check a pinned harness before
-a campaign. For example, with the Pi profile's version:
+Run `python3 scripts/campaign.py CONFIG BASE.qcow2 INSTALL_OUTPUT --install-only`
+to check each pinned model harness once using the first task in the matrix.
+Add `--dry-run` to print the installation plan. These checks are omitted from
+the public campaign export.
+
+To check one harness directly, use the VM runner's installation-only mode.
+For example, with the Pi profile's version:
 
 ~~~sh
 BENCH_INSTALL_ONLY=1 BENCH_HARNESS_VERSION=1.9.1 \
