@@ -103,3 +103,13 @@
 .task-page .protocol-table td:first-child {
   font-weight: 650;
 }
+
+@media (max-width: 680px) {
+  .technical-figure::before {
+    content: "Schéma à faire défiler horizontalement";
+    display: block;
+    margin-bottom: .35rem;
+    color: var(--muted);
+    font-size: .75rem;
+  }
+}

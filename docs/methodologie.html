@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Protocole de mesure · ASIC Agent Bench</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="task.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="./"><img src="assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Navigation principale"><a href="./#catalogue">Cas-tests</a><a href="./#resultats">Résultats</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <h1>Protocole de mesure</h1>
+    <section>
+      <h2>Session agent et évaluation</h2>
+      <ol>
+        <li>Le contrôleur crée un overlay de VM neuf et envoie l’énoncé, les fichiers de départ et les outils nécessaires. Les mécanismes de vérification et les stimuli de la campagne restent sur le contrôleur.</li>
+        <li>L’agent livre ses sources et rapports dans l’espace de travail. Un format d’interface est défini par chaque fiche. Les tests et les simulations qu’il écrit font partie de la tâche.</li>
+        <li>Le contrôleur extrait le livrable et rejoue les contrôles dans un environnement isolé sans réseau. Les exercices accompagnés de résultats publics indiquent quels éléments ont été vérifiés et sous quelle configuration.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Mesures par phase</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Mesures du benchmark">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Phase</th><th scope="col">Grandeur</th><th scope="col">Origine de la mesure</th></tr></thead>
+          <tbody>
+            <tr><td>Session</td><td>Temps réel, CPU cumulé</td><td>Horloge et compteur CPU du contrôleur. En cas d’arrêt sur budget, le CPU au signal d’arrêt et le CPU total sont relevés séparément.</td></tr>
+            <tr><td>Harness</td><td>Coût, tokens, requêtes et actions</td><td>Résumé Harbor et traces du CLI. Les compteurs de tours et de requêtes sont distingués. Une mesure absente reste indéterminée.</td></tr>
+            <tr><td>RTL</td><td>Intégrité fonctionnelle, cycles, transactions</td><td>Banc du grader et modèle indépendant. Pour les interfaces synchrones, l’acceptation correspond au front montant où valid et ready sont actifs.</td></tr>
+            <tr><td>ASIC</td><td>Surface de cellules, slacks, violations du routeur</td><td>Rapports produits par le flow OpenROAD de référence, avec technologie, contraintes, stade et unités indiqués par tâche.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Un run sans violation signalée par le routeur atteste le résultat de ce contrôle de routage. La fiche de la tâche précise les vérifications supplémentaires lorsqu’elles font partie du grader.</p>
+    </section>
+    <section>
+      <h2>Validité et trajectoires</h2>
+      <p>Pour les exercices à états intermédiaires, le contrôleur horodate les checkpoints pendant la session. Le grader les rejoue après la session et qualifie chacun avec le même protocole. Les courbes de résultats montrent séparément les valeurs qualifiées et la meilleure valeur atteinte à chaque budget. Le résultat final est évalué sur l’artefact effectivement remis.</p>
+      <p>Les oracles et les graders publics servent à vérifier l’infrastructure et à documenter le benchmark. Une campagne à l’aveugle fournit au contrôleur son propre grader privé. Elle ne publie que les mesures destinées au catalogue.</p>
+      <p>Le suivi des trajectoires s’appuie sur le protocole de Qingyao Yang et al. <a href="https://arxiv.org/abs/2612.04375">IC-Atlas</a></p>
+    </section>
+  </main>
+</body>
+</html>
