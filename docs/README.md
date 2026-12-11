@@ -20,8 +20,8 @@ name, a list of runs, and an optional link to detailed data.
 | name | Campaign name, with a version or date if useful |
 | source | Optional link to publishable data and revision |
 | runs[].task | Test case ID |
-| runs[].harness | Harness and version, when available |
-| runs[].model | Model ID |
+| runs[].harness, runs[].harness_version | Harness name and recorded version |
+| runs[].model, runs[].provider | Requested model ID and reported provider |
 | runs[].execution | Harbor trial completion, including setup failure or a reached CPU budget |
 | runs[].verdict | Independent grader verdict when a submission is available |
 | runs[].wall_seconds | Wall time in seconds |
@@ -30,11 +30,13 @@ name, a list of runs, and an optional link to detailed data.
 | runs[].helper_route_attempts_without_end | Recorded attempts without an end event |
 | runs[].helper_route_wall_seconds | Sum of durations from recorded end events, including failed builds |
 | runs[].cpu_seconds | Measured CPU time in seconds |
-| runs[].cost_usd | Measured cost in USD |
+| runs[].cost_usd | Cost in USD reported by Harbor |
+| runs[].input_tokens, runs[].cached_tokens, runs[].output_tokens | Token counts reported by Harbor |
+| runs[].first_qualified_wall_seconds, runs[].first_qualified_cpu_seconds | Capture-clock readings at the first independently validated checkpoint |
 | runs[].turns | Count of agent steps in the Harbor trajectory |
 
-Omit unavailable measurements or use null. Publish trajectories, tokens, and
-provenance details in the linked campaign data. Keep only data intended for
+Omit unavailable measurements or use null. Link additional provenance in
+the campaign data. Keep only data intended for
 public release in this directory.
 
 Plots appear when exported runs include checkpoints. Set

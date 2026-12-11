@@ -23,11 +23,12 @@ with (args.campaign / "runs.jsonl").open() as records:
         if len(trials) > 1:
             parser.error(f"{path} contains multiple Harbor trials")
         data = {}
+        checkpoints = path / "replay" / "checkpoints.jsonl"
         if trials:
-            result = subprocess.check_output(
-                [sys.executable, metrics, trials[0].parent, "--grade", path / "grade"]
-            )
-            data = json.loads(result)
+            metric_args = [sys.executable, metrics, trials[0].parent, "--grade", path / "grade"]
+            if checkpoints.is_file():
+                metric_args.extend(["--checkpoints", checkpoints])
+            data = json.loads(subprocess.check_output(metric_args))
         vm = json.loads((path / "run.json").read_text()) if (path / "run.json").is_file() else {}
         status_path = path / "trial-status.json"
         execution = json.loads(status_path.read_text())["execution"] if status_path.is_file() else None
@@ -39,7 +40,6 @@ with (args.campaign / "runs.jsonl").open() as records:
             else "Interrupted" if execution is None and run["status"] else "Not graded"
         )
         trajectory = []
-        checkpoints = path / "replay" / "checkpoints.jsonl"
         if checkpoints.is_file():
             with checkpoints.open() as samples:
                 for sample in samples:
@@ -54,7 +54,9 @@ with (args.campaign / "runs.jsonl").open() as records:
         rows.append({
             "task": run["task"],
             "harness": run["harness"],
+            "harness_version": data.get("harness_version"),
             "model": run["model"],
+            "provider": (data.get("model") or {}).get("provider"),
             "repeat": run["repeat"],
             "verdict": verdict,
             "execution": execution,
@@ -65,6 +67,11 @@ with (args.campaign / "runs.jsonl").open() as records:
             "helper_route_wall_seconds": data.get("helper_route_wall_seconds"),
             "cpu_seconds": vm.get("qemu_cpu_seconds"),
             "cost_usd": data.get("cost_usd_reported_by_harbor"),
+            "input_tokens": data.get("input_tokens"),
+            "cached_tokens": data.get("cached_tokens"),
+            "output_tokens": data.get("output_tokens"),
+            "first_qualified_wall_seconds": data.get("first_qualified_wall_seconds"),
+            "first_qualified_cpu_seconds": data.get("first_qualified_cpu_seconds"),
             "turns": data.get("agent_steps"),
             "model_requests": data.get("model_requests"),
             "tool_calls": data.get("tool_calls"),

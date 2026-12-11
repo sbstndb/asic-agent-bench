@@ -9,7 +9,7 @@ const columns = [
   ["wall_seconds", "Agent (s)"],
   ["grader_wall_seconds", "Grader (s)"],
   ["cpu_seconds", "CPU (s)"],
-  ["cost_usd", "Cost (USD)"],
+  ["cost_usd", "Reported cost (USD)"],
   ["turns", "Agent steps"],
 ];
 
@@ -103,6 +103,29 @@ function renderTrajectory(run) {
   return details;
 }
 
+function runTelemetry(run) {
+  const values = [
+    ["Provider", run.provider],
+    ["Input tokens", run.input_tokens],
+    ["Cached tokens", run.cached_tokens],
+    ["Output tokens", run.output_tokens],
+    ["Model requests", run.model_requests],
+    ["Tool calls", run.tool_calls],
+    ["First validated checkpoint (wall s)", run.first_qualified_wall_seconds],
+    ["First validated checkpoint (CPU s)", run.first_qualified_cpu_seconds],
+  ].filter(([, value]) => value != null);
+  if (!values.length) return null;
+  const details = create("details");
+  details.className = "run-trajectory";
+  details.append(create("summary", `Telemetry · ${run.task} · ${run.harness} · ${run.model} #${run.repeat}`));
+  const measurements = create("dl");
+  for (const [label, value] of values) {
+    measurements.append(create("dt", label), create("dd", display(value)));
+  }
+  details.append(measurements);
+  return details;
+}
+
 function renderCampaign(campaign) {
   const section = create("section");
   section.className = "campaign";
@@ -128,12 +151,21 @@ function renderCampaign(campaign) {
   const body = create("tbody");
   for (const run of campaign.runs) {
     const row = create("tr");
-    for (const [key] of columns) row.append(create("td", display(run[key])));
+    for (const [key] of columns) {
+      const value = key === "harness" && run.harness_version
+        ? `${run.harness} ${run.harness_version}`
+        : run[key];
+      row.append(create("td", display(value)));
+    }
     body.append(row);
   }
   table.append(body);
   tableWrapper.append(table);
   section.append(tableWrapper);
+  for (const run of campaign.runs) {
+    const details = runTelemetry(run);
+    if (details) section.append(details);
+  }
   for (const run of campaign.runs) {
     if (Number.isFinite(run.helper_route_attempts)) {
       const completedTime = run.helper_route_wall_seconds;
