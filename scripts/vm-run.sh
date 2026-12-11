@@ -14,7 +14,7 @@ elif [[ $# == 5 ]]; then
     model=$4
     output=$(realpath -m "$5")
     case "$agent" in
-        claude-code|codex|pi|opencode) ;;
+        claude-code|codex|pi|opencode|oracle) ;;
         *) echo "Unsupported harness: $agent" >&2; exit 2 ;;
     esac
 else
@@ -28,7 +28,9 @@ done
 mkdir "$output"
 scratch=$(mktemp -d)
 pid=
+watchdog=
 cleanup() {
+    if [[ -n $watchdog ]]; then kill "$watchdog" 2>/dev/null || true; wait "$watchdog" || true; fi
     if [[ -n $pid ]]; then kill "$pid" 2>/dev/null || true; wait "$pid" || true; fi
     rm -rf "$scratch"
 }
@@ -40,6 +42,9 @@ if (( prepare )); then
 else
     disk="$scratch/run.qcow2"
     python3 "$root/scripts/seal-task.py" "$task" "$scratch/task"
+    if [[ $agent == oracle ]]; then
+        cp -a "$root/tasks/$task/solution" "$scratch/task/solution"
+    fi
     qemu-img create -f qcow2 -F qcow2 -b "$base" "$disk"
 fi
 ssh-keygen -q -t ed25519 -N '' -f "$scratch/key"
@@ -102,7 +107,9 @@ if [[ -n ${BENCH_ENV_FILE:-} ]]; then
     scp "${options[@]}" -P "$port" "$BENCH_ENV_FILE" "$guest:bench.env"
     extra=(--env-file bench.env)
 fi
-printf -v command '%q ' harbor run -p task -e docker -a "$agent" -m "$model" \
+model_args=()
+if [[ $agent != oracle ]]; then model_args=(-m "$model"); fi
+printf -v command '%q ' harbor run -p task -e docker -a "$agent" "${model_args[@]}" \
     --artifact /workspace "${extra[@]}"
 if [[ -n ${BENCH_CHECKPOINT_INTERVAL:-} ]]; then
     scp "${options[@]}" -P "$port" "$root/scripts/capture.sh" "$guest:capture.sh"
@@ -111,26 +118,62 @@ if [[ -n ${BENCH_CHECKPOINT_INTERVAL:-} ]]; then
 fi
 start=$(date +%s)
 cpu_start=$(awk '{print $14+$15}' "/proc/$pid/stat")
+if [[ -n ${BENCH_CPU_SECONDS:-} ]]; then
+    if [[ ! $BENCH_CPU_SECONDS =~ ^[1-9][0-9]*$ ]]; then
+        echo "BENCH_CPU_SECONDS must be a positive integer" >&2
+        exit 2
+    fi
+    (
+        limit=$(( BENCH_CPU_SECONDS * $(getconf CLK_TCK) ))
+        while kill -0 "$pid" 2>/dev/null; do
+            current=$(awk '{print $14+$15}' "/proc/$pid/stat") || exit 0
+            if (( current - cpu_start >= limit )); then
+                touch "$output/cpu-budget-reached"
+                # Give Harbor a chance to tear down and write trial records.
+                ssh "${options[@]}" -p "$port" "$guest"                     'pkill -INT -f "^([^ ]*/)?harbor run " || true; ids=$(docker ps -q --filter label=com.docker.compose.service=main); if [ -n "$ids" ]; then docker stop -t 2 $ids; fi'                     >> "$output/qemu.log" 2>&1 || true
+                exit 0
+            fi
+            sleep 1
+        done
+    ) &
+    watchdog=$!
+fi
 set +e
 ssh "${options[@]}" -p "$port" "$guest" "$command" > "$output/harbor.log" 2>&1
 status=$?
 set -e
+if [[ -n $watchdog ]]; then
+    kill "$watchdog" 2>/dev/null || true
+    wait "$watchdog" || true
+    watchdog=
+fi
+if [[ -f $output/cpu-budget-reached ]]; then status=124; fi
 cpu_end=$(awk '{print $14+$15}' "/proc/$pid/stat")
 scp "${options[@]}" -P "$port" -r "$guest:jobs" "$output/jobs" || status=1
 if [[ -n ${BENCH_CHECKPOINT_INTERVAL:-} ]]; then
     ssh "${options[@]}" -p "$port" "$guest" 'kill "$(cat capture.pid)"' || true
     scp "${options[@]}" -P "$port" -r "$guest:checkpoints" "$output/checkpoints" || status=1
 fi
-python3 - "$output" "$start" "$cpu_start" "$cpu_end" "$status" <<'PY'
+end=$(date +%s)
+if [[ -n ${BENCH_GRADE_TESTS:-} ]]; then
+    mapfile -t workspaces < <(find "$output/jobs" -type d -path '*/artifacts/workspace')
+    if [[ ${#workspaces[@]} == 1 ]]; then
+        python3 "$root/scripts/grade.py" "$task" "${workspaces[0]}" "$output/grade" \
+            --tests "$BENCH_GRADE_TESTS" || status=1
+    else
+        echo "Expected one submitted workspace; found ${#workspaces[@]}" >&2
+        status=1
+    fi
+fi
+python3 - "$output" "$start" "$cpu_start" "$cpu_end" "$status" "$end" <<'PY'
 import json
 import os
 from pathlib import Path
 import sys
-import time
 
-output, start, cpu_start, cpu_end, status = sys.argv[1:]
+output, start, cpu_start, cpu_end, status, end = sys.argv[1:]
 data = {
-    "wall_seconds_including_export": time.time() - int(start),
+    "wall_seconds_including_export": int(end) - int(start),
     "qemu_cpu_seconds": (int(cpu_end) - int(cpu_start)) / os.sysconf("SC_CLK_TCK"),
     "harbor_exit_status": int(status),
 }

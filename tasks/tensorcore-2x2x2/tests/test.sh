@@ -16,4 +16,5 @@ make -C "${ORFS_FLOW:?}" DESIGN_CONFIG=/tests/config.mk \
     WORK_HOME="$work/flow" NUM_CORES=2 finish metadata-generate
 test -s "$work/flow/results/asap7/tensor_core_bench/base/6_final.odb"
 cp "$work/flow/reports/asap7/tensor_core_bench/base/metadata.json" /logs/verifier/physical.json
+python3 /tests/qualify.py /logs/verifier/physical.json
 echo 1 > /logs/verifier/reward.txt

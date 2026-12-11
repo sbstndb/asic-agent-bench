@@ -25,6 +25,7 @@ Le smoke test exécute la solution de référence et le grader sans appeler de m
 | `axis-downsize` | RTL | Convertir AXI-Stream 64 → 32 bits sous backpressure |
 | `tensorcore-2x2x2` | ASIC | Concevoir et router un GEMM signé sur ASAP7 |
 | `tcm-banked` | ASIC RTL | Arbitrer deux maîtres sur quatre banques SRAM |
+| `ppa-gcd` | ASIC | Optimiser la surface post-routage du GCD sur ASAP7 |
 
 Les énoncés, contextes d'image, solutions et tests suivent la structure Harbor.
 Les contextes Docker des tâches contiennent exclusivement les fichiers de départ.
@@ -99,3 +100,11 @@ résume la durée, la télémétrie Harbor et le verdict indépendant. Les valeu
 absentes de la trace restent indéterminées. Le coût affiché est celui rapporté
 par Harbor. Les étapes agent, requêtes modèle et appels d’outils ont des
 compteurs distincts.
+
+Pour le cas PPA, `BENCH_CPU_SECONDS` permet d'arrêter la session quand le
+compteur CPU du processus QEMU atteint le budget configuré. Le contrôle
+s'effectue à intervalles d'une seconde. Activer les checkpoints pour conserver
+les candidats soumis avant l'arrêt. En mode `oracle`, le runner injecte la
+solution publique pour valider l'infrastructure sans appeler de modèle.
+`BENCH_GRADE_TESTS` permet d'enchaîner la notation indépendante avec des tests
+conservés sur l'hôte.
