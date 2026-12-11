@@ -141,7 +141,7 @@ if [[ -n ${BENCH_CPU_SECONDS:-} ]]; then
         while kill -0 "$pid" 2>/dev/null; do
             current=$(awk '{print $14+$15}' "/proc/$pid/stat") || exit 0
             if (( current - cpu_start >= limit )); then
-                touch "$output/cpu-budget-reached"
+                printf '%s\n' "$((current - cpu_start))" > "$output/cpu-budget-reached"
                 # Give Harbor a chance to tear down and write trial records.
                 ssh "${options[@]}" -p "$port" "$guest" \
                     'if [ -s "$HOME/harbor.pid" ]; then kill -INT "$(cat "$HOME/harbor.pid")" 2>/dev/null || true; fi; ids=$(docker ps -q --filter label=com.docker.compose.service=main); if [ -n "$ids" ]; then docker stop -t 2 $ids; fi' \
@@ -188,11 +188,16 @@ from pathlib import Path
 import sys
 
 output, start, cpu_start, cpu_end, harbor_status, status, end = sys.argv[1:]
+marker = Path(output) / "cpu-budget-reached"
+ticks_at_stop = marker.read_text().strip() if marker.is_file() else ""
 data = {
     "wall_seconds_including_export": int(end) - int(start),
     "qemu_cpu_seconds": (int(cpu_end) - int(cpu_start)) / os.sysconf("SC_CLK_TCK"),
     "harbor_exit_status": int(harbor_status),
     "runner_exit_status": int(status),
+    "qemu_cpu_seconds_at_budget_signal": (
+        int(ticks_at_stop) / os.sysconf("SC_CLK_TCK") if ticks_at_stop else None
+    ),
 }
 (Path(output) / "run.json").write_text(json.dumps(data, indent=2) + "\n")
 PY

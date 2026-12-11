@@ -1,0 +1,5 @@
+create_clock -name core -period 10 [get_ports core_clk]
+create_clock -name divided -period 10 [get_pins divider/Q]
+set_input_delay 2 -clock core [get_ports data_in]
+set_output_delay 3 -clock divided [get_ports data_out]
+set_false_path -from [get_clocks core] -to [get_clocks divided]

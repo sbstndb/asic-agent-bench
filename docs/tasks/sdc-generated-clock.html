@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Horloge générée SDC · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+  <script src="../task-plots.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Moyen · Timing · SKY130</p>
+    <h1>Horloge générée SDC</h1>
+    <figure class="task-diagram">
+      <div class="flow"><span>Horloge core 10 ns</span><span>Bascule diviseur /2</span><span>Horloge divided 20 ns</span></div>
+      <figcaption>La bascule de capture appartient au domaine dérivé. Le chemin de données venant du domaine core doit rester analysé.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Repair <code>constraints.sdc</code> for the supplied SKY130 netlist. Keep the primary <code>core</code> clock at 10 ns on <code>core_clk</code>. Declare <code>divided</code> as a generated divide-by-two clock at <code>divider/Q</code> with <code>core_clk</code> as its source. Preserve the 2 ns input delay on <code>data_in</code> relative to <code>core</code> and the 3 ns output delay on <code>data_out</code> relative to <code>divided</code>.</p>
+      <p>The real path from <code>launch_ff/Q</code> to <code>capture_ff/D</code> must have both setup and hold reports with nonnegative slack. Keep <code>netlist.v</code> unchanged. Run the supplied <code>run-sta.tcl</code> with OpenROAD and explain what was preventing timing analysis on the crossing.</p>
+    </article>
+    <section>
+      <h2>Contraintes et mesures</h2>
+      <dl>
+        <dt>Contraintes</dt><dd>Netlist fixe, horloge primaire à 10 ns, horloge dérivée à 20 ns et délais d’interface conservés. Le chemin inter-horloges doit être analysé.</dd>
+        <dt>Métriques</dt><dd>Origine et période de l’horloge dérivée, présence du chemin attendu, slack setup et hold en nanosecondes.</dd>
+        <dt>Collecte</dt><dd>Le grader relance OpenROAD sur la netlist de référence. Il inspecte le SDC effectif écrit par OpenSTA, puis extrait les deux chemins et leurs slacks des rapports JSON.</dd>
+      </dl>
+    </section>
+    <figure>
+      <canvas class="task-plot" data-step="true" data-points="0,0;5,0;10,1;15,1;20,0;25,0;30,1;35,1;40,0" data-x="Temps (ns)" data-y="Niveau logique" aria-label="Signal divisé par deux, illustré avec une période de 20 ns."></canvas>
+      <figcaption>Exemple de changement d’état du signal dérivé à chaque front montant de core. Le niveau initial est illustratif.</figcaption>
+    </figure>
+    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/sdc-generated-clock">Sources de la tâche</a></p>
+  </main>
+</body>
+</html>

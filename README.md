@@ -28,6 +28,7 @@ Le smoke test exécute la solution de référence et le grader sans appeler de m
 | `axi-write-downsize` | RTL/AXI | Convertir des rafales d’écriture 64 → 32 bits |
 | `axis-downsize` | RTL | Convertir AXI-Stream 64 → 32 bits sous backpressure |
 | `tensorcore-2x2x2` | ASIC | Concevoir et router un GEMM signé sur ASAP7 |
+| `sdc-generated-clock` | Timing/SKY130 | Rétablir l’analyse d’un chemin vers une horloge générée |
 | `tcm-banked` | ASIC RTL | Arbitrer deux maîtres sur quatre banques SRAM |
 | `ppa-gcd` | ASIC | Optimiser la surface post-routage du GCD sur ASAP7 |
 
@@ -111,7 +112,7 @@ compteurs distincts.
 
 Pour le cas PPA, `BENCH_CPU_SECONDS` permet d'arrêter la session quand le
 compteur CPU du processus QEMU atteint le budget configuré. Le contrôle
-s'effectue à intervalles d'une seconde. Activer les checkpoints pour conserver
+s'effectue à intervalles d'une seconde. La fermeture de Harbor et des conteneurs peut consommer du CPU après le déclenchement de l'arrêt. Activer les checkpoints pour conserver
 les candidats soumis avant l'arrêt. En mode `oracle`, le runner injecte la
 solution publique pour valider l'infrastructure sans appeler de modèle.
 `BENCH_GRADE_TESTS` permet d'enchaîner la notation indépendante avec des tests
