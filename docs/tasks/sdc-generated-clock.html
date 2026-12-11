@@ -7,7 +7,6 @@
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
-  <script src="../task-plots.js" defer></script>
 </head>
 <body>
   <header class="top">
@@ -19,27 +18,30 @@
   <main class="wrap section task-page">
     <p class="category">Moyen · Timing · SKY130</p>
     <h1>Horloge générée SDC</h1>
-    <figure class="task-diagram">
-      <div class="flow"><span>Horloge core 10 ns</span><span>Bascule diviseur /2</span><span>Horloge divided 20 ns</span></div>
-      <figcaption>La bascule de capture appartient au domaine dérivé. Le chemin de données venant du domaine core doit rester analysé.</figcaption>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
+        <img src="../assets/diagrams/sdc-generated-clock.svg" alt="Une horloge primaire et une horloge divisée contrôlent les deux bascules d’un chemin de données valide.">
+      </div>
+      <figcaption>Le clock dérivé est relié à sa source au lieu de déclarer un second clock indépendant. Les rapports setup et hold doivent contenir le chemin launch_ff/Q → capture_ff/D.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p>Repair <code>constraints.sdc</code> for the supplied SKY130 netlist. Keep the primary <code>core</code> clock at 10 ns on <code>core_clk</code>. Declare <code>divided</code> as a generated divide-by-two clock at <code>divider/Q</code> with <code>core_clk</code> as its source. Preserve the 2 ns input delay on <code>data_in</code> relative to <code>core</code> and the 3 ns output delay on <code>data_out</code> relative to <code>divided</code>.</p>
       <p>The real path from <code>launch_ff/Q</code> to <code>capture_ff/D</code> must have both setup and hold reports with nonnegative slack. Keep <code>netlist.v</code> unchanged. Run <code>./run-sta.sh</code> to analyze the netlist with OpenROAD and explain what was preventing timing analysis on the crossing.</p>
     </article>
-    <section>
-      <h2>Contraintes et mesures</h2>
-      <dl>
-        <dt>Contraintes</dt><dd>Netlist fixe, horloge primaire à 10 ns, horloge dérivée à 20 ns et délais d’interface conservés. Le chemin inter-horloges doit être analysé.</dd>
-        <dt>Métriques</dt><dd>Origine et période de l’horloge dérivée, présence du chemin attendu, slack setup et hold en nanosecondes.</dd>
-        <dt>Collecte</dt><dd>Le grader relance OpenROAD sur la netlist de référence. Il inspecte le SDC effectif écrit par OpenSTA, puis extrait les deux chemins et leurs slacks des rapports JSON.</dd>
-      </dl>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
+      <p class="task-assumptions">Netlist fixe et bibliothèque SKY130. Horloge primaire de 10 ns, divisée de 20 ns, délais d’interface conservés.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <tbody>
+          <tr><td>Couverture temporelle</td><td>Chemin launch_ff/Q → capture_ff/D lié aux deux horloges</td><td>OpenSTA écrit le SDC effectif et produit des rapports JSON setup et hold.</td></tr>
+          <tr><td>Slacks</td><td>Setup et hold en ns, relevés sur le chemin demandé</td><td>Le grader convertit les secondes des rapports JSON et écrit les valeurs dans physical.json.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
-    <figure>
-      <canvas class="task-plot" data-step="true" data-points="0,0;5,0;10,1;15,1;20,0;25,0;30,1;35,1;40,0" data-x="Temps (ns)" data-y="Niveau logique" aria-label="Signal divisé par deux, illustré avec une période de 20 ns."></canvas>
-      <figcaption>Exemple de changement d’état du signal dérivé à chaque front montant de core. Le niveau initial est illustratif.</figcaption>
-    </figure>
     <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/sdc-generated-clock">Sources de la tâche</a></p>
   </main>
 </body>

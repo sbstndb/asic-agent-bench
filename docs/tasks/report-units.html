@@ -7,7 +7,6 @@
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
-  <script src="../task-plots.js" defer></script>
 </head>
 <body>
   <header class="top">
@@ -19,27 +18,29 @@
   <main class="wrap section task-page">
     <p class="category">Très facile · EDA</p>
     <h1>Unités de rapport OpenROAD</h1>
-    <figure class="task-diagram">
-      <div class="flow"><span>JSON natif</span><span>Conversions</span><span>JSON normalisé</span></div>
-      <figcaption>Flux fonctionnel de l’exercice.</figcaption>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
+        <img src="../assets/diagrams/report-units.svg" alt="Tableau des facteurs de conversion, avec un exemple de slack négatif.">
+      </div>
+      <figcaption>Le facteur de conversion d’une aire est le carré de celui d’une longueur. Le signe du slack reste visible après conversion.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p>Fix report.py. Running python3 report.py PATH must read a JSON object with numeric area_um2, slack_ps and wirelength_um and emit a JSON object with area_mm2, slack_ns and wirelength_mm. Reject missing, boolean or non-finite values with a nonzero exit status. Preserve negative slack and zero.</p>
     </article>
-    <section>
-      <h2>Contraintes et mesures</h2>
-      <dl>
-        <dt>Contraintes</dt><dd>Entrées numériques finies, unités de sortie explicites, zéro et slack négatif conservés.</dd>
-        <dt>Métriques</dt><dd>Exactitude des conversions et codes de sortie.</dd>
-        <dt>Collecte</dt><dd>Un test Python lance le programme avec des rapports de référence et compare le JSON rendu.</dd>
-      </dl>
-      <p>Le contrôleur conserve le temps réel, le CPU cumulé et la télémétrie Harbor disponible. Les cas de validation et le barème restent côté grader.</p>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
+      <p class="task-assumptions">Les champs doivent être numériques et finis. µm² → mm² pour l’aire, µm → mm pour la longueur et ps → ns pour le slack.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <tbody>
+          <tr><td>Valeurs et unités</td><td>Facteurs d’échelle exacts, signe et zéro conservés</td><td>Le banc Python lit le JSON du programme pour des entrées de référence.</td></tr>
+          <tr><td>Entrées invalides</td><td>Code de sortie non nul</td><td>Le banc contrôle les valeurs absentes, non finies et booléennes.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
-    <figure>
-      <canvas class="task-plot" data-points="0,0;250,0.25;500,0.5;1000,1" data-x="Micromètres" data-y="Millimètres" aria-label="Conversion de longueur illustrée."></canvas>
-      <figcaption>Conversion de longueur illustrée.</figcaption>
-    </figure>
     <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/report-units">Sources de la tâche</a></p>
   </main>
 </body>

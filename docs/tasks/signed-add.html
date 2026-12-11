@@ -7,7 +7,6 @@
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
-  <script src="../task-plots.js" defer></script>
 </head>
 <body>
   <header class="top">
@@ -19,27 +18,29 @@
   <main class="wrap section task-page">
     <p class="category">Très facile · RTL</p>
     <h1>Addition signée</h1>
-    <figure class="task-diagram">
-      <div class="flow"><span>Entrées INT8</span><span>Extension de signe</span><span>Somme INT9</span></div>
-      <figcaption>Flux fonctionnel de l’exercice.</figcaption>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
+        <img src="../assets/diagrams/signed-add.svg" alt="Deux opérandes signés de huit bits sont étendus par réplication du signe avant une addition sur neuf bits.">
+      </div>
+      <figcaption>Le neuvième bit doit répliquer le signe de chaque opérande avant l’addition. La sortie couvre toutes les sommes possibles, de −256 à 254.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p>Fix <code>add.v</code>. Add the two signed 8-bit inputs and return the exact signed 9-bit sum. Keep the module interface. Run Icarus to check your fix.</p>
     </article>
-    <section>
-      <h2>Contraintes et mesures</h2>
-      <dl>
-        <dt>Contraintes</dt><dd>Somme signée exacte de −256 à 254, interface existante et aucun changement de latence.</dd>
-        <dt>Métriques</dt><dd>Exactitude bit à bit, verdict binaire.</dd>
-        <dt>Collecte</dt><dd>Icarus compare les sommes à un modèle entier sur toutes les paires d’entrées.</dd>
-      </dl>
-      <p>Le contrôleur conserve le temps réel, le CPU cumulé et la télémétrie Harbor disponible. Les cas de validation et le barème restent côté grader.</p>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
+      <p class="task-assumptions">Combinatoire, complément à deux. A et B sont codés sur 8 bits, SUM sur 9 bits.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <tbody>
+          <tr><td>Fonction</td><td>Somme entière représentée exactement sur 9 bits</td><td>Icarus compare SUM au modèle entier pour les entrées du banc.</td></tr>
+          <tr><td>Interface</td><td>Ports inchangés</td><td>Compilation avec le banc de référence.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
-    <figure>
-      <canvas class="task-plot" data-points="-128,-129;-64,-65;0,-1;64,63;127,126" data-x="Entrée A" data-y="Somme" aria-label="Exemple arithmétique avec B = −1."></canvas>
-      <figcaption>Exemple arithmétique avec B = −1.</figcaption>
-    </figure>
     <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/signed-add">Sources de la tâche</a></p>
   </main>
 </body>

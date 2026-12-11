@@ -7,7 +7,6 @@
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
-  <script src="../task-plots.js" defer></script>
 </head>
 <body>
   <header class="top">
@@ -19,9 +18,11 @@
   <main class="wrap section task-page">
     <p class="category">Difficile · Mémoire</p>
     <h1>TCM à quatre banques</h1>
-    <figure class="task-diagram">
-      <div class="flow"><span>Deux maîtres</span><span>Arbitrage par banque</span><span>Quatre banques</span></div>
-      <figcaption>Flux fonctionnel de l’exercice.</figcaption>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
+        <img src="../assets/diagrams/tcm-banked.svg" alt="Deux maîtres passent par un arbitre par banque vers quatre mémoires simple port.">
+      </div>
+      <figcaption>Les bits d’adresse de poids faible sélectionnent la banque. L’arbitrage ne sérialise que les demandes qui visent une même banque sur le même cycle.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
@@ -31,19 +32,19 @@
 <p>- Outputs: ready[1:0], rsp[1:0], rdata[63:0].</p>
 <p>Accept when req and ready are high at a rising edge. Read data and response are valid after that edge for one cycle. Writes do not raise rsp. Accept up to one request per bank per cycle. Accept both requests to distinct banks. On same-bank collisions use per-bank round robin, with master 0 first after reset. Update the round-robin preference when a collision is arbitrated. Reset clears responses and arbitration state. Contents after reset are unspecified until written. A stalled master holds its request and fields.</p>
     </article>
-    <section>
-      <h2>Contraintes et mesures</h2>
-      <dl>
-        <dt>Contraintes</dt><dd>Quatre banques simple port et deux maîtres. Les requêtes sur des banques distinctes sont servies ensemble. Les collisions suivent un round-robin par banque.</dd>
-        <dt>Métriques</dt><dd>Acceptations par cycle, données renvoyées, ordre d’arbitrage.</dd>
-        <dt>Collecte</dt><dd>Icarus compare les handshakes et réponses à un modèle mémoire sous accès simultanés et conflits répétés.</dd>
-      </dl>
-      <p>Le contrôleur conserve le temps réel, le CPU cumulé et la télémétrie Harbor disponible. Les cas de validation et le barème restent côté grader.</p>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
+      <p class="task-assumptions">Quatre banques à un port et deux maîtres. Une lecture acceptée produit une réponse après le front. Les collisions sont arbitrées par banque.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <tbody>
+          <tr><td>Parallélisme</td><td>Acceptation simultanée sur banques distinctes et un seul maître sur collision</td><td>Le banc contrôle ready pour les requêtes des deux maîtres, au même front.</td></tr>
+          <tr><td>Réponses</td><td>Données et ordre d’arbitrage conformes</td><td>Le scoreboard Icarus suit l’état de la mémoire et le tour de chaque banque.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
-    <figure>
-      <canvas class="task-plot" data-step="true" data-points="0,2;1,2;2,1;3,1;4,2;5,2" data-x="Cycle" data-y="Requêtes acceptées" aria-label="Exemple de débit : deux accès hors collision, un accès pendant une collision."></canvas>
-      <figcaption>Exemple de débit : deux accès hors collision, un accès pendant une collision.</figcaption>
-    </figure>
     <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tcm-banked">Sources de la tâche</a></p>
   </main>
 </body>

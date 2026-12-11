@@ -7,7 +7,6 @@
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
-  <script src="../task-plots.js" defer></script>
 </head>
 <body>
   <header class="top">
@@ -19,22 +18,27 @@
   <main class="wrap section task-page">
     <p class="category">Très facile · EDA</p>
     <h1>Rapport EDA incomplet</h1>
-    <figure class="task-diagram">
-      <div class="flow"><span>Statut + rapport</span><span>Contrôle de cohérence</span><span>Code de sortie</span></div>
-      <figcaption>Flux fonctionnel de l’exercice.</figcaption>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
+        <img src="../assets/diagrams/report-completeness.svg" alt="Table de décision du contrôle des sorties d’un run EDA.">
+      </div>
+      <figcaption>Le statut et les métriques sont contrôlés ensemble. Un code de sortie zéro exige à la fois un run terminé et un rapport complet.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p>Fix check_run.py. It receives a run directory. Return success only if status.json gives state &quot;completed&quot;, and metadata.json contains positive finite numeric area_um2, finite numeric setup_slack_ps, and integer drc_errors equal to zero. Values must be JSON numbers with the exception of state. Files missing or invalid must cause failure. Use the Python standard library.</p>
     </article>
-    <section>
-      <h2>Contraintes et mesures</h2>
-      <dl>
-        <dt>Contraintes</dt><dd>Requérir un statut terminé et des métriques finies. Distinguer une valeur numérique d’un booléen et refuser les DRC.</dd>
-        <dt>Métriques</dt><dd>Acceptation et rejet adaptés à chaque état de run.</dd>
-        <dt>Collecte</dt><dd>Un test Python relance le script sur des répertoires valides, absents ou incomplets, et inspecte le code de sortie.</dd>
-      </dl>
-      <p>Le contrôleur conserve le temps réel, le CPU cumulé et la télémétrie Harbor disponible. Les cas de validation et le barème restent côté grader.</p>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
+      <p class="task-assumptions">Un rapport valide correspond à un run terminé, avec une aire strictement positive, un slack fini et zéro DRC.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <tbody>
+          <tr><td>Décision</td><td>Code 0 pour un run valide, non nul dans les autres cas</td><td>Le banc Python crée des états de run et observe le code de sortie.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/report-completeness">Sources de la tâche</a></p>

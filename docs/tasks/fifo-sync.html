@@ -7,7 +7,6 @@
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
-  <script src="../task-plots.js" defer></script>
 </head>
 <body>
   <header class="top">
@@ -19,27 +18,29 @@
   <main class="wrap section task-page">
     <p class="category">Facile · RTL</p>
     <h1>FIFO synchrone</h1>
-    <figure class="task-diagram">
-      <div class="flow"><span>Entrées</span><span>File paramétrable</span><span>Sorties</span></div>
-      <figcaption>Flux fonctionnel de l’exercice.</figcaption>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
+        <img src="../assets/diagrams/fifo-sync.svg" alt="Une FIFO circulaire pleine peut lire la tête et écrire à la même adresse sur un front.">
+      </div>
+      <figcaption>À profondeur 3, chaque pointeur revient de 2 à 0. Quand la FIFO est pleine, le départ de A rend possible l’arrivée de D sur le même front. La tête passe à B et l’occupation reste à 3.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p>Fix fifo.v for every WIDTH &gt;= 1 and DEPTH &gt;= 1. Keep the existing interface. Reset is synchronous and clears occupancy. The FIFO accepts a push and a pop in the same cycle, including when full, if the consumer pops that cycle. There is no bypass while empty. The output must remain stable while valid and blocked. Transactions occur on the rising clock edge.</p>
     </article>
-    <section>
-      <h2>Contraintes et mesures</h2>
-      <dl>
-        <dt>Contraintes</dt><dd>Respecter les profondeurs non puissances de deux et accepter une lecture et une écriture simultanées, y compris à pleine capacité.</dd>
-        <dt>Métriques</dt><dd>Ordre, occupation, débit et stabilité.</dd>
-        <dt>Collecte</dt><dd>Un modèle de file côté Icarus compare les handshakes et la valeur en tête aux fronts d’horloge.</dd>
-      </dl>
-      <p>Le contrôleur conserve le temps réel, le CPU cumulé et la télémétrie Harbor disponible. Les cas de validation et le barème restent côté grader.</p>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
+      <p class="task-assumptions">FIFO synchrone sans bypass à vide. Quand elle est pleine, une lecture et une écriture peuvent être acceptées sur le même front.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <tbody>
+          <tr><td>État de la file</td><td>Valid, ready, occupation et ordre</td><td>Le scoreboard Icarus tient une file de référence à partir des handshakes.</td></tr>
+          <tr><td>Pointeurs</td><td>Simulation aux profondeurs paramétrées, y compris non puissance de deux</td><td>Le banc exerce le retour à l’adresse zéro, les transferts simultanés et les stalls.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
-    <figure>
-      <canvas class="task-plot" data-step="true" data-points="0,0;1,1;2,2;3,3;4,3;5,2;6,1" data-x="Cycle" data-y="Occupation" aria-label="FIFO de profondeur 3. Le transfert simultané du cycle 4 conserve l’occupation."></canvas>
-      <figcaption>FIFO de profondeur 3. Le transfert simultané du cycle 4 conserve l’occupation.</figcaption>
-    </figure>
     <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/fifo-sync">Sources de la tâche</a></p>
   </main>
 </body>

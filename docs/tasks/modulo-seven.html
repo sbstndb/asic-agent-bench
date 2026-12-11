@@ -7,7 +7,6 @@
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
-  <script src="../task-plots.js" defer></script>
 </head>
 <body>
   <header class="top">
@@ -19,27 +18,28 @@
   <main class="wrap section task-page">
     <p class="category">Très facile · RTL</p>
     <h1>Compteur modulo 7</h1>
-    <figure class="task-diagram">
-      <div class="flow"><span>Enable + reset</span><span>Compteur</span><span>Valeur modulo 7</span></div>
-      <figcaption>Flux fonctionnel de l’exercice.</figcaption>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
+        <img src="../assets/diagrams/modulo-seven.svg" alt="Suite d’états 0 à 6 avec retour direct à zéro et priorité du reset.">
+      </div>
+      <figcaption>Le compteur évolue seulement sur un front montant. Le retour après l’état 6 s’effectue même si le registre physique contient trois bits.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p>Fix counter.v without changing its interface. On each enabled rising edge, increment the output modulo 7. A synchronous active-high reset sets the output to zero and wins over enable. A disabled cycle holds its value.</p>
     </article>
-    <section>
-      <h2>Contraintes et mesures</h2>
-      <dl>
-        <dt>Contraintes</dt><dd>Le reset l’emporte sur enable. Un cycle sans enable maintient la valeur. Le compteur passe directement de 6 à 0.</dd>
-        <dt>Métriques</dt><dd>Égalité au modèle cycle par cycle.</dd>
-        <dt>Collecte</dt><dd>Icarus compare la sortie à un compteur entier et exerce les priorités de reset et d’activation.</dd>
-      </dl>
-      <p>Le contrôleur conserve le temps réel, le CPU cumulé et la télémétrie Harbor disponible. Les cas de validation et le barème restent côté grader.</p>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
+      <p class="task-assumptions">Le reset synchrone a priorité sur enable. Avec enable actif, la valeur suivante vaut (valeur courante + 1) modulo 7.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <tbody>
+          <tr><td>État du compteur</td><td>Égalité au modèle numérique après chaque front</td><td>Icarus compare la sortie à un compteur entier et vérifie le maintien et la remise à zéro.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
-    <figure>
-      <canvas class="task-plot" data-step="true" data-points="0,4;1,5;2,6;3,0;4,0;5,1" data-x="Cycle" data-y="Compteur" aria-label="Exemple autour du retour à zéro, avec un cycle désactivé."></canvas>
-      <figcaption>Exemple autour du retour à zéro, avec un cycle désactivé.</figcaption>
-    </figure>
     <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/modulo-seven">Sources de la tâche</a></p>
   </main>
 </body>

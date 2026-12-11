@@ -84,8 +84,7 @@ nombre de tours sur des correctifs simples.
 
 Les fiches canoniques sont publiées sur GitHub Pages. Chaque fiche présente le
 problème, les contraintes d’ingénierie, les métriques et leur méthode de
-collecte. Des schémas et des courbes illustrent les cas où ils rendent le
-comportement plus clair. Les exemples graphiques sont identifiés comme tels.
+collecte. Les schémas techniques représentent les signaux, les champs ou les étapes de mesure. Les courbes sont réservées aux trajectoires de résultats mesurées.
 L’instruction Harbor est générée depuis la partie publique de la fiche.
 
 ## Validation indépendante

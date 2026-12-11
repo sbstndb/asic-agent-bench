@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="246" viewBox="0 0 760 246" role="img" aria-labelledby="title">
+  <title id="title">Conversion par canal d’une rafale de deux beats sur 64 bits vers quatre beats sur 32 bits.</title>
+  <defs>
+    <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#245a8b"/></marker>
+    <marker id="arr-teal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#14665f"/></marker>
+  </defs>
+  <rect width="760" height="246" fill="white"/>
+  <rect x="22" y="18" width="109" height="35" fill="#ebf2fa" stroke="#c3d2db"/>
+  <text x="76.5" y="40.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="650" fill="#172b40">Canal</text>
+  <rect x="131" y="18" width="208" height="35" fill="#ebf2fa" stroke="#c3d2db"/>
+  <text x="235.0" y="40.5" text-anchor="middle" font-family="monospace" font-size="13" font-weight="650" fill="#172b40">Entrée 64 bits</text>
+  <rect x="339" y="18" width="206" height="35" fill="#ebf2fa" stroke="#c3d2db"/>
+  <text x="442.0" y="40.5" text-anchor="middle" font-family="monospace" font-size="13" font-weight="650" fill="#172b40">Conversion</text>
+  <rect x="545" y="18" width="191" height="35" fill="#ebf2fa" stroke="#c3d2db"/>
+  <text x="640.5" y="40.5" text-anchor="middle" font-family="monospace" font-size="13" font-weight="650" fill="#172b40">Sortie 32 bits</text>
+  <rect x="22" y="53" width="109" height="35" fill="#ebf2fa" stroke="#c3d2db"/>
+  <text x="76.5" y="75.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="650" fill="#172b40">AW</text>
+  <rect x="131" y="53" width="208" height="35" fill="white" stroke="#c3d2db"/>
+  <text x="235.0" y="75.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">AWLEN = 1</text>
+  <rect x="339" y="53" width="206" height="35" fill="white" stroke="#c3d2db"/>
+  <text x="442.0" y="75.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">2 × AWLEN + 1</text>
+  <rect x="545" y="53" width="191" height="35" fill="white" stroke="#c3d2db"/>
+  <text x="640.5" y="75.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">AWLEN = 3</text>
+  <rect x="22" y="88" width="109" height="35" fill="#ebf2fa" stroke="#c3d2db"/>
+  <text x="76.5" y="110.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="650" fill="#172b40">W</text>
+  <rect x="131" y="88" width="208" height="35" fill="#eef4f3" stroke="#c3d2db"/>
+  <text x="235.0" y="110.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">D₀ puis D₁</text>
+  <rect x="339" y="88" width="206" height="35" fill="#eef4f3" stroke="#c3d2db"/>
+  <text x="442.0" y="110.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">bas puis haut</text>
+  <rect x="545" y="88" width="191" height="35" fill="#eef4f3" stroke="#c3d2db"/>
+  <text x="640.5" y="110.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">L₀, H₀, L₁, H₁</text>
+  <rect x="22" y="123" width="109" height="35" fill="#ebf2fa" stroke="#c3d2db"/>
+  <text x="76.5" y="145.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="650" fill="#172b40">WSTRB</text>
+  <rect x="131" y="123" width="208" height="35" fill="white" stroke="#c3d2db"/>
+  <text x="235.0" y="145.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">8 bits par beat</text>
+  <rect x="339" y="123" width="206" height="35" fill="white" stroke="#c3d2db"/>
+  <text x="442.0" y="145.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">nibble bas / haut</text>
+  <rect x="545" y="123" width="191" height="35" fill="white" stroke="#c3d2db"/>
+  <text x="640.5" y="145.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">4 bits par beat</text>
+  <rect x="22" y="158" width="109" height="35" fill="#ebf2fa" stroke="#c3d2db"/>
+  <text x="76.5" y="180.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="650" fill="#172b40">WLAST</text>
+  <rect x="131" y="158" width="208" height="35" fill="#eef4f3" stroke="#c3d2db"/>
+  <text x="235.0" y="180.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">D₁</text>
+  <rect x="339" y="158" width="206" height="35" fill="#eef4f3" stroke="#c3d2db"/>
+  <text x="442.0" y="180.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">uniquement sur H₁</text>
+  <rect x="545" y="158" width="191" height="35" fill="#eef4f3" stroke="#c3d2db"/>
+  <text x="640.5" y="180.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">4ᵉ beat</text>
+  <rect x="22" y="193" width="109" height="35" fill="#ebf2fa" stroke="#c3d2db"/>
+  <text x="76.5" y="215.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="650" fill="#172b40">B</text>
+  <rect x="131" y="193" width="208" height="35" fill="white" stroke="#c3d2db"/>
+  <text x="235.0" y="215.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">BID d’origine</text>
+  <rect x="339" y="193" width="206" height="35" fill="white" stroke="#c3d2db"/>
+  <text x="442.0" y="215.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">BRESP renvoyé</text>
+  <rect x="545" y="193" width="191" height="35" fill="white" stroke="#c3d2db"/>
+  <text x="640.5" y="215.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">une réponse aval</text>
+</svg>

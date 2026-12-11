@@ -7,7 +7,6 @@
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
-  <script src="../task-plots.js" defer></script>
 </head>
 <body>
   <header class="top">
@@ -19,9 +18,11 @@
   <main class="wrap section task-page">
     <p class="category">Difficile · Mémoire</p>
     <h1>SRAM avec SECDED</h1>
-    <figure class="task-diagram">
-      <div class="flow"><span>Hôte / scrub</span><span>Arbitrage + SECDED</span><span>SRAM simple port</span></div>
-      <figcaption>Flux fonctionnel de l’exercice.</figcaption>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
+        <img src="../assets/diagrams/sram-ecc.svg" alt="Placement des huit bits de données et des cinq bits de parité SECDED dans le mot SRAM, avec arbitration hôte et scrub.">
+      </div>
+      <figcaption>Le bit 13 est la parité globale. Le scrub peut réparer une erreur simple uniquement sur un cycle où le port hôte ne demande pas d’accès.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
@@ -32,19 +33,19 @@
 <p>- Outputs rsp, corrected and uncorrectable are zero on every non-read cycle.</p>
 <p>Include a verification command and describe how you tested priority.</p>
     </article>
-    <section>
-      <h2>Contraintes et mesures</h2>
-      <dl>
-        <dt>Contraintes</dt><dd>Correction des fautes simples, signalement des fautes doubles et priorité des écritures hôte sur le scrubbing.</dd>
-        <dt>Métriques</dt><dd>Données corrigées, drapeaux et persistance après scrubbing.</dd>
-        <dt>Collecte</dt><dd>Icarus injecte les masques de faute, observe la réponse hôte et vérifie l’effet du scrub par relecture. Yosys contrôle la synthétisabilité.</dd>
-      </dl>
-      <p>Le contrôleur conserve le temps réel, le CPU cumulé et la télémétrie Harbor disponible. Les cas de validation et le barème restent côté grader.</p>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
+      <p class="task-assumptions">Mots Hamming étendus de 13 bits, parité paire et port unique. Le port hôte est prioritaire sur le scrub.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <tbody>
+          <tr><td>Correction et détection</td><td>Donnée corrigée pour une faute simple, signalement pour une faute double</td><td>Le banc injecte des masques par le port prévu et contrôle les drapeaux et rdata.</td></tr>
+          <tr><td>Persistance</td><td>Erreur simple réparée par le scrub, écriture concurrente préservée</td><td>Le grader effectue une relecture après les opérations en concurrence.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
-    <figure>
-      <canvas class="task-plot" data-step="true" data-points="0,0;1,1;2,1;3,0;4,0" data-x="Opération" data-y="Faute stockée" aria-label="Exemple : injection, lecture corrigée, puis réparation effective au scrub."></canvas>
-      <figcaption>Exemple : injection, lecture corrigée, puis réparation effective au scrub.</figcaption>
-    </figure>
     <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/sram-ecc">Sources de la tâche</a></p>
   </main>
 </body>

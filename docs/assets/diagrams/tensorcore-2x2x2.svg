@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="228" viewBox="0 0 760 228" role="img" aria-labelledby="title">
+  <title id="title">Dépendances arithmétiques pour une entrée du GEMM 2×2×2 avec addition de C.</title>
+  <defs>
+    <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#245a8b"/></marker>
+    <marker id="arr-teal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#14665f"/></marker>
+  </defs>
+  <rect width="760" height="228" fill="white"/>
+  <rect x="22" y="36" width="172" height="54" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
+  <text x="108.0" y="60.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">A[i,0], B[0,j]</text>
+  <text x="108.0" y="80.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">INT8 × INT8</text>
+  <rect x="22" y="119" width="172" height="54" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
+  <text x="108.0" y="143.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">A[i,1], B[1,j]</text>
+  <text x="108.0" y="163.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">INT8 × INT8</text>
+  <rect x="294" y="77" width="128" height="56" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
+  <text x="358.0" y="102.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">p₀ + p₁</text>
+  <text x="358.0" y="122.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">produits exacts</text>
+  <rect x="502" y="77" width="74" height="56" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
+  <text x="539.0" y="102.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">+</text>
+  <text x="539.0" y="122.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">mod 2³²</text>
+  <rect x="635" y="77" width="103" height="56" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
+  <text x="686.5" y="110.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">D[i,j]</text>
+  <polyline points="194,63 244,63 244,95 294,95" fill="none" stroke="#245a8b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <polyline points="194,146 244,146 244,115 294,115" fill="none" stroke="#245a8b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <polyline points="422,105 502,105" fill="none" stroke="#245a8b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <polyline points="576,105 635,105" fill="none" stroke="#245a8b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="479" y="16" width="120" height="40" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
+  <text x="539.0" y="41.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">C[i,j]</text>
+  <polyline points="539,56 539,77" fill="none" stroke="#14665f" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <text x="380" y="209" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="500" fill="#172b40">Répéter pour i, j ∈ {0, 1} ; packing des entrées en ordre ligne.</text>
+</svg>

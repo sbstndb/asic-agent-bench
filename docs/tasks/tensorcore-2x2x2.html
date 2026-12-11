@@ -7,7 +7,6 @@
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
-  <script src="../task-plots.js" defer></script>
 </head>
 <body>
   <header class="top">
@@ -19,9 +18,11 @@
   <main class="wrap section task-page">
     <p class="category">Moyen · ASIC · ASAP7</p>
     <h1>Tensor core 2×2×2</h1>
-    <figure class="task-diagram">
-      <div class="flow"><span>A, B, C</span><span>GEMM signé</span><span>RTL → OpenROAD</span></div>
-      <figcaption>Flux fonctionnel de l’exercice.</figcaption>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
+        <img src="../assets/diagrams/tensorcore-2x2x2.svg" alt="Dépendances arithmétiques pour une entrée du GEMM 2×2×2 avec addition de C.">
+      </div>
+      <figcaption>Les deux produits signés et l’entrée C déterminent une case du résultat. Le schéma représente les dépendances, indépendamment du nombre de multiplicateurs utilisés.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
@@ -29,19 +30,19 @@
 <p>Ports are <code>clk</code>, <code>reset</code>, <code>in_valid</code>, <code>in_ready</code>, <code>a[31:0]</code>, <code>b[31:0]</code>, <code>c[127:0]</code>, <code>out_valid</code>, <code>out_ready</code>, <code>result[127:0]</code>. Transfers occur at rising edges with both valid and ready asserted. A synchronous active-high reset discards pending transactions. Hold a valid result stable while stalled. Preserve transaction order. One outstanding transaction is sufficient, and an isolated result must become valid within 32 cycles of acceptance.</p>
 <p>Write and run verification. Supply an executable <code>run-flow.sh</code> that runs synthesis and detailed routing on ASAP7 using the installed OpenROAD flow. Deliver RTL, verification and flow sources.</p>
     </article>
-    <section>
-      <h2>Contraintes et mesures</h2>
-      <dl>
-        <dt>Contraintes</dt><dd>INT8 signé, INT32 modulo 2³², interface ready/valid et résultat valide sous 32 cycles pour une transaction isolée. Cible ASAP7.</dd>
-        <dt>Métriques</dt><dd>Exactitude RTL, surface des cellules, slack setup et hold, violations de routage.</dd>
-        <dt>Collecte</dt><dd>Icarus compare les résultats à un calcul indépendant. Le grader reroute le RTL sous contraintes fixes et lit physical.json produit depuis metadata.json ORFS.</dd>
-      </dl>
-      <p>Le contrôleur conserve le temps réel, le CPU cumulé et la télémétrie Harbor disponible. Les cas de validation et le barème restent côté grader.</p>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
+      <p class="task-assumptions">A et B en INT8 signé, accumulation dans C sur 32 bits modulo 2³². Une transaction isolée doit rendre son résultat valide sous 32 cycles.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <tbody>
+          <tr><td>Arithmétique et protocole</td><td>Sommes exactes, délai borné, reset et stabilité</td><td>Icarus compare la sortie à un modèle de produit matriciel et suit les fronts de handshake.</td></tr>
+          <tr><td>Surface et timing</td><td>Surface de cellules en µm², slack setup et hold en ps, DRC du routeur</td><td>Le grader reroute sur ASAP7 et extrait les métriques ORFS de physical.json.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
-    <figure>
-      <canvas class="task-plot" data-points="0,0;1,2;2,4;3,6;4,8" data-x="Étape illustrative" data-y="Produits calculés" aria-label="Huit produits par tuile, exemple d’ordonnancement à deux produits par étape."></canvas>
-      <figcaption>Huit produits par tuile, exemple d’ordonnancement à deux produits par étape.</figcaption>
-    </figure>
     <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tensorcore-2x2x2">Sources de la tâche</a></p>
   </main>
 </body>

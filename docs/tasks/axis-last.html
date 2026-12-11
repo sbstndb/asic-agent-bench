@@ -7,7 +7,6 @@
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
-  <script src="../task-plots.js" defer></script>
 </head>
 <body>
   <header class="top">
@@ -19,27 +18,29 @@
   <main class="wrap section task-page">
     <p class="category">Très facile · RTL</p>
     <h1>Dernier octet AXI-Stream</h1>
-    <figure class="task-diagram">
-      <div class="flow"><span>Paquet</span><span>TKEEP et TLAST</span><span>Consommateur</span></div>
-      <figcaption>Flux fonctionnel de l’exercice.</figcaption>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
+        <img src="../assets/diagrams/axis-last.svg" alt="Chronogramme tabulaire de deux transferts AXI-Stream séparés par des blocages.">
+      </div>
+      <figcaption>Les cases indiquent les signaux avant le front montant. Seuls les cycles 1 et 3 transfèrent des octets. Pendant chaque blocage, TDATA, TKEEP et TLAST restent identiques.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p>Fix <code>packet_source.v</code>. On each accepted <code>start</code> while idle, emit a two-beat 16-bit packet with words 0x2211 and 0x0033, in that order. The first beat contains both bytes. The last beat contains only the low byte. Assert <code>tlast</code> only on the last beat and keep the output stable until <code>tready</code>. Reset is synchronous and active high. Keep the module interface.</p>
     </article>
-    <section>
-      <h2>Contraintes et mesures</h2>
-      <dl>
-        <dt>Contraintes</dt><dd>Deux beats par paquet. Le premier transporte deux octets, le second un seul. La sortie reste stable sous blocage.</dd>
-        <dt>Métriques</dt><dd>Séquence de beats, octets valides, fin de paquet, stabilité.</dd>
-        <dt>Collecte</dt><dd>Icarus observe TDATA, TKEEP et TLAST sur les fronts d’horloge, y compris pendant les stalls.</dd>
-      </dl>
-      <p>Le contrôleur conserve le temps réel, le CPU cumulé et la télémétrie Harbor disponible. Les cas de validation et le barème restent côté grader.</p>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
+      <p class="task-assumptions">Interface sur 16 bits. TKEEP[0] qualifie l’octet bas. Un transfert est observé au front montant avec TVALID et TREADY actifs.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <tbody>
+          <tr><td>Intégrité du paquet</td><td>Octets transférés dans l’ordre et TLAST sur le dernier beat</td><td>Le moniteur Icarus prélève TDATA, TKEEP et TLAST sur les handshakes.</td></tr>
+          <tr><td>Backpressure</td><td>TVALID et payload stables pendant un blocage</td><td>Le banc observe les signaux entre les transferts.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
-    <figure>
-      <canvas class="task-plot" data-step="true" data-points="0,2;1,2;2,1;3,1;4,0" data-x="Cycle" data-y="Octets valides" aria-label="Exemple avec un cycle de blocage sur chaque beat. Zéro représente la fin du paquet."></canvas>
-      <figcaption>Exemple avec un cycle de blocage sur chaque beat. Zéro représente la fin du paquet.</figcaption>
-    </figure>
     <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/axis-last">Sources de la tâche</a></p>
   </main>
 </body>
