@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini RV32 area optimization · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Hard · ASIC · ASAP7</p>
+    <h1>Mini RV32 area optimization</h1>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/rv32-mini-ppa.svg" alt="The grader validates the trace and cycle budget, reroutes on ASAP7, checks timing and violations, and measures standard-cell area.">
+      </div>
+      <figcaption>Area is evaluated after architectural, cycle-budget, timing, and routing checks.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Reduce the post-route standard-cell area of the working multicycle processor in <code>core.sv</code>. Submit a synthesizable implementation of the same top module and ports. Internal datapath, state encoding, register-file implementation, and scheduling may change.</p>
+      <p>Keep the original behaviour for the RV32I subset ADD, SUB, ADDI, AND, OR, XOR, LW, SW, BEQ, BNE, and JAL. Reset starts the PC and registers at zero, cancels pending requests, and x0 always reads as zero. Keep the two separate ready/valid memory interfaces, stable request payloads under backpressure, one outstanding request per port, and one data request per load or store. The response may first arrive on the edge after acceptance. Retire instructions in order with the original PC, instruction word, register effects, and store effects. A memory instruction retires on or after the edge accepting its data response.</p>
+      <p>Keep each program at or below its cycle count on the supplied RTL under the same memory schedule. Target the supplied ASAP7 configuration and 4,000 ps clock, with nonnegative setup and hold slack and zero detailed-routing violations. Use <code>./run-flow.sh</code> for local measurements. The submitted <code>core.sv</code> is the optimization input.</p>
+    </article>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Unit</th><th scope="col">Independent collection</th></tr></thead>
+          <tbody>
+            <tr><td>Correctness</td><td>Exact architectural trace</td><td>Replay the same behavioral contract as the mini RV32 design task using Sail-derived records.</td></tr>
+            <tr><td>Cycle budget</td><td>Cycles per program and memory profile</td><td>Count from reset release to the terminating store under the same memory schedule.</td></tr>
+            <tr><td>Physical objective</td><td>Standard-cell area in µm²</td><td>Read the final OpenROAD report after detailed routing. Read setup and hold slack in ps from the same run.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Reference layout</h2>
+      <figure class="technical-figure">
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/rv32-mini-ppa.png"><img src="../assets/reference/rv32-mini-ppa.png" alt="Top view of the optimized mini RV32 core's detailed routing with a scale and metal-layer legend." loading="lazy"></a>
+        </div>
+        <figcaption>At a 4,000 ps clock, the routed reference reduces standard-cell area from 1,148.86 to 911.00 µm² (20.7% less). Setup slack is +2,813.71 ps and hold slack is +46.23 ps, with zero detailed-routing violations and unchanged cycle counts in both memory profiles.</figcaption>
+      </figure>
+    </section>
+    <p><a href="rv32-mini.html">Mini RV32 design task</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/rv32-mini-ppa">Task source</a></p>
+  </main>
+</body>
+</html>

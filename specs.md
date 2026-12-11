@@ -79,8 +79,8 @@ time, cost, and turn count on simple fixes.
 ### Small 32-bit processor
 
 The [functional design task](docs/tasks/rv32-mini.html) starts from a port
-skeleton. A later optimization variant can reuse the same public contract
-and start from the measured multicycle reference.
+skeleton. The [area optimization variant](docs/tasks/rv32-mini-ppa.html) reuses the
+contract and starts from the measured multicycle reference.
 
 - Instruction subset: `ADD`, `SUB`, `ADDI`, `AND`, `OR`, `XOR`, `LW`,
   `SW`, `BEQ`, `BNE`, and `JAL`. The testbench supplies legal programs with

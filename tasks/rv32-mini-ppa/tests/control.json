@@ -1,0 +1,138 @@
+{
+  "reference": "Sail RISC-V 0.17.1",
+  "instructions": [
+    {
+      "pc": 0,
+      "instruction": 4293918867,
+      "register_write": {
+        "register": 1,
+        "value": 4294967295
+      },
+      "memory_access": null
+    },
+    {
+      "pc": 4,
+      "instruction": 178258195,
+      "register_write": {
+        "register": 2,
+        "value": 170
+      },
+      "memory_access": null
+    },
+    {
+      "pc": 8,
+      "instruction": 2159027,
+      "register_write": {
+        "register": 3,
+        "value": 170
+      },
+      "memory_access": null
+    },
+    {
+      "pc": 12,
+      "instruction": 1163827,
+      "register_write": {
+        "register": 4,
+        "value": 4294967125
+      },
+      "memory_access": null
+    },
+    {
+      "pc": 16,
+      "instruction": 4317875,
+      "register_write": {
+        "register": 5,
+        "value": 4294967295
+      },
+      "memory_access": null
+    },
+    {
+      "pc": 20,
+      "instruction": 1074955059,
+      "register_write": {
+        "register": 6,
+        "value": 0
+      },
+      "memory_access": null
+    },
+    {
+      "pc": 24,
+      "instruction": 103809043,
+      "register_write": null,
+      "memory_access": null
+    },
+    {
+      "pc": 28,
+      "instruction": 197731,
+      "register_write": null,
+      "memory_access": null
+    },
+    {
+      "pc": 36,
+      "instruction": 8389615,
+      "register_write": {
+        "register": 7,
+        "value": 40
+      },
+      "memory_access": null
+    },
+    {
+      "pc": 44,
+      "instruction": 204387,
+      "register_write": null,
+      "memory_access": null
+    },
+    {
+      "pc": 48,
+      "instruction": 275783715,
+      "register_write": null,
+      "memory_access": {
+        "operation": "write",
+        "address": 256,
+        "value": 40
+      }
+    },
+    {
+      "pc": 52,
+      "instruction": 268444675,
+      "register_write": {
+        "register": 8,
+        "value": 40
+      },
+      "memory_access": {
+        "operation": "read",
+        "address": 256,
+        "value": 40
+      }
+    },
+    {
+      "pc": 56,
+      "instruction": 268443651,
+      "register_write": null,
+      "memory_access": {
+        "operation": "read",
+        "address": 256,
+        "value": 40
+      }
+    },
+    {
+      "pc": 60,
+      "instruction": 263347,
+      "register_write": {
+        "register": 9,
+        "value": 40
+      },
+      "memory_access": null
+    },
+    {
+      "pc": 64,
+      "instruction": 546316323,
+      "register_write": null,
+      "memory_access": {
+        "operation": "write",
+        "address": 512,
+        "value": 40
+      }
+    }
+  ]
+}

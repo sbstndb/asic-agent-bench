@@ -1,0 +1,9 @@
+{
+  "cycles": {
+    "control-delayed": 106,
+    "control-fast": 53,
+    "sum-delayed": 122,
+    "sum-fast": 65
+  },
+  "stdcell_area_um2": 1148.86
+}
