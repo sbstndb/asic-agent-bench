@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cas-tests et résultats du benchmark agentique ASIC Agent Bench.">
+  <title>ASIC Agent Bench</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script src="results.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#catalogue">Aller au catalogue</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#"><img src="assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Navigation principale">
+        <a href="#catalogue">Cas-tests</a>
+        <a href="#resultats">Résultats</a>
+        <a class="repo" href="https://github.com/sbstndb/asic-agent-bench">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <p class="eyebrow">Benchmark de conception ASIC</p>
+          <h1>Du RTL<br>au silicium.</h1>
+          <p class="intro">Des cas-tests reproductibles pour évaluer les agents sur le RTL, la vérification, les outils EDA et l’optimisation physique.</p>
+          <div class="actions">
+            <a class="primary" href="#catalogue">Explorer les cas-tests <span aria-hidden="true">↓</span></a>
+            <a class="spec" href="https://github.com/sbstndb/asic-agent-bench/blob/main/specs.md">Spécifications ↗</a>
+          </div>
+        </div>
+        <dl class="architecture">
+          <div><dt>Orchestration</dt><dd>Harbor</dd></div>
+          <div><dt>Exécution</dt><dd>VM Linux x86-64</dd></div>
+          <div><dt>Synthèse et routage</dt><dd>Yosys · OpenROAD</dd></div>
+          <div><dt>Plateformes</dt><dd>ASAP7 · SKY130 prévu</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <section class="wrap section" id="catalogue">
+      <div class="section-head">
+        <h2>Cas-tests</h2>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks">Tous les énoncés ↗</a>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <p class="category">RTL</p>
+          <h3><a href="https://github.com/sbstndb/asic-agent-bench/blob/main/tasks/signed-add/instruction.md">Addition signée <span aria-hidden="true">↗</span></a></h3>
+          <p>Corriger l’extension de signe pour additionner deux valeurs signées de 8 bits.</p>
+        </article>
+        <article class="card">
+          <p class="category">AXI-Stream</p>
+          <h3><a href="https://github.com/sbstndb/asic-agent-bench/blob/main/tasks/axis-last/instruction.md">Dernier octet <span aria-hidden="true">↗</span></a></h3>
+          <p>Corriger le masque d’octets du dernier mot d’un paquet, avec blocage de la sortie.</p>
+        </article>
+        <article class="card">
+          <p class="category">Scripting EDA</p>
+          <h3><a href="https://github.com/sbstndb/asic-agent-bench/blob/main/tasks/yosys-top/instruction.md">Module de tête Yosys <span aria-hidden="true">↗</span></a></h3>
+          <p>Rétablir le point d’entrée de synthèse et produire la netlist JSON attendue.</p>
+        </article>
+        <article class="card">
+          <p class="category">RTL</p>
+          <h3><a href="https://github.com/sbstndb/asic-agent-bench/blob/main/tasks/fifo-sync/instruction.md">FIFO synchrone <span aria-hidden="true">↗</span></a></h3>
+          <p>Gérer une profondeur non puissance de deux et les transferts simultanés.</p>
+        </article>
+        <article class="card">
+          <p class="category">AXI-Stream</p>
+          <h3><a href="https://github.com/sbstndb/asic-agent-bench/blob/main/tasks/axis-downsize/instruction.md">Conversion 64 → 32 bits <span aria-hidden="true">↗</span></a></h3>
+          <p>Préserver les octets valides et les fins de paquets sous backpressure.</p>
+        </article>
+        <article class="card">
+          <p class="category">ASIC · ASAP7</p>
+          <h3><a href="https://github.com/sbstndb/asic-agent-bench/blob/main/tasks/tensorcore-2x2x2/instruction.md">Tensor core 2×2×2 <span aria-hidden="true">↗</span></a></h3>
+          <p>Concevoir, vérifier et router un GEMM signé à entrées INT8 et accumulateurs INT32.</p>
+        </article>
+        <article class="card">
+          <p class="category">RTL</p>
+          <h3><a href="https://github.com/sbstndb/asic-agent-bench/blob/main/tasks/modulo-seven/instruction.md">Compteur modulo 7 <span aria-hidden="true">↗</span></a></h3>
+          <p>Rétablir le retour à zéro et conserver le comportement de la commande d’activation.</p>
+        </article>
+        <article class="card">
+          <p class="category">Scripting EDA</p>
+          <h3><a href="https://github.com/sbstndb/asic-agent-bench/blob/main/tasks/report-units/instruction.md">Unités de rapport <span aria-hidden="true">↗</span></a></h3>
+          <p>Normaliser les mesures d’un rapport OpenROAD avant de les comparer.</p>
+        </article>
+        <article class="card">
+          <p class="category">Mémoire</p>
+          <h3><a href="https://github.com/sbstndb/asic-agent-bench/blob/main/tasks/tcm-banked/instruction.md">TCM à quatre banques <span aria-hidden="true">↗</span></a></h3>
+          <p>Servir deux maîtres en parallèle et arbitrer leurs collisions par banque.</p>
+        </article>
+      </div>
+      <div class="roadmap">
+        <h3>Cas prévus</h3>
+        <ul>
+          <li>FIFO asynchrone et pont AXI avec transactions en vol</li>
+          <li>SRAM avec ECC et scrubbing</li>
+          <li>Tensor core 4×4×4 en INT8 et FP8</li>
+          <li>Exploration PPA sous budgets de temps et de CPU</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="results" id="resultats">
+      <div class="wrap section">
+        <div class="section-head">
+          <h2>Résultats</h2>
+          <a href="https://github.com/sbstndb/asic-agent-bench/blob/main/specs.md#budgets-traces-et-trajectoires">Protocole de mesure ↗</a>
+        </div>
+        <p id="results-status">Les résultats des campagnes seront publiés ici.</p>
+        <div id="campaigns"></div>
+        <dl class="measurements">
+          <div><dt>Verdict</dt><dd>Premier checkpoint valide et résultat final.</dd></div>
+          <div><dt>Budget</dt><dd>Durée, CPU cumulé, coût, tokens et tours.</dd></div>
+          <div><dt>Trajectoire</dt><dd>Mesures par checkpoint et meilleur résultat valide.</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>ASIC Agent Bench</span>
+    <a href="https://arxiv.org/abs/2612.04375">IC-Atlas · protocole de référence ↗</a>
+  </footer>
+</body>
+</html>
