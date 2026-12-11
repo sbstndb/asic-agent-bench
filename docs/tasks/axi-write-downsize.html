@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pont AXI écriture 64 → 32 bits · ASIC Agent Bench</title>
+  <title>64-to-32-bit AXI write bridge · ASIC Agent Bench</title>
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
@@ -12,17 +12,17 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
     </div>
   </header>
   <main class="wrap section task-page">
-    <p class="category">Difficile · Interconnexion</p>
-    <h1>Pont AXI écriture 64 → 32 bits</h1>
+    <p class="category">Hard · Interconnect</p>
+    <h1>64-to-32-bit AXI write bridge</h1>
     <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
-        <img src="../assets/diagrams/axi-write-downsize.svg" alt="Conversion par canal d’une rafale de deux beats sur 64 bits vers quatre beats sur 32 bits.">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/axi-write-downsize.svg" alt="Per-channel conversion of two 64-bit burst beats into four 32-bit beats.">
       </div>
-      <figcaption>AW et W ont des handshakes indépendants. Une rafale de deux beats donne quatre beats, dont seul le dernier porte WLAST. La réponse remonte avec l’ID mémorisé.</figcaption>
+      <figcaption>AW and W handshake independently. A burst of two beats produces four beats, with WLAST asserted only on the final beat. The response carries the stored ID.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
@@ -34,28 +34,28 @@
       <p>Deliver synthesizable SystemVerilog and a simulation command demonstrating independent stalls on address, data and response.</p>
     </article>
     <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
-      <p class="task-assumptions">Rafales incrémentales et alignées. Une rafale en vol, jusqu’à 128 beats source. AW, W et B ont des handshakes indépendants.</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">Aligned incrementing bursts. One burst in flight, with up to 128 source beats. AW, W, and B handshake independently.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
-          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
           <tbody>
-          <tr><td>Conversion</td><td>Même adresse, 2 × AWLEN + 1, WDATA et WSTRB préservés</td><td>Le moniteur Icarus compte les transferts et reconstruit les beats de sortie depuis les entrées.</td></tr>
-          <tr><td>Clôture</td><td>WLAST en fin de rafale, réponse B unique et BID préservé</td><td>Le scoreboard observe la stabilité sous blocages indépendants et vérifie le reset.</td></tr>
+          <tr><td>Conversion</td><td>Same address, 2 × AWLEN + 1, WDATA and WSTRB preserved</td><td>The Icarus monitor counts transfers and reconstructs the output beats from accepted inputs.</td></tr>
+          <tr><td>Burst completion</td><td>WLAST at end of burst, one B response, BID preserved</td><td>The scoreboard checks stability during independent stalls and verifies reset.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
     <section aria-labelledby="reference-heading">
-      <h2 id="reference-heading">Résultat de référence</h2>
+      <h2 id="reference-heading">Reference result</h2>
       <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Figure de la référence, défilement horizontal si nécessaire">
-          <a href="../assets/reference/axi-write-downsize.svg"><img src="../assets/reference/axi-write-downsize.svg" alt="Chronogramme du canal d’écriture AXI en sortie." loading="lazy"></a>
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/axi-write-downsize.svg"><img src="../assets/reference/axi-write-downsize.svg" alt="Waveform of the output AXI write channel." loading="lazy"></a>
         </div>
-        <figcaption>Trace Icarus de la référence. <code>m_awlen=1</code> annonce deux transferts de 32 bits. Les octets réellement écrits sont indiqués par <code>m_wstrb</code> à chaque front où <code>m_wvalid</code> et <code>m_wready</code> sont actifs.</figcaption>
+        <figcaption>Icarus trace of the reference. <code>m_awlen=1</code> announces two 32-bit transfers. <code>m_wstrb</code> identifies the bytes written at each edge where <code>m_wvalid</code> and <code>m_wready</code> are asserted.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/axi-write-downsize">Sources de la tâche</a></p>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/axi-write-downsize">Task source</a></p>
   </main>
 </body>
 </html>

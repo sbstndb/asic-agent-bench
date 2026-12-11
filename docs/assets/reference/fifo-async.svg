@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1030" height="411" viewBox="0 0 1030 411">
 <style>text{font:15px monospace;fill:#16304a}.tick{font-size:13px}.grid{stroke:#dbe3eb}.wave{fill:none;stroke:#156e8b;stroke-width:2}.unknown{stroke:#a64e29;stroke-dasharray:4 4}</style>
 <rect width="1030" height="411" fill="#f4f7f8"/>
-<text x="20" y="29">Simulation RTL · solution de référence</text>
+<text x="20" y="29">RTL simulation · reference solution</text>
 <line class="grid" x1="152.00" x2="152.00" y1="45" y2="351"/>
 <text x="152.00" y="372" text-anchor="middle" class="tick">20</text>
 <line class="grid" x1="222.67" x2="222.67" y1="45" y2="351"/>
@@ -28,7 +28,7 @@
 <text x="929.33" y="372" text-anchor="middle" class="tick">240</text>
 <line class="grid" x1="1000.00" x2="1000.00" y1="45" y2="351"/>
 <text x="1000.00" y="372" text-anchor="middle" class="tick">260</text>
-<text x="576.00" y="394" text-anchor="middle">Temps de simulation (unités du banc)</text>
+<text x="576.00" y="394" text-anchor="middle">Simulation time (testbench units)</text>
 <text x="20.00" y="72" >wclk</text>
 <polyline class="wave" points="152.00,60.00 166.13,60.00"/>
 <polyline class="wave" points="166.13,60.00 166.13,74.00"/>

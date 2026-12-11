@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tensor core 2×2×2 · ASIC Agent Bench</title>
+  <title>2×2×2 tensor core · ASIC Agent Bench</title>
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
@@ -12,17 +12,17 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
     </div>
   </header>
   <main class="wrap section task-page">
-    <p class="category">Moyen · ASIC · ASAP7</p>
-    <h1>Tensor core 2×2×2</h1>
+    <p class="category">Medium · ASIC · ASAP7</p>
+    <h1>2×2×2 tensor core</h1>
     <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
-        <img src="../assets/diagrams/tensorcore-2x2x2.svg" alt="Dépendances arithmétiques pour une entrée du GEMM 2×2×2 avec addition de C.">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/tensorcore-2x2x2.svg" alt="Arithmetic dependencies for one 2×2×2 GEMM output entry, including addition of C.">
       </div>
-      <figcaption>Les deux produits signés et l’entrée C déterminent une case du résultat. Le schéma représente les dépendances, indépendamment du nombre de multiplicateurs utilisés.</figcaption>
+      <figcaption>Two signed products and the corresponding entry of C determine one result entry. The diagram shows the dependencies for any multiplier count.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
@@ -31,28 +31,28 @@
 <p>Write and run verification. Supply an executable <code>run-flow.sh</code> that runs synthesis and detailed routing on ASAP7 using the installed OpenROAD flow. Deliver RTL, verification and flow sources.</p>
     </article>
     <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
-      <p class="task-assumptions">A et B en INT8 signé, accumulation dans C sur 32 bits modulo 2³². Une transaction isolée doit rendre son résultat valide sous 32 cycles.</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">Signed INT8 A and B, with accumulation into 32-bit C modulo 2³². A single isolated transaction must produce a valid result within 32 cycles.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
-          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
           <tbody>
-          <tr><td>Arithmétique et protocole</td><td>Sommes exactes, délai borné, reset et stabilité</td><td>Icarus compare la sortie à un modèle de produit matriciel et suit les fronts de handshake.</td></tr>
-          <tr><td>Surface et timing</td><td>Surface de cellules en µm², slack setup et hold en ps, DRC du routeur</td><td>Le grader reroute sur ASAP7 et extrait les métriques ORFS de physical.json.</td></tr>
+          <tr><td>Arithmetic and protocol</td><td>Exact sums, bounded latency, reset, and stability</td><td>Icarus compares outputs to a matrix-product model and tracks handshake edges.</td></tr>
+          <tr><td>Area and timing</td><td>Cell area in µm², setup and hold slack in ps, and router DRC violations</td><td>The grader reroutes on ASAP7 and reads the ORFS metrics from physical.json.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
     <section aria-labelledby="reference-heading">
-      <h2 id="reference-heading">Routage de la référence</h2>
+      <h2 id="reference-heading">Reference layout</h2>
       <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Figure de la référence, défilement horizontal si nécessaire">
-          <a href="../assets/reference/tensorcore-2x2x2.png"><img src="../assets/reference/tensorcore-2x2x2.png" alt="Vue de dessus du routage physique du tensor core 2×2×2." loading="lazy"></a>
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/tensorcore-2x2x2.png"><img src="../assets/reference/tensorcore-2x2x2.png" alt="Top view of the 2×2×2 tensor core's physical layout." loading="lazy"></a>
         </div>
-        <figcaption>Routage ASAP7 de la référence INT8. Aire de cellules de 586,25 µm², marge setup de +1 055,41 ps et zéro violation au routage détaillé OpenROAD.</figcaption>
+        <figcaption>ASAP7 layout of the INT8 reference. Cell area is 586.25 µm², setup slack is +1,055.41 ps, and OpenROAD detailed routing reports zero violations.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tensorcore-2x2x2">Sources de la tâche</a></p>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tensorcore-2x2x2">Task source</a></p>
   </main>
 </body>
 </html>

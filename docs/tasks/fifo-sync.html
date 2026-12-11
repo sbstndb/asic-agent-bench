@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FIFO synchrone · ASIC Agent Bench</title>
+  <title>Synchronous FIFO · ASIC Agent Bench</title>
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
@@ -12,45 +12,45 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
     </div>
   </header>
   <main class="wrap section task-page">
-    <p class="category">Facile · RTL</p>
-    <h1>FIFO synchrone</h1>
+    <p class="category">Easy · RTL</p>
+    <h1>Synchronous FIFO</h1>
     <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
-        <img src="../assets/diagrams/fifo-sync.svg" alt="Une FIFO circulaire pleine peut lire la tête et écrire à la même adresse sur un front.">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/fifo-sync.svg" alt="A full circular FIFO can read its head and write to the same address on a single edge.">
       </div>
-      <figcaption>À profondeur 3, chaque pointeur revient de 2 à 0. Quand la FIFO est pleine, le départ de A rend possible l’arrivée de D sur le même front. La tête passe à B et l’occupation reste à 3.</figcaption>
+      <figcaption>At depth 3, each pointer wraps from 2 to 0. When the FIFO is full, removing A makes room for D on the same edge. The head advances to B and occupancy stays at 3.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p>Fix fifo.v for every WIDTH &gt;= 1 and DEPTH &gt;= 1. Keep the existing interface. Reset is synchronous and clears occupancy. The FIFO accepts a push and a pop in the same cycle, including when full, if the consumer pops that cycle. There is no bypass while empty. The output must remain stable while valid and blocked. Transactions occur on the rising clock edge.</p>
     </article>
     <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
-      <p class="task-assumptions">FIFO synchrone sans bypass à vide. Quand elle est pleine, une lecture et une écriture peuvent être acceptées sur le même front.</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">Synchronous FIFO without bypass when empty. When full, it can accept a read and a write on the same edge.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
-          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
           <tbody>
-          <tr><td>État de la file</td><td>Valid, ready, occupation et ordre</td><td>Le scoreboard Icarus tient une file de référence à partir des handshakes.</td></tr>
-          <tr><td>Pointeurs</td><td>Simulation aux profondeurs paramétrées, y compris non puissance de deux</td><td>Le banc exerce le retour à l’adresse zéro, les transferts simultanés et les stalls.</td></tr>
+          <tr><td>Queue state</td><td>Valid, ready, occupancy, and ordering</td><td>The Icarus scoreboard maintains a reference queue from handshakes.</td></tr>
+          <tr><td>Pointers</td><td>Simulation at parameterized depths, including non-powers of two</td><td>The testbench exercises wrapping to address zero, simultaneous transfers, and stalls.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
     <section aria-labelledby="reference-heading">
-      <h2 id="reference-heading">Résultat de référence</h2>
+      <h2 id="reference-heading">Reference result</h2>
       <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Figure de la référence, défilement horizontal si nécessaire">
-          <a href="../assets/reference/fifo-sync.svg"><img src="../assets/reference/fifo-sync.svg" alt="Chronogramme des interfaces de la FIFO synchrone de profondeur trois." loading="lazy"></a>
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/fifo-sync.svg"><img src="../assets/reference/fifo-sync.svg" alt="Waveform of the depth-3 synchronous FIFO interfaces." loading="lazy"></a>
         </div>
-        <figcaption>Trace Icarus de la référence à profondeur 3. Le producteur maintient <code>in_valid</code> pendant que la FIFO pleine abaisse <code>in_ready</code>. Quand le consommateur réactive <code>out_ready</code>, lecture et écriture peuvent reprendre ensemble.</figcaption>
+        <figcaption>Icarus trace of the depth-3 reference. The producer holds <code>in_valid</code> while the full FIFO deasserts <code>in_ready</code>. When the consumer reasserts <code>out_ready</code>, reads and writes can resume together.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/fifo-sync">Sources de la tâche</a></p>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/fifo-sync">Task source</a></p>
   </main>
 </body>
 </html>

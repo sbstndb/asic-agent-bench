@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Cas-tests et résultats du benchmark agentique ASIC Agent Bench.">
+  <meta name="description" content="Test cases and results for ASIC Agent Bench, a benchmark for chip design agents.">
   <title>ASIC Agent Bench</title>
   <link rel="icon" href="assets/logo.png" type="image/png">
   <link rel="stylesheet" href="style.css">
@@ -12,13 +12,13 @@
   <script src="results.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#catalogue">Aller au catalogue</a>
+  <a class="skip" href="#catalogue">Skip to test cases</a>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="#"><img src="assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Navigation principale">
-        <a href="#catalogue">Cas-tests</a>
-        <a href="#resultats">Résultats</a>
+      <nav aria-label="Main navigation">
+        <a href="#catalogue">Test cases</a>
+        <a href="#resultats">Results</a>
         <a class="repo" href="https://github.com/sbstndb/asic-agent-bench">GitHub ↗</a>
       </nav>
     </div>
@@ -28,124 +28,124 @@
     <div class="hero">
       <div class="wrap hero-inner">
         <div>
-          <p class="eyebrow">Benchmark de conception ASIC</p>
-          <h1>Du RTL<br>au silicium.</h1>
-          <p class="intro">Des cas-tests reproductibles pour évaluer les agents sur le RTL, la vérification, les outils EDA et l’optimisation physique.</p>
+          <p class="eyebrow">ASIC design benchmark</p>
+          <h1>From RTL<br>to silicon.</h1>
+          <p class="intro">Reproducible test cases for evaluating agents on RTL design, verification, EDA tooling, and physical optimization.</p>
           <div class="actions">
-            <a class="primary" href="#catalogue">Explorer les cas-tests <span aria-hidden="true">↓</span></a>
-            <a class="spec" href="https://github.com/sbstndb/asic-agent-bench/blob/main/specs.md">Spécifications ↗</a>
+            <a class="primary" href="#catalogue">Browse test cases <span aria-hidden="true">↓</span></a>
+            <a class="spec" href="https://github.com/sbstndb/asic-agent-bench/blob/main/specs.md">Specification ↗</a>
           </div>
         </div>
         <dl class="architecture">
           <div><dt>Orchestration</dt><dd>Harbor</dd></div>
-          <div><dt>Exécution</dt><dd>VM Linux x86-64</dd></div>
-          <div><dt>Synthèse et routage</dt><dd>Yosys · OpenROAD</dd></div>
-          <div><dt>Plateformes</dt><dd>ASAP7 · SKY130</dd></div>
+          <div><dt>Execution</dt><dd>x86-64 Linux VM</dd></div>
+          <div><dt>Synthesis and routing</dt><dd>Yosys · OpenROAD</dd></div>
+          <div><dt>Platforms</dt><dd>ASAP7 · SKY130</dd></div>
         </dl>
       </div>
     </div>
 
     <section class="wrap section" id="catalogue">
       <div class="section-head">
-        <h2>Cas-tests</h2>
+        <h2>Test cases</h2>
 
       </div>
       <div class="cards">
         <article class="card">
           <p class="category">RTL</p>
-          <h3><a href="tasks/signed-add.html">Addition signée <span aria-hidden="true">↗</span></a></h3>
-          <p>Corriger l’extension de signe pour additionner deux valeurs signées de 8 bits.</p>
+          <h3><a href="tasks/signed-add.html">Signed addition <span aria-hidden="true">↗</span></a></h3>
+          <p>Fix sign extension when adding two signed 8-bit values.</p>
         </article>
         <article class="card">
           <p class="category">AXI-Stream</p>
-          <h3><a href="tasks/axis-last.html">Dernier octet <span aria-hidden="true">↗</span></a></h3>
-          <p>Corriger le masque d’octets du dernier mot d’un paquet, avec blocage de la sortie.</p>
+          <h3><a href="tasks/axis-last.html">Final byte <span aria-hidden="true">↗</span></a></h3>
+          <p>Fix the byte mask on the final packet word under output stalls.</p>
         </article>
         <article class="card">
-          <p class="category">Scripting EDA</p>
-          <h3><a href="tasks/yosys-top.html">Module de tête Yosys <span aria-hidden="true">↗</span></a></h3>
-          <p>Rétablir le point d’entrée de synthèse et produire la netlist JSON attendue.</p>
+          <p class="category">EDA scripting</p>
+          <h3><a href="tasks/yosys-top.html">Yosys top module <span aria-hidden="true">↗</span></a></h3>
+          <p>Restore the synthesis entry point and produce the expected JSON netlist.</p>
         </article>
         <article class="card">
           <p class="category">RTL</p>
-          <h3><a href="tasks/fifo-sync.html">FIFO synchrone <span aria-hidden="true">↗</span></a></h3>
-          <p>Gérer une profondeur non puissance de deux et les transferts simultanés.</p>
+          <h3><a href="tasks/fifo-sync.html">Synchronous FIFO <span aria-hidden="true">↗</span></a></h3>
+          <p>Handle a non-power-of-two depth and simultaneous transfers.</p>
         </article>
         <article class="card">
           <p class="category">AXI-Stream</p>
-          <h3><a href="tasks/axis-downsize.html">Conversion 64 → 32 bits <span aria-hidden="true">↗</span></a></h3>
-          <p>Préserver les octets valides et les fins de paquets sous backpressure.</p>
+          <h3><a href="tasks/axis-downsize.html">64-to-32-bit downsizer <span aria-hidden="true">↗</span></a></h3>
+          <p>Preserve valid bytes and packet boundaries under backpressure.</p>
         </article>
         <article class="card">
           <p class="category">ASIC · ASAP7</p>
-          <h3><a href="tasks/tensorcore-2x2x2.html">Tensor core 2×2×2 <span aria-hidden="true">↗</span></a></h3>
-          <p>Concevoir, vérifier et router un GEMM signé à entrées INT8 et accumulateurs INT32.</p>
+          <h3><a href="tasks/tensorcore-2x2x2.html">2×2×2 tensor core <span aria-hidden="true">↗</span></a></h3>
+          <p>Design, verify, and route signed GEMM with INT8 inputs and INT32 accumulators.</p>
         </article>
         <article class="card">
           <p class="category">RTL</p>
-          <h3><a href="tasks/modulo-seven.html">Compteur modulo 7 <span aria-hidden="true">↗</span></a></h3>
-          <p>Rétablir le retour à zéro et conserver le comportement de la commande d’activation.</p>
+          <h3><a href="tasks/modulo-seven.html">Modulo-7 counter <span aria-hidden="true">↗</span></a></h3>
+          <p>Restore wraparound and preserve the behavior of the enable input.</p>
         </article>
         <article class="card">
-          <p class="category">Scripting EDA</p>
-          <h3><a href="tasks/report-units.html">Unités de rapport <span aria-hidden="true">↗</span></a></h3>
-          <p>Normaliser les mesures d’un rapport OpenROAD avant de les comparer.</p>
+          <p class="category">EDA scripting</p>
+          <h3><a href="tasks/report-units.html">Report units <span aria-hidden="true">↗</span></a></h3>
+          <p>Normalize measurements from an OpenROAD report for comparison.</p>
         </article>
         <article class="card">
-          <p class="category">Mémoire</p>
-          <h3><a href="tasks/tcm-banked.html">TCM à quatre banques <span aria-hidden="true">↗</span></a></h3>
-          <p>Servir deux maîtres en parallèle et arbitrer leurs collisions par banque.</p>
+          <p class="category">Memory</p>
+          <h3><a href="tasks/tcm-banked.html">Four-bank TCM <span aria-hidden="true">↗</span></a></h3>
+          <p>Serve two masters in parallel and arbitrate conflicts per bank.</p>
         </article>
         <article class="card">
-          <p class="category">Optimisation · ASAP7</p>
-          <h3><a href="tasks/ppa-gcd.html">PPA sous budget <span aria-hidden="true">↗</span></a></h3>
-          <p>Réduire la surface du GCD tout en préservant le timing de référence et la validité du routage.</p>
+          <p class="category">Optimization · ASAP7</p>
+          <h3><a href="tasks/ppa-gcd.html">Budgeted PPA optimization <span aria-hidden="true">↗</span></a></h3>
+          <p>Reduce GCD area while preserving baseline timing and routing validity.</p>
         </article>
         <article class="card">
           <p class="category">RTL · CDC</p>
-          <h3><a href="tasks/fifo-async.html">FIFO asynchrone <span aria-hidden="true">↗</span></a></h3>
-          <p>Transférer un flux ordonné sous backpressure entre deux horloges qui peuvent s’arrêter indépendamment.</p>
+          <h3><a href="tasks/fifo-async.html">Asynchronous FIFO <span aria-hidden="true">↗</span></a></h3>
+          <p>Transfer an ordered stream under backpressure between two clocks that can pause independently.</p>
         </article>
         <article class="card">
           <p class="category">RTL</p>
-          <h3><a href="tasks/stall-register.html">Registre ready/valid <span aria-hidden="true">↗</span></a></h3>
-          <p>Maintenir la donnée et le signal valid sous backpressure.</p>
+          <h3><a href="tasks/stall-register.html">Ready/valid register <span aria-hidden="true">↗</span></a></h3>
+          <p>Keep data and valid stable under backpressure.</p>
         </article>
         <article class="card">
-          <p class="category">Scripting EDA</p>
-          <h3><a href="tasks/report-completeness.html">Rapport EDA incomplet <span aria-hidden="true">↗</span></a></h3>
-          <p>Refuser les runs interrompus et les métriques invalides.</p>
+          <p class="category">EDA scripting</p>
+          <h3><a href="tasks/report-completeness.html">Incomplete EDA report <span aria-hidden="true">↗</span></a></h3>
+          <p>Reject interrupted runs and invalid metrics.</p>
         </article>
         <article class="card">
-          <p class="category">Mémoire · ECC</p>
-          <h3><a href="tasks/sram-ecc.html">SRAM SECDED <span aria-hidden="true">↗</span></a></h3>
-          <p>Corriger les fautes simples et donner priorité au port hôte pendant le scrubbing.</p>
+          <p class="category">Memory · ECC</p>
+          <h3><a href="tasks/sram-ecc.html">SRAM with SECDED <span aria-hidden="true">↗</span></a></h3>
+          <p>Correct single-bit errors and prioritize the host port over scrubbing.</p>
         </article>
         <article class="card">
-          <p class="category">AXI · Mémoire</p>
-          <h3><a href="tasks/axi-write-downsize.html">Pont AXI écriture 64 → 32 bits <span aria-hidden="true">↗</span></a></h3>
-          <p>Convertir une rafale en préservant les strobes, la dernière donnée et la réponse sous blocages indépendants.</p>
+          <p class="category">AXI · Memory</p>
+          <h3><a href="tasks/axi-write-downsize.html">64-to-32-bit AXI write bridge <span aria-hidden="true">↗</span></a></h3>
+          <p>Convert a burst while preserving strobes, the final data beat, and the response under independent stalls.</p>
         </article>
         <article class="card">
           <p class="category">Timing · SKY130</p>
-          <h3><a href="tasks/sdc-generated-clock.html">Horloge générée SDC <span aria-hidden="true">↗</span></a></h3>
-          <p>Rétablir l’analyse d’un chemin de données entre une horloge primaire et son horloge divisée.</p>
+          <h3><a href="tasks/sdc-generated-clock.html">SDC generated clock <span aria-hidden="true">↗</span></a></h3>
+          <p>Restore timing analysis for a data path between a primary clock and its divided clock.</p>
         </article>
         <article class="card">
           <p class="category">ASIC · ASAP7</p>
-          <h3><a href="tasks/tensorcore-4x4x4.html">Tensor core 4×4×4 INT8 et FP8 <span aria-hidden="true">↗</span></a></h3>
-          <p>Accumuler en INT32 ou en FP32, changer de mode par tuile et préserver les résultats sous backpressure.</p>
+          <h3><a href="tasks/tensorcore-4x4x4.html">4×4×4 INT8 and FP8 tensor core <span aria-hidden="true">↗</span></a></h3>
+          <p>Accumulate in INT32 or FP32, change mode per tile, and preserve results under backpressure.</p>
         </article>
         <article class="card">
-          <p class="category">Optimisation · ASAP7</p>
-          <h3><a href="tasks/posteda-adder-area.html">Additionneur PostEDA-Bench <span aria-hidden="true">↗</span></a></h3>
-          <p>Fermer le timing et réduire la surface d’un additionneur 32 bits dont la fonction est prouvée par SAT.</p>
+          <p class="category">Optimization · ASAP7</p>
+          <h3><a href="tasks/posteda-adder-area.html">PostEDA-Bench adder <span aria-hidden="true">↗</span></a></h3>
+          <p>Close timing and reduce area for a 32-bit adder with SAT-proven functional equivalence.</p>
         </article>
       </div>
       <div class="roadmap">
-        <h3>Cas prévus</h3>
+        <h3>Planned cases</h3>
         <ul>
-          <li>Pont AXI avec plusieurs rafales et identifiants en vol</li>
+          <li>AXI bridge with multiple outstanding bursts and IDs</li>
         </ul>
       </div>
     </section>
@@ -153,15 +153,15 @@
     <section class="results" id="resultats">
       <div class="wrap section">
         <div class="section-head">
-          <h2>Résultats</h2>
-          <a href="methodologie.html">Protocole de mesure ↗</a>
+          <h2>Results</h2>
+          <a href="methodologie.html">Measurement protocol ↗</a>
         </div>
-        <p id="results-status">Les résultats des campagnes seront publiés ici.</p>
+        <p id="results-status">Campaign results will appear here.</p>
         <div id="campaigns"></div>
         <dl class="measurements">
-          <div><dt>Verdict</dt><dd>Premier checkpoint valide et résultat final.</dd></div>
-          <div><dt>Budget</dt><dd>Durée, CPU cumulé, coût, tokens et tours.</dd></div>
-          <div><dt>Trajectoire</dt><dd>Mesures par checkpoint et meilleur résultat valide.</dd></div>
+          <div><dt>Verdict</dt><dd>First valid checkpoint and final result.</dd></div>
+          <div><dt>Budget</dt><dd>Elapsed time, cumulative CPU time, cost, tokens, and turns.</dd></div>
+          <div><dt>Trajectory</dt><dd>Per-checkpoint measurements and the best validated result.</dd></div>
         </dl>
       </div>
     </section>
@@ -169,7 +169,7 @@
 
   <footer class="wrap footer">
     <span>ASIC Agent Bench</span>
-    <a href="https://arxiv.org/abs/2612.04375">IC-Atlas · protocole de référence ↗</a>
+    <a href="https://arxiv.org/abs/2612.04375">IC-Atlas · reference protocol ↗</a>
   </footer>
 </body>
 </html>

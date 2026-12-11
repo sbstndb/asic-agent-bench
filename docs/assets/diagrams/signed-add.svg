@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="198" viewBox="0 0 760 198" role="img" aria-labelledby="title">
-  <title id="title">Deux opérandes signés de huit bits sont étendus par réplication du signe avant une addition sur neuf bits.</title>
+  <title id="title">Two signed 8-bit operands are sign-extended before a 9-bit addition.</title>
   <defs>
     <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#245a8b"/></marker>
     <marker id="arr-teal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#14665f"/></marker>
@@ -7,22 +7,22 @@
   <rect width="760" height="198" fill="white"/>
   <rect x="22" y="25" width="142" height="58" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
   <text x="93.0" y="51.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">A[7:0]</text>
-  <text x="93.0" y="71.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">complément à deux</text>
+  <text x="93.0" y="71.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">two's complement</text>
   <rect x="22" y="115" width="142" height="58" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
   <text x="93.0" y="141.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">B[7:0]</text>
-  <text x="93.0" y="161.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">complément à deux</text>
+  <text x="93.0" y="161.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">two's complement</text>
   <rect x="233" y="25" width="190" height="58" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
   <text x="328.0" y="51.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">{A[7], A[7:0]}</text>
-  <text x="328.0" y="71.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">extension à 9 bits</text>
+  <text x="328.0" y="71.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">sign-extend to 9 bits</text>
   <rect x="233" y="115" width="190" height="58" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
   <text x="328.0" y="141.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">{B[7], B[7:0]}</text>
-  <text x="328.0" y="161.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">extension à 9 bits</text>
+  <text x="328.0" y="161.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">sign-extend to 9 bits</text>
   <rect x="500" y="69" width="67" height="60" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
   <text x="533.5" y="96.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">+</text>
   <text x="533.5" y="116.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">9 bits</text>
   <rect x="626" y="69" width="112" height="60" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
   <text x="682.0" y="96.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">SUM[8:0]</text>
-  <text x="682.0" y="116.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">signée</text>
+  <text x="682.0" y="116.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">signed</text>
   <polyline points="164,54 233,54" fill="none" stroke="#245a8b" stroke-width="1.8" marker-end="url(#arr)"/>
   <polyline points="164,144 233,144" fill="none" stroke="#245a8b" stroke-width="1.8" marker-end="url(#arr)"/>
   <polyline points="423,54 458,54 458,90 500,90" fill="none" stroke="#245a8b" stroke-width="1.8" marker-end="url(#arr)"/>

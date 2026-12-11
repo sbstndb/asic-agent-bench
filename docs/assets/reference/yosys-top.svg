@@ -5,7 +5,7 @@
 <path d="M190 99H355M190 162H355M565 99H730M355 155L368 162L355 169"/>
 </g>
 <g fill="#16304a" font-family="monospace" font-size="18">
-<text x="30" y="32">Netlist Yosys · pulse</text>
+<text x="30" y="32">Yosys netlist · pulse</text>
 <text x="74" y="105">d · bit 3</text><text x="74" y="168">clk · bit 2</text>
 <text x="745" y="105">q · bit 4</text>
 <text x="376" y="105">D</text><text x="376" y="168">C</text>

@@ -1,7 +1,7 @@
 "use strict";
 
-const plotNumber = new Intl.NumberFormat("fr", { maximumSignificantDigits: 4 });
-const scientificNumber = new Intl.NumberFormat("fr", {
+const plotNumber = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 4 });
+const scientificNumber = new Intl.NumberFormat("en-US", {
   notation: "scientific",
   maximumSignificantDigits: 3,
 });
@@ -156,11 +156,11 @@ function attachTaskPlot(canvas) {
   const samples = points.map(([x, y]) => `(${labelNumber(x)} ; ${labelNumber(y)})`).join(", ");
   canvas.setAttribute("role", "img");
   if (!canvas.hasAttribute("aria-label") && !canvas.hasAttribute("aria-labelledby")) {
-    canvas.setAttribute("aria-label", `${yLabel} en fonction de ${xLabel}`);
+    canvas.setAttribute("aria-label", `${yLabel} vs. ${xLabel}`);
   }
   if (!canvas.textContent.trim()) canvas.textContent = samples;
   if (!canvas.hasAttribute("aria-description") && !canvas.hasAttribute("aria-describedby")) {
-    canvas.setAttribute("aria-description", `Points dans l’ordre ${xLabel}, ${yLabel} : ${samples}`);
+    canvas.setAttribute("aria-description", `Points listed as ${xLabel}, ${yLabel}: ${samples}`);
   }
 
   plotObservers.get(canvas)?.disconnect();

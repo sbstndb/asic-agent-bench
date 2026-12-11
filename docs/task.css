@@ -106,7 +106,7 @@
 
 @media (max-width: 680px) {
   .technical-figure:has(.diagram-scroll)::before {
-    content: "Figure à faire défiler horizontalement";
+    content: "Scroll horizontally to view the full figure";
     display: block;
     margin-bottom: .35rem;
     color: var(--muted);

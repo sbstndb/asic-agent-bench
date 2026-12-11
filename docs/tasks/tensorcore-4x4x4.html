@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tensor core INT8 et FP8 4×4×4 · ASIC Agent Bench</title>
+  <title>4×4×4 INT8 and FP8 tensor core · ASIC Agent Bench</title>
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
@@ -12,17 +12,17 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
     </div>
   </header>
   <main class="wrap section task-page">
-    <p class="category">Difficile · ASIC · ASAP7</p>
-    <h1>Tensor core 4×4×4 INT8 et FP8</h1>
+    <p class="category">Hard · ASIC · ASAP7</p>
+    <h1>4×4×4 INT8 and FP8 tensor core</h1>
     <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
-        <img src="../assets/diagrams/tensorcore-4x4x4.svg" alt="Quatre dépendances d’accumulation et exemple de deux tuiles de modes différents présentes sous backpressure.">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/tensorcore-4x4x4.svg" alt="Four accumulation dependencies and an example of two tiles with different modes in flight under backpressure.">
       </div>
-      <figcaption>Pour une case de sortie, les termes s’enchaînent dans l’ordre de k. La frontière de transaction doit capturer le mode et découpler l’acceptation d’une tuile de la sortie précédente.</figcaption>
+      <figcaption>For each output entry, the terms are accumulated in k order. The transaction boundary captures the mode and allows accepting a tile while the previous output is stalled.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
@@ -33,29 +33,29 @@
       <p>Provide synthesizable SystemVerilog, verification and an executable <code>run-flow.sh</code> to synthesize and route on ASAP7. Use a 20 ns core clock and 2 ns input and output delays. The architecture and degree of arithmetic sharing are open.</p>
     </article>
     <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
-      <p class="task-assumptions">Mode par tuile. En FP8 E4M3, produit exact puis arrondi binary32 à chaque terme, dans l’ordre croissant de k. En INT8, accumulation modulo 2³².</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">Mode is set per tile. FP8 E4M3 uses an exact product and rounds to binary32 at each term, in increasing k order. INT8 accumulates modulo 2³².</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
-          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
           <tbody>
-          <tr><td>Arithmétique</td><td>Résultat bit exact pour les deux modes</td><td>Le modèle Python effectue les opérations en fractions exactes et arrondit chaque terme. Icarus compare les bits transportés.</td></tr>
-          <tr><td>Latence et lot</td><td>Première réponse et achèvement du lot, en cycles</td><td>Le scoreboard horodate les handshakes, contrôle la limite isolée et écrit functional.json.</td></tr>
-          <tr><td>Physique</td><td>Surface de cellules, slack setup et hold, violations de routage</td><td>Le grader reroute le RTL sur ASAP7 et combine le rapport ORFS avec les mesures Icarus dans physical.json.</td></tr>
+          <tr><td>Arithmetic</td><td>Bit-exact results in both modes</td><td>The Python model uses exact fractions and rounds at each term. Icarus compares the transferred bits.</td></tr>
+          <tr><td>Latency and batch completion</td><td>First response and batch completion in cycles</td><td>The scoreboard timestamps handshakes, checks the isolated-tile latency bound, and writes functional.json.</td></tr>
+          <tr><td>Physical metrics</td><td>Cell area, setup and hold slack, and routing violations</td><td>The grader reroutes the RTL on ASAP7 and combines the ORFS report with the Icarus measurements in physical.json.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
     <section aria-labelledby="reference-heading">
-      <h2 id="reference-heading">Routage de la référence</h2>
+      <h2 id="reference-heading">Reference layout</h2>
       <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Figure de la référence, défilement horizontal si nécessaire">
-          <a href="../assets/reference/tensorcore-4x4x4.png"><img src="../assets/reference/tensorcore-4x4x4.png" alt="Vue de dessus du routage physique du tensor core 4×4×4." loading="lazy"></a>
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/tensorcore-4x4x4.png"><img src="../assets/reference/tensorcore-4x4x4.png" alt="Top view of the 4×4×4 tensor core's physical layout." loading="lazy"></a>
         </div>
-        <figcaption>Routage ASAP7 de la référence multi-précision. Aire de cellules de 1 381,12 µm², marge setup de +16 901,2 ps et zéro violation au routage détaillé OpenROAD.</figcaption>
+        <figcaption>ASAP7 layout of the mixed-precision reference. Cell area is 1,381.12 µm², setup slack is +16,901.2 ps, and OpenROAD detailed routing reports zero violations.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tensorcore-4x4x4">Sources de la tâche</a> · <a href="https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1/">Référence OCP E4M3</a></p>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tensorcore-4x4x4">Task source</a> · <a href="https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1/">OCP E4M3 specification</a></p>
   </main>
 </body>
 </html>

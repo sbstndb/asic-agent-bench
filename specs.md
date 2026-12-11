@@ -1,154 +1,146 @@
-# Spécifications d’ASIC Agent Bench
+# ASIC Agent Bench specification
 
-## Objectif
+## Objective
 
-Construire un benchmark GitHub de développement agentique en chip design.
-Évaluer des modèles sur la conception RTL Verilog/SystemVerilog, la
-vérification, le débogage, le scripting EDA, l’intégration ASIC et l’optimisation
-physique. Chaque agent reçoit un énoncé et un état de départ, explore le dépôt,
-utilise l’environnement et livre un résultat que le grader peut vérifier.
+Build a GitHub benchmark for agentic chip development. Evaluate models on
+Verilog and SystemVerilog RTL design, verification, debugging, EDA scripting,
+ASIC integration, and physical optimization. Each agent receives a task brief
+and a starting state, explores the repository, uses the environment, and
+delivers a result the grader can verify.
 
-Combiner des tâches originales commencées depuis une spécification et des
-tâches issues de dépôts publics à des révisions fixées. Affiner les énoncés et
-les niveaux progressivement. Utiliser des solutions de référence et des
-travaux humains existants pour calibrer les exercices quand ils correspondent
-au contrat, sans recruter de baselines humaines supplémentaires.
+Combine original specification-driven tasks with tasks based on public
+repositories at pinned revisions. Refine briefs and difficulty levels over
+time. Use reference solutions and existing human work to calibrate tasks
+where they meet the contract, without recruiting additional human baselines.
 
-## VM et outils
+## VMs and tools
 
-- Exécuter chaque run dans une VM Linux **x86-64**. Le harness et l’agent ont
-  les droits nécessaires dans l’invité, notamment pour utiliser le terminal et
-  installer des outils.
-- Préinstaller dans une image de base reproductible les simulateurs RTL,
-  **Yosys, OpenROAD et ASAP7**. ASAP7 est la première cible physique. Prévoir
-  aussi **SKY130** pour des tâches et références adaptées.
-- Repartir d’un disque d’écriture neuf à chaque run. Éliminer fichiers de
-  travail, sessions, caches, paquets et logs du run précédent. Conserver les
-  traces côté contrôleur pour l’analyse.
-- Rendre configurables la RAM, les vCPU et les threads EDA. Tenir compte du
-  plafond actuel d’environ **22 Go** sur la machine. Le profil de départ
-  envisagé utilise 16 Gio dans la VM et un run à la fois.
-- Consigner les versions du système, des outils, des bibliothèques et du PDK.
-  Fixer les paramètres de référence nécessaires aux comparaisons physiques.
+- Run each session in an **x86-64 Linux VM**. The harness and agent have the
+  privileges they need in the guest, including terminal access and the
+  ability to install tools.
+- Preinstall RTL simulators, **Yosys, OpenROAD, and ASAP7** in a reproducible
+  base image. ASAP7 is the first physical design target. Also support
+  **SKY130** for suitable tasks and baselines.
+- Start each run with a fresh writable disk. Discard work files, sessions,
+  caches, packages, and logs from the previous run. Retain traces on the
+  controller for analysis.
+- Make RAM, vCPUs, and EDA thread counts configurable. Account for the host's
+  current limit of about **22 GB**. The proposed starting profile uses
+  16 GiB of guest RAM and one run at a time.
+- Record the versions of the system, tools, libraries, and PDK. Pin the
+  reference parameters needed for physical comparisons.
 
-## Harness
+## Harnesses
 
-Utiliser **Harbor** pour orchestrer les tâches. Intégrer et documenter les
-quatre harness suivants, avec leurs réglages de modèle, d’authentification,
-de permissions et de traces.
+Use **Harbor** to orchestrate tasks. Integrate and document the following
+four harnesses, including model, authentication, permissions, and trace
+settings.
 
-| Harness | Accès modèle prévu |
+| Harness | Planned model access |
 |---|---|
 | Claude Code | Claude via Anthropic |
-| Codex CLI | Modèles OpenAI |
+| Codex CLI | OpenAI models |
 | OpenCode | OpenRouter |
-| Pi | OpenRouter ou fournisseur configuré |
+| Pi | OpenRouter or a configured provider |
 
-Le couple harness–modèle est l’unité de comparaison. Enregistrer la version
-du CLI, le modèle, le fournisseur et les paramètres disponibles. Comparer
-deux harness avec le même modèle et fournisseur quand c’est possible.
-L’exécution ne requiert aucune intervention humaine pendant le run.
+The harness–model pair is the unit of comparison. Record the CLI version,
+the model, the provider, and available settings. Compare harnesses using
+the same model and provider where possible. Runs require no human
+intervention once started.
 
 ## Catalogue
 
-Prévoir des exercices **très faciles, faciles, moyens, difficiles et
-très difficiles**. Calibrer les niveaux après les premiers runs. Maintenir
-une collection de micro-exercices pour comparer la durée, le coût et le
-nombre de tours sur des correctifs simples.
+Include **very easy, easy, medium, hard, and very hard** tasks. Calibrate
+difficulty after the first runs. Maintain a set of microtasks for comparing
+time, cost, and turn count on simple fixes.
 
-| Famille | Tâches prévues ou candidates |
+| Family | Planned or candidate tasks |
 |---|---|
-| Micro-exercices RTL | Extension de signe, compteur modulo, stabilité ready/valid, retour des pointeurs de FIFO |
-| Micro-exercices de vérification | Overflow signé, dernier octet AXI-Stream, reset en cours de transaction, assertion FIFO |
-| Micro-exercices d’outillage | Top Yosys, ordre des sources, rapport OpenROAD en JSON, CI avec rapport incomplet |
-| Composants de transport | FIFO synchrone et asynchrone, convertisseur AXI-Stream avec TKEEP et TLAST, pont AXI avec bursts et transactions en vol |
-| Composants mémoire | TCM ou scratchpad à plusieurs banques avec conflits et arbitrage, SRAM avec ECC et scrubbing |
-| Flow ASIC | Diagnostic de synthèse, réparation SDC, collecte des métriques et comparaison de runs |
-| Optimisation | Exploration PPA sous budget à partir d’un design existant. L’agent choisit quand exploiter une étape rapide et quand lancer un routage complet. |
+| RTL microtasks | Sign extension, modulo counter, ready/valid stability, FIFO pointer wrap |
+| Verification microtasks | Signed overflow, final AXI-Stream byte, mid-transaction reset, FIFO assertion |
+| Tooling microtasks | Yosys top module, source ordering, JSON OpenROAD reports, incomplete CI reports |
+| Transport components | Synchronous and asynchronous FIFOs, AXI-Stream converter with TKEEP and TLAST, AXI bridge with bursts and outstanding transactions |
+| Memory components | Multibank TCM or scratchpad with conflicts and arbitration, SRAM with ECC and scrubbing |
+| ASIC flow | Synthesis diagnosis, SDC repair, metric collection, and run comparison |
+| Optimization | Budgeted PPA exploration starting from an existing design. The agent chooses when to use a fast stage and when to run full routing. |
 
 ### Tensor cores
 
-- **2×2×2 sur ASAP7** comme exercice de référence du flow complet. Partir d’un
-  dépôt quasi vide. Livrer le RTL, la vérification et les scripts de synthèse et
-  placement-routage. Le contrat de départ fixe les entrées INT8 signées, les
-  accumulateurs INT32, l’ordre d’empaquetage, le reset et le protocole ready/valid.
-- **4×4×4** comme variante difficile. Explorer d’abord **INT8 et FP8 E4M3**,
-  avec un mode par tuile, des transactions qui se chevauchent et du
-  backpressure. Définir l’accumulation et l’arrondi du flottant. Calibrer le
-  débit et la surface sur une baseline mesurée.
-- **Variantes possibles** : ajouter INT16 et FP16, augmenter le nombre de
-  transactions en vol, réduire la bande passante d’entrée ou imposer une
-  optimisation de surface à débit et timing fixés.
+- **2×2×2 on ASAP7** is the reference task for the full flow. Start from an
+  almost empty repository. Deliver RTL, verification, synthesis, and
+  place-and-route scripts. The starting contract specifies signed INT8
+  inputs, INT32 accumulators, packing order, reset, and ready/valid handshakes.
+- **4×4×4** is a hard variant. Start with **INT8 and FP8 E4M3**, with a mode
+  per tile, overlapping transactions, and backpressure. Define floating-point
+  accumulation and rounding. Calibrate throughput and area against a measured baseline.
+- Possible variants include INT16 and FP16, more outstanding transactions,
+  lower input bandwidth, or area optimization at fixed throughput and timing.
 
-## Publication des cas-tests
+## Publishing test cases
 
-Les fiches canoniques sont publiées sur GitHub Pages. Chaque fiche présente le
-problème, les contraintes d’ingénierie, les métriques et leur méthode de
-collecte. Les schémas techniques représentent les signaux, les champs ou les étapes de mesure. Les courbes sont réservées aux trajectoires de résultats mesurées.
-L’instruction Harbor est générée depuis la partie publique de la fiche.
+Publish canonical task descriptions on GitHub Pages. Each description presents
+the problem, engineering constraints, metrics, and how they are collected.
+Technical diagrams show signals, fields, or measurement steps. Reserve plots
+for measured result trajectories. Generate Harbor instructions from the public
+section of the task description.
 
-## Validation indépendante
+## Independent validation
 
-L’agent reçoit le contrat du design, les contraintes d’ingénierie et les
-livrables. Il construit ses vérifications et peut utiliser les rapports des
-outils. **Les critères de notation, tests officiels, assertions, vecteurs et
-seuils restent hors de l’environnement et de l’énoncé de l’agent.**
+The agent receives the design contract, engineering constraints, and expected
+deliverables. It writes its own verification and can use tool reports.
+**Scoring criteria, official tests, assertions, vectors, and thresholds stay
+outside the agent environment and brief.**
 
-Le grader évalue les sources et artefacts remis depuis un état indépendant
-après la session. Recalculer les mesures physiques avec la plateforme, la
-configuration de référence et les contraintes de la tâche. Pour une
-optimisation, établir la correction fonctionnelle et la validité physique
-avant de qualifier un gain. Pour une tâche de vérification, exécuter le test
-livré sur la version correcte et sur les versions défectueuses prévues.
+After the session, the grader evaluates submitted sources and artifacts from
+an independent state. Recompute physical metrics with the task's platform,
+reference configuration, and constraints. For optimization tasks, establish
+functional correctness and physical validity before qualifying an improvement.
+For verification tasks, run the submitted test against the correct version
+and the specified faulty versions.
 
-Publier les tâches et sources réutilisables sur GitHub en privilégiant les
-projets publics. Les tests de développement et les références publiques
-servent au rejeu public. Les critères utilisés pour une campagne à l’aveugle
-restent côté grader, hors de portée des agents pendant leurs sessions.
+Publish reusable tasks and sources on GitHub, prioritizing public projects.
+Development tests and public references enable public replay. Keep the
+criteria for blind campaigns on the grader side, outside agent access during
+sessions.
 
-## Budgets, traces et trajectoires
+## Budgets, traces, and trajectories
 
-- Commencer avec des **budgets de temps réel généreux**, configurables par
-  tâche. Prévoir aussi un plafond de CPU cumulé pour certains cas, notamment
-  le sweep PPA. Les builds interrompus consomment le budget. Le coût du
-  grader est mesuré séparément.
-- Consigner le verdict final, la durée totale et le temps jusqu’au premier
-  checkpoint validé. Collecter quand disponibles le coût fournisseur, les
-  tokens d’entrée, de sortie et de cache, les requêtes modèle, le compteur
-  natif de tours, les appels d’outils et les lancements de flows EDA. Identifier
-  les coûts estimés et les données indisponibles.
-- Sur les tâches sélectionnées, capturer plusieurs versions du design. Le
-  grader les rejoue après la session. Afficher **la trajectoire complète
-  évaluée**, les checkpoints invalides, le meilleur résultat valide au fil du
-  budget et le résultat final.
-- Utiliser le temps réel et, lorsque pertinent, le **CPU cumulé** pour les
-  courbes. Rejouer davantage de checkpoints sur les petits cas et fixer une
-  cadence commune de rejeu sur les flows plus coûteux.
-- Pour le sweep PPA, comparer à budget commun et tracer le nombre et la
-  durée des routages complets. Laisser l’agent allouer son budget entre
-  diagnostics, exploration et builds complets.
+- Start with **generous wall-time budgets**, configurable per task. Also set
+  a cumulative CPU-time limit for selected tasks, including PPA sweeps.
+  Interrupted builds consume the budget. Measure grader cost separately.
+- Record the final verdict, total elapsed time, and time to the first
+  validated checkpoint. Collect provider cost, input/output/cache tokens,
+  model requests, the native turn counter, tool calls, and EDA flow launches
+  where available. Identify estimated costs and unavailable measurements.
+- For selected tasks, capture multiple versions of the design. The grader
+  replays them after the session. Show the **complete evaluated trajectory**,
+  including invalid checkpoints, the best validated result so far at each
+  budget, and the final outcome.
+- Use wall time and, where applicable, **cumulative CPU time** as plot axes.
+  Replay more checkpoints for small cases and use a common replay cadence for
+  expensive flows.
+- For PPA sweeps, compare at a common budget and record the number and duration
+  of full routing runs. Let agents allocate their budget across diagnostics,
+  exploration, and full builds.
 
-## Audit des tentatives
+## Auditing attempts
 
-Conserver côté contrôleur le code final, les propositions explicites et les
-versions observées par capture périodique, avec leurs horodatages et empreintes.
-Garder les traces du harness, les appels d’outils et leurs retours lorsqu’ils
-sont disponibles, les journaux d’exécution et les rapports du grader. Un index
-par run doit relier ces éléments pour permettre un examen manuel ou une
-nouvelle évaluation. L’export public se limite aux mesures validées pour
-publication.
+Retain final code, explicit submissions, and periodically captured versions
+on the controller, with timestamps and digests. Keep available harness
+traces, tool calls and responses, execution logs, and grader reports. A run
+index must link these records for manual inspection or reevaluation. Export
+only measurements approved for public release.
 
-## Attribution et provenance
+## Attribution and provenance
 
-Citer **Qingyao Yang, Tianrun Gou, Wendong Xu, Chenchen Ding, Liang Chen,
-Kuan Li et Ngai Wong**, *IC-Atlas: Benchmarking AI Agents for Chip Design
-from Specifications to Physical Layout*, arXiv:2612.04375. Son protocole
-inspire la notation indépendante et les courbes de progression. La suite
-combine nos cas originaux et des tâches issues de projets publics.
+Cite **Qingyao Yang, Tianrun Gou, Wendong Xu, Chenchen Ding, Liang Chen,
+Kuan Li, and Ngai Wong**, *IC-Atlas: Benchmarking AI Agents for Chip Design
+from Specifications to Physical Layout*, arXiv:2612.04375. Its protocol
+informs independent grading and progress curves. The suite combines original
+cases and tasks based on public projects.
 
-Pour chaque emprunt, documenter le papier associé, le dépôt source, la révision,
-la licence et les adaptations. L’origine de chaque tâche et son statut de
-validation doivent être traçables.
+For each adaptation, document the associated paper, source repository,
+revision, license, and changes. Track each task's origin and validation status.
 
 - [IC-Atlas](https://arxiv.org/abs/2612.04375)
 - [Harbor](https://github.com/harbor-framework/harbor)

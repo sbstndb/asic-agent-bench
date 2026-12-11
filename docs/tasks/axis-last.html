@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dernier octet AXI-Stream · ASIC Agent Bench</title>
+  <title>Final AXI-Stream byte · ASIC Agent Bench</title>
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
@@ -12,45 +12,45 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
     </div>
   </header>
   <main class="wrap section task-page">
-    <p class="category">Très facile · RTL</p>
-    <h1>Dernier octet AXI-Stream</h1>
+    <p class="category">Very easy · RTL</p>
+    <h1>Final AXI-Stream byte</h1>
     <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
-        <img src="../assets/diagrams/axis-last.svg" alt="Chronogramme tabulaire de deux transferts AXI-Stream séparés par des blocages.">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/axis-last.svg" alt="Tabular waveform of two AXI-Stream transfers separated by stalls.">
       </div>
-      <figcaption>Les cases indiquent les signaux avant le front montant. Seuls les cycles 1 et 3 transfèrent des octets. Pendant chaque blocage, TDATA, TKEEP et TLAST restent identiques.</figcaption>
+      <figcaption>The cells show signals before the rising edge. Bytes transfer only in cycles 1 and 3. TDATA, TKEEP, and TLAST remain stable during each stall.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p>Fix <code>packet_source.v</code>. On each accepted <code>start</code> while idle, emit a two-beat 16-bit packet with words 0x2211 and 0x0033, in that order. The first beat contains both bytes. The last beat contains only the low byte. Assert <code>tlast</code> only on the last beat and keep the output stable until <code>tready</code>. Reset is synchronous and active high. Keep the module interface.</p>
     </article>
     <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
-      <p class="task-assumptions">Interface sur 16 bits. TKEEP[0] qualifie l’octet bas. Un transfert est observé au front montant avec TVALID et TREADY actifs.</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">16-bit interface. TKEEP[0] qualifies the low byte. A transfer occurs on a rising edge with TVALID and TREADY asserted.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
-          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
           <tbody>
-          <tr><td>Intégrité du paquet</td><td>Octets transférés dans l’ordre et TLAST sur le dernier beat</td><td>Le moniteur Icarus prélève TDATA, TKEEP et TLAST sur les handshakes.</td></tr>
-          <tr><td>Backpressure</td><td>TVALID et payload stables pendant un blocage</td><td>Le banc observe les signaux entre les transferts.</td></tr>
+          <tr><td>Packet integrity</td><td>Bytes transferred in order and TLAST asserted on the final beat</td><td>The Icarus monitor samples TDATA, TKEEP, and TLAST at each handshake.</td></tr>
+          <tr><td>Backpressure</td><td>TVALID and payload remain stable during stalls</td><td>The testbench observes the signals between transfers.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
     <section aria-labelledby="reference-heading">
-      <h2 id="reference-heading">Résultat de référence</h2>
+      <h2 id="reference-heading">Reference result</h2>
       <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Figure de la référence, défilement horizontal si nécessaire">
-          <a href="../assets/reference/axis-last.svg"><img src="../assets/reference/axis-last.svg" alt="Chronogramme des mots 2211 et 0033 suivis du signal de fin de paquet." loading="lazy"></a>
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/axis-last.svg"><img src="../assets/reference/axis-last.svg" alt="Waveform of words 2211 and 0033 and the end-of-packet signal." loading="lazy"></a>
         </div>
-        <figcaption>Trace Icarus de la référence. Pour le dernier mot <code>0033</code>, <code>tkeep=1</code> sélectionne l’octet bas et <code>tlast</code> reste actif pendant l’attente de <code>tready</code>.</figcaption>
+        <figcaption>Icarus trace of the reference. For the final word <code>0033</code>, <code>tkeep=1</code> selects the low byte, and <code>tlast</code> stays asserted while waiting for <code>tready</code>.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/axis-last">Sources de la tâche</a></p>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/axis-last">Task source</a></p>
   </main>
 </body>
 </html>

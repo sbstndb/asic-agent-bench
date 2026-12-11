@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="236" viewBox="0 0 760 236" role="img" aria-labelledby="title">
-  <title id="title">Une horloge primaire et une horloge divisée contrôlent les deux bascules d’un chemin de données valide.</title>
+  <title id="title">A primary clock and a divided clock drive the two flip-flops on a valid data path.</title>
   <defs>
     <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#245a8b"/></marker>
     <marker id="arr-teal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#14665f"/></marker>
@@ -10,7 +10,7 @@
   <text x="93.0" y="79.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">10 ns</text>
   <rect x="244" y="34" width="163" height="56" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
   <text x="325.5" y="59.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">divider /2</text>
-  <text x="325.5" y="79.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">Q = ¬Q précédent</text>
+  <text x="325.5" y="79.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">Q = ¬previous Q</text>
   <rect x="502" y="34" width="203" height="56" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
   <text x="603.5" y="59.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">divided</text>
   <text x="603.5" y="79.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">20 ns, source core</text>
@@ -18,12 +18,12 @@
   <polyline points="407,62 502,62" fill="none" stroke="#245a8b" stroke-width="1.8" marker-end="url(#arr)"/>
   <rect x="62" y="157" width="164" height="54" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
   <text x="144.0" y="181.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">launch_ff/Q</text>
-  <text x="144.0" y="201.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">horloge core</text>
+  <text x="144.0" y="201.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">core clock</text>
   <rect x="501" y="157" width="197" height="54" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
   <text x="599.5" y="181.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">capture_ff/D</text>
-  <text x="599.5" y="201.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">horloge divided</text>
+  <text x="599.5" y="201.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">divided clock</text>
   <polyline points="91,90 91,157" fill="none" stroke="#245a8b" stroke-width="1.8" marker-end="url(#arr)"/>
   <polyline points="607,90 607,157" fill="none" stroke="#245a8b" stroke-width="1.8" marker-end="url(#arr)"/>
   <polyline points="226,184 501,184" fill="none" stroke="#14665f" stroke-width="1.8" marker-end="url(#arr-teal)"/>
-  <text x="363" y="170" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#14665f">chemin setup et hold</text>
+  <text x="363" y="170" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#14665f">setup and hold path</text>
 </svg>

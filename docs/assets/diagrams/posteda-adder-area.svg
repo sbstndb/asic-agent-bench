@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="253" viewBox="0 0 760 253" role="img" aria-labelledby="title">
-  <title id="title">Deux branches du grader, preuve de l’addition et mesure de la netlist routée</title>
+  <title id="title">Two independent grading checks: SAT proof of the adder output, then synthesis and routing with a fixed SDC.</title>
   <defs>
     <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#245a8b"/></marker>
   </defs>
@@ -18,17 +18,17 @@
   </g>
   <g fill="#172b40" text-anchor="middle" font-family="system-ui,sans-serif">
     <g font-size="16" font-weight="650">
-      <text x="108" y="109">RTL candidat</text>
+      <text x="108" y="109">Candidate RTL</text>
       <text x="372" y="51">Miter Yosys SAT</text>
       <text x="372" y="177">ORFS · ASAP7</text>
       <text x="647" y="109">Qualification</text>
     </g>
     <g font-size="13">
       <text x="108" y="130">adder32.v · A, B, S, C32</text>
-      <text x="372" y="73">Sortie égale à A + B sur 33 bits</text>
-      <text x="372" y="199">SDC figé · synthèse et routage</text>
-      <text x="647" y="130">SAT + timing + DRC + aire</text>
-      <text x="380" y="241">L’aire relevée après routage est comparée à la baseline reroutée avec la même image.</text>
+      <text x="372" y="73">Output equals 33-bit A + B</text>
+      <text x="372" y="199">Fixed SDC · synthesis and routing</text>
+      <text x="647" y="130">SAT + timing + DRC + area</text>
+      <text x="380" y="241">Compare post-route area against the baseline rerouted with the same image.</text>
     </g>
   </g>
 </svg>

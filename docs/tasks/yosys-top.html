@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Module de tête Yosys · ASIC Agent Bench</title>
+  <title>Yosys top module · ASIC Agent Bench</title>
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
@@ -12,45 +12,45 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
     </div>
   </header>
   <main class="wrap section task-page">
-    <p class="category">Très facile · EDA</p>
-    <h1>Module de tête Yosys</h1>
+    <p class="category">Very easy · EDA</p>
+    <h1>Yosys top module</h1>
     <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
-        <img src="../assets/diagrams/yosys-top.svg" alt="La synthèse sélectionne pulse parmi deux modules du même fichier, puis le grader inspecte sa netlist.">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/yosys-top.svg" alt="Synthesis selects pulse from two modules in one file, then the grader inspects its netlist.">
       </div>
-      <figcaption>La compilation seule est insuffisante. Le grader vérifie la hiérarchie sélectionnée, les trois ports et la cellule séquentielle du JSON écrit par Yosys.</figcaption>
+      <figcaption>The grader checks the selected hierarchy, the three ports, and the sequential cell in the Yosys JSON output.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p>The project contains two modules. Update <code>synth.ys</code> so running <code>yosys -s synth.ys</code> from this directory writes <code>netlist.json</code> for top module <code>pulse</code>. Keep the RTL intact.</p>
     </article>
     <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
-      <p class="task-assumptions">Modifier le script de synthèse en conservant le RTL. La netlist doit exposer le module pulse.</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">Modify the synthesis script while preserving the RTL. The netlist must expose the pulse module.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
-          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
           <tbody>
-          <tr><td>Structure synthétisée</td><td>Un top pulse, avec ports clk, d, q et bascule attendue</td><td>Le grader relance Yosys et vérifie modules, ports et types de cellules dans le JSON.</td></tr>
+          <tr><td>Synthesized structure</td><td>pulse as the top module, with clk, d, and q and the expected flip-flop</td><td>The grader reruns Yosys and checks modules, ports, and cell types in the JSON.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
     <section aria-labelledby="reference-heading">
-      <h2 id="reference-heading">Résultat de référence</h2>
+      <h2 id="reference-heading">Reference result</h2>
       <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Figure de la référence, défilement horizontal si nécessaire">
-          <a href="../assets/reference/yosys-top.svg"><img src="../assets/reference/yosys-top.svg" alt="Connectivité de la bascule D extraite du JSON de synthèse du module pulse." loading="lazy"></a>
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/yosys-top.svg"><img src="../assets/reference/yosys-top.svg" alt="D flip-flop connectivity extracted from the pulse synthesis JSON." loading="lazy"></a>
         </div>
-        <figcaption>Netlist de la référence exportée par Yosys. Les identifiants de bits associés à <code>d</code>, <code>clk</code> et <code>q</code> correspondent aux connexions <code>D</code>, <code>C</code> et <code>Q</code> de la bascule.</figcaption>
+        <figcaption>Yosys netlist exported from the reference. The bit IDs associated with <code>d</code>, <code>clk</code>, and <code>q</code> correspond to the <code>D</code>, <code>C</code>, and <code>Q</code> flip-flop connections.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/yosys-top">Sources de la tâche</a></p>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/yosys-top">Task source</a></p>
   </main>
 </body>
 </html>

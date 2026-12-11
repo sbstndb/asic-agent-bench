@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TCM à quatre banques · ASIC Agent Bench</title>
+  <title>Four-bank TCM · ASIC Agent Bench</title>
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
@@ -12,17 +12,17 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
     </div>
   </header>
   <main class="wrap section task-page">
-    <p class="category">Difficile · Mémoire</p>
-    <h1>TCM à quatre banques</h1>
+    <p class="category">Hard · Memory</p>
+    <h1>Four-bank TCM</h1>
     <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
-        <img src="../assets/diagrams/tcm-banked.svg" alt="Deux maîtres passent par un arbitre par banque vers quatre mémoires simple port.">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/tcm-banked.svg" alt="Two masters connect through per-bank arbiters to four single-port memories.">
       </div>
-      <figcaption>Les bits d’adresse de poids faible sélectionnent la banque. L’arbitrage ne sérialise que les demandes qui visent une même banque sur le même cycle.</figcaption>
+      <figcaption>The low address bits select the bank. Arbitration serializes requests only when they target the same bank in the same cycle.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
@@ -33,28 +33,28 @@
 <p>Accept when req and ready are high at a rising edge. Read data and response are valid after that edge for one cycle. Writes do not raise rsp. Accept up to one request per bank per cycle. Accept both requests to distinct banks. On same-bank collisions use per-bank round robin, with master 0 first after reset. Update the round-robin preference when a collision is arbitrated. Reset clears responses and arbitration state. Contents after reset are unspecified until written. A stalled master holds its request and fields.</p>
     </article>
     <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
-      <p class="task-assumptions">Quatre banques à un port et deux maîtres. Une lecture acceptée produit une réponse après le front. Les collisions sont arbitrées par banque.</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">Four single-port banks and two masters. An accepted read produces a response after the clock edge. Each bank arbitrates its own conflicts.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
-          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
           <tbody>
-          <tr><td>Parallélisme</td><td>Acceptation simultanée sur banques distinctes et un seul maître sur collision</td><td>Le banc contrôle ready pour les requêtes des deux maîtres, au même front.</td></tr>
-          <tr><td>Réponses</td><td>Données et ordre d’arbitrage conformes</td><td>Le scoreboard Icarus suit l’état de la mémoire et le tour de chaque banque.</td></tr>
+          <tr><td>Parallelism</td><td>Simultaneous acceptance for distinct banks and one accepted master on conflict</td><td>The testbench checks ready for requests from both masters at the same edge.</td></tr>
+          <tr><td>Responses</td><td>Correct data and arbitration order</td><td>The Icarus scoreboard tracks memory contents and each bank's turn.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
     <section aria-labelledby="reference-heading">
-      <h2 id="reference-heading">Résultat de référence</h2>
+      <h2 id="reference-heading">Reference result</h2>
       <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Figure de la référence, défilement horizontal si nécessaire">
-          <a href="../assets/reference/tcm-banked.svg"><img src="../assets/reference/tcm-banked.svg" alt="Chronogramme de l’arbitrage entre deux ports de la TCM." loading="lazy"></a>
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/tcm-banked.svg"><img src="../assets/reference/tcm-banked.svg" alt="Waveform of arbitration between the TCM's two ports." loading="lazy"></a>
         </div>
-        <figcaption>Trace Icarus après l’initialisation. Pendant les conflits sur la même banque, les valeurs 1 et 2 de <code>ready</code> identifient le port accepté. Les deux adresses de 6 bits sont regroupées dans <code>addr</code>.</figcaption>
+        <figcaption>Icarus trace after initialization. During same-bank conflicts, <code>ready</code> values of 1 and 2 identify the accepted port. The two 6-bit addresses are packed into <code>addr</code>.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tcm-banked">Sources de la tâche</a></p>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tcm-banked">Task source</a></p>
   </main>
 </body>
 </html>

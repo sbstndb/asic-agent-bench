@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="228" viewBox="0 0 760 228" role="img" aria-labelledby="title">
-  <title id="title">Dépendances arithmétiques pour une entrée du GEMM 2×2×2 avec addition de C.</title>
+  <title id="title">Arithmetic dependencies for one 2×2×2 GEMM output entry, including addition of C.</title>
   <defs>
     <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#245a8b"/></marker>
     <marker id="arr-teal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#14665f"/></marker>
@@ -13,7 +13,7 @@
   <text x="108.0" y="163.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">INT8 × INT8</text>
   <rect x="294" y="77" width="128" height="56" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
   <text x="358.0" y="102.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">p₀ + p₁</text>
-  <text x="358.0" y="122.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">produits exacts</text>
+  <text x="358.0" y="122.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">exact products</text>
   <rect x="502" y="77" width="74" height="56" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
   <text x="539.0" y="102.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">+</text>
   <text x="539.0" y="122.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">mod 2³²</text>
@@ -26,5 +26,5 @@
   <rect x="479" y="16" width="120" height="40" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
   <text x="539.0" y="41.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">C[i,j]</text>
   <polyline points="539,56 539,77" fill="none" stroke="#14665f" stroke-width="1.8" marker-end="url(#arr-teal)"/>
-  <text x="380" y="209" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="500" fill="#172b40">Répéter pour i, j ∈ {0, 1} ; packing des entrées en ordre ligne.</text>
+  <text x="380" y="209" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="500" fill="#172b40">Repeat for i, j ∈ {0, 1}. Pack inputs in row-major order.</text>
 </svg>

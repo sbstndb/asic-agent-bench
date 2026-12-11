@@ -13,7 +13,7 @@ grader_root = "../.vm/private-grader"
 
 [physical_metrics.ppa-gcd]
 key = "finish__design__instance__area__stdcell"
-label = "Surface des cellules (µm²)"
+label = "Standard-cell area (µm²)"
 direction = "min"
 
 [[profile]]

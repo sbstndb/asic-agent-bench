@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Registre ready/valid · ASIC Agent Bench</title>
+  <title>Ready/valid register · ASIC Agent Bench</title>
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
@@ -12,45 +12,45 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
     </div>
   </header>
   <main class="wrap section task-page">
-    <p class="category">Très facile · RTL</p>
-    <h1>Registre ready/valid</h1>
+    <p class="category">Very easy · RTL</p>
+    <h1>Ready/valid register</h1>
     <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
-        <img src="../assets/diagrams/stall-register.svg" alt="Chronogramme du registre d’un mot, maintien de A pendant deux cycles et remplacement par B au même front.">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/stall-register.svg" alt="Waveform of a one-word register holding A for two cycles, then replacing it with B on the same edge that A leaves.">
       </div>
-      <figcaption>Le contenu visible reste A aux cycles 1 et 2. Au cycle 3, A sort et B entre. B ne devient visible qu’au cycle suivant, conformément au registre sans fall-through.</figcaption>
+      <figcaption>The register presents A in cycles 1 and 2. In cycle 3, A leaves and B enters. With no fall-through, B becomes visible in the next cycle.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p>Fix stream.v without changing its ports. Implement a one-entry registered ready/valid stage with no fall-through and no bubbles when both sides are ready. Reset is synchronous and clears the valid flag.</p>
     </article>
     <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
-      <p class="task-assumptions">Registre à une entrée et sans bypass. Un mot bloqué doit rester visible jusqu’à son acceptation par le consommateur.</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">One-entry register without bypass. A stalled word remains visible until the consumer accepts it.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
-          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
           <tbody>
-          <tr><td>Occupation et ordre</td><td>Sortie et handshakes conformes à un tampon d’une entrée</td><td>Un modèle Icarus suit les cases vides et occupées.</td></tr>
-          <tr><td>Débit local</td><td>Lecture et écriture simultanées possibles</td><td>Le banc exerce le remplacement du mot quand le consommateur est prêt.</td></tr>
+          <tr><td>Occupancy and ordering</td><td>Output and handshakes consistent with a one-entry buffer</td><td>An Icarus model tracks empty and occupied states.</td></tr>
+          <tr><td>Local throughput</td><td>Simultaneous read and write supported</td><td>The testbench exercises replacing the stored word when the consumer is ready.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
     <section aria-labelledby="reference-heading">
-      <h2 id="reference-heading">Résultat de référence</h2>
+      <h2 id="reference-heading">Reference result</h2>
       <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Figure de la référence, défilement horizontal si nécessaire">
-          <a href="../assets/reference/stall-register.svg"><img src="../assets/reference/stall-register.svg" alt="Chronogramme du registre élastique sous contre-pression." loading="lazy"></a>
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/stall-register.svg"><img src="../assets/reference/stall-register.svg" alt="Waveform of the elastic register under backpressure." loading="lazy"></a>
         </div>
-        <figcaption>Trace Icarus de la référence. Tant que <code>out_valid</code> est haut et <code>out_ready</code> est bas, <code>out_data</code> conserve sa valeur. Quand le consommateur reprend, le registre peut accepter une nouvelle donnée sur le même front.</figcaption>
+        <figcaption>Icarus trace of the reference. While <code>out_valid</code> is high and <code>out_ready</code> is low, <code>out_data</code> holds its value. When the consumer is ready again, the register can accept new data on the same edge.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/stall-register">Sources de la tâche</a></p>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/stall-register">Task source</a></p>
   </main>
 </body>
 </html>

@@ -1,33 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="204" viewBox="0 0 760 204" role="img" aria-labelledby="title">
-  <title id="title">Tableau des facteurs de conversion, avec un exemple de slack négatif.</title>
+  <title id="title">Table of conversion factors with a negative-slack example.</title>
   <defs>
     <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#245a8b"/></marker>
     <marker id="arr-teal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#14665f"/></marker>
   </defs>
   <rect width="760" height="204" fill="white"/>
   <rect x="22" y="18" width="237" height="35" fill="#ebf2fa" stroke="#c3d2db"/>
-  <text x="140.5" y="40.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="650" fill="#172b40">Rapport source</text>
+  <text x="140.5" y="40.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="650" fill="#172b40">Source report</text>
   <rect x="259" y="18" width="240" height="35" fill="#ebf2fa" stroke="#c3d2db"/>
-  <text x="379.0" y="40.5" text-anchor="middle" font-family="monospace" font-size="13" font-weight="650" fill="#172b40">Opération</text>
+  <text x="379.0" y="40.5" text-anchor="middle" font-family="monospace" font-size="13" font-weight="650" fill="#172b40">Operation</text>
   <rect x="499" y="18" width="237" height="35" fill="#ebf2fa" stroke="#c3d2db"/>
-  <text x="617.5" y="40.5" text-anchor="middle" font-family="monospace" font-size="13" font-weight="650" fill="#172b40">Rapport normalisé</text>
+  <text x="617.5" y="40.5" text-anchor="middle" font-family="monospace" font-size="13" font-weight="650" fill="#172b40">Normalized report</text>
   <rect x="22" y="53" width="237" height="35" fill="#ebf2fa" stroke="#c3d2db"/>
-  <text x="140.5" y="75.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="650" fill="#172b40">Aire en µm²</text>
+  <text x="140.5" y="75.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="650" fill="#172b40">Area in µm²</text>
   <rect x="259" y="53" width="240" height="35" fill="white" stroke="#c3d2db"/>
-  <text x="379.0" y="75.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">÷ 1 000 000</text>
+  <text x="379.0" y="75.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">÷ 1,000,000</text>
   <rect x="499" y="53" width="237" height="35" fill="white" stroke="#c3d2db"/>
-  <text x="617.5" y="75.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">Aire en mm²</text>
+  <text x="617.5" y="75.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">Area in mm²</text>
   <rect x="22" y="88" width="237" height="35" fill="#ebf2fa" stroke="#c3d2db"/>
-  <text x="140.5" y="110.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="650" fill="#172b40">Slack en ps</text>
+  <text x="140.5" y="110.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="650" fill="#172b40">Slack in ps</text>
   <rect x="259" y="88" width="240" height="35" fill="#eef4f3" stroke="#c3d2db"/>
-  <text x="379.0" y="110.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">÷ 1 000</text>
+  <text x="379.0" y="110.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">÷ 1,000</text>
   <rect x="499" y="88" width="237" height="35" fill="#eef4f3" stroke="#c3d2db"/>
-  <text x="617.5" y="110.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">Slack en ns</text>
+  <text x="617.5" y="110.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">Slack in ns</text>
   <rect x="22" y="123" width="237" height="35" fill="#ebf2fa" stroke="#c3d2db"/>
-  <text x="140.5" y="145.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="650" fill="#172b40">Fil en µm</text>
+  <text x="140.5" y="145.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="650" fill="#172b40">Wire length in µm</text>
   <rect x="259" y="123" width="240" height="35" fill="white" stroke="#c3d2db"/>
-  <text x="379.0" y="145.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">÷ 1 000</text>
+  <text x="379.0" y="145.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">÷ 1,000</text>
   <rect x="499" y="123" width="237" height="35" fill="white" stroke="#c3d2db"/>
-  <text x="617.5" y="145.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">Fil en mm</text>
-  <text x="380" y="183" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="500" fill="#14665f">Exemple : −350 ps → −0,35 ns. Le signe est conservé.</text>
+  <text x="617.5" y="145.5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="500" fill="#172b40">Wire length in mm</text>
+  <text x="380" y="183" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="500" fill="#14665f">Example: −350 ps → −0.35 ns. The sign is preserved.</text>
 </svg>

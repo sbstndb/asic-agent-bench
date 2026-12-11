@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SRAM avec SECDED · ASIC Agent Bench</title>
+  <title>SRAM with SECDED · ASIC Agent Bench</title>
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
@@ -12,17 +12,17 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
     </div>
   </header>
   <main class="wrap section task-page">
-    <p class="category">Difficile · Mémoire</p>
-    <h1>SRAM avec SECDED</h1>
+    <p class="category">Hard · Memory</p>
+    <h1>SRAM with SECDED</h1>
     <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
-        <img src="../assets/diagrams/sram-ecc.svg" alt="Placement des huit bits de données et des cinq bits de parité SECDED dans le mot SRAM, avec arbitration hôte et scrub.">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/sram-ecc.svg" alt="Placement of eight data bits and five SECDED parity bits in the SRAM word, with host and scrub arbitration.">
       </div>
-      <figcaption>Le bit 13 est la parité globale. Le scrub peut réparer une erreur simple uniquement sur un cycle où le port hôte ne demande pas d’accès.</figcaption>
+      <figcaption>Bit 13 is the overall parity bit. The scrubber can repair a single-bit error only on a cycle with no host request.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
@@ -34,28 +34,28 @@
 <p>Include a verification command and describe how you tested priority.</p>
     </article>
     <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
-      <p class="task-assumptions">Mots Hamming étendus de 13 bits, parité paire et port unique. Le port hôte est prioritaire sur le scrub.</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">13-bit extended Hamming codewords, even parity, and a single port. Host requests take priority over scrubbing.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
-          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
           <tbody>
-          <tr><td>Correction et détection</td><td>Donnée corrigée pour une faute simple, signalement pour une faute double</td><td>Le banc injecte des masques par le port prévu et contrôle les drapeaux et rdata.</td></tr>
-          <tr><td>Persistance</td><td>Erreur simple réparée par le scrub, écriture concurrente préservée</td><td>Le grader effectue une relecture après les opérations en concurrence.</td></tr>
+          <tr><td>Correction and detection</td><td>Corrected data after a single-bit error, and a flag after a double-bit error</td><td>The testbench injects masks through the specified port and checks the flags and rdata.</td></tr>
+          <tr><td>Persistence</td><td>Scrubbing repairs single-bit errors and preserves concurrent writes</td><td>The grader reads the data back after concurrent operations.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
     <section aria-labelledby="reference-heading">
-      <h2 id="reference-heading">Résultat de référence</h2>
+      <h2 id="reference-heading">Reference result</h2>
       <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Figure de la référence, défilement horizontal si nécessaire">
-          <a href="../assets/reference/sram-ecc.svg"><img src="../assets/reference/sram-ecc.svg" alt="Chronogramme d’injection et de lecture d’une erreur simple." loading="lazy"></a>
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/sram-ecc.svg"><img src="../assets/reference/sram-ecc.svg" alt="Waveform showing single-bit error injection and readback." loading="lazy"></a>
         </div>
-        <figcaption>Trace Icarus de la référence. Après injection d’un masque à un seul bit, la réponse conserve la donnée <code>00</code>, lève <code>corrected</code> et garde <code>uncorrectable</code> à zéro.</figcaption>
+        <figcaption>Icarus trace of the reference. After injecting a one-bit mask, the response retains data <code>00</code>, asserts <code>corrected</code>, and holds <code>uncorrectable</code> low.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/sram-ecc">Sources de la tâche</a></p>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/sram-ecc">Task source</a></p>
   </main>
 </body>
 </html>

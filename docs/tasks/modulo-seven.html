@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Compteur modulo 7 · ASIC Agent Bench</title>
+  <title>Modulo-7 counter · ASIC Agent Bench</title>
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
@@ -12,44 +12,44 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
     </div>
   </header>
   <main class="wrap section task-page">
-    <p class="category">Très facile · RTL</p>
-    <h1>Compteur modulo 7</h1>
+    <p class="category">Very easy · RTL</p>
+    <h1>Modulo-7 counter</h1>
     <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
-        <img src="../assets/diagrams/modulo-seven.svg" alt="Suite d’états 0 à 6 avec retour direct à zéro et priorité du reset.">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/modulo-seven.svg" alt="Sequence of states 0 through 6 with direct wrap to zero and reset priority.">
       </div>
-      <figcaption>Le compteur évolue seulement sur un front montant. Le retour après l’état 6 s’effectue même si le registre physique contient trois bits.</figcaption>
+      <figcaption>The counter advances only on a rising edge. It wraps after state 6 even though the physical register has three bits.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p>Fix counter.v without changing its interface. On each enabled rising edge, increment the output modulo 7. A synchronous active-high reset sets the output to zero and wins over enable. A disabled cycle holds its value.</p>
     </article>
     <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
-      <p class="task-assumptions">Le reset synchrone a priorité sur enable. Avec enable actif, la valeur suivante vaut (valeur courante + 1) modulo 7.</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">Synchronous reset takes priority over enable. When enable is asserted, the next state is (current state + 1) modulo 7.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
-          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
           <tbody>
-          <tr><td>État du compteur</td><td>Égalité au modèle numérique après chaque front</td><td>Icarus compare la sortie à un compteur entier et vérifie le maintien et la remise à zéro.</td></tr>
+          <tr><td>Counter state</td><td>Matches the numerical model after each edge</td><td>Icarus compares the output to an integer counter and checks hold and reset behavior.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
     <section aria-labelledby="reference-heading">
-      <h2 id="reference-heading">Résultat de référence</h2>
+      <h2 id="reference-heading">Reference result</h2>
       <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Figure de la référence, défilement horizontal si nécessaire">
-          <a href="../assets/reference/modulo-seven.svg"><img src="../assets/reference/modulo-seven.svg" alt="Trace du compteur avec une pause et un retour de six à zéro." loading="lazy"></a>
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/modulo-seven.svg"><img src="../assets/reference/modulo-seven.svg" alt="Counter trace showing a pause and the wrap from six to zero." loading="lazy"></a>
         </div>
-        <figcaption>Trace Icarus de la référence. Le compteur se fige quand <code>enable</code> est bas et repart à 0 au front actif qui suit la valeur 6.</figcaption>
+        <figcaption>Icarus trace of the reference. The counter holds when <code>enable</code> is low and returns to 0 on the active edge after reaching 6.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/modulo-seven">Sources de la tâche</a></p>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/modulo-seven">Task source</a></p>
   </main>
 </body>
 </html>

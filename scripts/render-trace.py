@@ -48,7 +48,7 @@ height = top + row_height * len(signals) + 60
 vg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="{height}" viewBox="0 0 1030 {height}">',
       '<style>text{font:15px monospace;fill:#16304a}.tick{font-size:13px}.grid{stroke:#dbe3eb}.wave{fill:none;stroke:#156e8b;stroke-width:2}.unknown{stroke:#a64e29;stroke-dasharray:4 4}</style>',
       f'<rect width="1030" height="{height}" fill="#f4f7f8"/>',
-      '<text x="20" y="29">Simulation RTL · solution de référence</text>']
+      '<text x="20" y="29">RTL simulation · reference solution</text>']
 
 
 def x(value):
@@ -68,7 +68,7 @@ axis = top + len(signals) * row_height
 for tick in range(args.start, args.end + 1, args.step):
     vg.append(f'<line class="grid" x1="{x(tick):.2f}" x2="{x(tick):.2f}" y1="{top-10}" y2="{axis}"/>')
     label(x(tick), axis + 21, tick, 'text-anchor="middle" class="tick"')
-label((left + right) / 2, axis + 43, "Temps de simulation (unités du banc)", 'text-anchor="middle"')
+label((left + right) / 2, axis + 43, "Simulation time (testbench units)", 'text-anchor="middle"')
 for index, (name, fmt) in enumerate(signals):
     events = changes[name]
     if not events:

@@ -29,7 +29,7 @@ title = ImageFont.truetype(args.font, 30)
 body = ImageFont.truetype(args.font, 18)
 small = ImageFont.truetype(args.font, 15)
 draw.text((35, 18), args.title, font=title, fill=ink)
-draw.text((35, 63), f"ASAP7  ·  Vue de dessus  ·  {width:.2f} × {height:.2f} µm", font=body, fill=muted)
+draw.text((35, 63), f"ASAP7  ·  Top view  ·  {width:.2f} × {height:.2f} µm", font=body, fill=muted)
 view = Image.new("RGB", (view_width, view_height), panel)
 layer_draw = ImageDraw.Draw(view, mode="RGBA")
 for layer, polygons in source["layers"].items():
@@ -46,7 +46,7 @@ image.paste(view, (px, py))
 draw.rectangle((px - 1, py - 1, px + view_width, py + view_height), outline=muted, width=1)
 
 legend_x = px + view_width + 32
-draw.text((legend_x, py), "Couches affichées", font=body, fill=ink)
+draw.text((legend_x, py), "Layers shown", font=body, fill=ink)
 for index, layer in enumerate(source["layers"]):
     y = py + 44 + 36 * index
     draw.rounded_rectangle((legend_x, y, legend_x + 38, y + 15), radius=3, fill=palette[layer])

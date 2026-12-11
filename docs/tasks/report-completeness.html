@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rapport EDA incomplet · ASIC Agent Bench</title>
+  <title>Incomplete EDA report · ASIC Agent Bench</title>
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
@@ -12,51 +12,51 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
     </div>
   </header>
   <main class="wrap section task-page">
-    <p class="category">Très facile · EDA</p>
-    <h1>Rapport EDA incomplet</h1>
+    <p class="category">Very easy · EDA</p>
+    <h1>Incomplete EDA report</h1>
     <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
-        <img src="../assets/diagrams/report-completeness.svg" alt="Table de décision du contrôle des sorties d’un run EDA.">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/report-completeness.svg" alt="Decision table for validating outputs from an EDA run.">
       </div>
-      <figcaption>Le statut et les métriques sont contrôlés ensemble. Un code de sortie zéro exige à la fois un run terminé et un rapport complet.</figcaption>
+      <figcaption>The script checks status and metrics together. Exit code zero requires a completed run and a complete report.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p>Fix check_run.py. It receives a run directory. Return success only if status.json gives state &quot;completed&quot;, and metadata.json contains positive finite numeric area_um2, finite numeric setup_slack_ps, and integer drc_errors equal to zero. Values must be JSON numbers with the exception of state. Files missing or invalid must cause failure. Use the Python standard library.</p>
     </article>
     <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
-      <p class="task-assumptions">Un rapport valide correspond à un run terminé, avec une aire strictement positive, un slack fini et zéro DRC.</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">A valid report describes a completed run with strictly positive area, finite slack, and zero DRC violations.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
-          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
           <tbody>
-          <tr><td>Décision</td><td>Code 0 pour un run valide, non nul dans les autres cas</td><td>Le banc Python crée des états de run et observe le code de sortie.</td></tr>
+          <tr><td>Decision</td><td>Exit code 0 for a valid run, nonzero otherwise</td><td>The Python testbench creates run states and checks the exit code.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
     <section aria-labelledby="reference-heading">
-      <h2 id="reference-heading">Résultat de référence</h2>
+      <h2 id="reference-heading">Reference result</h2>
       <figure class="technical-figure">
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Sortie de référence, défilement horizontal si nécessaire">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Reference output, scroll horizontally if needed">
           <table class="protocol-table">
-            <thead><tr><th scope="col">État déclaré</th><th scope="col">Aire</th><th scope="col">Marge</th><th scope="col">Violations</th><th scope="col">Code de sortie</th></tr></thead>
+            <thead><tr><th scope="col">Reported status</th><th scope="col">Area</th><th scope="col">Slack</th><th scope="col">Violations</th><th scope="col">Exit code</th></tr></thead>
             <tbody>
-            <tr><td>completed</td><td>1,5 µm²</td><td>−7 ps</td><td>0</td><td>0</td></tr>
-            <tr><td>running</td><td>1,5 µm²</td><td>−7 ps</td><td>0</td><td>1</td></tr>
+            <tr><td>completed</td><td>1.5 µm²</td><td>−7 ps</td><td>0</td><td>0</td></tr>
+            <tr><td>running</td><td>1.5 µm²</td><td>−7 ps</td><td>0</td><td>1</td></tr>
             </tbody>
           </table>
         </div>
-        <figcaption>Sortie du script de référence sur deux jeux d’essai aux métriques identiques. Seule la valeur de l’état change.</figcaption>
+        <figcaption>Reference script output for two test cases with identical metrics that differ only in run status.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/report-completeness">Sources de la tâche</a></p>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/report-completeness">Task source</a></p>
   </main>
 </body>
 </html>

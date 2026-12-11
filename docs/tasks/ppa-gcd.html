@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PPA GCD sous budget · ASIC Agent Bench</title>
+  <title>Budgeted GCD PPA optimization · ASIC Agent Bench</title>
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
@@ -12,17 +12,17 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
     </div>
   </header>
   <main class="wrap section task-page">
-    <p class="category">Difficile · ASAP7</p>
-    <h1>PPA GCD sous budget</h1>
+    <p class="category">Hard · ASAP7</p>
+    <h1>Budgeted GCD PPA optimization</h1>
     <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
-        <img src="../assets/diagrams/ppa-gcd.svg" alt="Chaîne de mesure depuis le candidat borné vers le rapport post-routage, le filtre slack/DRC et la surface.">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/ppa-gcd.svg" alt="Measurement from a bounded candidate through a post-route report and slack and DRC checks to cell area.">
       </div>
-      <figcaption>Le grader rejoue le candidat avec le design et le SDC de référence. L’aire n’entre dans la trajectoire validée que lorsque le routage et les marges temporelles passent.</figcaption>
+      <figcaption>The grader replays the candidate using the reference design and SDC. Cell area counts toward the qualified trajectory only when routing and timing pass.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
@@ -38,29 +38,29 @@
 <p>The baseline area is 51.0592 µm², with setup slack −53.2135 ps and hold slack 46.777 ps on the fixed SDC. This exercise uses relative timing preservation against that starting point. Absolute timing closure is a separate task.</p>
     </article>
     <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
-      <p class="task-assumptions">Design et SDC figés. Les paramètres du candidat sont bornés. Le routage doit passer et les slacks doivent préserver le niveau fixé par la référence.</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">The design and SDC are fixed, and candidate parameters have defined bounds. Routing must pass and slack must meet the baseline limits.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
-          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
           <tbody>
-          <tr><td>Qualification</td><td>Zéro DRC du routeur, setup et hold dans les limites de référence</td><td>OpenROAD rejoue candidate.json. Le grader lit les métriques post-routage ORFS.</td></tr>
-          <tr><td>Objectif</td><td>Surface de cellules post-routage en µm², à minimiser</td><td>Le grader prélève finish__design__instance__area__stdcell dans physical.json.</td></tr>
-          <tr><td>Trajectoire</td><td>Surface qualifiée par checkpoint, temps réel et CPU cumulé</td><td>Le contrôleur capture les fichiers et les horodatages. Le grader rejoue les checkpoints après la session.</td></tr>
+          <tr><td>Qualification</td><td>Zero router DRC violations, setup and hold slack within baseline limits</td><td>OpenROAD replays candidate.json. The grader reads the ORFS post-route metrics.</td></tr>
+          <tr><td>Objective</td><td>Post-route cell area in µm², to be minimized</td><td>The grader reads finish__design__instance__area__stdcell from physical.json.</td></tr>
+          <tr><td>Trajectory</td><td>Qualified area per checkpoint, wall time, and cumulative CPU time</td><td>The controller captures files and timestamps. The grader replays checkpoints after the session.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
     <section aria-labelledby="reference-heading">
-      <h2 id="reference-heading">Routage de la référence</h2>
+      <h2 id="reference-heading">Reference layout</h2>
       <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Figure de la référence, défilement horizontal si nécessaire">
-          <a href="../assets/reference/ppa-gcd.png"><img src="../assets/reference/ppa-gcd.png" alt="Vue de dessus du routage physique du GCD avec échelle et couches métalliques." loading="lazy"></a>
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/ppa-gcd.png"><img src="../assets/reference/ppa-gcd.png" alt="Top view of the GCD physical layout, with scale and metal layers." loading="lazy"></a>
         </div>
-        <figcaption>Routage ASAP7 de la référence de départ, généré par OpenROAD. Aire de cellules de 51,06 µm² et marge setup de −53,21 ps. Les couches supérieures incluent la distribution d’alimentation.</figcaption>
+        <figcaption>ASAP7 layout of the starting baseline, generated by OpenROAD. Cell area is 51.06 µm² and setup slack is −53.21 ps. The upper layers include the power distribution network.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/ppa-gcd">Sources de la tâche</a></p>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/ppa-gcd">Task source</a></p>
   </main>
 </body>
 </html>

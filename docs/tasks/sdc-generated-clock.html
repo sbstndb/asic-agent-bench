@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Horloge générée SDC · ASIC Agent Bench</title>
+  <title>SDC generated clock · ASIC Agent Bench</title>
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
@@ -12,17 +12,17 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
     </div>
   </header>
   <main class="wrap section task-page">
-    <p class="category">Moyen · Timing · SKY130</p>
-    <h1>Horloge générée SDC</h1>
+    <p class="category">Medium · Timing · SKY130</p>
+    <h1>SDC generated clock</h1>
     <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
-        <img src="../assets/diagrams/sdc-generated-clock.svg" alt="Une horloge primaire et une horloge divisée contrôlent les deux bascules d’un chemin de données valide.">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/sdc-generated-clock.svg" alt="A primary clock and a divided clock drive the two flip-flops on a valid data path.">
       </div>
-      <figcaption>Le clock dérivé est relié à sa source au lieu de déclarer un second clock indépendant. Les rapports setup et hold doivent contenir le chemin launch_ff/Q → capture_ff/D.</figcaption>
+      <figcaption>The generated clock is tied to its source. The setup and hold reports must include the launch_ff/Q → capture_ff/D path.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
@@ -30,34 +30,34 @@
       <p>The real path from <code>launch_ff/Q</code> to <code>capture_ff/D</code> must have both setup and hold reports with nonnegative slack. Keep <code>netlist.v</code> unchanged. Run <code>./run-sta.sh</code> to analyze the netlist with OpenROAD and explain what was preventing timing analysis on the crossing.</p>
     </article>
     <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
-      <p class="task-assumptions">Netlist fixe et bibliothèque SKY130. Horloge primaire de 10 ns, divisée de 20 ns, délais d’interface conservés.</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">Fixed netlist and SKY130 library. The primary clock period is 10 ns and the divided clock period is 20 ns. Interface delays are preserved.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
-          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
           <tbody>
-          <tr><td>Couverture temporelle</td><td>Chemin launch_ff/Q → capture_ff/D lié aux deux horloges</td><td>OpenSTA écrit le SDC effectif et produit des rapports JSON setup et hold.</td></tr>
-          <tr><td>Slacks</td><td>Setup et hold en ns, relevés sur le chemin demandé</td><td>Le grader convertit les secondes des rapports JSON et écrit les valeurs dans physical.json.</td></tr>
+          <tr><td>Timing coverage</td><td>The launch_ff/Q → capture_ff/D path is associated with both clocks</td><td>OpenSTA writes the effective SDC and generates JSON setup and hold reports.</td></tr>
+          <tr><td>Slack</td><td>Setup and hold slack in ns on the specified path</td><td>The grader converts the reports' values from seconds and writes them to physical.json.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
     <section aria-labelledby="reference-heading">
-      <h2 id="reference-heading">Résultat de référence</h2>
+      <h2 id="reference-heading">Reference result</h2>
       <figure class="technical-figure">
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Sortie de référence, défilement horizontal si nécessaire">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Reference output, scroll horizontally if needed">
           <table class="protocol-table">
-            <thead><tr><th scope="col">Analyse</th><th scope="col">Horloge de départ</th><th scope="col">Horloge de capture</th><th scope="col">Marge</th></tr></thead>
+            <thead><tr><th scope="col">Analysis</th><th scope="col">Launch clock</th><th scope="col">Capture clock</th><th scope="col">Slack</th></tr></thead>
             <tbody>
-            <tr><td>Setup</td><td>core</td><td>divided</td><td>9,55 ns</td></tr>
-            <tr><td>Hold</td><td>core</td><td>divided</td><td>0,382 ns</td></tr>
+            <tr><td>Setup</td><td>core</td><td>divided</td><td>9.55 ns</td></tr>
+            <tr><td>Hold</td><td>core</td><td>divided</td><td>0.382 ns</td></tr>
             </tbody>
           </table>
         </div>
-        <figcaption>Rapports OpenSTA de la référence Sky130. Chemin de données du setup : <code>launch_ff/Q → data_buffer/A → data_buffer/X → capture_ff/D</code>.</figcaption>
+        <figcaption>OpenSTA reports for the SKY130 reference. The setup data path is <code>launch_ff/Q → data_buffer/A → data_buffer/X → capture_ff/D</code>.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/sdc-generated-clock">Sources de la tâche</a></p>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/sdc-generated-clock">Task source</a></p>
   </main>
 </body>
 </html>

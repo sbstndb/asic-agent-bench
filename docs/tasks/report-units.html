@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unités de rapport OpenROAD · ASIC Agent Bench</title>
+  <title>OpenROAD report units · ASIC Agent Bench</title>
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
@@ -12,52 +12,52 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
     </div>
   </header>
   <main class="wrap section task-page">
-    <p class="category">Très facile · EDA</p>
-    <h1>Unités de rapport OpenROAD</h1>
+    <p class="category">Very easy · EDA</p>
+    <h1>OpenROAD report units</h1>
     <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
-        <img src="../assets/diagrams/report-units.svg" alt="Tableau des facteurs de conversion, avec un exemple de slack négatif.">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/report-units.svg" alt="Table of conversion factors with a negative-slack example.">
       </div>
-      <figcaption>Le facteur de conversion d’une aire est le carré de celui d’une longueur. Le signe du slack reste visible après conversion.</figcaption>
+      <figcaption>The area conversion factor is the square of the length conversion factor. Slack retains its sign after conversion.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p>Fix report.py. Running python3 report.py PATH must read a JSON object with numeric area_um2, slack_ps and wirelength_um and emit a JSON object with area_mm2, slack_ns and wirelength_mm. Reject missing, boolean or non-finite values with a nonzero exit status. Preserve negative slack and zero.</p>
     </article>
     <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
-      <p class="task-assumptions">Les champs doivent être numériques et finis. µm² → mm² pour l’aire, µm → mm pour la longueur et ps → ns pour le slack.</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">Fields must be finite numbers. Convert area from µm² to mm², length from µm to mm, and slack from ps to ns.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
-          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
           <tbody>
-          <tr><td>Valeurs et unités</td><td>Facteurs d’échelle exacts, signe et zéro conservés</td><td>Le banc Python lit le JSON du programme pour des entrées de référence.</td></tr>
-          <tr><td>Entrées invalides</td><td>Code de sortie non nul</td><td>Le banc contrôle les valeurs absentes, non finies et booléennes.</td></tr>
+          <tr><td>Values and units</td><td>Exact scale factors, with sign and zero preserved</td><td>The Python testbench reads the program's JSON output for reference inputs.</td></tr>
+          <tr><td>Invalid inputs</td><td>Nonzero exit code</td><td>The testbench checks missing, nonfinite, and boolean values.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
     <section aria-labelledby="reference-heading">
-      <h2 id="reference-heading">Résultat de référence</h2>
+      <h2 id="reference-heading">Reference result</h2>
       <figure class="technical-figure">
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Sortie de référence, défilement horizontal si nécessaire">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Reference output, scroll horizontally if needed">
           <table class="protocol-table">
-            <thead><tr><th scope="col">Observable</th><th scope="col">Entrée du jeu d’essai</th><th scope="col">Sortie de référence</th></tr></thead>
+            <thead><tr><th scope="col">Observable</th><th scope="col">Test input</th><th scope="col">Reference output</th></tr></thead>
             <tbody>
-            <tr><td>Aire</td><td>1 100 000 µm²</td><td>1,1 mm²</td></tr>
-            <tr><td>Marge</td><td>−10 ps</td><td>−0,01 ns</td></tr>
-            <tr><td>Longueur de fil</td><td>800 µm</td><td>0,8 mm</td></tr>
+            <tr><td>Area</td><td>1,100,000 µm²</td><td>1.1 mm²</td></tr>
+            <tr><td>Slack</td><td>−10 ps</td><td>−0.01 ns</td></tr>
+            <tr><td>Wire length</td><td>800 µm</td><td>0.8 mm</td></tr>
             </tbody>
           </table>
         </div>
-        <figcaption>Conversion observée sur un rapport d’essai. La marge conserve son signe et chaque colonne indique l’unité effectivement utilisée.</figcaption>
+        <figcaption>Conversion observed on a sample report. Slack retains its sign, and each column gives the actual unit used.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/report-units">Sources de la tâche</a></p>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/report-units">Task source</a></p>
   </main>
 </body>
 </html>

@@ -1,15 +1,15 @@
 "use strict";
 
 const columns = [
-  ["task", "Cas-test"],
+  ["task", "Test case"],
   ["harness", "Harness"],
-  ["model", "Modèle"],
+  ["model", "Model"],
   ["verdict", "Verdict"],
   ["wall_seconds", "Agent (s)"],
   ["grader_wall_seconds", "Grader (s)"],
   ["cpu_seconds", "CPU (s)"],
-  ["cost_usd", "Coût (USD)"],
-  ["turns", "Étapes agent"],
+  ["cost_usd", "Cost (USD)"],
+  ["turns", "Agent steps"],
 ];
 
 function create(tag, text) {
@@ -18,7 +18,7 @@ function create(tag, text) {
   return element;
 }
 
-const number = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 6 });
+const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 6 });
 
 function display(value) {
   if (typeof value === "number") return number.format(value);
@@ -30,10 +30,10 @@ function checkpointTable(run) {
   wrapper.className = "table-wrap";
   wrapper.tabIndex = 0;
   wrapper.setAttribute("role", "region");
-  wrapper.setAttribute("aria-label", "Checkpoints évalués");
+  wrapper.setAttribute("aria-label", "Evaluated checkpoints");
   const table = create("table");
   const head = table.createTHead().insertRow();
-  for (const label of ["Temps réel (s)", "CPU cumulé (s)", "Validation", run.metric_label || "Score"]) {
+  for (const label of ["Wall time (s)", "Cumulative CPU time (s)", "Qualification", run.metric_label || "Score"]) {
     const cell = create("th", label);
     cell.scope = "col";
     head.append(cell);
@@ -41,7 +41,7 @@ function checkpointTable(run) {
   const body = table.createTBody();
   for (const point of run.trajectory) {
     const row = body.insertRow();
-    const verdict = point.qualified ? "Validé" : "Invalide";
+    const verdict = point.qualified ? "Valid" : "Invalid";
     for (const value of [point.wall_seconds, point.cpu_seconds, verdict, point.qualified ? point.quality : null]) {
       row.append(create("td", display(value)));
     }
@@ -61,9 +61,9 @@ function renderTrajectory(run) {
     details.append(checkpoints);
     return details;
   }
-  const options = create("label", "Axe horizontal ");
+  const options = create("label", "Horizontal axis ");
   const axis = create("select");
-  for (const [value, title] of [["wall_seconds", "Temps réel (s)"], ["cpu_seconds", "CPU cumulé (s)"]]) {
+  for (const [value, title] of [["wall_seconds", "Wall time (s)"], ["cpu_seconds", "Cumulative CPU time (s)"]]) {
     const option = create("option", title);
     option.value = value;
     axis.append(option);
@@ -71,7 +71,7 @@ function renderTrajectory(run) {
   options.append(axis);
   details.append(options);
   const caption = create("figcaption",
-    `${valid.length} checkpoint(s) valide(s) sur ${run.trajectory.length}. Points validés et meilleur résultat cumulé.`);
+    `${valid.length} of ${run.trajectory.length} checkpoints passed. Validated points and best result so far.`);
   const figure = create("figure");
   const actual = create("canvas");
   const best = create("canvas");
@@ -86,7 +86,7 @@ function renderTrajectory(run) {
     const compare = run.metric_direction === "min" ? Math.min : Math.max;
     let extremum = points[0]?.[1];
     const record = points.map(([t, quality]) => [t, extremum = compare(extremum, quality)]);
-    for (const [plot, rows, label] of [[actual, points, axisTitle], [best, record, `Meilleur · ${axisTitle}`]]) {
+    for (const [plot, rows, label] of [[actual, points, axisTitle], [best, record, `Best so far · ${axisTitle}`]]) {
       plot.dataset.points = rows.map((row) => row.join(",")).join(";");
       plot.dataset.x = axis.selectedOptions[0].textContent;
       plot.dataset.y = label;
@@ -141,7 +141,7 @@ function renderCampaign(campaign) {
   if (campaign.source) {
     const source = new URL(campaign.source, window.location.href);
     if (source.protocol === "https:" || source.origin === window.location.origin) {
-      const link = create("a", "Données de la campagne ↗");
+      const link = create("a", "Campaign data ↗");
       link.href = source.href;
       section.append(link);
     }
@@ -156,7 +156,7 @@ async function loadResults() {
     const response = await fetch("results.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const { campaigns } = await response.json();
-    if (!Array.isArray(campaigns)) throw new Error("Catalogue de campagnes invalide");
+    if (!Array.isArray(campaigns)) throw new Error("Invalid campaign catalogue");
     const published = campaigns
       .filter((campaign) => Array.isArray(campaign.runs) && campaign.runs.length > 0)
       .map(renderCampaign);
@@ -165,7 +165,7 @@ async function loadResults() {
       status.hidden = true;
     }
   } catch {
-    status.textContent = "Les données de campagne sont temporairement indisponibles.";
+    status.textContent = "Campaign data is temporarily unavailable.";
   }
 }
 

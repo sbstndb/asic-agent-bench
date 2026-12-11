@@ -1,36 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270" role="img" aria-labelledby="title">
-  <title id="title">Deux maîtres passent par un arbitre par banque vers quatre mémoires simple port.</title>
+  <title id="title">Two masters connect through per-bank arbiters to four single-port memories.</title>
   <defs>
     <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#245a8b"/></marker>
     <marker id="arr-teal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#14665f"/></marker>
   </defs>
   <rect width="760" height="270" fill="white"/>
   <rect x="23" y="28" width="143" height="54" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
-  <text x="94.5" y="52.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">Maître 0</text>
+  <text x="94.5" y="52.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">Master 0</text>
   <text x="94.5" y="72.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">addr, req</text>
   <rect x="23" y="127" width="143" height="54" rx="5" fill="#eef4f3" stroke="#14665f"/>
-  <text x="94.5" y="151.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">Maître 1</text>
+  <text x="94.5" y="151.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">Master 1</text>
   <text x="94.5" y="171.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#14665f">addr, req</text>
   <rect x="249" y="76" width="237" height="62" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
-  <text x="367.5" y="104.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">Arbitrage par banque</text>
-  <text x="367.5" y="124.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">addr[1:0], préférence RR</text>
+  <text x="367.5" y="104.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">Per-bank arbitration</text>
+  <text x="367.5" y="124.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">addr[1:0], round-robin preference</text>
   <polyline points="166,55 212,55 212,91 249,91" fill="none" stroke="#245a8b" stroke-width="1.8" marker-end="url(#arr)"/>
   <polyline points="166,154 212,154 212,123 249,123" fill="none" stroke="#14665f" stroke-width="1.8" marker-end="url(#arr-teal)"/>
   <rect x="581" y="13" width="157" height="44" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
-  <text x="659.5" y="32.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">Banque 0</text>
+  <text x="659.5" y="32.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">Bank 0</text>
   <text x="659.5" y="52.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">16 × 32 bits</text>
   <polyline points="486,107 529,107 529,35 581,35" fill="none" stroke="#245a8b" stroke-width="1.8" marker-end="url(#arr)"/>
   <rect x="581" y="65" width="157" height="44" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
-  <text x="659.5" y="84.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">Banque 1</text>
+  <text x="659.5" y="84.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">Bank 1</text>
   <text x="659.5" y="104.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">16 × 32 bits</text>
   <polyline points="486,107 529,107 529,87 581,87" fill="none" stroke="#245a8b" stroke-width="1.8" marker-end="url(#arr)"/>
   <rect x="581" y="117" width="157" height="44" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
-  <text x="659.5" y="136.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">Banque 2</text>
+  <text x="659.5" y="136.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">Bank 2</text>
   <text x="659.5" y="156.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">16 × 32 bits</text>
   <polyline points="486,107 529,107 529,139 581,139" fill="none" stroke="#245a8b" stroke-width="1.8" marker-end="url(#arr)"/>
   <rect x="581" y="169" width="157" height="44" rx="5" fill="#ebf2fa" stroke="#245a8b"/>
-  <text x="659.5" y="188.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">Banque 3</text>
+  <text x="659.5" y="188.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">Bank 3</text>
   <text x="659.5" y="208.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#245a8b">16 × 32 bits</text>
   <polyline points="486,107 529,107 529,191 581,191" fill="none" stroke="#245a8b" stroke-width="1.8" marker-end="url(#arr)"/>
-  <text x="380" y="249" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="500" fill="#172b40">Deux banques distinctes : deux ports acceptés. Même banque : un port accepté.</text>
+  <text x="380" y="249" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="500" fill="#172b40">Both ports can access distinct banks. One port can access a shared bank.</text>
 </svg>

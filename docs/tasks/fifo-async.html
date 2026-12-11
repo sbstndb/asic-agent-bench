@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FIFO asynchrone · ASIC Agent Bench</title>
+  <title>Asynchronous FIFO · ASIC Agent Bench</title>
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
@@ -12,17 +12,17 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
     </div>
   </header>
   <main class="wrap section task-page">
-    <p class="category">Difficile · CDC</p>
-    <h1>FIFO asynchrone</h1>
+    <p class="category">Hard · CDC</p>
+    <h1>Asynchronous FIFO</h1>
     <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
-        <img src="../assets/diagrams/fifo-async.svg" alt="Mémoire partagée entre deux domaines et deux traversées de pointeurs opposées via des chaînes de deux registres.">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/fifo-async.svg" alt="Shared memory across two clock domains with two pointer crossings in opposite directions, each using a two-register chain.">
       </div>
-      <figcaption>Les pointeurs binaires indexent la mémoire localement. Chaque domaine utilise la copie Gray synchronisée de l’autre pour calculer son indicateur full ou empty.</figcaption>
+      <figcaption>Binary pointers index memory locally. Each domain uses the synchronized Gray-code pointer from the other domain to compute its full or empty flag.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
@@ -31,28 +31,28 @@
 <p>Use binary pointers locally and Gray-coded pointer crossings with two destination-clock registering stages per direction. Mark the two stages in each direction with the Yosys async_reg attribute. The payload is stored in the FIFO memory. Keep the module synthesizable and supply a short verification description and a command to exercise the block.</p>
     </article>
     <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
-      <p class="task-assumptions">Deux horloges indépendantes. Le reset coordonné vide les deux domaines. Chaque traversée de pointeur Gray utilise deux registres dans le domaine destinataire.</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">Two independent clocks. Coordinated reset empties both domains. Each Gray-code pointer crossing uses two registers in the destination domain.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
-          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
           <tbody>
-          <tr><td>Ordre et stabilité</td><td>Séquence acceptée en écriture égale à la séquence lue</td><td>Icarus suit les transferts sur leurs fronts respectifs, avec différents rapports d’horloge et des pauses.</td></tr>
-          <tr><td>Structure CDC</td><td>Chaînes de deux registres marqués dans les deux sens</td><td>Le grader suit les bits D/Q/CLK dans la netlist JSON Yosys.</td></tr>
+          <tr><td>Order and stability</td><td>Accepted write sequence equals the read sequence</td><td>Icarus tracks transfers on their respective clock edges, with varying clock ratios and pauses.</td></tr>
+          <tr><td>CDC structure</td><td>Marked two-register chains in both directions</td><td>The grader traces D/Q/CLK bits in the Yosys JSON netlist.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
     <section aria-labelledby="reference-heading">
-      <h2 id="reference-heading">Résultat de référence</h2>
+      <h2 id="reference-heading">Reference result</h2>
       <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Figure de la référence, défilement horizontal si nécessaire">
-          <a href="../assets/reference/fifo-async.svg"><img src="../assets/reference/fifo-async.svg" alt="Chronogramme des interfaces de lecture et d’écriture de la FIFO asynchrone." loading="lazy"></a>
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/fifo-async.svg"><img src="../assets/reference/fifo-async.svg" alt="Waveform of the asynchronous FIFO read and write interfaces." loading="lazy"></a>
         </div>
-        <figcaption>Trace Icarus d’une FIFO de profondeur 4. Les groupes d’écriture et de lecture se lisent sur les fronts montants de leurs horloges respectives. Les valeurs de bus sont en hexadécimal.</figcaption>
+        <figcaption>Icarus trace of a depth-4 FIFO. Sample the write and read groups at the rising edge of their respective clocks. Bus values are shown in hexadecimal.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/fifo-async">Sources de la tâche</a></p>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/fifo-async">Task source</a></p>
   </main>
 </body>
 </html>

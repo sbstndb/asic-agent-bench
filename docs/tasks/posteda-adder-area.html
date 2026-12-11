@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Additionneur PostEDA-Bench · ASIC Agent Bench</title>
+  <title>PostEDA-Bench adder · ASIC Agent Bench</title>
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
@@ -12,17 +12,17 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
     </div>
   </header>
   <main class="wrap section task-page">
-    <p class="category">Difficile · Optimisation · ASAP7</p>
-    <h1>Réduire la surface d’un additionneur 32 bits</h1>
+    <p class="category">Hard · Optimization · ASAP7</p>
+    <h1>Reduce the area of a 32-bit adder</h1>
     <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
-        <img src="../assets/diagrams/posteda-adder-area.svg" alt="Deux branches indépendantes du grader : preuve SAT de la sortie de l’additionneur, puis synthèse et routage avec un SDC fixe.">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/posteda-adder-area.svg" alt="Two independent grading checks: SAT proof of the adder output, then synthesis and routing with a fixed SDC.">
       </div>
-      <figcaption>Le miter compare l’additionneur à une somme sur 33 bits. La branche physique mesure ensuite le candidat sous les mêmes conditions que le design de départ.</figcaption>
+      <figcaption>The miter compares the adder to a 33-bit sum. Physical evaluation measures the candidate under the same conditions as the starting design.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
@@ -32,29 +32,29 @@
       <pre><code>make -C "$ORFS_FLOW" DESIGN_CONFIG="$PWD/config.mk" BENCH_RTL="$PWD/adder32.v" BENCH_SDC="$PWD/config.sdc" WORK_HOME="$PWD/build" SYNTH_USE_SYN=0 ABC_AREA=0 NUM_CORES=2 finish metadata-generate</code></pre>
     </article>
     <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
-      <p class="task-assumptions">Les deux entrées sont libres et non signées. La technologie, le SDC, le floorplan de référence et le flow restent fixes. L’architecture RTL et le mode de mapping ABC peuvent changer.</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">Both inputs are unconstrained and unsigned. The technology, SDC, reference floorplan, and flow are fixed. The RTL architecture and ABC mapping mode can change.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
-          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
           <tbody>
-            <tr><td>Arithmétique</td><td>Équivalence sur les 2⁶⁴ paires d’entrées</td><td>Preuve symbolique SAT du miter construit avec le RTL livré.</td></tr>
-            <tr><td>Qualification physique</td><td>Slacks setup et hold non négatifs en ps, zéro violation de routage</td><td>Évaluation OpenROAD sur le SDC figé. Les valeurs sont extraites du rapport JSON.</td></tr>
-            <tr><td>Objectif</td><td>Surface de cellules post-routage en µm²</td><td>Comparaison de finish__design__instance__area__stdcell à la baseline mesurée localement.</td></tr>
+            <tr><td>Arithmetic</td><td>Equivalence over all 2⁶⁴ input pairs</td><td>Symbolic SAT proof of the miter built with the submitted RTL.</td></tr>
+            <tr><td>Physical qualification</td><td>Nonnegative setup and hold slack in ps, zero routing violations</td><td>OpenROAD evaluates the fixed SDC. The grader extracts values from the JSON report.</td></tr>
+            <tr><td>Objective</td><td>Post-route cell area in µm²</td><td>Comparison of finish__design__instance__area__stdcell against the locally measured baseline.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
     <section aria-labelledby="reference-heading">
-      <h2 id="reference-heading">Routage de la référence</h2>
+      <h2 id="reference-heading">Reference layout</h2>
       <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Figure de la référence, défilement horizontal si nécessaire">
-          <a href="../assets/reference/posteda-adder-area.png"><img src="../assets/reference/posteda-adder-area.png" alt="Vue de dessus du routage physique de l’additionneur 32 bits." loading="lazy"></a>
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/posteda-adder-area.png"><img src="../assets/reference/posteda-adder-area.png" alt="Top view of the 32-bit adder's physical layout." loading="lazy"></a>
         </div>
-        <figcaption>Routage ASAP7 de la solution de référence. Aire de cellules de 47,81 µm², marge setup de +8,74 ps et zéro violation au routage détaillé OpenROAD.</figcaption>
+        <figcaption>ASAP7 layout of the reference solution. Cell area is 47.81 µm², setup slack is +8.74 ps, and OpenROAD detailed routing reports zero violations.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/pengjas/posteda-bench/tree/ddebd1fe7e1910e9312161a7ca39a1079f24218f/benchmark/ppa_bench/ppa_mono/area/L1/q1">Source du cas PostEDA-Bench</a></p>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/pengjas/posteda-bench/tree/ddebd1fe7e1910e9312161a7ca39a1079f24218f/benchmark/ppa_bench/ppa_mono/area/L1/q1">PostEDA-Bench task source</a></p>
   </main>
 </body>
 </html>

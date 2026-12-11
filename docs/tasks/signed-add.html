@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Addition signée · ASIC Agent Bench</title>
+  <title>Signed addition · ASIC Agent Bench</title>
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
@@ -12,45 +12,45 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
     </div>
   </header>
   <main class="wrap section task-page">
-    <p class="category">Très facile · RTL</p>
-    <h1>Addition signée</h1>
+    <p class="category">Very easy · RTL</p>
+    <h1>Signed addition</h1>
     <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
-        <img src="../assets/diagrams/signed-add.svg" alt="Deux opérandes signés de huit bits sont étendus par réplication du signe avant une addition sur neuf bits.">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/signed-add.svg" alt="Two signed 8-bit operands are sign-extended before a 9-bit addition.">
       </div>
-      <figcaption>Le neuvième bit doit répliquer le signe de chaque opérande avant l’addition. La sortie couvre toutes les sommes possibles, de −256 à 254.</figcaption>
+      <figcaption>The ninth bit replicates each operand's sign before addition. The output covers every possible sum, from −256 to 254.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p>Fix <code>add.v</code>. Add the two signed 8-bit inputs and return the exact signed 9-bit sum. Keep the module interface. Run Icarus to check your fix.</p>
     </article>
     <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
-      <p class="task-assumptions">Combinatoire, complément à deux. A et B sont codés sur 8 bits, SUM sur 9 bits.</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">Combinational logic using two's complement. A and B are 8 bits, and SUM is 9 bits.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
-          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
           <tbody>
-          <tr><td>Fonction</td><td>Somme entière représentée exactement sur 9 bits</td><td>Icarus compare SUM au modèle entier pour les entrées du banc.</td></tr>
-          <tr><td>Interface</td><td>Ports inchangés</td><td>Compilation avec le banc de référence.</td></tr>
+          <tr><td>Function</td><td>Integer sum represented exactly in 9 bits</td><td>Icarus compares SUM to the integer model for the testbench inputs.</td></tr>
+          <tr><td>Interface</td><td>Unchanged ports</td><td>Compilation against the reference testbench.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
     <section aria-labelledby="reference-heading">
-      <h2 id="reference-heading">Résultat de référence</h2>
+      <h2 id="reference-heading">Reference result</h2>
       <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Figure de la référence, défilement horizontal si nécessaire">
-          <a href="../assets/reference/signed-add.svg"><img src="../assets/reference/signed-add.svg" alt="Trace des opérandes et du résultat signés en décimal." loading="lazy"></a>
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/signed-add.svg"><img src="../assets/reference/signed-add.svg" alt="Trace showing the signed operands and result in decimal." loading="lazy"></a>
         </div>
-        <figcaption>Extrait de la simulation exhaustive Icarus. Lorsque <code>b</code> passe de −1 à 0, la somme de <code>a=−128</code> et <code>b</code> passe de −129 à −128. La sortie signée sur 9 bits conserve les deux valeurs.</figcaption>
+        <figcaption>Excerpt from the exhaustive Icarus simulation. When <code>b</code> goes from −1 to 0, the sum of <code>a=−128</code> and <code>b</code> changes from −129 to −128. The signed 9-bit output represents both values.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/signed-add">Sources de la tâche</a></p>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/signed-add">Task source</a></p>
   </main>
 </body>
 </html>

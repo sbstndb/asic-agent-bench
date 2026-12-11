@@ -31,10 +31,10 @@ with (args.campaign / "runs.jsonl").open() as records:
         vm = json.loads((path / "run.json").read_text()) if (path / "run.json").is_file() else {}
         reward = data.get("final_independent_reward")
         verdict = (
-            "Validé" if reward == 1
-            else "Échec du grader" if reward is not None
-            else "Budget CPU atteint" if run["status"] == 124
-            else "Exécution interrompue" if run["status"] else "Non évalué"
+            "Valid" if reward == 1
+            else "Grader failed" if reward is not None
+            else "CPU budget reached" if run["status"] == 124
+            else "Interrupted" if run["status"] else "Not graded"
         )
         trajectory = []
         checkpoints = path / "replay" / "checkpoints.jsonl"

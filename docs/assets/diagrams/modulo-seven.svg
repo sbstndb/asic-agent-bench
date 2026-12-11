@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="165" viewBox="0 0 760 165" role="img" aria-labelledby="title">
-  <title id="title">Suite d’états 0 à 6 avec retour direct à zéro et priorité du reset.</title>
+  <title id="title">Sequence of states 0 through 6 with direct wrap to zero and reset priority.</title>
   <defs>
     <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#245a8b"/></marker>
     <marker id="arr-teal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#14665f"/></marker>
@@ -26,6 +26,6 @@
   <text x="670.0" y="65.0" text-anchor="middle" font-family="monospace" font-size="15" font-weight="650" fill="#172b40">6</text>
   <polyline points="600,60 638,60" fill="none" stroke="#245a8b" stroke-width="1.8" marker-end="url(#arr)"/>
   <polyline points="670,84 670,120 58,120 58,84" fill="none" stroke="#14665f" stroke-width="1.8" marker-end="url(#arr-teal)"/>
-  <text x="380" y="23" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="500" fill="#172b40">reset=0, enable=1 : transition sur le front montant</text>
-  <text x="380" y="144" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="500" fill="#172b40">enable=0 : état inchangé     ·     reset=1 : état 0</text>
+  <text x="380" y="23" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="500" fill="#172b40">reset=0, enable=1: advance on rising edge</text>
+  <text x="380" y="144" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="500" fill="#172b40">enable=0: hold state     ·     reset=1: state 0</text>
 </svg>

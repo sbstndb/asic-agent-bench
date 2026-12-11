@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AXI-Stream 64 → 32 bits · ASIC Agent Bench</title>
+  <title>64-to-32-bit AXI-Stream downsizer · ASIC Agent Bench</title>
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
@@ -12,17 +12,17 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
     </div>
   </header>
   <main class="wrap section task-page">
-    <p class="category">Moyen · RTL</p>
-    <h1>AXI-Stream 64 → 32 bits</h1>
+    <p class="category">Medium · RTL</p>
+    <h1>64-to-32-bit AXI-Stream downsizer</h1>
     <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Schéma technique, défilement horizontal si nécessaire">
-        <img src="../assets/diagrams/axis-downsize.svg" alt="Répartition des huit octets et du masque 0x93 entre les deux beats de sortie.">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/axis-downsize.svg" alt="Mapping of the eight bytes and mask 0x93 to the two output beats.">
       </div>
-      <figcaption>Le demi-mot bas part en premier. Les positions des octets dans chaque demi-mot sont conservées. Si le demi-mot haut est émis, il porte TLAST.</figcaption>
+      <figcaption>The lower half-word goes first. Byte positions are preserved within each half-word. If the upper half-word is emitted, it carries TLAST.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
@@ -32,29 +32,29 @@
 <p>Reset is synchronous and active high. It discards all pending data and clears output valid before the next cycle. Preserve the provided port names, directions and widths. Deliver synthesizable RTL and run a simulation that exercises packet endings and backpressure.</p>
     </article>
     <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Contraintes et protocole de mesure</h2>
-      <p class="task-assumptions">Interface 64 → 32 bits. Les octets de chaque moitié gardent leur position. Une moitié vide ne produit pas de beat, sauf le marqueur de paquet vide défini dans le contrat.</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Métriques et collecte">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">64-to-32-bit interface. Bytes retain their positions within each half. An empty half emits no beat, except for the empty-packet marker defined in the contract.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
-          <thead><tr><th scope="col">Observable</th><th scope="col">Critère ou unité</th><th scope="col">Collecte indépendante</th></tr></thead>
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
           <tbody>
-          <tr><td>Intégrité du flux</td><td>Octets, masques et frontières de paquet conservés</td><td>Le scoreboard Icarus reconstruit la suite des beats attendus à partir des entrées acceptées.</td></tr>
-          <tr><td>Contrôle temporel</td><td>Stabilité sous blocage, vidage et effacement sur reset</td><td>Le banc vérifie ces propriétés sur les fronts d’horloge.</td></tr>
-          <tr><td>Synthétisabilité</td><td>Succès de synthèse et de check -assert</td><td>Yosys analyse le RTL livré.</td></tr>
+          <tr><td>Stream integrity</td><td>Preserved bytes, masks, and packet boundaries</td><td>The Icarus scoreboard reconstructs the expected beat sequence from accepted inputs.</td></tr>
+          <tr><td>Timing behavior</td><td>Stability during stalls, draining, and clearing on reset</td><td>The testbench checks these properties at clock edges.</td></tr>
+          <tr><td>Synthesizability</td><td>Successful synthesis and check -assert</td><td>Yosys analyzes the submitted RTL.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
     <section aria-labelledby="reference-heading">
-      <h2 id="reference-heading">Résultat de référence</h2>
+      <h2 id="reference-heading">Reference result</h2>
       <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Figure de la référence, défilement horizontal si nécessaire">
-          <a href="../assets/reference/axis-downsize.svg"><img src="../assets/reference/axis-downsize.svg" alt="Chronogramme des handshakes AXI-Stream et des données de sortie." loading="lazy"></a>
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/axis-downsize.svg"><img src="../assets/reference/axis-downsize.svg" alt="Waveform of AXI-Stream handshakes and output data." loading="lazy"></a>
         </div>
-        <figcaption>Trace Icarus de la référence. Les sorties de 32 bits sont annotées en hexadécimal. Un transfert a lieu au front montant quand <code>m_tvalid</code> et <code>m_tready</code> sont actifs. <code>m_tkeep</code> indique les octets significatifs.</figcaption>
+        <figcaption>Icarus trace of the reference. The 32-bit outputs are labeled in hexadecimal. A transfer occurs on the rising edge when <code>m_tvalid</code> and <code>m_tready</code> are asserted. <code>m_tkeep</code> identifies the valid bytes.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/axis-downsize">Sources de la tâche</a></p>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/axis-downsize">Task source</a></p>
   </main>
 </body>
 </html>

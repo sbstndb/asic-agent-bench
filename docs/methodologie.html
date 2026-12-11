@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Protocole de mesure · ASIC Agent Bench</title>
+  <title>Measurement protocol · ASIC Agent Bench</title>
   <link rel="icon" href="assets/logo.png" type="image/png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="task.css">
@@ -12,44 +12,44 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="./"><img src="assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Navigation principale"><a href="./#catalogue">Cas-tests</a><a href="./#resultats">Résultats</a></nav>
+      <nav aria-label="Main navigation"><a href="./#catalogue">Test cases</a><a href="./#resultats">Results</a></nav>
     </div>
   </header>
   <main class="wrap section task-page">
-    <h1>Protocole de mesure</h1>
+    <h1>Measurement protocol</h1>
     <section>
-      <h2>Session agent et évaluation</h2>
+      <h2>Agent session and evaluation</h2>
       <ol>
-        <li>Le contrôleur crée un overlay de VM neuf et envoie l’énoncé, les fichiers de départ et les outils nécessaires. Les mécanismes de vérification et les stimuli de la campagne restent sur le contrôleur.</li>
-        <li>L’agent livre ses sources et rapports dans l’espace de travail. Un format d’interface est défini par chaque fiche. Les tests et les simulations qu’il écrit font partie de la tâche.</li>
-        <li>Le contrôleur extrait le livrable et rejoue les contrôles dans un environnement isolé sans réseau. Les exercices accompagnés de résultats publics indiquent quels éléments ont été vérifiés et sous quelle configuration.</li>
+        <li>The controller creates a fresh VM overlay and sends the task brief, starting files, and required tools. Campaign verification and test stimuli stay on the controller.</li>
+        <li>The agent submits source files and reports in the workspace. Each task describes its interface format. Tests and simulations written by the agent are part of the task.</li>
+        <li>The controller extracts the submission and reruns the checks in an isolated environment without network access. Tasks with public results state what was checked and under which configuration.</li>
       </ol>
     </section>
     <section>
-      <h2>Mesures par phase</h2>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Mesures du benchmark">
+      <h2>Measurements by phase</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Benchmark measurements">
         <table class="protocol-table">
-          <thead><tr><th scope="col">Phase</th><th scope="col">Grandeur</th><th scope="col">Origine de la mesure</th></tr></thead>
+          <thead><tr><th scope="col">Phase</th><th scope="col">Metric</th><th scope="col">Measurement source</th></tr></thead>
           <tbody>
-            <tr><td>Session</td><td>Temps réel, CPU cumulé</td><td>Horloge et compteur CPU du contrôleur. En cas d’arrêt sur budget, le CPU au signal d’arrêt et le CPU total sont relevés séparément.</td></tr>
-            <tr><td>Harness</td><td>Coût, tokens, requêtes et actions</td><td>Résumé Harbor et traces du CLI. Les compteurs de tours et de requêtes sont distingués. Une mesure absente reste indéterminée.</td></tr>
-            <tr><td>RTL</td><td>Intégrité fonctionnelle, cycles, transactions</td><td>Banc du grader et modèle indépendant. Pour les interfaces synchrones, l’acceptation correspond au front montant où valid et ready sont actifs.</td></tr>
-            <tr><td>ASIC</td><td>Surface de cellules, slacks, violations du routeur</td><td>Rapports produits par le flow OpenROAD de référence, avec technologie, contraintes, stade et unités indiqués par tâche.</td></tr>
+            <tr><td>Session</td><td>Wall time, cumulative CPU time</td><td>The controller's clock and CPU counter. If a budget stops the run, the controller records CPU time at the stop signal and total CPU time separately.</td></tr>
+            <tr><td>Harness</td><td>Cost, tokens, requests, and actions</td><td>Harbor summary and CLI traces. Turn and request counters are recorded separately. Missing measurements remain unknown.</td></tr>
+            <tr><td>RTL</td><td>Functional integrity, cycles, transactions</td><td>The grader's testbench and independent model. Synchronous interfaces accept a transaction on a rising edge with valid and ready asserted.</td></tr>
+            <tr><td>ASIC</td><td>Cell area, timing slack, router violations</td><td>Reports from the reference OpenROAD flow, using the technology, constraints, stage, and units specified for each task.</td></tr>
           </tbody>
         </table>
       </div>
-      <p>Un run sans violation signalée par le routeur atteste le résultat de ce contrôle de routage. La fiche de la tâche précise les vérifications supplémentaires lorsqu’elles font partie du grader.</p>
+      <p>A run with zero router-reported violations passes this routing check. The task description lists any additional checks the grader performs.</p>
     </section>
     <section>
-      <h2>Audit des tentatives</h2>
-      <p>Les propositions explicites, les versions observées et le livrable final restent disponibles côté contrôleur. Un index associe code, horodatage, empreinte, verdict et traces du harness. Les logs bruts et les réponses d’outils peuvent être examinés localement, y compris après un échec.</p>
-      <p>La capture périodique est un échantillonnage. L’agent peut demander une capture nommée via <code>bench-submit</code>. L’examen des hypothèses et des écarts au protocole repose sur les preuves conservées et sur la revue humaine.</p>
+      <h2>Auditing attempts</h2>
+      <p>Explicit submissions, observed versions, and the final submission remain available on the controller. An index links code, timestamps, digests, verdicts, and harness traces. Raw logs and tool responses can be inspected locally, including after a failure.</p>
+      <p>Periodic capture samples the workspace. The agent can request a named capture with <code>bench-submit</code>. Reviewing assumptions and departures from the protocol relies on retained evidence and human review.</p>
     </section>
     <section>
-      <h2>Validité et trajectoires</h2>
-      <p>Pour les exercices à états intermédiaires, le contrôleur horodate les checkpoints pendant la session. Le grader les rejoue après la session et qualifie chacun avec le même protocole. Les courbes de résultats montrent séparément les valeurs qualifiées et la meilleure valeur atteinte à chaque budget. Le résultat final est évalué sur l’artefact effectivement remis.</p>
-      <p>Les oracles et les graders publics servent à vérifier l’infrastructure et à documenter le benchmark. Une campagne à l’aveugle fournit au contrôleur son propre grader privé. Elle ne publie que les mesures destinées au catalogue.</p>
-      <p>Le suivi des trajectoires s’appuie sur le protocole de Qingyao Yang et al. <a href="https://arxiv.org/abs/2612.04375">IC-Atlas</a></p>
+      <h2>Validity and trajectories</h2>
+      <p>For tasks with intermediate states, the controller timestamps checkpoints during the session. The grader replays them afterward and applies the same qualification protocol to each. Result plots display qualified values and the best value reached at each budget separately. The grader evaluates the final result on the artifact actually submitted.</p>
+      <p>Public oracles and graders verify the infrastructure and document the benchmark. A blind campaign supplies its private grader to the controller and publishes only the measurements intended for the catalogue.</p>
+      <p>Trajectory tracking draws on the protocol of Qingyao Yang et al. <a href="https://arxiv.org/abs/2612.04375">IC-Atlas</a></p>
     </section>
   </main>
 </body>
