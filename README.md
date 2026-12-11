@@ -116,6 +116,33 @@ KVM. Set `BENCH_ACCEL=tcg` to use emulation. The guest uses host CPU
 features with KVM and QEMU's `max` CPU model with TCG. Override the CPU model
 with `BENCH_CPU_MODEL` when needed.
 
+### Preinstalled harnesses
+
+Preparation builds separate RTL and physical images for each CLI in
+[preinstall.sh](images/preinstall.sh). The images share Node.js 22.24.0 and
+ripgrep. The build checks each CLI in a disposable container with networking
+disabled. Provider credentials are supplied at trial time.
+
+To upgrade an existing prepared image without rebuilding the EDA tools, run
+
+~~~sh
+scripts/vm-run.sh --preinstall .vm/prepared-verified/base.qcow2 .vm/prepared-fast
+python3 scripts/campaign.py configs/model-matrix.example.toml \
+  .vm/prepared-fast/base.qcow2 .vm/fast-checks --install-only
+~~~
+
+Keep the original disk at its existing path. The new read-only QCOW2 layer
+depends on it. Use the new disk for subsequent campaigns. Every trial still
+boots from a fresh writable overlay. Allow extra disk space for the CLI layers.
+
+For a matching pinned version, the runner checks the EDA layers and CLI version
+offline, records the harness image ID in `environment.json` and passes
+`skip_install=true` to Harbor. The common task fingerprint stays comparable
+across harnesses. The rendered Dockerfile digest is in `provenance.json`.
+Missing tags use Harbor's regular installer. A stale tag fails the preflight.
+To measure setup, inspect `agent_setup` in `jobs/*/*/result.json` and the
+installation decision in the adjacent `trial.log`.
+
 `python3 scripts/metrics.py TRIAL --grade GRADE_OUTPUT --checkpoints REPLAY_OUTPUT/checkpoints.jsonl`
 summarizes duration, Harbor telemetry, and the independent verdict. Values
 missing from the trace remain unknown. Reported cost comes from Harbor.

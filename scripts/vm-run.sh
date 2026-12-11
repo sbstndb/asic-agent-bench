@@ -6,7 +6,11 @@ prepare=0
 acceleration=${BENCH_ACCEL:-kvm}
 cpu_model=${BENCH_CPU_MODEL:-host}
 if [[ $acceleration != kvm && -z ${BENCH_CPU_MODEL:-} ]]; then cpu_model=max; fi
-if [[ $# == 2 && $1 == --resume-prepare ]]; then
+if [[ $# == 3 && $1 == --preinstall ]]; then
+    prepare=3
+    base=$(realpath -e "$2")
+    output=$(realpath -m "$3")
+elif [[ $# == 2 && $1 == --resume-prepare ]]; then
     prepare=2
     output=$(realpath "$2")
 elif [[ $# == 3 && $1 == --prepare ]]; then
@@ -46,6 +50,7 @@ else
     echo "Usage: $0 BASE.qcow2 TASK HARNESS MODEL OUTPUT" >&2
     echo "       $0 --prepare UBUNTU-CLOUD.qcow2 OUTPUT" >&2
     echo "       $0 --resume-prepare OUTPUT" >&2
+    echo "       $0 --preinstall PREPARED.qcow2 OUTPUT" >&2
     exit 2
 fi
 for tool in qemu-img qemu-system-x86_64 xorriso ssh ssh-keygen scp; do
@@ -66,7 +71,9 @@ cleanup() {
 trap cleanup EXIT
 if (( prepare )); then
     disk="$output/base.qcow2"
-    if (( prepare == 1 )); then
+    if (( prepare == 3 )); then
+        qemu-img create -f qcow2 -F qcow2 -b "$base" "$disk"
+    elif (( prepare == 1 )); then
         qemu-img convert -f qcow2 -O qcow2 "$base" "$disk"
         qemu-img resize "$disk" "${BENCH_DISK_SIZE:-30G}"
     else
@@ -149,22 +156,25 @@ done
 ssh "${options[@]}" -p "$port" "$guest" 'cloud-init status --wait'
 if (( prepare )); then
     scp "${options[@]}" -P "$port" -r "$root/images" "$root/Makefile" "$root/scripts/environment-manifest.py" "$guest:"
-    ssh "${options[@]}" -p "$port" "$guest" bash -s <<'PROVISION'
+    ssh "${options[@]}" -p "$port" "$guest" bash -s -- "$prepare" <<'PROVISION'
 set -eu
-sudo fstrim -av
-sudo apt-get update
-sudo apt-get install -y docker.io docker-compose-v2 docker-buildx ca-certificates curl git make
-sudo usermod -aG docker bench
-sudo systemctl enable --now docker
-curl -fsSL https://astral.sh/uv/install.sh | sh
-export PATH="$HOME/.local/bin:$PATH"
-sudo install -m 755 "$(command -v uv)" /usr/local/bin/uv
-sudo env UV_TOOL_DIR=/opt/bench-tools UV_TOOL_BIN_DIR=/usr/local/bin UV_PYTHON_INSTALL_DIR=/opt/bench-python make tools UV_TOOL_ARGS=--reinstall
-sudo make image
-sudo make physical-image
-sudo python3 environment-manifest.py asic-agent-bench-rtl:local
-sudo python3 environment-manifest.py asic-agent-bench-physical:local
-sudo apt-get clean
+if [[ $1 != 3 ]]; then
+    sudo fstrim -av
+    sudo apt-get update
+    sudo apt-get install -y docker.io docker-compose-v2 docker-buildx ca-certificates curl git make
+    sudo usermod -aG docker bench
+    sudo systemctl enable --now docker
+    curl -fsSL https://astral.sh/uv/install.sh | sh
+    export PATH="$HOME/.local/bin:$PATH"
+    sudo install -m 755 "$(command -v uv)" /usr/local/bin/uv
+    sudo env UV_TOOL_DIR=/opt/bench-tools UV_TOOL_BIN_DIR=/usr/local/bin UV_PYTHON_INSTALL_DIR=/opt/bench-python make tools UV_TOOL_ARGS=--reinstall
+    sudo make image
+    sudo make physical-image
+    sudo python3 environment-manifest.py asic-agent-bench-rtl:local
+    sudo python3 environment-manifest.py asic-agent-bench-physical:local
+    sudo apt-get clean
+fi
+sudo bash images/preinstall.sh
 sudo fstrim -av
 sudo cloud-init clean --logs
 sudo rm -f /home/bench/.ssh/authorized_keys
@@ -175,11 +185,35 @@ PROVISION
     chmod a-w "$disk"
     exit 0
 fi
-ssh "${options[@]}" -p "$port" "$guest" 'docker info >/dev/null && harbor --version'
 read -r _ task_image _ < "$scratch/task/environment/Dockerfile"
 printf -v manifest_command 'python3 - %q' "$task_image"
+if [[ $agent != oracle && ${BENCH_HARNESS_VERSION:-} =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]; then
+    printf -v manifest_command '%s --harness %q --version %q' "$manifest_command" "$agent" "$BENCH_HARNESS_VERSION"
+fi
 ssh "${options[@]}" -p "$port" "$guest" "$manifest_command" \
     < "$root/scripts/environment-manifest.py" > "$output/environment.json"
+cached_image=$(python3 - "$output" "$scratch/task/environment/Dockerfile" <<'PYTHON'
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+out, dockerfile = map(Path, sys.argv[1:])
+cached = json.loads((out / "environment.json").read_text()).get("harness_image")
+if cached:
+    # Preserve the common task fingerprint and record the rendered build input too.
+    lines = dockerfile.read_text().splitlines(keepends=True)
+    lines[0] = f"FROM {cached['name']}\n"
+    dockerfile.write_text("".join(lines))
+    path = out / "provenance.json"
+    provenance = json.loads(path.read_text())
+    provenance["rendered_dockerfile_sha256"] = hashlib.sha256(dockerfile.read_bytes()).hexdigest()
+    provenance["harness_image"] = cached
+    path.write_text(json.dumps(provenance, indent=2) + "\n")
+    print(cached["name"])
+PYTHON
+)
+if [[ -n $cached_image ]]; then echo "Using preinstalled $cached_image"; fi
 scp "${options[@]}" -P "$port" -r "$scratch/task" "$guest:task"
 # Copy only a dedicated benchmark credential file when supplied.
 extra=()
@@ -203,6 +237,7 @@ TIMEOUT
     timeout_args=(--agent-timeout-multiplier "$multiplier")
 fi
 if [[ -n ${BENCH_HARNESS_VERSION:-} ]]; then version_args=(--agent-kwarg "version=$BENCH_HARNESS_VERSION"); fi
+if [[ -n $cached_image ]]; then version_args+=(--agent-kwarg skip_install=true); fi
 if [[ $agent != oracle ]]; then model_args=(-m "$model"); fi
 if [[ $agent == opencode ]]; then
     # Keep controller checkpoints independent of OpenCode's Git snapshot subprocesses.

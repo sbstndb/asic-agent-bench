@@ -2,10 +2,13 @@
 import argparse
 import json
 import platform
+import re
 import subprocess
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("image", help="Local Docker image used by the task")
+parser.add_argument("--harness", choices=["claude-code", "codex", "pi", "opencode"])
+parser.add_argument("--version")
 args = parser.parse_args()
 
 
@@ -19,6 +22,21 @@ def command(*argv):
 
 
 image = json.loads(command("docker", "image", "inspect", args.image))[0]
+# Keep the common EDA image as the comparison baseline across harnesses.
+harness_image = None
+if args.harness and args.version:
+    tag = f"{args.image.removesuffix(':local')}:{args.harness}-{args.version}"
+    if command("docker", "image", "ls", "-q", tag):
+        cached = json.loads(command("docker", "image", "inspect", tag))[0]
+        layers = image["RootFS"]["Layers"]
+        if cached["RootFS"]["Layers"][:len(layers)] != layers:
+            raise SystemExit(f"stale EDA layers in {tag}, rebuild the harness images")
+        cli = "claude" if args.harness == "claude-code" else args.harness
+        detected = command("docker", "run", "--rm", "--network", "none", "--pull", "never",
+                           "--entrypoint", cli, cached["Id"], "--version")
+        if args.version not in re.findall(r"(?<![\w.])\d+\.\d+\.\d+(?![\w.+-])", detected):
+            raise SystemExit(f"unexpected harness version for {tag}: {detected}")
+        harness_image = {"name": tag, "id": cached["Id"], "version": args.version}
 versions = command(
     "docker", "run", "--rm", "--pull", "never", "--network", "none",
     "--entrypoint", "bash", image["Id"], "-ec", r"""
@@ -71,6 +89,7 @@ print(json.dumps({
     "harbor": command("harbor", "--version"),
     "docker": command("docker", "version", "--format", "{{.Server.Version}}"),
     "image": {"name": args.image, "id": image["Id"]},
+    "harness_image": harness_image,
     "toolchain": {name: version.strip() or None for name, version in tools.items()},
     "platform_sha256": platform_digests,
 }, indent=2))
