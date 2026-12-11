@@ -76,6 +76,39 @@ time, cost, and turn count on simple fixes.
 - Possible variants include INT16 and FP16, more outstanding transactions,
   lower input bandwidth, or area optimization at fixed throughput and timing.
 
+### Candidate: small 32-bit processor
+
+Use one public functional contract for a design task starting from a port
+skeleton and a later optimization task starting from a measured multicycle
+reference.
+
+- Instruction subset: `ADD`, `SUB`, `ADDI`, `AND`, `OR`, `XOR`, `LW`,
+  `SW`, `BEQ`, `BNE`, and `JAL`. The testbench supplies legal programs with
+  aligned instruction and word accesses. Synchronous reset starts at PC zero
+  with zeroed architectural registers. Register `x0` always reads as zero.
+- Provide separate instruction and data ports with ready/valid request and
+  response channels. One outstanding transaction per port is sufficient.
+  Each response can arrive as early as the cycle following its request
+  handshake. Stores receive an acknowledgement. Valid and payload stay
+  stable under backpressure. Reset discards pending transactions on both sides.
+- Retire each instruction once and in program order. The retirement record
+  includes the instruction PC and word, register write enable, destination and
+  value, and store enable, address and value. Retire a store only after its
+  acknowledgement. The program ends by acknowledging and retiring a store
+  to a reserved address.
+- Keep the number of stages, execution latency, resource sharing, register-file
+  organization, and fetch/execute overlap open. Publish a short example program
+  and a timing diagram for the two memory channels.
+- The independent grader compares the retirement stream and committed memory
+  writes to an instruction interpreter. It checks memory handshakes and
+  liveness. Measure cycles from reset release to the terminating retirement
+  under both fast and delayed memory, using the same programs and response
+  schedules for each submission. Keep grading programs and thresholds private.
+- For the physical optimization variant, qualify correctness and post-route
+  timing before comparing standard-cell area. Fix the ASAP7 flow, timing
+  constraints, and cycle budget using the measured reference. Report program
+  cycles separately from agent wall time, CPU time, and provider cost.
+
 ## Publishing test cases
 
 Publish canonical task descriptions on GitHub Pages. Each description presents
