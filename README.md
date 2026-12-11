@@ -15,6 +15,9 @@ Le smoke test exécute la solution de référence et le grader sans appeler de m
 | `signed-add` | RTL | Corriger l'extension de signe d'un additionneur |
 | `axis-last` | RTL | Préserver le dernier octet d'un paquet sous backpressure |
 | `yosys-top` | EDA | Produire la netlist du bon module |
+| `fifo-sync` | RTL | Corriger le retour des pointeurs à profondeur non puissance de deux |
+| `axis-downsize` | RTL | Convertir AXI-Stream 64 → 32 bits sous backpressure |
+| `tensorcore-2x2x2` | ASIC | Concevoir et router un GEMM signé sur ASAP7 |
 
 Les énoncés, contextes d'image, solutions et tests suivent la structure Harbor.
 Les contextes Docker des tâches contiennent exclusivement les fichiers de départ.
@@ -71,5 +74,15 @@ Le tensor core 2×2×2 utilise une image ORFS x86-64 figée par digest.
 trajectoire de surface. Une ligne JSONL contient `checkpoint`, `wall_seconds`,
 `cpu_seconds`, `qualified` et, pour un checkpoint validé, `quality`. Les
 colonnes `best` et `best_checkpoint` conservent le meilleur résultat valide
-atteint à ce budget. L'export de ces checkpoints pendant les sessions et le
-rejeu en série restent à intégrer.
+atteint à ce budget. Activer `BENCH_CHECKPOINT_INTERVAL=30` pour tenter une capture toutes les
+30 secondes. Rejouer les captures après le run avec
+`python3 scripts/replay.py TASK RUN/checkpoints REPLAY_OUTPUT`. L'option
+`--physical-metric KEY` lit la métrique dans le rapport physique du grader.
+Le temps CPU des checkpoints correspond au compteur cumulé de l'invité depuis
+le démarrage de la capture.
+
+Pour générer le disque de base à partir de l'image Ubuntu 24.04 Cloud amd64,
+exécuter `scripts/vm-run.sh --prepare UBUNTU-CLOUD.qcow2 OUTPUT`. Le résultat
+attendu est `OUTPUT/base.qcow2`. La recette installe Harbor et préconstruit
+les images dans la VM. L'hôte doit fournir QEMU x86-64, qemu-img, xorriso,
+SSH et l'accès KVM, ou utiliser `BENCH_ACCEL=tcg` pour l'émulation.

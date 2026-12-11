@@ -1,20 +1,27 @@
 #!/usr/bin/env bash
-# The base guest must already contain Docker, Harbor and the two bench images.
+# Run Harbor in a disposable guest or provision a reusable base guest.
 set -euo pipefail
-if [[ $# != 5 ]]; then
+root=$(cd "$(dirname "$0")/.." && pwd)
+prepare=0
+if [[ $# == 3 && $1 == --prepare ]]; then
+    prepare=1
+    base=$(realpath "$2")
+    output=$(realpath -m "$3")
+elif [[ $# == 5 ]]; then
+    base=$(realpath "$1")
+    task=$2
+    agent=$3
+    model=$4
+    output=$(realpath -m "$5")
+    case "$agent" in
+        claude-code|codex|pi|opencode) ;;
+        *) echo "Unsupported harness: $agent" >&2; exit 2 ;;
+    esac
+else
     echo "Usage: $0 BASE.qcow2 TASK HARNESS MODEL OUTPUT" >&2
+    echo "       $0 --prepare UBUNTU-CLOUD.qcow2 OUTPUT" >&2
     exit 2
 fi
-root=$(cd "$(dirname "$0")/.." && pwd)
-base=$(realpath "$1")
-task=$2
-agent=$3
-model=$4
-output=$(realpath -m "$5")
-case "$agent" in
-    claude-code|codex|pi|opencode) ;;
-    *) echo "Unsupported harness: $agent" >&2; exit 2 ;;
-esac
 for tool in qemu-img qemu-system-x86_64 xorriso ssh ssh-keygen scp; do
     command -v "$tool" >/dev/null
 done
@@ -26,8 +33,15 @@ cleanup() {
     rm -rf "$scratch"
 }
 trap cleanup EXIT
-python3 "$root/scripts/seal-task.py" "$task" "$scratch/task"
-qemu-img create -f qcow2 -F qcow2 -b "$base" "$scratch/run.qcow2"
+if (( prepare )); then
+    disk="$output/base.qcow2"
+    qemu-img convert -f qcow2 -O qcow2 "$base" "$disk"
+    qemu-img resize "$disk" "${BENCH_DISK_SIZE:-30G}"
+else
+    disk="$scratch/run.qcow2"
+    python3 "$root/scripts/seal-task.py" "$task" "$scratch/task"
+    qemu-img create -f qcow2 -F qcow2 -b "$base" "$disk"
+fi
 ssh-keygen -q -t ed25519 -N '' -f "$scratch/key"
 cat > "$scratch/user-data" <<CLOUD
 #cloud-config
@@ -44,7 +58,7 @@ xorriso -as mkisofs -quiet -V cidata -J -R -o "$scratch/seed.iso" "$scratch/user
 port=${BENCH_SSH_PORT:-22992}
 qemu-system-x86_64 -accel "${BENCH_ACCEL:-kvm}" -m "${BENCH_RAM_MIB:-16384}" \
     -smp "${BENCH_VCPUS:-4}" -display none -serial "file:$output/serial.log" \
-    -drive "file=$scratch/run.qcow2,if=virtio,format=qcow2" \
+    -drive "file=$disk,if=virtio,format=qcow2" \
     -drive "file=$scratch/seed.iso,format=raw,media=cdrom,readonly=on" \
     -nic "user,model=virtio-net-pci,hostfwd=tcp:127.0.0.1:$port-:22" \
     > "$output/qemu.log" 2>&1 &
@@ -56,7 +70,31 @@ for ((attempt=0; attempt<120; attempt++)); do
     if ssh "${options[@]}" -p "$port" "$guest" true 2>/dev/null; then break; fi
     sleep 2
 done
-ssh "${options[@]}" -p "$port" "$guest" 'cloud-init status --wait && docker info >/dev/null'
+ssh "${options[@]}" -p "$port" "$guest" 'cloud-init status --wait'
+if (( prepare )); then
+    scp "${options[@]}" -P "$port" -r "$root/images" "$root/Makefile" "$guest:"
+    ssh "${options[@]}" -p "$port" "$guest" bash -s <<'PROVISION'
+set -eu
+sudo apt-get update
+sudo apt-get install -y docker.io docker-compose-v2 docker-buildx ca-certificates curl git make
+sudo usermod -aG docker bench
+sudo systemctl enable --now docker
+curl -fsSL https://astral.sh/uv/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
+sudo install -m 755 "$(command -v uv)" /usr/local/bin/uv
+sudo env UV_TOOL_DIR=/opt/bench-tools UV_TOOL_BIN_DIR=/usr/local/bin make tools
+sudo make image
+sudo make physical-image
+sudo cloud-init clean --logs
+sudo rm -f /home/bench/.ssh/authorized_keys
+sudo poweroff
+PROVISION
+    wait "$pid"
+    pid=
+    chmod a-w "$disk"
+    exit 0
+fi
+ssh "${options[@]}" -p "$port" "$guest" 'docker info >/dev/null && harbor --version'
 scp "${options[@]}" -P "$port" -r "$scratch/task" "$guest:task"
 # Copy only a dedicated benchmark credential file when supplied.
 extra=()
@@ -66,6 +104,11 @@ if [[ -n ${BENCH_ENV_FILE:-} ]]; then
 fi
 printf -v command '%q ' harbor run -p task -e docker -a "$agent" -m "$model" \
     --artifact /workspace "${extra[@]}"
+if [[ -n ${BENCH_CHECKPOINT_INTERVAL:-} ]]; then
+    scp "${options[@]}" -P "$port" "$root/scripts/capture.sh" "$guest:capture.sh"
+    printf -v capture_command 'nohup bash capture.sh %q > capture.log 2>&1 < /dev/null & echo $! > capture.pid' "$BENCH_CHECKPOINT_INTERVAL"
+    ssh "${options[@]}" -p "$port" "$guest" "$capture_command"
+fi
 start=$(date +%s)
 cpu_start=$(awk '{print $14+$15}' "/proc/$pid/stat")
 set +e
@@ -74,6 +117,10 @@ status=$?
 set -e
 cpu_end=$(awk '{print $14+$15}' "/proc/$pid/stat")
 scp "${options[@]}" -P "$port" -r "$guest:jobs" "$output/jobs" || status=1
+if [[ -n ${BENCH_CHECKPOINT_INTERVAL:-} ]]; then
+    ssh "${options[@]}" -p "$port" "$guest" 'kill "$(cat capture.pid)"' || true
+    scp "${options[@]}" -P "$port" -r "$guest:checkpoints" "$output/checkpoints" || status=1
+fi
 python3 - "$output" "$start" "$cpu_start" "$cpu_end" "$status" <<'PY'
 import json
 import os
