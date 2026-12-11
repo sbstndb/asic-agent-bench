@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Four-phase trace validation · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Medium · SystemC / TLM</p>
+    <h1>Four-phase trace validation</h1>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/tlm-phase-checker.svg" alt="Out-of-order completion">
+      </div>
+      <figcaption>Each pair of events opens and closes one channel. B finishes before A.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Check overlapping TLM transactions with independent request and response channels.</p>
+      <p>Implement <code>bool valid(const std::vector&lt;Event&gt;&amp; trace)</code>. Accept an empty trace. Effective timestamps must be nondecreasing. Preserve input order on ties.</p>
+      <p>Each unsigned ID must complete BEGIN_REQ, END_REQ, BEGIN_RESP and END_RESP exactly in order before reuse. Reject incomplete transfers. Allow only one open request and one open response globally, independently. Multiple transactions may await responses, which may arrive out of order.</p>
+      <p>Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
+    </article>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">The controller compiles the submitted header with an independent SystemC driver. Simulation time is separate from agent wall time.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
+          <tbody>
+          <tr><td>Detection</td><td>Rejected illegal traces</td><td>Compare the checker decision with generated violations.</td></tr>
+          <tr><td>Precision</td><td>Zero false positives</td><td>Replay legal schedules with overlapping lifetimes.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Reference result</h2>
+      <figure class="technical-figure">
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/tlm-phase-checker.svg"><img src="../assets/reference/tlm-phase-checker.svg" alt="Reference classifications" loading="lazy"></a>
+        </div>
+        <figcaption>The unit of classification is a complete trace.</figcaption>
+      </figure>
+    </section>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-phase-checker">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+  </main>
+</body>
+</html>

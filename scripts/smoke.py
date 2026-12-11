@@ -26,9 +26,10 @@ for task in sorted((ROOT / "tasks").iterdir()):
     if not (task / "solution" / "solve.sh").exists():
         continue
     print(task.name, flush=True)
+    limits = ["--cpus", "2", "--memory", "2g"] if args.systemc else []
     subprocess.run(
         [
-            "docker", "run", "--rm", "--network", "none", "--entrypoint", "bash",
+            "docker", "run", "--rm", *limits, "--network", "none", "--entrypoint", "bash",
             "-v", f"{task / 'environment' / 'workspace'}:/seed:ro",
             "-v", f"{task / 'tests'}:/tests:ro",
             "-v", f"{task / 'solution'}:/solution:ro",
@@ -36,5 +37,5 @@ for task in sorted((ROOT / "tasks").iterdir()):
             "mkdir /workspace; cp -a /seed/. /workspace; " + SCRIPT,
         ],
         check=True,
-        timeout=3600 if args.physical else 120,
+        timeout=3600 if args.physical else 240 if args.systemc else 120,
     )

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 246" role="img" aria-labelledby="title desc">
+<title id="title">Period of 3 ns</title><desc id="desc">The original 3 ns deadline disappears after service at 2 ns.</desc>
+<style>text{font:17px monospace;fill:#16344a} .title{font:bold 23px sans-serif} .note{font:17px sans-serif} .head{font:bold 16px monospace;fill:#165e64}</style>
+<rect width="100%" height="100%" fill="#f7fafb"/>
+<text x="22.0" y="33" text-anchor="start" class="title">Period of 3 ns</text>
+<text x="259.2" y="71" text-anchor="middle" class="head">0 ns</text>
+<text x="377.5" y="71" text-anchor="middle" class="head">2 ns</text>
+<text x="495.8" y="71" text-anchor="middle" class="head">5 ns</text>
+<text x="614.2" y="71" text-anchor="middle" class="head">8 ns</text>
+<text x="732.5" y="71" text-anchor="middle" class="head">11 ns</text>
+<text x="850.8" y="71" text-anchor="middle" class="head">15 ns</text>
+<text x="22.0" y="113" text-anchor="start" class="head">Action</text>
+<rect x="200.0" y="84" width="115.3" height="46" fill="#e6edf3"/>
+<text x="259.2" y="113" text-anchor="middle" class="">start</text>
+<rect x="318.3" y="84" width="115.3" height="46" fill="#e6edf3"/>
+<text x="377.5" y="113" text-anchor="middle" class="">kick</text>
+<rect x="436.7" y="84" width="115.3" height="46" fill="#e6edf3"/>
+<text x="495.8" y="113" text-anchor="middle" class="">IRQ</text>
+<rect x="555.0" y="84" width="115.3" height="46" fill="#e6edf3"/>
+<text x="614.2" y="113" text-anchor="middle" class="">kick</text>
+<rect x="673.3" y="84" width="115.3" height="46" fill="#e6edf3"/>
+<text x="732.5" y="113" text-anchor="middle" class="">IRQ</text>
+<rect x="791.7" y="84" width="115.3" height="46" fill="#e6edf3"/>
+<text x="850.8" y="113" text-anchor="middle" class="">expire</text>
+<text x="22.0" y="163" text-anchor="start" class="head">Status</text>
+<rect x="200.0" y="134" width="115.3" height="46" fill="#e6edf3"/>
+<text x="259.2" y="163" text-anchor="middle" class="">0</text>
+<rect x="318.3" y="134" width="115.3" height="46" fill="#e6edf3"/>
+<text x="377.5" y="163" text-anchor="middle" class="">0</text>
+<rect x="436.7" y="134" width="115.3" height="46" fill="#e6edf3"/>
+<text x="495.8" y="163" text-anchor="middle" class="">1</text>
+<rect x="555.0" y="134" width="115.3" height="46" fill="#e6edf3"/>
+<text x="614.2" y="163" text-anchor="middle" class="">0</text>
+<rect x="673.3" y="134" width="115.3" height="46" fill="#e6edf3"/>
+<text x="732.5" y="163" text-anchor="middle" class="">1</text>
+<rect x="791.7" y="134" width="115.3" height="46" fill="#d7efe9"/>
+<text x="850.8" y="163" text-anchor="middle" class="">3</text>
+<text x="22.0" y="223" text-anchor="start" class="note">The original 3 ns deadline disappears after service at 2 ns.</text>
+</svg>

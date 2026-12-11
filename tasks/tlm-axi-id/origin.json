@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/Xilinx/libsystemctlm-soc",
+  "file": "checkers/checker-axi.h",
+  "starter": "f8105b710cce5b019c11fcbc232bc32e071eaa09",
+  "fix": "c25b19a0c881fa5828136a908b2ffa64a8bf8d76",
+  "author": "Noah Moroze",
+  "license": "MIT",
+  "adaptation": "Extracted both transaction constructors and ID accessors. Flattened checker classes and omitted unrelated channel diagnostics."
+}

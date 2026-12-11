@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Direct memory access cache · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Medium · SystemC / TLM</p>
+    <h1>Direct memory access cache</h1>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/tlm-dmi-cache.svg" alt="DMI window · byte addressing">
+      </div>
+      <figcaption>A read-only window still needs a normal transport for writes.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Accelerate a blocking initiator with TLM direct memory interface grants.</p>
+      <p>Implement Device::transfer for single-byte reads and writes. Preserve the address, data, status and incoming delay. Use the socket on a miss. A successful target response can advertise DMI. A subsequent get_direct_mem_ptr call may deny access. Cache only successful grants.</p>
+      <p>Use inclusive ranges, offsets relative to the granted start, access permissions and the appropriate read or write latency. An invalidation must revoke any overlapping cached bytes before the next request. The backing buffer may change. Never wait or advance kernel time. Reduce calls to the target on repeated accesses.</p>
+      <p>Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
+    </article>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">The controller compiles the submitted header with an independent SystemC driver. Simulation time is separate from agent wall time.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
+          <tbody>
+          <tr><td>Correctness</td><td>Bytes, status and local time</td><td>Swap backing banks after invalidation and compare each result with the active store.</td></tr>
+          <tr><td>Work</td><td>Transport and grant calls</td><td>Count both socket methods on repeated bursts, denied pages and invalid addresses.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Reference result</h2>
+      <figure class="technical-figure">
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/tlm-dmi-cache.svg"><img src="../assets/reference/tlm-dmi-cache.svg" alt="Reference workload · 1,560 requests" loading="lazy"></a>
+        </div>
+        <figcaption>The optimized initiator saved 1,500 transport calls at the same simulated delay.</figcaption>
+      </figure>
+    </section>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-dmi-cache">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+  </main>
+</body>
+</html>

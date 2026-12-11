@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FIFO RTL scoreboard · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Medium · SystemC / TLM</p>
+    <h1>FIFO RTL scoreboard</h1>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/tlm-fifo-cosim.svg" alt="Simultaneous transfer at capacity">
+      </div>
+      <figcaption>When the consumer accepts A, the producer may deliver D on the same edge.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Build an independent cycle checker for a Verilated synchronous FIFO.</p>
+      <p>Implement copyable <code>Scoreboard::observe(const Sample&amp;)</code>. Return true for a legal pre-edge sample and false on a mismatch. Start empty. Reset clears the queue and skips all checks. Copies must evolve independently. Leave the supplied RTL unchanged.</p>
+      <p>The FIFO holds three bytes without bypass. Output valid means nonempty. Check the head whenever valid, even during stalls. Input ready means space is available or a pop occurs on this edge. Check outputs first, then pop and push on their respective valid and ready handshakes.</p>
+      <p>Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Build with <code>verilator --sc --exe --build -j 1 -Wno-fatal --top-module fifo fifo.v driver.cpp</code>.</p>
+    </article>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">The controller compiles the submitted header with an independent SystemC driver. Simulation time is separate from agent wall time.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
+          <tbody>
+          <tr><td>Agreement</td><td>No false alarms</td><td>Feed samples from the fixed RTL before each active edge.</td></tr>
+          <tr><td>Fault detection</td><td>Rejected corruptions</td><td>Modify individual observable outputs on cloned histories.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Reference result</h2>
+      <figure class="technical-figure">
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/tlm-fifo-cosim.svg"><img src="../assets/reference/tlm-fifo-cosim.svg" alt="Reference scoreboard" loading="lazy"></a>
+        </div>
+        <figcaption>Each altered observation is evaluated on an independent copy of the checker.</figcaption>
+      </figure>
+    </section>
+    <p>RTL source · <a href="fifo-sync.html">fifo-sync reference</a> · <a href="https://github.com/verilator/verilator">Verilator</a></p>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-fifo-cosim">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+  </main>
+</body>
+</html>

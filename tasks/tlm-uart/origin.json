@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/machineware-gmbh/vcml",
+  "file": "src/vcml/models/serial/uart.cpp",
+  "starter": "713014899314bd175df3fd253518af6449702c4f",
+  "fix": "2189ccda630509bd9eae6d722c170b26e89293f4",
+  "author": "Jan Henrik Weinstock",
+  "license": "Apache-2.0",
+  "adaptation": "Retained LCR decoding and reduced FIFO control to threshold and reset behaviour. Excluded host serial I/O and line-status writeback."
+}

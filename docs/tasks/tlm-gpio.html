@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPIO interrupt controller · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Medium · SystemC / TLM</p>
+    <h1>GPIO interrupt controller</h1>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/tlm-gpio.svg" alt="Pin interrupt path">
+      </div>
+      <figcaption>Reduce the eight masked pending bits with OR to produce IRQ.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Model an eight-pin edge detector with sticky interrupts.</p>
+      <p>Implement Device::sample(uint8_t) and the register logic. Reset all registers, previous inputs and IRQ to zero. Offset 0 reads live inputs and ignores writes. Offset 4 selects rising edges with ones and falling edges with zeros. Offset 8 enables interrupts. Offset 12 reads pending bits and clears each bit written as one.</p>
+      <p>Use the low byte of aligned 32-bit accesses and return zero in upper bits. Capture selected edges even when disabled. IRQ is true whenever pending and enabled bits intersect. Preserve the supplied transport timing and status handling.</p>
+      <p>Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
+    </article>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">The controller compiles the submitted header with an independent SystemC driver. Simulation time is separate from agent wall time.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
+          <tbody>
+          <tr><td>Edge capture</td><td>Eight pins</td><td>Sweep polarity and read pending bits after each sample.</td></tr>
+          <tr><td>IRQ</td><td>Exact level</td><td>Inspect the output after masking, clearing and resetting.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Reference result</h2>
+      <figure class="technical-figure">
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/tlm-gpio.svg"><img src="../assets/reference/tlm-gpio.svg" alt="Rising edge on pin 0" loading="lazy"></a>
+        </div>
+        <figcaption>Enabling the mask exposes a previously captured event.</figcaption>
+      </figure>
+    </section>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-gpio">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+  </main>
+</body>
+</html>

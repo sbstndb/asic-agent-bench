@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/machineware-gmbh/vcml",
+  "file": "src/vcml/models/riscv/clint.cpp",
+  "starter": "feb913eb4fa48a391c26aaa8530607628dc2421e",
+  "fix": "2216deffde8dee16ed9d801b0d6f1b50f6660b88",
+  "author": "Jan Henrik Weinstock",
+  "license": "Apache-2.0",
+  "adaptation": "Kept the reset routine and pending SystemC event. Replaced VCML peripherals with sparse signal maps and a callback counter."
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two-stage watchdog · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Hard · SystemC / TLM</p>
+    <h1>Two-stage watchdog</h1>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/tlm-watchdog.svg" alt="Watchdog state transitions">
+      </div>
+      <figcaption>A valid service cancels both outstanding deadlines.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Model a timed interrupt and expiry with cancellable SystemC events.</p>
+      <p>Use aligned 32-bit zero-delay transfers. Offset 0 holds the period in ns, writable only while disabled. Offset 4 reads enable bit 0. Writing that bit clears both flags and cancels previous deadlines. Zero disarms, one starts a full nonzero period. Reset clears all state and cancels events.</p>
+      <p>Offset 8 reads zero. Writing 0xCAFE while enabled clears IRQ and restarts the period, including during grace. Ignore other service writes. Offset 12 is read-only status with IRQ at bit 0 and expired at bit 1. Assert IRQ after one period. Four ns later latch expiry, retain IRQ and disable. Never wait inside transport callbacks.</p>
+      <p>Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
+    </article>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">The controller compiles the submitted header with an independent SystemC driver. Simulation time is separate from agent wall time.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
+          <tbody>
+          <tr><td>Deadlines</td><td>Exact kernel time</td><td>Advance simulation across deadlines for several periods and inspect flags.</td></tr>
+          <tr><td>Cancellation</td><td>No stale event</td><td>Service or reset before expiry and advance past the old deadline.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Reference result</h2>
+      <figure class="technical-figure">
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/tlm-watchdog.svg"><img src="../assets/reference/tlm-watchdog.svg" alt="Period of 3 ns" loading="lazy"></a>
+        </div>
+        <figcaption>The original 3 ns deadline disappears after service at 2 ns.</figcaption>
+      </figure>
+    </section>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-watchdog">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+  </main>
+</body>
+</html>

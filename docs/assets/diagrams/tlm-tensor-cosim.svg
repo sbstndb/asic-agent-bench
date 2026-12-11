@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 246" role="img" aria-labelledby="title desc">
+<title id="title">Signed dot product for output 00</title><desc id="desc">Each product is signed. Keep the low 32 bits of the accumulated result.</desc>
+<style>text{font:17px monospace;fill:#16344a} .title{font:bold 23px sans-serif} .note{font:17px sans-serif} .head{font:bold 16px monospace;fill:#165e64}</style>
+<rect width="100%" height="100%" fill="#f7fafb"/>
+<text x="22.0" y="33" text-anchor="start" class="title">Signed dot product for output 00</text>
+<text x="318.3" y="71" text-anchor="middle" class="head">Lane 0</text>
+<text x="555.0" y="71" text-anchor="middle" class="head">Lane 1</text>
+<text x="791.7" y="71" text-anchor="middle" class="head">Accumulate</text>
+<text x="22.0" y="113" text-anchor="start" class="head">Operands</text>
+<rect x="200.0" y="84" width="233.7" height="46" fill="#e6edf3"/>
+<text x="318.3" y="113" text-anchor="middle" class="">A00 × B00</text>
+<rect x="436.7" y="84" width="233.7" height="46" fill="#e6edf3"/>
+<text x="555.0" y="113" text-anchor="middle" class="">A01 × B10</text>
+<rect x="673.3" y="84" width="233.7" height="46" fill="#e6edf3"/>
+<text x="791.7" y="113" text-anchor="middle" class="">C00</text>
+<text x="22.0" y="163" text-anchor="start" class="head">All inputs −128</text>
+<rect x="200.0" y="134" width="233.7" height="46" fill="#e6edf3"/>
+<text x="318.3" y="163" text-anchor="middle" class="">16384</text>
+<rect x="436.7" y="134" width="233.7" height="46" fill="#e6edf3"/>
+<text x="555.0" y="163" text-anchor="middle" class="">16384</text>
+<rect x="673.3" y="134" width="233.7" height="46" fill="#e6edf3"/>
+<text x="791.7" y="163" text-anchor="middle" class="">+32768</text>
+<text x="22.0" y="223" text-anchor="start" class="note">Each product is signed. Keep the low 32 bits of the accumulated result.</text>
+</svg>

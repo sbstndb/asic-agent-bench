@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/Xilinx/libsystemctlm-soc",
+  "file": "utils/regapi.h",
+  "starter": "d43d7e67e17c91ae852daeacc9e3420cef2d1663",
+  "fix": "3408af8b87377ea45cc27d215724b22153bafb71",
+  "author": "Tong Ho",
+  "license": "MIT",
+  "adaptation": "Extracted the regapi read/write policy with two registers. The adapter replaces bus decoding and debug output."
+}

@@ -20,6 +20,18 @@ test runs the reference solution and grader without calling a model.
 | [tlm-byte-enable](docs/tasks/tlm-byte-enable.html) | SystemC / TLM | Memory extension |
 | [tlm-router](docs/tasks/tlm-router.html) | SystemC / TLM | Interconnect integration |
 | [tlm-nb-response](docs/tasks/tlm-nb-response.html) | SystemC / TLM | Non-blocking target design |
+| [tlm-axi-id](docs/tasks/tlm-axi-id.html) | SystemC / TLM | AXI transaction identity |
+| [tlm-w1c](docs/tasks/tlm-w1c.html) | SystemC / TLM | Write-one-to-clear registers |
+| [tlm-clint-reset](docs/tasks/tlm-clint-reset.html) | SystemC / TLM | RISC-V local interrupt reset |
+| [tlm-uart](docs/tasks/tlm-uart.html) | SystemC / TLM | UART configuration and receive IRQ |
+| [tlm-dmi-cache](docs/tasks/tlm-dmi-cache.html) | SystemC / TLM | Direct memory access cache |
+| [tlm-quantum](docs/tasks/tlm-quantum.html) | SystemC / TLM | Temporal decoupling |
+| [tlm-memory-tests](docs/tasks/tlm-memory-tests.html) | SystemC / TLM | Memory mutation testing |
+| [tlm-phase-checker](docs/tasks/tlm-phase-checker.html) | SystemC / TLM | Four-phase trace validation |
+| [tlm-gpio](docs/tasks/tlm-gpio.html) | SystemC / TLM | GPIO interrupt controller |
+| [tlm-watchdog](docs/tasks/tlm-watchdog.html) | SystemC / TLM | Two-stage watchdog |
+| [tlm-fifo-cosim](docs/tasks/tlm-fifo-cosim.html) | SystemC / TLM | FIFO RTL scoreboard |
+| [tlm-tensor-cosim](docs/tasks/tlm-tensor-cosim.html) | SystemC / TLM | Tensor core differential model |
 | `signed-add` | RTL | Fix sign extension in an adder |
 | `axis-last` | RTL | Preserve the final packet byte under backpressure |
 | `yosys-top` | EDA | Produce the netlist for the correct top module |

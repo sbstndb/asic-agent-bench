@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Write-one-to-clear registers · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Easy · SystemC / TLM</p>
+    <h1>Write-one-to-clear registers</h1>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/tlm-w1c.svg" alt="Mixed register · write policy">
+      </div>
+      <figcaption>For W1C fields, a zero leaves a pending interrupt untouched.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Repair mixed-access register writes that silently lose pending flags.</p>
+      <p>Device::access takes a read flag, a valid register index and a 32-bit data word. Each register has independent field masks. On write, preserve the read-only, reserved and unimplemented fields. Clear a W1C bit only if its incoming bit is one. Replace all remaining writable bits with the incoming bits. Return the updated word.</p>
+      <p>On read, return the previous value, then clear the clear-on-read mask. Keep the two registers independent. Masks for read-only, reserved, unimplemented and W1C fields are disjoint.</p>
+      <p>Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
+    </article>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">The controller compiles the submitted header with an independent SystemC driver. Simulation time is separate from agent wall time.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
+          <tbody>
+          <tr><td>Write semantics</td><td>Bit equality</td><td>Sweep flag patterns and compare the entire word after every write.</td></tr>
+          <tr><td>Read semantics</td><td>Before and after</td><td>Check the returned word, clear-on-read side effects and the neighbouring register.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Reference result</h2>
+      <figure class="technical-figure">
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/tlm-w1c.svg"><img src="../assets/reference/tlm-w1c.svg" alt="Reference transition · low four flag bits" loading="lazy"></a>
+        </div>
+        <figcaption>All 65,536 pairs of eight-bit flag values and clear masks passed.</figcaption>
+      </figure>
+    </section>
+    <section>
+      <h2>Historical source</h2>
+      <p>Adapted from <a href="https://github.com/Xilinx/libsystemctlm-soc/blob/d43d7e67e17c91ae852daeacc9e3420cef2d1663/utils/regapi.h">libsystemctlm-soc at d43d7e67e1</a>. Reference change by Tong Ho in <a href="https://github.com/Xilinx/libsystemctlm-soc/commit/3408af8b87377ea45cc27d215724b22153bafb71">3408af8b87</a> · MIT.</p>
+      <p>Extracted the regapi read/write policy with two registers. The adapter replaces bus decoding and debug output.</p>
+    </section>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-w1c">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+  </main>
+</body>
+</html>

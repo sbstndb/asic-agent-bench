@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 246" role="img" aria-labelledby="title desc">
+<title id="title">Out-of-order completion</title><desc id="desc">Each pair of events opens and closes one channel. B finishes before A.</desc>
+<style>text{font:17px monospace;fill:#16344a} .title{font:bold 23px sans-serif} .note{font:17px sans-serif} .head{font:bold 16px monospace;fill:#165e64}</style>
+<rect width="100%" height="100%" fill="#f7fafb"/>
+<text x="22.0" y="33" text-anchor="start" class="title">Out-of-order completion</text>
+<text x="288.8" y="71" text-anchor="middle" class="head">1–2</text>
+<text x="466.2" y="71" text-anchor="middle" class="head">3–4</text>
+<text x="643.8" y="71" text-anchor="middle" class="head">5–6</text>
+<text x="821.2" y="71" text-anchor="middle" class="head">7–8</text>
+<text x="22.0" y="113" text-anchor="start" class="head">Request</text>
+<rect x="200.0" y="84" width="174.5" height="46" fill="#e6edf3"/>
+<text x="288.8" y="113" text-anchor="middle" class="">A</text>
+<rect x="377.5" y="84" width="174.5" height="46" fill="#e6edf3"/>
+<text x="466.2" y="113" text-anchor="middle" class="">B</text>
+<rect x="555.0" y="84" width="174.5" height="46" fill="#e6edf3"/>
+<text x="643.8" y="113" text-anchor="middle" class="">–</text>
+<rect x="732.5" y="84" width="174.5" height="46" fill="#e6edf3"/>
+<text x="821.2" y="113" text-anchor="middle" class="">–</text>
+<text x="22.0" y="163" text-anchor="start" class="head">Response</text>
+<rect x="200.0" y="134" width="174.5" height="46" fill="#e6edf3"/>
+<text x="288.8" y="163" text-anchor="middle" class="">–</text>
+<rect x="377.5" y="134" width="174.5" height="46" fill="#e6edf3"/>
+<text x="466.2" y="163" text-anchor="middle" class="">–</text>
+<rect x="555.0" y="134" width="174.5" height="46" fill="#d7efe9"/>
+<text x="643.8" y="163" text-anchor="middle" class="">B</text>
+<rect x="732.5" y="134" width="174.5" height="46" fill="#e6edf3"/>
+<text x="821.2" y="163" text-anchor="middle" class="">A</text>
+<text x="22.0" y="223" text-anchor="start" class="note">Each pair of events opens and closes one channel. B finishes before A.</text>
+</svg>

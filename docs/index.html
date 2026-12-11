@@ -93,6 +93,66 @@
       <div class="cards" id="catalogue-cards">
         <article class="card" data-domain="systemc" data-difficulty="hard" data-verification="simulation">
           <p class="category">Hard · SystemC / TLM</p>
+          <h3><a href="tasks/tlm-tensor-cosim.html">Tensor core differential model <span aria-hidden="true">↗</span></a></h3>
+          <p>Build a timed TLM model of the signed 2 × 2 × 2 RTL datapath.</p>
+        </article>
+        <article class="card" data-domain="systemc" data-difficulty="medium" data-verification="simulation">
+          <p class="category">Medium · SystemC / TLM</p>
+          <h3><a href="tasks/tlm-fifo-cosim.html">FIFO RTL scoreboard <span aria-hidden="true">↗</span></a></h3>
+          <p>Build an independent cycle checker for a Verilated synchronous FIFO.</p>
+        </article>
+        <article class="card" data-domain="systemc" data-difficulty="hard" data-verification="simulation">
+          <p class="category">Hard · SystemC / TLM</p>
+          <h3><a href="tasks/tlm-watchdog.html">Two-stage watchdog <span aria-hidden="true">↗</span></a></h3>
+          <p>Model a timed interrupt and expiry with cancellable SystemC events.</p>
+        </article>
+        <article class="card" data-domain="systemc" data-difficulty="medium" data-verification="simulation">
+          <p class="category">Medium · SystemC / TLM</p>
+          <h3><a href="tasks/tlm-gpio.html">GPIO interrupt controller <span aria-hidden="true">↗</span></a></h3>
+          <p>Model an eight-pin edge detector with sticky interrupts.</p>
+        </article>
+        <article class="card" data-domain="systemc" data-difficulty="medium" data-verification="simulation">
+          <p class="category">Medium · SystemC / TLM</p>
+          <h3><a href="tasks/tlm-phase-checker.html">Four-phase trace validation <span aria-hidden="true">↗</span></a></h3>
+          <p>Check overlapping TLM transactions with independent request and response channels.</p>
+        </article>
+        <article class="card" data-domain="systemc" data-difficulty="easy" data-verification="simulation">
+          <p class="category">Easy · SystemC / TLM</p>
+          <h3><a href="tasks/tlm-memory-tests.html">Memory mutation testing <span aria-hidden="true">↗</span></a></h3>
+          <p>Write a regression that distinguishes faulty RAMs from conforming implementations.</p>
+        </article>
+        <article class="card" data-domain="systemc" data-difficulty="hard" data-verification="simulation">
+          <p class="category">Hard · SystemC / TLM</p>
+          <h3><a href="tasks/tlm-quantum.html">Temporal decoupling <span aria-hidden="true">↗</span></a></h3>
+          <p>Reduce kernel synchronizations in an initiator that waits after every transfer.</p>
+        </article>
+        <article class="card" data-domain="systemc" data-difficulty="medium" data-verification="simulation">
+          <p class="category">Medium · SystemC / TLM</p>
+          <h3><a href="tasks/tlm-dmi-cache.html">Direct memory access cache <span aria-hidden="true">↗</span></a></h3>
+          <p>Accelerate a blocking initiator with TLM direct memory interface grants.</p>
+        </article>
+        <article class="card" data-domain="systemc" data-difficulty="medium" data-verification="simulation">
+          <p class="category">Medium · SystemC / TLM</p>
+          <h3><a href="tasks/tlm-uart.html">UART configuration and receive IRQ <span aria-hidden="true">↗</span></a></h3>
+          <p>Repair a UART model whose framing and interrupt state drift after configuration writes.</p>
+        </article>
+        <article class="card" data-domain="systemc" data-difficulty="easy" data-verification="simulation">
+          <p class="category">Easy · SystemC / TLM</p>
+          <h3><a href="tasks/tlm-clint-reset.html">RISC-V local interrupt reset <span aria-hidden="true">↗</span></a></h3>
+          <p>Repair stale interrupts after resetting an event-driven CLINT model.</p>
+        </article>
+        <article class="card" data-domain="systemc" data-difficulty="easy" data-verification="simulation">
+          <p class="category">Easy · SystemC / TLM</p>
+          <h3><a href="tasks/tlm-w1c.html">Write-one-to-clear registers <span aria-hidden="true">↗</span></a></h3>
+          <p>Repair mixed-access register writes that silently lose pending flags.</p>
+        </article>
+        <article class="card" data-domain="systemc" data-difficulty="very-easy" data-verification="simulation">
+          <p class="category">Very easy · SystemC / TLM</p>
+          <h3><a href="tasks/tlm-axi-id.html">AXI transaction identity <span aria-hidden="true">↗</span></a></h3>
+          <p>Repair a checker that confuses concurrent transactions with distinct IDs.</p>
+        </article>
+        <article class="card" data-domain="systemc" data-difficulty="hard" data-verification="simulation">
+          <p class="category">Hard · SystemC / TLM</p>
           <h3><a href="tasks/tlm-nb-response.html">Non-blocking response engine <span aria-hidden="true">↗</span></a></h3>
           <p>Build a pipelined read target from a non-blocking socket skeleton.</p>
         </article>

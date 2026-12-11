@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tensor core differential model · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Hard · SystemC / TLM</p>
+    <h1>Tensor core differential model</h1>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/tlm-tensor-cosim.svg" alt="Signed dot product for output 00">
+      </div>
+      <figcaption>Each product is signed. Keep the low 32 bits of the accumulated result.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Build a timed TLM model of the signed 2 × 2 × 2 RTL datapath.</p>
+      <p>Implement Device::compute for a blocking WRITE of 24 contiguous bytes. Bytes 0–3 and 4–7 contain row-major signed INT8 matrices A and B. Bytes 8–23 hold four row-major little-endian 32-bit accumulators C.</p>
+      <p>Preserve A and B. Replace C in place with C + A × B modulo 2³². Return TLM_OK_RESPONSE and add 2 ns to the incoming delay without waiting. Only this payload format is used. Leave the supplied RTL unchanged.</p>
+      <p>Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Build with <code>verilator --sc --exe --build -j 1 -Wno-fatal --top-module tensor_core tensor_core.v driver.cpp</code>.</p>
+    </article>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">The controller compiles the submitted header with an independent SystemC driver. Simulation time is separate from agent wall time.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
+          <tbody>
+          <tr><td>Arithmetic</td><td>Bit-exact results</td><td>Compare each returned tile against the matching accepted RTL output under stalls.</td></tr>
+          <tr><td>Timing</td><td>2 ns per tile</td><td>Check accumulated delay and unchanged kernel time after each call.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Reference result</h2>
+      <figure class="technical-figure">
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/tlm-tensor-cosim.svg"><img src="../assets/reference/tlm-tensor-cosim.svg" alt="Differential replay" loading="lazy"></a>
+        </div>
+        <figcaption>RTL backpressure delays observation. TLM charges exactly once per tile.</figcaption>
+      </figure>
+    </section>
+    <p>RTL source · <a href="tensorcore-2x2x2.html">tensorcore-2x2x2 reference</a> · <a href="https://github.com/verilator/verilator">Verilator</a></p>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-tensor-cosim">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+  </main>
+</body>
+</html>

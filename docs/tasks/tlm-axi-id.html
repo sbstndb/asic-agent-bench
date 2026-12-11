@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AXI transaction identity · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Very easy · SystemC / TLM</p>
+    <h1>AXI transaction identity</h1>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/tlm-axi-id.svg" alt="Checker input · two outstanding reads">
+      </div>
+      <figcaption>Both keys end in 01. Matching on the low byte alone would alias two different transactions.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Repair a checker that confuses concurrent transactions with distinct IDs.</p>
+      <p>The read and write records are extracted from an AXI checker. Preserve every bit of an unsigned 32-bit ID passed to either constructor. GetID() must reproduce the input exactly, even when two transactions share the same low byte. Preserve argument order, other field semantics and the public class names.</p>
+      <p>Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
+    </article>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">The controller compiles the submitted header with an independent SystemC driver. Simulation time is separate from agent wall time.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
+          <tbody>
+          <tr><td>Identity</td><td>Exact integer equality</td><td>Construct read and write records, then compare their ID accessors with the source words.</td></tr>
+          <tr><td>Aliasing</td><td>Distinct keys</td><td>Exercise tags with shared low bytes and different high bits.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Reference result</h2>
+      <figure class="technical-figure">
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/tlm-axi-id.svg"><img src="../assets/reference/tlm-axi-id.svg" alt="Reference log · hexadecimal IDs" loading="lazy"></a>
+        </div>
+        <figcaption>The test round-trips seven 32-bit values through both record types.</figcaption>
+      </figure>
+    </section>
+    <section>
+      <h2>Historical source</h2>
+      <p>Adapted from <a href="https://github.com/Xilinx/libsystemctlm-soc/blob/f8105b710cce5b019c11fcbc232bc32e071eaa09/checkers/checker-axi.h">libsystemctlm-soc at f8105b710c</a>. Reference change by Noah Moroze in <a href="https://github.com/Xilinx/libsystemctlm-soc/commit/c25b19a0c881fa5828136a908b2ffa64a8bf8d76">c25b19a0c8</a> · MIT.</p>
+      <p>Extracted both transaction constructors and ID accessors. Flattened checker classes and omitted unrelated channel diagnostics.</p>
+    </section>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-axi-id">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+  </main>
+</body>
+</html>
