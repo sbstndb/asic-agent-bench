@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="210" viewBox="0 0 920 210">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#156e8b"/>
+    </marker>
+  </defs>
+  <rect width="920" height="210" fill="#f4f7f8"/>
+  <g fill="#e2ecef" stroke="#1b5265" stroke-width="1.5">
+    <rect x="248" y="41" width="190" height="48" rx="8"/>
+    <rect x="248" y="125" width="190" height="48" rx="8"/>
+    <rect x="490" y="82" width="161" height="49" rx="8"/>
+    <rect x="702" y="82" width="166" height="49" rx="8"/>
+  </g>
+  <g fill="none" stroke="#156e8b" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M438 65H461V95H490"/>
+    <path d="M438 149H461V116H490"/>
+    <path d="M651 106H702"/>
+    <path d="M785 131V187H195V149H248"/>
+  </g>
+  <g fill="#132e43" font-family="monospace" font-size="16" text-anchor="middle">
+    <text x="343" y="70">(state + data) ^ 0x5A</text>
+    <text x="343" y="154">{state[6:0], scan_in}</text>
+    <text x="571" y="101">Mode selection</text>
+    <text x="571" y="121" font-size="13">scan_enable</text>
+    <text x="785" y="112">state[7:0]</text>
+    <text x="785" y="67" font-size="14">scan_out = state[7]</text>
+    <text x="93" y="153" font-size="14">Shift feedback</text>
+  </g>
+</svg>

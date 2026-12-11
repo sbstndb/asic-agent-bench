@@ -59,6 +59,7 @@ time, cost, and turn count on simple fixes.
 | RTL microtasks | Sign extension, modulo counter, ready/valid stability, FIFO pointer wrap |
 | Verification microtasks | Signed overflow, final AXI-Stream byte, mid-transaction reset, FIFO assertion |
 | Tooling microtasks | Yosys top module, source ordering, JSON OpenROAD reports, incomplete CI reports |
+| Design for test | Scan-chain insertion, shift and capture, detection of injected stuck-at mutations |
 | Transport components | Synchronous and asynchronous FIFOs, AXI-Stream converter with TKEEP and TLAST, AXI bridge with bursts and outstanding transactions |
 | Memory components | Multibank TCM or scratchpad with conflicts and arbitration, SRAM with ECC and scrubbing |
 | ASIC flow | Synthesis diagnosis, SDC repair, metric collection, and run comparison |

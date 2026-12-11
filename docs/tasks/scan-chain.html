@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scan-chain insertion · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Easy · DFT</p>
+    <h1>Scan-chain insertion</h1>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/scan-chain.svg" alt="The existing state register loads either its functional next state or the serial shift result. The most significant state bit drives scan output.">
+      </div>
+      <figcaption>Scan and functional capture share the same eight state bits. During each shift edge the low bit takes <code>scan_in</code>, and the pre-edge high bit is shifted out.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Add scan support to the working module <code>scan_chain</code> in <code>scan_chain.v</code>. Keep its ports and the existing 8-bit functional update. When <code>enable</code> is high in functional mode, the next state is the low eight bits of <code>(state + data) XOR 0x5A</code>. Otherwise the functional state holds.</p>
+      <p>All state updates occur on rising clock edges. Synchronous active-high <code>reset</code> clears state and takes priority over both modes. With <code>scan_enable</code> high, shift state left by one bit and load <code>scan_in</code> into bit zero, regardless of <code>enable</code>. Drive <code>scan_out</code> from the current state bit seven and <code>value</code> from the current state. Returning to functional mode uses the state loaded via scan.</p>
+    </article>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Unit</th><th scope="col">Independent collection</th></tr></thead>
+          <tbody>
+            <tr><td>Serial transfer</td><td>One bit per shift edge</td><td>Icarus compares the pre-edge serial output and the post-edge state against a scoreboard.</td></tr>
+            <tr><td>Functional capture</td><td>Exact 8-bit state</td><td>Exercise parallel capture from a scan-loaded state, then shift the captured state out.</td></tr>
+            <tr><td>Mode priority</td><td>Reset, shift, functional enable</td><td>Exercise simultaneous controls and disabled functional holds.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Reference result</h2>
+      <figure class="technical-figure">
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/scan-chain.svg"><img src="../assets/reference/scan-chain.svg" alt="Icarus waveform showing scan shift from the functional state through the A6 pattern and reset taking priority over scan." loading="lazy"></a>
+        </div>
+        <figcaption>Icarus reference trace. In this window the scan path loads <code>A6</code>, then reset clears the state even with scan enabled. The bench detected all 16 single-bit stuck-at-0 or stuck-at-1 mutations injected at the reference state outputs.</figcaption>
+      </figure>
+    </section>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/scan-chain">Task source</a></p>
+  </main>
+</body>
+</html>
