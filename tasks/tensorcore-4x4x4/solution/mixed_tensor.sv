@@ -22,64 +22,84 @@ module mixed_tensor (
 
     assign in_ready = !reset && !queued;
 
-    // Exact common unit is 2^-149. FP8 products are integer multiples
-    // of 2^-18. Binary32 normals use mantissa * 2^(E-1) common units.
+    // Every finite E4M3 product is exactly representable in binary32.
+    // Normalize that product, then align it with C using a sticky bit.
     function automatic [31:0] fp_step(
         input [7:0] lhs, rhs,
         input [31:0] acc
     );
         reg [3:0] lhs_exp, rhs_exp;
-        reg [7:0] product_mantissa;
-        reg [4:0] product_exponent;
-        reg [23:0] acc_mantissa;
-        reg product_sign;
-        reg [278:0] product_magnitude, acc_magnitude, magnitude, shifted;
-        reg signed [278:0] exact;
-        reg sign;
+        reg [7:0] product_mantissa, lhs_e, rhs_e, large_e, small_e, e_out;
+        reg [23:0] lhs_m, rhs_m, large_m, small_m;
+        reg [26:0] large_ext, small_ext, aligned, normal, mask;
+        reg [27:0] exact;
         reg [24:0] rounded;
-        reg [8:0] leading, cut;
-        reg [7:0] exponent;
-        reg sticky, guard_bit;
+        reg product_sign, sign, add_values;
+        reg [7:0] shift_count;
+        reg [4:0] leading;
         integer i;
         begin
             lhs_exp = lhs[6:3] == 0 ? 4'd1 : lhs[6:3];
             rhs_exp = rhs[6:3] == 0 ? 4'd1 : rhs[6:3];
             product_mantissa = {lhs[6:3] != 0, lhs[2:0]} *
                                {rhs[6:3] != 0, rhs[2:0]};
-            product_exponent = {1'b0,lhs_exp} + {1'b0,rhs_exp} - 5'd2;
-            product_magnitude = {{140{1'b0}},product_mantissa,{131{1'b0}}}
-                                << product_exponent;
             product_sign = lhs[7] ^ rhs[7];
-            acc_mantissa = {acc[30:23] != 0, acc[22:0]};
-            acc_magnitude = {{255{1'b0}},acc_mantissa}
-                            << (acc[30:23] == 0 ? 8'd0 : acc[30:23]-8'd1);
-            exact = (product_sign ? -$signed(product_magnitude) : $signed(product_magnitude))
-                    + (acc[31] ? -$signed(acc_magnitude) : $signed(acc_magnitude));
-            sign = exact[278];
-            magnitude = sign ? -exact : exact;
-
-            // Normalize to 24 significand bits. Use all discarded bits
-            // to round correctly even when an addition is near a tie.
             leading = 0;
-            for (i=0;i<278;i=i+1)
-                if (magnitude[i]) leading = 9'(i);
-            if (magnitude == 0) begin
-                fp_step = {acc[31] && product_sign && acc_mantissa == 0 &&
-                           product_mantissa == 0,31'd0};
-            end else if (leading < 23) begin
-                fp_step = {sign,8'd0,magnitude[22:0]};
-            end else begin
-                cut = leading - 9'd23;
-                shifted = magnitude >> cut;
-                rounded = {1'b0,shifted[23:0]};
-                guard_bit = (cut != 0) && magnitude[cut-1'b1];
-                sticky = 0;
-                for (i=0;i<278;i=i+1)
-                    if (i+1 < cut) sticky = sticky | magnitude[i];
-                if (guard_bit && (sticky || rounded[0])) rounded = rounded + 1'b1;
-                exponent = 8'(leading - 9'd22);
-                if (rounded[24]) fp_step = {sign,exponent+8'd1,23'd0};
-                else fp_step = {sign,exponent,rounded[22:0]};
+            for (i=0;i<8;i=i+1)
+                if (product_mantissa[i]) leading = 5'(i);
+            lhs_e = 8'd107 + {4'd0,lhs_exp} + {4'd0,rhs_exp} + {3'd0,leading};
+            lhs_m = {16'd0,product_mantissa} << (5'd23 - leading);
+            rhs_e = acc[30:23] == 0 ? 8'd1 : acc[30:23];
+            rhs_m = {acc[30:23] != 0,acc[22:0]};
+
+            if (product_mantissa == 0 && rhs_m == 0)
+                fp_step = {acc[31] && product_sign,31'd0};
+            else if (product_mantissa == 0)
+                fp_step = acc;
+            else if (rhs_m == 0)
+                fp_step = {product_sign,lhs_e,lhs_m[22:0]};
+            else begin
+                add_values = product_sign == acc[31];
+                if (lhs_e > rhs_e || (lhs_e == rhs_e && lhs_m >= rhs_m)) begin
+                    large_e = lhs_e; large_m = lhs_m;
+                    small_e = rhs_e; small_m = rhs_m;
+                    sign = product_sign;
+                end else begin
+                    large_e = rhs_e; large_m = rhs_m;
+                    small_e = lhs_e; small_m = lhs_m;
+                    sign = acc[31];
+                end
+                large_ext = {large_m,3'd0};
+                small_ext = {small_m,3'd0};
+                shift_count = large_e - small_e;
+                mask = (27'd1 << shift_count) - 1'b1;
+                aligned = (small_ext >> shift_count) | {26'd0, |(small_ext & mask)};
+                exact = add_values ? {1'b0,large_ext}+{1'b0,aligned}
+                                   : {1'b0,large_ext}-{1'b0,aligned};
+                e_out = large_e;
+                if (exact[27]) begin
+                    normal = exact[27:1] | {26'd0,exact[0]};
+                    e_out = large_e + 1'b1;
+                end else begin
+                    leading = 0;
+                    for (i=0;i<27;i=i+1)
+                        if (exact[i]) leading = 5'(i);
+                    shift_count = 8'd26 - {3'd0,leading};
+                    if (shift_count >= large_e) shift_count = large_e - 1'b1;
+                    normal = exact[26:0] << shift_count;
+                    e_out = large_e - shift_count;
+                end
+                rounded = {1'b0,normal[26:3]};
+                if (normal[2] && (normal[1] || normal[0] || rounded[0]))
+                    rounded = rounded + 1'b1;
+                if (exact == 0)
+                    fp_step = 32'd0;
+                else if (rounded[24])
+                    fp_step = {sign,e_out+8'd1,23'd0};
+                else if (e_out == 1 && !rounded[23])
+                    fp_step = {sign,8'd0,rounded[22:0]};
+                else
+                    fp_step = {sign,e_out,rounded[22:0]};
             end
         end
     endfunction
