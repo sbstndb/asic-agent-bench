@@ -24,6 +24,9 @@ repeats = config["campaign"].get("repeats", 1)
 eda_threads = config["campaign"].get("eda_threads", 2)
 if type(eda_threads) is not int or eda_threads < 1:
     parser.error("eda_threads must be a positive integer")
+agent_seconds = config["campaign"].get("agent_seconds")
+if agent_seconds is not None and (type(agent_seconds) is not int or agent_seconds < 1):
+    parser.error("agent_seconds must be a positive integer")
 profiles = config["profile"]
 if not tasks or len(set(tasks)) != len(tasks) or any(
     not (root / "tasks" / name / "task.toml").is_file() or "/" in name for name in tasks
@@ -61,7 +64,7 @@ if not run_profiles:
 plan = [
     dict(task=task, profile=p["name"], harness=p["harness"], model=p["model"], repeat=i,
          physical_metric=None if args.install_only else metrics.get(task),
-         install_only=args.install_only)
+         install_only=args.install_only, agent_seconds=None if args.install_only else agent_seconds)
     for task in run_tasks for p in run_profiles for i in range(1, run_repeats + 1)
 ]
 if args.dry_run:
@@ -105,6 +108,7 @@ with (args.output / "runs.jsonl").open("x") as log:
             ("vcpus", "BENCH_VCPUS"),
             ("checkpoint_seconds", "BENCH_CHECKPOINT_INTERVAL"),
             ("cpu_seconds", "BENCH_CPU_SECONDS"),
+            ("agent_seconds", "BENCH_AGENT_SECONDS"),
         ):
             if key in config["campaign"]:
                 env[var] = str(config["campaign"][key])

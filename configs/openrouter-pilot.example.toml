@@ -1,0 +1,25 @@
+# Copy this file next to the example. Choose the same OpenRouter model for both profiles.
+[campaign]
+tasks = ["signed-add"]
+repeats = 1
+ram_mib = 4096
+vcpus = 2
+eda_threads = 2
+agent_seconds = 180
+checkpoint_seconds = 5
+replay_checkpoints = true
+grader_root = "../.vm/private-grader"
+
+[[profile]]
+name = "opencode"
+harness = "opencode"
+model = "openrouter/REPLACE_WITH_SAME_ORG_AND_MODEL_ID"
+version = "1.19.6"
+credentials_file = "../.vm/openrouter.env"
+
+[[profile]]
+name = "pi"
+harness = "pi"
+model = "openrouter/REPLACE_WITH_SAME_ORG_AND_MODEL_ID"
+version = "1.9.1"
+credentials_file = "../.vm/openrouter.env"

@@ -33,6 +33,11 @@ elif [[ $# == 5 ]]; then
         echo "Select a model harness for an install-only run" >&2
         exit 2
     fi
+    agent_seconds=${BENCH_AGENT_SECONDS:-}
+    if [[ -n $agent_seconds && ! $agent_seconds =~ ^[1-9][0-9]*$ ]]; then
+        echo "BENCH_AGENT_SECONDS must be a positive integer" >&2
+        exit 2
+    fi
     case "$agent" in
         claude-code|codex|pi|opencode|oracle) ;;
         *) echo "Unsupported harness: $agent" >&2; exit 2 ;;
@@ -93,7 +98,8 @@ revision = subprocess.run(
     "task": task, "harness": harness, "model": model, "version": version or None,
     "eda_threads": int(eda_threads),
     "budget": {
-        "agent_seconds": tomllib.loads((sealed / "task.toml").read_text())["agent"]["timeout_sec"],
+        "agent_seconds": int(os.environ["BENCH_AGENT_SECONDS"]) if os.environ.get("BENCH_AGENT_SECONDS")
+        else tomllib.loads((sealed / "task.toml").read_text())["agent"]["timeout_sec"],
         "cpu_seconds": int(os.environ["BENCH_CPU_SECONDS"]) if os.environ.get("BENCH_CPU_SECONDS") else None,
         "checkpoint_seconds": 0 if install_only == "1" else int(os.environ.get("BENCH_CHECKPOINT_INTERVAL", "30")),
     },
@@ -179,6 +185,19 @@ if (( ! install_only )) && [[ -n ${BENCH_ENV_FILE:-} ]]; then
 fi
 model_args=()
 version_args=()
+timeout_args=()
+if (( ! install_only )) && [[ -n $agent_seconds ]]; then
+    multiplier=$(python3 - "$scratch/task/task.toml" "$agent_seconds" <<'TIMEOUT'
+from pathlib import Path
+import sys
+import tomllib
+
+task = tomllib.loads(Path(sys.argv[1]).read_text())
+print(int(sys.argv[2]) / task["agent"]["timeout_sec"])
+TIMEOUT
+    )
+    timeout_args=(--agent-timeout-multiplier "$multiplier")
+fi
 if [[ -n ${BENCH_HARNESS_VERSION:-} ]]; then version_args=(--agent-kwarg "version=$BENCH_HARNESS_VERSION"); fi
 if [[ $agent != oracle ]]; then model_args=(-m "$model"); fi
 checkpoint_interval=${BENCH_CHECKPOINT_INTERVAL:-30}
@@ -191,7 +210,7 @@ if [[ ! $checkpoint_interval =~ ^(0|[1-9][0-9]*)$ ]]; then
     echo "BENCH_CHECKPOINT_INTERVAL must be a nonnegative integer" >&2
     exit 2
 fi
-printf -v command '%q ' bash -c 'echo $$ > "$HOME/harbor.pid"; exec "$@"' harbor-run harbor run -p task -e docker -a "$agent" "${model_args[@]}" \
+printf -v command '%q ' bash -c 'echo $$ > "$HOME/harbor.pid"; exec "$@"' harbor-run harbor run -p task -e docker -a "$agent" "${model_args[@]}" "${timeout_args[@]}" \
     "${artifact_args[@]}" --agent-env "BENCH_EDA_THREADS=$eda_threads" "${version_args[@]}" "${extra[@]}"
 if (( checkpoint_interval )); then
     scp "${options[@]}" -P "$port" "$root/scripts/capture.sh" "$guest:capture.sh"

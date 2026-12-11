@@ -144,7 +144,7 @@ matrix serially and writes one record per run to `OUTPUT/runs.jsonl`.
 Each model profile defines `name`, `harness`, `model`, `version`, and an
 optional `credentials_file`. The credentials file lives outside the repository.
 The `[campaign]` block accepts `repeats`, `ram_mib`, `vcpus`, `eda_threads`,
-`checkpoint_seconds`, `cpu_seconds`, and `grader_root`. `eda_threads`, or
+`checkpoint_seconds`, `agent_seconds`, `cpu_seconds`, and `grader_root`. `eda_threads`, or
 `BENCH_EDA_THREADS` when invoking the VM runner directly, specifies the thread
 count supplied to the harness and used by flow scripts that read it. Official
 replays use fixed settings. The `grader_root` directory contains one
@@ -163,6 +163,15 @@ solution with network access disabled.
 the four harnesses with pinned CLI versions. Using the same OpenRouter ID
 in the Pi and OpenCode profiles makes it possible to compare them with a
 common provider. Credentials are stored outside the tasks and repository.
+
+The [OpenRouter pilot](configs/openrouter-pilot.example.toml) runs
+`signed-add` once per harness with the same model and a 180-second agent
+timeout. Copy the file next to the example, select the same OpenRouter
+model in both profiles, and supply the controller-side grader for
+`signed-add` and an env file defining `OPENROUTER_API_KEY`. Use `--dry-run`
+or `--install-only` before the inference run. The agent timeout limits
+elapsed execution time. Provider cost is recorded separately.
+
 
 Run `python3 scripts/campaign.py CONFIG BASE.qcow2 INSTALL_OUTPUT --install-only`
 to check each pinned model harness once using the first task in the matrix.
