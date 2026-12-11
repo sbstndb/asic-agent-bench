@@ -10,6 +10,13 @@ For a local preview, run this from the repository root.
 python3 -m http.server 8000 --directory docs
 ~~~
 
+## Adding a test case
+
+Add a card to the catalogue in `index.html`. Use the filter option values for
+`data-domain` and `data-difficulty` and a space-separated list for
+`data-verification`. Keep the cards in difficulty order so the full catalogue
+also works with JavaScript disabled.
+
 ## Publishing a campaign
 
 Add results to the `campaigns` list in `results.json`. Each campaign has a

@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="task.css">
   <script src="task-plots.js" defer></script>
   <script src="results.js" defer></script>
+  <script src="catalogue.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#catalogue">Skip to test cases</a>
@@ -50,123 +51,161 @@
         <h2>Test cases</h2>
 
       </div>
-      <div class="cards">
-        <article class="card">
-          <p class="category">RTL</p>
+      <form class="catalogue-filters" id="catalogue-filters" role="search" aria-label="Filter test cases" hidden>
+        <label>Search <input name="q" type="search" autocomplete="off"></label>
+        <label>Domain
+          <select name="domain">
+            <option value="">All</option>
+            <option value="rtl">RTL</option>
+            <option value="interconnect">Interconnect</option>
+            <option value="memory">Memory</option>
+            <option value="cpu">CPU</option>
+            <option value="accelerators">Accelerators</option>
+            <option value="eda">EDA</option>
+            <option value="physical">Physical design</option>
+            <option value="dft">Design for test</option>
+            <option value="formal">Formal verification</option>
+          </select>
+        </label>
+        <label>Difficulty
+          <select name="difficulty">
+            <option value="">All</option>
+            <option value="very-easy">Very easy</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+        <label>Verification
+          <select name="verification">
+            <option value="">All</option>
+            <option value="simulation">Simulation</option>
+            <option value="formal">Formal proof</option>
+            <option value="flow">Tool output</option>
+            <option value="routing">Detailed routing</option>
+          </select>
+        </label>
+        <button type="reset">Clear filters</button>
+        <p id="catalogue-count" role="status"></p>
+      </form>
+      <div class="cards" id="catalogue-cards">
+        <article class="card" data-domain="rtl" data-difficulty="very-easy" data-verification="simulation">
+          <p class="category">Very easy · RTL</p>
           <h3><a href="tasks/signed-add.html">Signed addition <span aria-hidden="true">↗</span></a></h3>
           <p>Fix sign extension when adding two signed 8-bit values.</p>
         </article>
-        <article class="card">
-          <p class="category">AXI-Stream</p>
+        <article class="card" data-domain="interconnect" data-difficulty="very-easy" data-verification="simulation">
+          <p class="category">Very easy · AXI-Stream</p>
           <h3><a href="tasks/axis-last.html">Final byte <span aria-hidden="true">↗</span></a></h3>
           <p>Fix the byte mask on the final packet word under output stalls.</p>
         </article>
-        <article class="card">
-          <p class="category">EDA scripting</p>
+        <article class="card" data-domain="eda" data-difficulty="very-easy" data-verification="flow">
+          <p class="category">Very easy · EDA scripting</p>
           <h3><a href="tasks/yosys-top.html">Yosys top module <span aria-hidden="true">↗</span></a></h3>
           <p>Restore the synthesis entry point and produce the expected JSON netlist.</p>
         </article>
-        <article class="card">
-          <p class="category">RTL</p>
-          <h3><a href="tasks/fifo-sync.html">Synchronous FIFO <span aria-hidden="true">↗</span></a></h3>
-          <p>Handle a non-power-of-two depth and simultaneous transfers.</p>
-        </article>
-        <article class="card">
-          <p class="category">AXI-Stream</p>
-          <h3><a href="tasks/axis-downsize.html">64-to-32-bit downsizer <span aria-hidden="true">↗</span></a></h3>
-          <p>Preserve valid bytes and packet boundaries under backpressure.</p>
-        </article>
-        <article class="card">
-          <p class="category">Formal verification</p>
-          <h3><a href="tasks/arbiter-formal.html">Round-robin formal monitor <span aria-hidden="true">↗</span></a></h3>
-          <p>Prove the correct arbiter and expose faulty variants with counterexamples.</p>
-        </article>
-        <article class="card">
-          <p class="category">DFT · RTL</p>
-          <h3><a href="tasks/scan-chain.html">Scan-chain insertion <span aria-hidden="true">↗</span></a></h3>
-          <p>Add a serial scan path to a working register and preserve functional capture.</p>
-        </article>
-        <article class="card">
-          <p class="category">CPU · RTL</p>
-          <h3><a href="tasks/rv32-mini.html">Mini RV32 processor <span aria-hidden="true">↗</span></a></h3>
-          <p>Build a processor with a small instruction subset and verify its retirement trace against Sail.</p>
-        </article>
-        <article class="card">
-          <p class="category">Memory · ASAP7</p>
-          <h3><a href="tasks/tcm-macro.html">Four-bank SRAM macro integration <span aria-hidden="true">↗</span></a></h3>
-          <p>Integrate and route a 4 KiB TCM backed by four SRAM abstracts.</p>
-        </article>
-        <article class="card">
-          <p class="category">CPU · ASAP7</p>
-          <h3><a href="tasks/rv32-mini-ppa.html">Mini RV32 area optimization <span aria-hidden="true">↗</span></a></h3>
-          <p>Reduce the routed area of a working core while preserving correctness, timing, and cycle budgets.</p>
-        </article>
-        <article class="card">
-          <p class="category">ASIC · ASAP7</p>
-          <h3><a href="tasks/tensorcore-2x2x2.html">2×2×2 tensor core <span aria-hidden="true">↗</span></a></h3>
-          <p>Design, verify, and route signed GEMM with INT8 inputs and INT32 accumulators.</p>
-        </article>
-        <article class="card">
-          <p class="category">RTL</p>
+        <article class="card" data-domain="rtl" data-difficulty="very-easy" data-verification="simulation">
+          <p class="category">Very easy · RTL</p>
           <h3><a href="tasks/modulo-seven.html">Modulo-7 counter <span aria-hidden="true">↗</span></a></h3>
           <p>Restore wraparound and preserve the behavior of the enable input.</p>
         </article>
-        <article class="card">
-          <p class="category">EDA scripting</p>
+        <article class="card" data-domain="eda" data-difficulty="very-easy" data-verification="flow">
+          <p class="category">Very easy · EDA scripting</p>
           <h3><a href="tasks/report-units.html">Report units <span aria-hidden="true">↗</span></a></h3>
           <p>Normalize measurements from an OpenROAD report for comparison.</p>
         </article>
-        <article class="card">
-          <p class="category">Memory</p>
-          <h3><a href="tasks/tcm-banked.html">Four-bank TCM <span aria-hidden="true">↗</span></a></h3>
-          <p>Serve two masters in parallel and arbitrate conflicts per bank.</p>
-        </article>
-        <article class="card">
-          <p class="category">Optimization · ASAP7</p>
-          <h3><a href="tasks/ppa-gcd.html">Budgeted PPA optimization <span aria-hidden="true">↗</span></a></h3>
-          <p>Reduce GCD area while preserving baseline timing and routing validity.</p>
-        </article>
-        <article class="card">
-          <p class="category">RTL · CDC</p>
-          <h3><a href="tasks/fifo-async.html">Asynchronous FIFO <span aria-hidden="true">↗</span></a></h3>
-          <p>Transfer an ordered stream under backpressure between two clocks that can pause independently.</p>
-        </article>
-        <article class="card">
-          <p class="category">RTL</p>
+        <article class="card" data-domain="rtl" data-difficulty="very-easy" data-verification="simulation">
+          <p class="category">Very easy · RTL</p>
           <h3><a href="tasks/stall-register.html">Ready/valid register <span aria-hidden="true">↗</span></a></h3>
           <p>Keep data and valid stable under backpressure.</p>
         </article>
-        <article class="card">
-          <p class="category">EDA scripting</p>
+        <article class="card" data-domain="eda" data-difficulty="very-easy" data-verification="flow">
+          <p class="category">Very easy · EDA scripting</p>
           <h3><a href="tasks/report-completeness.html">Incomplete EDA report <span aria-hidden="true">↗</span></a></h3>
           <p>Reject interrupted runs and invalid metrics.</p>
         </article>
-        <article class="card">
-          <p class="category">Memory · ECC</p>
-          <h3><a href="tasks/sram-ecc.html">SRAM with SECDED <span aria-hidden="true">↗</span></a></h3>
-          <p>Correct single-bit errors and prioritize the host port over scrubbing.</p>
+        <article class="card" data-domain="interconnect" data-difficulty="easy" data-verification="simulation">
+          <p class="category">Easy · RTL</p>
+          <h3><a href="tasks/fifo-sync.html">Synchronous FIFO <span aria-hidden="true">↗</span></a></h3>
+          <p>Handle a non-power-of-two depth and simultaneous transfers.</p>
         </article>
-        <article class="card">
-          <p class="category">AXI · Memory</p>
-          <h3><a href="tasks/axi-write-downsize.html">64-to-32-bit AXI write bridge <span aria-hidden="true">↗</span></a></h3>
-          <p>Convert a burst while preserving strobes, the final data beat, and the response under independent stalls.</p>
+        <article class="card" data-domain="dft" data-difficulty="easy" data-verification="simulation">
+          <p class="category">Easy · DFT · RTL</p>
+          <h3><a href="tasks/scan-chain.html">Scan-chain insertion <span aria-hidden="true">↗</span></a></h3>
+          <p>Add a serial scan path to a working register and preserve functional capture.</p>
         </article>
-        <article class="card">
-          <p class="category">Timing · SKY130</p>
+        <article class="card" data-domain="interconnect" data-difficulty="medium" data-verification="simulation">
+          <p class="category">Medium · AXI-Stream</p>
+          <h3><a href="tasks/axis-downsize.html">64-to-32-bit downsizer <span aria-hidden="true">↗</span></a></h3>
+          <p>Preserve valid bytes and packet boundaries under backpressure.</p>
+        </article>
+        <article class="card" data-domain="formal" data-difficulty="medium" data-verification="formal">
+          <p class="category">Medium · Formal verification</p>
+          <h3><a href="tasks/arbiter-formal.html">Round-robin formal monitor <span aria-hidden="true">↗</span></a></h3>
+          <p>Prove the correct arbiter and expose faulty variants with counterexamples.</p>
+        </article>
+        <article class="card" data-domain="cpu" data-difficulty="medium" data-verification="simulation">
+          <p class="category">Medium · CPU · RTL</p>
+          <h3><a href="tasks/rv32-mini.html">Mini RV32 processor <span aria-hidden="true">↗</span></a></h3>
+          <p>Build a processor with a small instruction subset and verify its retirement trace against Sail.</p>
+        </article>
+        <article class="card" data-domain="accelerators" data-difficulty="medium" data-verification="simulation routing">
+          <p class="category">Medium · ASIC · ASAP7</p>
+          <h3><a href="tasks/tensorcore-2x2x2.html">2×2×2 tensor core <span aria-hidden="true">↗</span></a></h3>
+          <p>Design, verify, and route signed GEMM with INT8 inputs and INT32 accumulators.</p>
+        </article>
+        <article class="card" data-domain="physical" data-difficulty="medium" data-verification="flow">
+          <p class="category">Medium · Timing · SKY130</p>
           <h3><a href="tasks/sdc-generated-clock.html">SDC generated clock <span aria-hidden="true">↗</span></a></h3>
           <p>Restore timing analysis for a data path between a primary clock and its divided clock.</p>
         </article>
-        <article class="card">
-          <p class="category">ASIC · ASAP7</p>
+        <article class="card" data-domain="memory" data-difficulty="hard" data-verification="simulation routing">
+          <p class="category">Hard · Memory · ASAP7</p>
+          <h3><a href="tasks/tcm-macro.html">Four-bank SRAM macro integration <span aria-hidden="true">↗</span></a></h3>
+          <p>Integrate and route a 4 KiB TCM backed by four SRAM abstracts.</p>
+        </article>
+        <article class="card" data-domain="cpu" data-difficulty="hard" data-verification="simulation routing">
+          <p class="category">Hard · CPU · ASAP7</p>
+          <h3><a href="tasks/rv32-mini-ppa.html">Mini RV32 area optimization <span aria-hidden="true">↗</span></a></h3>
+          <p>Reduce the routed area of a working core while preserving correctness, timing, and cycle budgets.</p>
+        </article>
+        <article class="card" data-domain="memory" data-difficulty="hard" data-verification="simulation">
+          <p class="category">Hard · Memory</p>
+          <h3><a href="tasks/tcm-banked.html">Four-bank TCM <span aria-hidden="true">↗</span></a></h3>
+          <p>Serve two masters in parallel and arbitrate conflicts per bank.</p>
+        </article>
+        <article class="card" data-domain="physical" data-difficulty="hard" data-verification="routing">
+          <p class="category">Hard · Optimization · ASAP7</p>
+          <h3><a href="tasks/ppa-gcd.html">Budgeted PPA optimization <span aria-hidden="true">↗</span></a></h3>
+          <p>Reduce GCD area while preserving baseline timing and routing validity.</p>
+        </article>
+        <article class="card" data-domain="interconnect" data-difficulty="hard" data-verification="simulation">
+          <p class="category">Hard · RTL · CDC</p>
+          <h3><a href="tasks/fifo-async.html">Asynchronous FIFO <span aria-hidden="true">↗</span></a></h3>
+          <p>Transfer an ordered stream under backpressure between two clocks that can pause independently.</p>
+        </article>
+        <article class="card" data-domain="memory" data-difficulty="hard" data-verification="simulation">
+          <p class="category">Hard · Memory · ECC</p>
+          <h3><a href="tasks/sram-ecc.html">SRAM with SECDED <span aria-hidden="true">↗</span></a></h3>
+          <p>Correct single-bit errors and prioritize the host port over scrubbing.</p>
+        </article>
+        <article class="card" data-domain="interconnect" data-difficulty="hard" data-verification="simulation">
+          <p class="category">Hard · AXI · Memory</p>
+          <h3><a href="tasks/axi-write-downsize.html">64-to-32-bit AXI write bridge <span aria-hidden="true">↗</span></a></h3>
+          <p>Convert a burst while preserving strobes, the final data beat, and the response under independent stalls.</p>
+        </article>
+        <article class="card" data-domain="accelerators" data-difficulty="hard" data-verification="simulation routing">
+          <p class="category">Hard · ASIC · ASAP7</p>
           <h3><a href="tasks/tensorcore-4x4x4.html">4×4×4 INT8 and FP8 tensor core <span aria-hidden="true">↗</span></a></h3>
           <p>Accumulate in INT32 or FP32, change mode per tile, and preserve results under backpressure.</p>
         </article>
-        <article class="card">
-          <p class="category">Optimization · ASAP7</p>
+        <article class="card" data-domain="physical" data-difficulty="hard" data-verification="formal routing">
+          <p class="category">Hard · Optimization · ASAP7</p>
           <h3><a href="tasks/posteda-adder-area.html">PostEDA-Bench adder <span aria-hidden="true">↗</span></a></h3>
           <p>Close timing and reduce area for a 32-bit adder with SAT-proven functional equivalence.</p>
         </article>
       </div>
+      <p id="catalogue-empty" hidden>No test cases match these filters.</p>
       <div class="roadmap">
         <h3>Planned cases</h3>
         <ul>
