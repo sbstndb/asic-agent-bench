@@ -41,6 +41,15 @@
         </table>
       </div>
     </section>
+    <section aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Résultat de référence</h2>
+      <figure class="technical-figure">
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Figure de la référence, défilement horizontal si nécessaire">
+          <a href="../assets/reference/stall-register.svg"><img src="../assets/reference/stall-register.svg" alt="Chronogramme du registre élastique sous contre-pression." loading="lazy"></a>
+        </div>
+        <figcaption>Trace Icarus de la référence. Tant que <code>out_valid</code> est haut et <code>out_ready</code> est bas, <code>out_data</code> conserve sa valeur. Quand le consommateur reprend, le registre peut accepter une nouvelle donnée sur le même front.</figcaption>
+      </figure>
+    </section>
     <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/stall-register">Sources de la tâche</a></p>
   </main>
 </body>

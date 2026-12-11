@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="337" viewBox="0 0 1030 337">
+<style>text{font:15px monospace;fill:#16304a}.tick{font-size:13px}.grid{stroke:#dbe3eb}.wave{fill:none;stroke:#156e8b;stroke-width:2}.unknown{stroke:#a64e29;stroke-dasharray:4 4}</style>
+<rect width="1030" height="337" fill="#f4f7f8"/>
+<text x="20" y="29">Simulation RTL · solution de référence</text>
+<line class="grid" x1="152.00" x2="152.00" y1="45" y2="277"/>
+<text x="152.00" y="298" text-anchor="middle" class="tick">340</text>
+<line class="grid" x1="236.80" x2="236.80" y1="45" y2="277"/>
+<text x="236.80" y="298" text-anchor="middle" class="tick">350</text>
+<line class="grid" x1="321.60" x2="321.60" y1="45" y2="277"/>
+<text x="321.60" y="298" text-anchor="middle" class="tick">360</text>
+<line class="grid" x1="406.40" x2="406.40" y1="45" y2="277"/>
+<text x="406.40" y="298" text-anchor="middle" class="tick">370</text>
+<line class="grid" x1="491.20" x2="491.20" y1="45" y2="277"/>
+<text x="491.20" y="298" text-anchor="middle" class="tick">380</text>
+<line class="grid" x1="576.00" x2="576.00" y1="45" y2="277"/>
+<text x="576.00" y="298" text-anchor="middle" class="tick">390</text>
+<line class="grid" x1="660.80" x2="660.80" y1="45" y2="277"/>
+<text x="660.80" y="298" text-anchor="middle" class="tick">400</text>
+<line class="grid" x1="745.60" x2="745.60" y1="45" y2="277"/>
+<text x="745.60" y="298" text-anchor="middle" class="tick">410</text>
+<line class="grid" x1="830.40" x2="830.40" y1="45" y2="277"/>
+<text x="830.40" y="298" text-anchor="middle" class="tick">420</text>
+<line class="grid" x1="915.20" x2="915.20" y1="45" y2="277"/>
+<text x="915.20" y="298" text-anchor="middle" class="tick">430</text>
+<line class="grid" x1="1000.00" x2="1000.00" y1="45" y2="277"/>
+<text x="1000.00" y="298" text-anchor="middle" class="tick">440</text>
+<text x="576.00" y="320" text-anchor="middle">Temps de simulation (unités du banc)</text>
+<text x="20.00" y="72" >clk</text>
+<polyline class="wave" points="152.00,74.00 194.40,74.00"/>
+<polyline class="wave" points="194.40,74.00 194.40,60.00"/>
+<polyline class="wave" points="194.40,60.00 236.80,60.00"/>
+<polyline class="wave" points="236.80,60.00 236.80,74.00"/>
+<polyline class="wave" points="236.80,74.00 279.20,74.00"/>
+<polyline class="wave" points="279.20,74.00 279.20,60.00"/>
+<polyline class="wave" points="279.20,60.00 321.60,60.00"/>
+<polyline class="wave" points="321.60,60.00 321.60,74.00"/>
+<polyline class="wave" points="321.60,74.00 364.00,74.00"/>
+<polyline class="wave" points="364.00,74.00 364.00,60.00"/>
+<polyline class="wave" points="364.00,60.00 406.40,60.00"/>
+<polyline class="wave" points="406.40,60.00 406.40,74.00"/>
+<polyline class="wave" points="406.40,74.00 448.80,74.00"/>
+<polyline class="wave" points="448.80,74.00 448.80,60.00"/>
+<polyline class="wave" points="448.80,60.00 491.20,60.00"/>
+<polyline class="wave" points="491.20,60.00 491.20,74.00"/>
+<polyline class="wave" points="491.20,74.00 533.60,74.00"/>
+<polyline class="wave" points="533.60,74.00 533.60,60.00"/>
+<polyline class="wave" points="533.60,60.00 576.00,60.00"/>
+<polyline class="wave" points="576.00,60.00 576.00,74.00"/>
+<polyline class="wave" points="576.00,74.00 618.40,74.00"/>
+<polyline class="wave" points="618.40,74.00 618.40,60.00"/>
+<polyline class="wave" points="618.40,60.00 660.80,60.00"/>
+<polyline class="wave" points="660.80,60.00 660.80,74.00"/>
+<polyline class="wave" points="660.80,74.00 703.20,74.00"/>
+<polyline class="wave" points="703.20,74.00 703.20,60.00"/>
+<polyline class="wave" points="703.20,60.00 745.60,60.00"/>
+<polyline class="wave" points="745.60,60.00 745.60,74.00"/>
+<polyline class="wave" points="745.60,74.00 788.00,74.00"/>
+<polyline class="wave" points="788.00,74.00 788.00,60.00"/>
+<polyline class="wave" points="788.00,60.00 830.40,60.00"/>
+<polyline class="wave" points="830.40,60.00 830.40,74.00"/>
+<polyline class="wave" points="830.40,74.00 872.80,74.00"/>
+<polyline class="wave" points="872.80,74.00 872.80,60.00"/>
+<polyline class="wave" points="872.80,60.00 915.20,60.00"/>
+<polyline class="wave" points="915.20,60.00 915.20,74.00"/>
+<polyline class="wave" points="915.20,74.00 957.60,74.00"/>
+<polyline class="wave" points="957.60,74.00 957.60,60.00"/>
+<polyline class="wave" points="957.60,60.00 1000.00,60.00"/>
+<text x="20.00" y="109" >req</text>
+<polyline class="wave" points="152.00,104.00 156.00,95.00 996.00,95.00 1000.00,104.00 996.00,113.00 156.00,113.00 152.00,104.00"/>
+<text x="576.00" y="108" text-anchor="middle" class="tick">3</text>
+<text x="20.00" y="146" >write</text>
+<polyline class="wave" points="152.00,141.00 156.00,132.00 232.80,132.00 236.80,141.00 232.80,150.00 156.00,150.00 152.00,141.00"/>
+<text x="194.40" y="145" text-anchor="middle" class="tick">0</text>
+<polyline class="wave" points="236.80,141.00 240.80,132.00 317.60,132.00 321.60,141.00 317.60,150.00 240.80,150.00 236.80,141.00"/>
+<text x="279.20" y="145" text-anchor="middle" class="tick">1</text>
+<polyline class="wave" points="321.60,141.00 325.60,132.00 402.40,132.00 406.40,141.00 402.40,150.00 325.60,150.00 321.60,141.00"/>
+<text x="364.00" y="145" text-anchor="middle" class="tick">3</text>
+<polyline class="wave" points="406.40,141.00 410.40,132.00 487.20,132.00 491.20,141.00 487.20,150.00 410.40,150.00 406.40,141.00"/>
+<text x="448.80" y="145" text-anchor="middle" class="tick">2</text>
+<polyline class="wave" points="491.20,141.00 495.20,132.00 572.00,132.00 576.00,141.00 572.00,150.00 495.20,150.00 491.20,141.00"/>
+<text x="533.60" y="145" text-anchor="middle" class="tick">0</text>
+<polyline class="wave" points="576.00,141.00 580.00,132.00 741.60,132.00 745.60,141.00 741.60,150.00 580.00,150.00 576.00,141.00"/>
+<text x="660.80" y="145" text-anchor="middle" class="tick">1</text>
+<polyline class="wave" points="745.60,141.00 749.60,132.00 911.20,132.00 915.20,141.00 911.20,150.00 749.60,150.00 745.60,141.00"/>
+<text x="830.40" y="145" text-anchor="middle" class="tick">0</text>
+<polyline class="wave" points="915.20,141.00 919.20,132.00 996.00,132.00 1000.00,141.00 996.00,150.00 919.20,150.00 915.20,141.00"/>
+<text x="957.60" y="145" text-anchor="middle" class="tick">1</text>
+<text x="20.00" y="183" >addr</text>
+<polyline class="wave" points="152.00,178.00 156.00,169.00 232.80,169.00 236.80,178.00 232.80,187.00 156.00,187.00 152.00,178.00"/>
+<text x="194.40" y="182" text-anchor="middle" class="tick">A00</text>
+<polyline class="wave" points="236.80,178.00 240.80,169.00 317.60,169.00 321.60,178.00 317.60,187.00 240.80,187.00 236.80,178.00"/>
+<text x="279.20" y="182" text-anchor="middle" class="tick">A18</text>
+<polyline class="wave" points="321.60,178.00 325.60,169.00 402.40,169.00 406.40,178.00 402.40,187.00 325.60,187.00 321.60,178.00"/>
+<text x="364.00" y="182" text-anchor="middle" class="tick">F18</text>
+<polyline class="wave" points="406.40,178.00 410.40,169.00 487.20,169.00 491.20,178.00 487.20,187.00 410.40,187.00 406.40,178.00"/>
+<text x="448.80" y="182" text-anchor="middle" class="tick">F28</text>
+<polyline class="wave" points="491.20,178.00 495.20,169.00 572.00,169.00 576.00,178.00 572.00,187.00 495.20,187.00 491.20,178.00"/>
+<text x="533.60" y="182" text-anchor="middle" class="tick">128</text>
+<polyline class="wave" points="576.00,178.00 580.00,169.00 656.80,169.00 660.80,178.00 656.80,187.00 580.00,187.00 576.00,178.00"/>
+<text x="618.40" y="182" text-anchor="middle" class="tick">108</text>
+<polyline class="wave" points="660.80,178.00 664.80,169.00 741.60,169.00 745.60,178.00 741.60,187.00 664.80,187.00 660.80,178.00"/>
+<text x="703.20" y="182" text-anchor="middle" class="tick">208</text>
+<polyline class="wave" points="745.60,178.00 749.60,169.00 826.40,169.00 830.40,178.00 826.40,187.00 749.60,187.00 745.60,178.00"/>
+<text x="788.00" y="182" text-anchor="middle" class="tick">22C</text>
+<polyline class="wave" points="830.40,178.00 834.40,169.00 911.20,169.00 915.20,178.00 911.20,187.00 834.40,187.00 830.40,178.00"/>
+<text x="872.80" y="182" text-anchor="middle" class="tick">42C</text>
+<polyline class="wave" points="915.20,178.00 919.20,169.00 996.00,169.00 1000.00,178.00 996.00,187.00 919.20,187.00 915.20,178.00"/>
+<text x="957.60" y="182" text-anchor="middle" class="tick">414</text>
+<text x="20.00" y="220" >ready</text>
+<polyline class="wave" points="152.00,215.00 156.00,206.00 190.40,206.00 194.40,215.00 190.40,224.00 156.00,224.00 152.00,215.00"/>
+<text x="173.20" y="219" text-anchor="middle" class="tick">1</text>
+<polyline class="wave" points="194.40,215.00 198.40,206.00 275.20,206.00 279.20,215.00 275.20,224.00 198.40,224.00 194.40,215.00"/>
+<text x="236.80" y="219" text-anchor="middle" class="tick">2</text>
+<polyline class="wave" points="279.20,215.00 283.20,206.00 360.00,206.00 364.00,215.00 360.00,224.00 283.20,224.00 279.20,215.00"/>
+<text x="321.60" y="219" text-anchor="middle" class="tick">1</text>
+<polyline class="wave" points="364.00,215.00 368.00,206.00 444.80,206.00 448.80,215.00 444.80,224.00 368.00,224.00 364.00,215.00"/>
+<text x="406.40" y="219" text-anchor="middle" class="tick">2</text>
+<polyline class="wave" points="448.80,215.00 452.80,206.00 529.60,206.00 533.60,215.00 529.60,224.00 452.80,224.00 448.80,215.00"/>
+<text x="491.20" y="219" text-anchor="middle" class="tick">1</text>
+<polyline class="wave" points="533.60,215.00 537.60,206.00 614.40,206.00 618.40,215.00 614.40,224.00 537.60,224.00 533.60,215.00"/>
+<text x="576.00" y="219" text-anchor="middle" class="tick">2</text>
+<polyline class="wave" points="618.40,215.00 622.40,206.00 699.20,206.00 703.20,215.00 699.20,224.00 622.40,224.00 618.40,215.00"/>
+<text x="660.80" y="219" text-anchor="middle" class="tick">1</text>
+<polyline class="wave" points="703.20,215.00 707.20,206.00 784.00,206.00 788.00,215.00 784.00,224.00 707.20,224.00 703.20,215.00"/>
+<text x="745.60" y="219" text-anchor="middle" class="tick">2</text>
+<polyline class="wave" points="788.00,215.00 792.00,206.00 868.80,206.00 872.80,215.00 868.80,224.00 792.00,224.00 788.00,215.00"/>
+<text x="830.40" y="219" text-anchor="middle" class="tick">1</text>
+<polyline class="wave" points="872.80,215.00 876.80,206.00 953.60,206.00 957.60,215.00 953.60,224.00 876.80,224.00 872.80,215.00"/>
+<text x="915.20" y="219" text-anchor="middle" class="tick">2</text>
+<polyline class="wave" points="957.60,215.00 961.60,206.00 996.00,206.00 1000.00,215.00 996.00,224.00 961.60,224.00 957.60,215.00"/>
+<text x="978.80" y="219" text-anchor="middle" class="tick">1</text>
+<text x="20.00" y="257" >rsp</text>
+<polyline class="wave" points="152.00,252.00 156.00,243.00 190.40,243.00 194.40,252.00 190.40,261.00 156.00,261.00 152.00,252.00"/>
+<text x="173.20" y="256" text-anchor="middle" class="tick">0</text>
+<polyline class="wave" points="194.40,252.00 198.40,243.00 275.20,243.00 279.20,252.00 275.20,261.00 198.40,261.00 194.40,252.00"/>
+<text x="236.80" y="256" text-anchor="middle" class="tick">1</text>
+<polyline class="wave" points="279.20,252.00 283.20,243.00 360.00,243.00 364.00,252.00 360.00,261.00 283.20,261.00 279.20,252.00"/>
+<text x="321.60" y="256" text-anchor="middle" class="tick">2</text>
+<polyline class="wave" points="364.00,252.00 368.00,243.00 529.60,243.00 533.60,252.00 529.60,261.00 368.00,261.00 364.00,252.00"/>
+<text x="448.80" y="256" text-anchor="middle" class="tick">0</text>
+<polyline class="wave" points="533.60,252.00 537.60,243.00 614.40,243.00 618.40,252.00 614.40,261.00 537.60,261.00 533.60,252.00"/>
+<text x="576.00" y="256" text-anchor="middle" class="tick">1</text>
+<polyline class="wave" points="618.40,252.00 622.40,243.00 699.20,243.00 703.20,252.00 699.20,261.00 622.40,261.00 618.40,252.00"/>
+<text x="660.80" y="256" text-anchor="middle" class="tick">2</text>
+<polyline class="wave" points="703.20,252.00 707.20,243.00 784.00,243.00 788.00,252.00 784.00,261.00 707.20,261.00 703.20,252.00"/>
+<text x="745.60" y="256" text-anchor="middle" class="tick">0</text>
+<polyline class="wave" points="788.00,252.00 792.00,243.00 868.80,243.00 872.80,252.00 868.80,261.00 792.00,261.00 788.00,252.00"/>
+<text x="830.40" y="256" text-anchor="middle" class="tick">2</text>
+<polyline class="wave" points="872.80,252.00 876.80,243.00 953.60,243.00 957.60,252.00 953.60,261.00 876.80,261.00 872.80,252.00"/>
+<text x="915.20" y="256" text-anchor="middle" class="tick">1</text>
+<polyline class="wave" points="957.60,252.00 961.60,243.00 996.00,243.00 1000.00,252.00 996.00,261.00 961.60,261.00 957.60,252.00"/>
+<text x="978.80" y="256" text-anchor="middle" class="tick">2</text>
+</svg>

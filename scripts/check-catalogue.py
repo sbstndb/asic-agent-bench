@@ -1,4 +1,4 @@
-"""Check that each benchmark task has a published brief and technical diagram."""
+"""Check that each benchmark task has a published brief, technical diagram, and reference result."""
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
@@ -23,4 +23,12 @@ for name, path in sorted(pages.items()):
     if f'src="{image}"' not in body or not read_brief(path).strip():
         raise SystemExit(f"{name}: missing diagram or public brief")
     ET.parse(path.parent / image)
+    if 'aria-labelledby="reference-heading"' not in body:
+        raise SystemExit(f"{name}: missing reference result")
+    for reference in re.findall(r'src="(\.\./assets/reference/[^"]+)"', body):
+        asset = path.parent / reference
+        if not asset.is_file():
+            raise SystemExit(f"{name}: missing reference asset {asset.name}")
+        if asset.suffix == ".svg":
+            ET.parse(asset)
 print(f"{len(tasks)} task pages checked")

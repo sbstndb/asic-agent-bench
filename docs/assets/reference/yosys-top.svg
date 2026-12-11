@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="245" viewBox="0 0 920 245">
+<rect width="920" height="245" fill="#f4f7f8"/>
+<g fill="none" stroke="#156e8b" stroke-width="2.5">
+<rect x="355" y="58" width="210" height="140" rx="8"/>
+<path d="M190 99H355M190 162H355M565 99H730M355 155L368 162L355 169"/>
+</g>
+<g fill="#16304a" font-family="monospace" font-size="18">
+<text x="30" y="32">Netlist Yosys · pulse</text>
+<text x="74" y="105">d · bit 3</text><text x="74" y="168">clk · bit 2</text>
+<text x="745" y="105">q · bit 4</text>
+<text x="376" y="105">D</text><text x="376" y="168">C</text>
+<text x="536" y="105">Q</text><text x="460" y="134" text-anchor="middle">$_DFF_P_</text>
+</g></svg>

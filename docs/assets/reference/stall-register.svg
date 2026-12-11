@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="374" viewBox="0 0 1030 374">
+<style>text{font:15px monospace;fill:#16304a}.tick{font-size:13px}.grid{stroke:#dbe3eb}.wave{fill:none;stroke:#156e8b;stroke-width:2}.unknown{stroke:#a64e29;stroke-dasharray:4 4}</style>
+<rect width="1030" height="374" fill="#f4f7f8"/>
+<text x="20" y="29">Simulation RTL · solution de référence</text>
+<line class="grid" x1="152.00" x2="152.00" y1="45" y2="314"/>
+<text x="152.00" y="335" text-anchor="middle" class="tick">15</text>
+<line class="grid" x1="246.22" x2="246.22" y1="45" y2="314"/>
+<text x="246.22" y="335" text-anchor="middle" class="tick">25</text>
+<line class="grid" x1="340.44" x2="340.44" y1="45" y2="314"/>
+<text x="340.44" y="335" text-anchor="middle" class="tick">35</text>
+<line class="grid" x1="434.67" x2="434.67" y1="45" y2="314"/>
+<text x="434.67" y="335" text-anchor="middle" class="tick">45</text>
+<line class="grid" x1="528.89" x2="528.89" y1="45" y2="314"/>
+<text x="528.89" y="335" text-anchor="middle" class="tick">55</text>
+<line class="grid" x1="623.11" x2="623.11" y1="45" y2="314"/>
+<text x="623.11" y="335" text-anchor="middle" class="tick">65</text>
+<line class="grid" x1="717.33" x2="717.33" y1="45" y2="314"/>
+<text x="717.33" y="335" text-anchor="middle" class="tick">75</text>
+<line class="grid" x1="811.56" x2="811.56" y1="45" y2="314"/>
+<text x="811.56" y="335" text-anchor="middle" class="tick">85</text>
+<line class="grid" x1="905.78" x2="905.78" y1="45" y2="314"/>
+<text x="905.78" y="335" text-anchor="middle" class="tick">95</text>
+<line class="grid" x1="1000.00" x2="1000.00" y1="45" y2="314"/>
+<text x="1000.00" y="335" text-anchor="middle" class="tick">105</text>
+<text x="576.00" y="357" text-anchor="middle">Temps de simulation (unités du banc)</text>
+<text x="20.00" y="72" >clk</text>
+<polyline class="wave" points="152.00,60.00 199.11,60.00"/>
+<polyline class="wave" points="199.11,60.00 199.11,74.00"/>
+<polyline class="wave" points="199.11,74.00 246.22,74.00"/>
+<polyline class="wave" points="246.22,74.00 246.22,60.00"/>
+<polyline class="wave" points="246.22,60.00 293.33,60.00"/>
+<polyline class="wave" points="293.33,60.00 293.33,74.00"/>
+<polyline class="wave" points="293.33,74.00 340.44,74.00"/>
+<polyline class="wave" points="340.44,74.00 340.44,60.00"/>
+<polyline class="wave" points="340.44,60.00 387.56,60.00"/>
+<polyline class="wave" points="387.56,60.00 387.56,74.00"/>
+<polyline class="wave" points="387.56,74.00 434.67,74.00"/>
+<polyline class="wave" points="434.67,74.00 434.67,60.00"/>
+<polyline class="wave" points="434.67,60.00 481.78,60.00"/>
+<polyline class="wave" points="481.78,60.00 481.78,74.00"/>
+<polyline class="wave" points="481.78,74.00 528.89,74.00"/>
+<polyline class="wave" points="528.89,74.00 528.89,60.00"/>
+<polyline class="wave" points="528.89,60.00 576.00,60.00"/>
+<polyline class="wave" points="576.00,60.00 576.00,74.00"/>
+<polyline class="wave" points="576.00,74.00 623.11,74.00"/>
+<polyline class="wave" points="623.11,74.00 623.11,60.00"/>
+<polyline class="wave" points="623.11,60.00 670.22,60.00"/>
+<polyline class="wave" points="670.22,60.00 670.22,74.00"/>
+<polyline class="wave" points="670.22,74.00 717.33,74.00"/>
+<polyline class="wave" points="717.33,74.00 717.33,60.00"/>
+<polyline class="wave" points="717.33,60.00 764.44,60.00"/>
+<polyline class="wave" points="764.44,60.00 764.44,74.00"/>
+<polyline class="wave" points="764.44,74.00 811.56,74.00"/>
+<polyline class="wave" points="811.56,74.00 811.56,60.00"/>
+<polyline class="wave" points="811.56,60.00 858.67,60.00"/>
+<polyline class="wave" points="858.67,60.00 858.67,74.00"/>
+<polyline class="wave" points="858.67,74.00 905.78,74.00"/>
+<polyline class="wave" points="905.78,74.00 905.78,60.00"/>
+<polyline class="wave" points="905.78,60.00 952.89,60.00"/>
+<polyline class="wave" points="952.89,60.00 952.89,74.00"/>
+<polyline class="wave" points="952.89,74.00 1000.00,74.00"/>
+<text x="20.00" y="109" >in_valid</text>
+<polyline class="wave" points="152.00,97.00 481.78,97.00"/>
+<polyline class="wave" points="481.78,97.00 481.78,111.00"/>
+<polyline class="wave" points="481.78,111.00 576.00,111.00"/>
+<polyline class="wave" points="576.00,111.00 576.00,97.00"/>
+<polyline class="wave" points="576.00,97.00 1000.00,97.00"/>
+<text x="20.00" y="146" >in_ready</text>
+<polyline class="wave" points="152.00,148.00 481.78,148.00"/>
+<polyline class="wave" points="481.78,148.00 481.78,134.00"/>
+<polyline class="wave" points="481.78,134.00 1000.00,134.00"/>
+<text x="20.00" y="183" >in_data</text>
+<polyline class="wave" points="152.00,178.00 156.00,169.00 195.11,169.00 199.11,178.00 195.11,187.00 156.00,187.00 152.00,178.00"/>
+<text x="175.56" y="182" text-anchor="middle" class="tick">07</text>
+<polyline class="wave" points="199.11,178.00 203.11,169.00 289.33,169.00 293.33,178.00 289.33,187.00 203.11,187.00 199.11,178.00"/>
+<text x="246.22" y="182" text-anchor="middle" class="tick">5A</text>
+<polyline class="wave" points="293.33,178.00 297.33,169.00 383.56,169.00 387.56,178.00 383.56,187.00 297.33,187.00 293.33,178.00"/>
+<text x="340.44" y="182" text-anchor="middle" class="tick">BD</text>
+<polyline class="wave" points="387.56,178.00 391.56,169.00 477.78,169.00 481.78,178.00 477.78,187.00 391.56,187.00 387.56,178.00"/>
+<text x="434.67" y="182" text-anchor="middle" class="tick">10</text>
+<polyline class="wave" points="481.78,178.00 485.78,169.00 572.00,169.00 576.00,178.00 572.00,187.00 485.78,187.00 481.78,178.00"/>
+<text x="528.89" y="182" text-anchor="middle" class="tick">73</text>
+<polyline class="wave" points="576.00,178.00 580.00,169.00 666.22,169.00 670.22,178.00 666.22,187.00 580.00,187.00 576.00,178.00"/>
+<text x="623.11" y="182" text-anchor="middle" class="tick">D6</text>
+<polyline class="wave" points="670.22,178.00 674.22,169.00 760.44,169.00 764.44,178.00 760.44,187.00 674.22,187.00 670.22,178.00"/>
+<text x="717.33" y="182" text-anchor="middle" class="tick">29</text>
+<polyline class="wave" points="764.44,178.00 768.44,169.00 854.67,169.00 858.67,178.00 854.67,187.00 768.44,187.00 764.44,178.00"/>
+<text x="811.56" y="182" text-anchor="middle" class="tick">8C</text>
+<polyline class="wave" points="858.67,178.00 862.67,169.00 948.89,169.00 952.89,178.00 948.89,187.00 862.67,187.00 858.67,178.00"/>
+<text x="905.78" y="182" text-anchor="middle" class="tick">EF</text>
+<polyline class="wave" points="952.89,178.00 956.89,169.00 996.00,169.00 1000.00,178.00 996.00,187.00 956.89,187.00 952.89,178.00"/>
+<text x="976.44" y="182" text-anchor="middle" class="tick">42</text>
+<text x="20.00" y="220" >out_valid</text>
+<polyline class="wave" points="152.00,208.00 528.89,208.00"/>
+<polyline class="wave" points="528.89,208.00 528.89,222.00"/>
+<polyline class="wave" points="528.89,222.00 623.11,222.00"/>
+<polyline class="wave" points="623.11,222.00 623.11,208.00"/>
+<polyline class="wave" points="623.11,208.00 1000.00,208.00"/>
+<text x="20.00" y="257" >out_ready</text>
+<polyline class="wave" points="152.00,259.00 481.78,259.00"/>
+<polyline class="wave" points="481.78,259.00 481.78,245.00"/>
+<polyline class="wave" points="481.78,245.00 1000.00,245.00"/>
+<text x="20.00" y="294" >out_data</text>
+<polyline class="wave" points="152.00,289.00 156.00,280.00 619.11,280.00 623.11,289.00 619.11,298.00 156.00,298.00 152.00,289.00"/>
+<text x="387.56" y="293" text-anchor="middle" class="tick">07</text>
+<polyline class="wave" points="623.11,289.00 627.11,280.00 713.33,280.00 717.33,289.00 713.33,298.00 627.11,298.00 623.11,289.00"/>
+<text x="670.22" y="293" text-anchor="middle" class="tick">D6</text>
+<polyline class="wave" points="717.33,289.00 721.33,280.00 807.56,280.00 811.56,289.00 807.56,298.00 721.33,298.00 717.33,289.00"/>
+<text x="764.44" y="293" text-anchor="middle" class="tick">29</text>
+<polyline class="wave" points="811.56,289.00 815.56,280.00 901.78,280.00 905.78,289.00 901.78,298.00 815.56,298.00 811.56,289.00"/>
+<text x="858.67" y="293" text-anchor="middle" class="tick">8C</text>
+<polyline class="wave" points="905.78,289.00 909.78,280.00 996.00,280.00 1000.00,289.00 996.00,298.00 909.78,298.00 905.78,289.00"/>
+<text x="952.89" y="293" text-anchor="middle" class="tick">EF</text>
+</svg>

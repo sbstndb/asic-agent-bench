@@ -46,6 +46,15 @@
         </table>
       </div>
     </section>
+    <section aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Résultat de référence</h2>
+      <figure class="technical-figure">
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Figure de la référence, défilement horizontal si nécessaire">
+          <a href="../assets/reference/axi-write-downsize.svg"><img src="../assets/reference/axi-write-downsize.svg" alt="Chronogramme du canal d’écriture AXI en sortie." loading="lazy"></a>
+        </div>
+        <figcaption>Trace Icarus de la référence. <code>m_awlen=1</code> annonce deux transferts de 32 bits. Les octets réellement écrits sont indiqués par <code>m_wstrb</code> à chaque front où <code>m_wvalid</code> et <code>m_wready</code> sont actifs.</figcaption>
+      </figure>
+    </section>
     <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/axi-write-downsize">Sources de la tâche</a></p>
   </main>
 </body>
