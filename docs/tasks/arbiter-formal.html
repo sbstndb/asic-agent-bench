@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Round-robin formal monitor · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Medium · Formal verification</p>
+    <h1>Round-robin formal monitor</h1>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/arbiter-formal.svg" alt="The arbiter and its monitor observe the same inputs. Assertions compare the arbiter's grant to the required grant derived from accepted transfers.">
+      </div>
+      <figcaption>The monitor observes public ports and may track accepted transfers in its own state. The DUT can be the correct arbiter or an independently supplied faulty version.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Implement the formal monitor in <code>monitor.sv</code>. Keep its ports and write assertions supported by Yosys <code>read_verilog -formal -sv</code>. The monitor observes the port signals only and can use local state. Run <code>./prove.sh</code> to check it against the supplied arbiter.</p>
+      <p>The arbiter handles two requesters. During active-high reset the grant is zero and priority returns to requester 0 at the rising edge. Otherwise a sole requester receives the grant and an idle request vector receives no grant. On simultaneous requests the requester that did not win the last accepted transfer receives the grant, with requester 0 first after reset. Every rising edge with <code>ready</code> high and a nonzero grant accepts a transfer and sets the next priority to the other requester, including transfers made without contention. The grant is allowed to recompute as requests change. Ready gates acceptance. Requests and priority determine selection.</p>
+      <p>The first sampled edge is in reset. After that, requests, ready, and reset may change arbitrarily. Your assertions must hold on the correct arbiter and reveal departures from the contract on faulty implementations.</p>
+    </article>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Unit</th><th scope="col">Independent collection</th></tr></thead>
+          <tbody>
+            <tr><td>Reference validity</td><td>Inductive proof</td><td>Yosys proves the monitor on the correct RTL from a reset edge under arbitrary inputs. Candidate assumptions are removed.</td></tr>
+            <tr><td>Fault detection</td><td>Mutants with counterexamples</td><td>Run the same monitor against faulty arbiters and require a counterexample for each within 12 cycles.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Reference result</h2>
+      <figure class="technical-figure">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Counterexample from Yosys">
+          <table class="protocol-table">
+            <thead><tr><th scope="col">SAT step</th><th scope="col">Requests</th><th scope="col">Ready</th><th scope="col">Observed grant</th><th scope="col">Required grant</th></tr></thead>
+            <tbody>
+              <tr><td>10</td><td><code>11</code></td><td>1</td><td><code>01</code></td><td><code>01</code></td></tr>
+              <tr><td>11</td><td><code>10</code></td><td>0</td><td><code>10</code></td><td><code>10</code></td></tr>
+              <tr><td>12</td><td><code>11</code></td><td>0</td><td><code>01</code></td><td><code>10</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption>Extract from the Yosys counterexample for advancing priority during a stall. Requester 0 transfers at step 10. Requester 1 stalls at step 11, so it must still have priority on contention at step 12. The reference monitor proves the correct arbiter and detects all seven mutations.</figcaption>
+      </figure>
+    </section>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/arbiter-formal">Task source</a></p>
+  </main>
+</body>
+</html>
