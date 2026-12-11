@@ -156,7 +156,7 @@ Chaque run conserve le workspace remis, les traces et sorties Harbor
 disponibles, les logs de console et le verdict indépendant. Les checkpoints
 périodiques gardent les versions distinctes observées. Dans la VM,
 `bench-submit "nom du candidat"` capture la version courante sur demande.
-Le workspace final demeure la soumission officielle.
+Le workspace final demeure la soumission officielle. Le collecteur copie aussi les propositions nommées qu’il observe dans `checkpoints/proposals/`. Ces copies restent disponibles si l’agent modifie ou retire ensuite sa propre copie.
 
 L’index local `RUN/audit/index.json` relie les checkpoints et propositions
 explicites à leurs fichiers, signatures SHA-256 et résultats indépendants
