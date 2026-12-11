@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 346" role="img" aria-labelledby="title desc">
+<title id="title">Reference calibration · 4,096 reads per profile</title><desc id="desc">Each profile begins with a cold reset. Recorded errors are absolute per-read differences.</desc>
+<style>text{font:17px monospace;fill:#16344a} .title{font:bold 23px sans-serif} .note{font:17px sans-serif} .head{font:bold 16px monospace;fill:#165e64}</style>
+<rect width="100%" height="100%" fill="#f7fafb"/>
+<text x="22.0" y="33" text-anchor="start" class="title">Reference calibration · 4,096 reads per profile</text>
+<text x="318.3" y="71" text-anchor="middle" class="head">RTL cycles</text>
+<text x="555.0" y="71" text-anchor="middle" class="head">MAE (ns)</text>
+<text x="791.7" y="71" text-anchor="middle" class="head">P95 (ns)</text>
+<text x="22.0" y="113" text-anchor="start" class="head">Sequential</text>
+<rect x="200.0" y="84" width="233.7" height="46" fill="#e6edf3"/>
+<text x="318.3" y="113" text-anchor="middle" class="">6,142</text>
+<rect x="436.7" y="84" width="233.7" height="46" fill="#e6edf3"/>
+<text x="555.0" y="113" text-anchor="middle" class="">0</text>
+<rect x="673.3" y="84" width="233.7" height="46" fill="#e6edf3"/>
+<text x="791.7" y="113" text-anchor="middle" class="">0</text>
+<text x="22.0" y="163" text-anchor="start" class="head">Single bank</text>
+<rect x="200.0" y="134" width="233.7" height="46" fill="#e6edf3"/>
+<text x="318.3" y="163" text-anchor="middle" class="">24,307</text>
+<rect x="436.7" y="134" width="233.7" height="46" fill="#e6edf3"/>
+<text x="555.0" y="163" text-anchor="middle" class="">0</text>
+<rect x="673.3" y="134" width="233.7" height="46" fill="#e6edf3"/>
+<text x="791.7" y="163" text-anchor="middle" class="">0</text>
+<text x="22.0" y="213" text-anchor="start" class="head">Repeated</text>
+<rect x="200.0" y="184" width="233.7" height="46" fill="#e6edf3"/>
+<text x="318.3" y="213" text-anchor="middle" class="">8,807</text>
+<rect x="436.7" y="184" width="233.7" height="46" fill="#e6edf3"/>
+<text x="555.0" y="213" text-anchor="middle" class="">0</text>
+<rect x="673.3" y="184" width="233.7" height="46" fill="#e6edf3"/>
+<text x="791.7" y="213" text-anchor="middle" class="">0</text>
+<text x="22.0" y="263" text-anchor="start" class="head">Mixed</text>
+<rect x="200.0" y="234" width="233.7" height="46" fill="#e6edf3"/>
+<text x="318.3" y="263" text-anchor="middle" class="">12,307</text>
+<rect x="436.7" y="234" width="233.7" height="46" fill="#e6edf3"/>
+<text x="555.0" y="263" text-anchor="middle" class="">0</text>
+<rect x="673.3" y="234" width="233.7" height="46" fill="#e6edf3"/>
+<text x="791.7" y="263" text-anchor="middle" class="">0</text>
+<text x="22.0" y="323" text-anchor="start" class="note">Each profile begins with a cold reset. Recorded errors are absolute per-read differences.</text>
+</svg>

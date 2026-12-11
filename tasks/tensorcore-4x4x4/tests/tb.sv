@@ -12,7 +12,11 @@ module tb;
   reg [511:0] isolated_expected;
   integer submitted=0, received=0, cycle=0, started;
   integer first_response=-1, first_accept=-1, final_response=-1;
-  integer metrics_fd;
+  integer metrics_fd, events_fd, peak=0;
+  integer acceptance[0:COUNT-1];
+  string events;
+  reg stream;
+
   integer isolated_latency[0:1];
   integer isolated_accept=-1, isolated_response=-1;
   string vector_file, metrics_file;
@@ -29,6 +33,7 @@ module tb;
       if (in_valid && in_ready) begin
         if (first_accept<0 && !isolated) first_accept=cycle;
         if (isolated && isolated_accept<0) isolated_accept=cycle;
+        if (stream && !isolated) acceptance[submitted]=cycle-first_accept;
         submitted=submitted+1;
       end
       if (isolated && out_valid && isolated_response<0) isolated_response=cycle;
@@ -43,9 +48,13 @@ module tb;
           $display("observed %h",result);
           $fatal(1,"wrong result for tile %0d, format %0d",received,vectors[received][1280]);
         end
+        if (stream && !isolated)
+          $fdisplay(events_fd,"%0d %0d %0d %0d",vectors[received][1280],
+                    acceptance[received], cycle-first_accept, peak);
         received=received+1;
         if (!isolated && received==COUNT) final_response=cycle;
       end
+      if (!isolated && submitted-received>peak) peak=submitted-received;
       stalled=out_valid && !out_ready;
       stalled_value=result;
       cycle=cycle+1;
@@ -55,6 +64,8 @@ module tb;
   initial begin
     if (!$value$plusargs("vectors=%s",vector_file)) $fatal(1,"missing vector file");
     if (!$value$plusargs("metrics=%s",metrics_file)) $fatal(1,"missing metrics file");
+    stream=$value$plusargs("events=%s",events);
+    if (stream) events_fd=$fopen(events,"w");
     $readmemh(vector_file,vectors);
     repeat (3) @(negedge clk);
     reset=0;
@@ -94,8 +105,8 @@ module tb;
       end else in_valid=0;
       // The first result is deliberately blocked. A second tile must have
       // entered the accelerator already, exercising overlapped modes.
-      out_ready=(cycle>170) && (cycle%17>=7);
-      if (first_response>=0 && received==0 && cycle==170 && submitted<2)
+      out_ready=stream || (cycle>170) && (cycle%17>=7);
+      if (!stream && first_response>=0 && received==0 && cycle==170 && submitted<2)
         $fatal(1,"did not accept another tile while the first result was stalled");
       if (first_accept>=0 && first_response<0 && cycle-first_accept>128)
         $fatal(1,"isolated tile exceeded 128 cycles");
@@ -111,6 +122,7 @@ module tb;
       "{\"tiles\":%0d,\"first_response_cycles\":%0d,\"batch_cycles\":%0d,\"isolated_int8_cycles\":%0d,\"isolated_fp8_cycles\":%0d}",
       COUNT, first_response-first_accept,final_response-first_accept,isolated_latency[0],isolated_latency[1]);
     $fclose(metrics_fd);
+    if (stream) $fclose(events_fd);
     $finish;
   end
 endmodule

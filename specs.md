@@ -56,7 +56,7 @@ time, cost, and turn count on simple fixes.
 
 | Family | Planned or candidate tasks |
 |---|---|
-| SystemC / TLM-2.0 | Cover very easy through hard tasks in repair, extension, integration, peripheral modeling, simulation optimization, mutation testing, protocol checking and RTL co-simulation. Co-design tasks require changing both TLM and RTL and checking each against an independent arithmetic oracle. Pin the source revision and credit the original fix for reduced historical cases. Use independent C++ drivers and report simulated time separately from agent execution time. |
+| SystemC / TLM-2.0 | Cover very easy through hard tasks in repair, extension, integration, peripheral modeling, simulation optimization, mutation testing, protocol checking, RTL co-simulation, memory timing calibration and strided DMA under contention. Co-design tasks require changing both TLM and RTL and checking each against an independent reference. Pin the source revision and credit the original fix for reduced historical cases. Use independent C++ drivers and report simulated time separately from agent execution time. |
 | RTL microtasks | Sign extension, modulo counter, ready/valid stability, FIFO pointer wrap |
 | Verification microtasks | Signed overflow, final AXI-Stream byte, mid-transaction reset, FIFO assertion |
 | Tooling microtasks | Yosys top module, source ordering, JSON OpenROAD reports, incomplete CI reports |
@@ -76,6 +76,7 @@ time, cost, and turn count on simple fixes.
 - **4×4×4** is the initial very-hard variant. Start with **INT8 and FP8 E4M3**, with a mode
   per tile, overlapping transactions, and backpressure. Define floating-point
   accumulation and rounding. Calibrate throughput and area against a measured baseline.
+  Version 1.1 adds an unstalled stream replay, sustained throughput per routed cell area and optional C++ transaction timing predictions. Preserve the stalled workload for comparison.
 - Possible variants include INT16 and FP16, more outstanding transactions,
   lower input bandwidth, or area optimization at fixed throughput and timing.
 

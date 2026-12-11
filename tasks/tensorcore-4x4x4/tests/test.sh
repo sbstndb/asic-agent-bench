@@ -9,6 +9,8 @@ test -x run-flow.sh
 python3 /tests/vectors.py "$work/vectors.hex"
 iverilog -g2012 -s tb -o "$work/sim" mixed_tensor.sv /tests/tb.sv
 vvp "$work/sim" "+vectors=$work/vectors.hex" "+metrics=/logs/verifier/functional.json"
+vvp "$work/sim" "+vectors=$work/vectors.hex" "+metrics=$work/stream.json" "+events=$work/events"
+python3 /tests/pipeline.py "$work" /logs/verifier/functional.json
 if [[ ${BENCH_RTL_ONLY:-0} == 1 ]]; then
     exit 0
 fi
@@ -23,6 +25,9 @@ import sys
 
 metrics = json.loads(Path(sys.argv[1]).read_text())
 metrics.update(json.loads(Path("/logs/verifier/functional.json").read_text()))
+area = metrics.get("finish__design__instance__area")
+if area and area > 0:
+    metrics["tiles_per_cycle_per_um2"] = metrics["tiles_per_cycle"] / area
 Path("/logs/verifier/physical.json").write_text(json.dumps(metrics, indent=2) + "\n")
 PY
 python3 /tests/qualify.py /logs/verifier/physical.json

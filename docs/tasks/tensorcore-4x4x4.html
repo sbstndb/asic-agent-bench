@@ -31,6 +31,8 @@
       <p>For each FP8 output entry, start with the corresponding binary32 C entry. In increasing order of k, from 0 to 3, add the exact product A[i,k] × B[k,j] to the current accumulator and round once to binary32 with round-to-nearest, ties-to-even. Each rounded value feeds the next term. An exact zero is positive except when both the accumulator and the product are negative zero. Product zero has the XOR sign of its operands.</p>
       <p>Transfers occur on rising edges with valid and ready asserted. Keep out_valid and result stable under backpressure. Maintain order and accept at least one following tile before a blocked result is consumed. For an isolated tile in either mode, make the result valid within 128 cycles of acceptance. Synchronous active-high reset discards every accepted or buffered tile and clears out_valid.</p>
       <p>Provide synthesizable SystemVerilog, verification and an executable <code>run-flow.sh</code> to synthesize and route on ASAP7. Use a 20 ns core clock and 2 ns input and output delays. The architecture and degree of arithmetic sharing are open.</p>
+      <p>Version 1.1 adds a throughput objective. Minimize the interval between consecutive outputs with a continuous source and an always-ready consumer. Maximize sustained tiles per cycle per unit of routed cell area while meeting the existing timing constraints.</p>
+      <p>Optionally submit a standalone C++17 transaction timing model in timing.hpp. Provide a default-constructible Timing with unsigned predict(bool fp8). Calls give tile modes in offer order. Predict each output handshake cycle relative to the first input handshake at cycle zero. Use no simulator or file access. This diagnostic leaves functional and physical qualification unchanged.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -42,10 +44,14 @@
           <tr><td>Arithmetic</td><td>Bit-exact results in both modes</td><td>The Python model uses exact fractions and rounds at each term. Icarus compares the transferred bits.</td></tr>
           <tr><td>Latency and batch completion</td><td>First response and batch completion in cycles</td><td>The scoreboard timestamps handshakes, checks the isolated-tile latency bound, and writes functional.json.</td></tr>
           <tr><td>Physical metrics</td><td>Cell area, setup and hold slack, and routing violations</td><td>The grader reroutes the RTL on ASAP7 and combines the ORFS report with the Icarus measurements in physical.json.</td></tr>
+          <tr><td>Stream throughput · v1.1</td><td>Tiles/cycle and peak outstanding tiles</td><td>Replay 80 mixed tiles without output stalls. Divide 79 by the last minus first output handshake cycle. Track the maximum accepted minus retired count after each edge.</td></tr>
+          <tr><td>Area efficiency</td><td>Tiles/cycle/µm²</td><td>Divide sustained throughput by final instance area when ORFS reports it.</td></tr>
+          <tr><td>Timing prediction</td><td>Mean and maximum absolute cycle error</td><td>Compare each predicted completion to the matching output handshake. Missing predictions are recorded separately.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
+    <p>Reference RTL in the unstalled replay completes 80 tiles in 5,280 cycles with two outstanding tiles at peak. Outputs are 66 cycles apart. The reference transaction model predicts all 80 completion cycles exactly.</p>
     <section aria-labelledby="reference-heading">
       <h2 id="reference-heading">Reference layout</h2>
       <figure class="technical-figure">

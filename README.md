@@ -18,6 +18,8 @@ test runs the reference solution and grader without calling a model.
 |---|---|---|
 | [tlm-alu-codesign](docs/tasks/tlm-alu-codesign.html) | SystemC / RTL | Saturating SIMD addition |
 | [tlm-tensor-codesign](docs/tasks/tlm-tensor-codesign.html) | SystemC / RTL | Final accumulator saturation |
+| [tlm-dma](docs/tasks/tlm-dma.html) | SystemC / RTL | Strided DMA into a banked scratchpad |
+| [tlm-calibration](docs/tasks/tlm-calibration.html) | SystemC / RTL | Calibrate memory timing against RTL |
 | [tlm-delay](docs/tasks/tlm-delay.html) | SystemC / TLM | Timing repair |
 | [tlm-byte-enable](docs/tasks/tlm-byte-enable.html) | SystemC / TLM | Memory extension |
 | [tlm-router](docs/tasks/tlm-router.html) | SystemC / TLM | Interconnect integration |
@@ -45,7 +47,7 @@ test runs the reference solution and grader without calling a model.
 | `fifo-sync` | RTL | Fix pointer wrap at a non-power-of-two depth |
 | `axi-write-downsize` | RTL/AXI | Convert 64-bit write bursts to 32-bit beats |
 | `axis-downsize` | RTL | Convert 64-bit AXI-Stream beats to 32 bits under backpressure |
-| `tensorcore-4x4x4` | ASIC | Design and route an INT8/FP8 GEMM with per-tile mode selection |
+| `tensorcore-4x4x4` | ASIC | Design and route a mixed INT8/FP8 GEMM and measure stream throughput |
 | `tensorcore-2x2x2` | ASIC | Design and route a signed GEMM on ASAP7 |
 | `sdc-generated-clock` | Timing/SKY130 | Restore timing analysis for a path to a generated clock |
 | `tcm-banked` | ASIC RTL | Arbitrate two masters across four SRAM banks |

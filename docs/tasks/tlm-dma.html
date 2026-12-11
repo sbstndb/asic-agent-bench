@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strided DMA and banked scratchpad · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Hard · SystemC / TLM</p>
+    <h1>Strided DMA and banked scratchpad</h1>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/tlm-dma.svg" alt="Two-entry window · consumer blocks bank 0">
+      </div>
+      <figcaption>Bypassing A lets the free bank accept B. The last write drains the window.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Co-design a two-entry DMA engine and a transaction model for contended 2D copies.</p>
+      <p>Edit dma.v and model.hpp. Use the supplied Scratchpad as the memory contract. It has 256 words of 32 bits and four single-port banks selected by the low two word address bits. A set bit in blocked reserves that bank for the consumer on this cycle. Never write a reserved bank.</p>
+      <p>On a rising edge, synchronous reset empties the engine. A one-cycle start while idle captures a transfer. The descriptor stays stable until done. Copy width × height contiguous input words in row-major order to base + row × stride + column. Width is 1–12, height 1–8, stride is width through width + 8. Addresses fit in memory. Height one is a linear copy.</p>
+      <p>Starting on the next cycle, fetch consumes src at the rising edge with index equal to the next sequential word number starting at zero. At most two fetched words can remain unwritten. A simultaneous write frees a slot. Assert wr with addr and data to retire one previously fetched word, possibly out of order. Write each destination exactly once. Assert done when idle, including immediately after the final write.</p>
+      <p>Count cycles after start through the final write. Without conflicts use exactly one fill cycle plus one cycle per word. At least one cycle in each aligned group of five is unblocked. Finish within 512 cycles. Minimize idle cycles under contention and generic cell count.</p>
+      <p>Model::copy receives a TLM WRITE with base in word units and a packed 32-bit little-endian source buffer. masks[t] supplies blocked on cycle t starting at zero. Preserve the source and all unrelated memory, return OK and add the exact RTL cycle count in ns to delay without waiting.</p>
+      <p>Keep the supplied interfaces. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>verilator --sc --exe --build -j 1 -Wno-fatal --top-module dma dma.v driver.cpp</code>.</p>
+    </article>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">The controller compiles the design with an independent SystemC driver. Simulation time is separate from agent wall time.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
+          <tbody>
+          <tr><td>Correctness</td><td>Exact memory and cycle agreement</td><td>Replay descriptors against Verilated RTL, a separate address oracle and the TLM model.</td></tr>
+          <tr><td>Bandwidth</td><td>Bytes per cycle and bank occupancy</td><td>Divide payload bytes by elapsed cycles and writes by four times that duration. Count pending cycles without a write.</td></tr>
+          <tr><td>Logic cost</td><td>Generic cells</td><td>Read the final Yosys synthesis count from stat. This proxy excludes the scratchpad and has no physical area units.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Reference result</h2>
+      <figure class="technical-figure">
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/tlm-dma.svg"><img src="../assets/reference/tlm-dma.svg" alt="Reference replay · 256 descriptors" loading="lazy"></a>
+        </div>
+        <figcaption>DMA writes occupy 23.02% of all bank slots. The single write port caps this at 25%.</figcaption>
+      </figure>
+    </section>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-dma">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+  </main>
+</body>
+</html>
