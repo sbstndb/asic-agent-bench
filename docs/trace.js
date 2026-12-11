@@ -67,23 +67,154 @@
         <text x="255" y="207" font-size="13">Active transfer at the selected edge</text>
       </g></svg>`;
   }
-  const builders = {'tlm-dma': dma, 'tlm-calibration': memory, 'tensorcore-4x4x4': tensor};
+  function waveform() {
+    const name = panel.dataset.case;
+    const packet = name === 'axis-last';
+    const rows = window.referenceWaves[name];
+    const signals = packet ? ['start','tvalid','tready','tlast','tdata','tkeep']
+                           : ['in_valid','in_ready','in_data','out_valid','out_ready','out_data'];
+    const queue = [];
+    const steps = rows.map((row, i) => {
+      if (packet) {
+        const [start, valid, ready, last, data, keep] = row;
+        const event = start === '1' ? 'Start' : valid === '0' ? 'Idle' : ready === '1' ? 'Transfer' : 'Hold';
+        const text = {
+          Start: 'The source accepts start. The first beat will be visible on the next cycle.',
+          Idle: 'The packet has ended. The receiver ignores data and keep while valid is low.',
+          Transfer: last === '1' ? 'The final handshake transfers just byte 0x33. The low bit of keep selects the low byte.'
+                                : 'Both byte lanes transfer. The source can now present the last beat.',
+          Hold: 'Ready is low. Data, keep and last must stay stable until the receiver accepts the final beat.'
+        }[event];
+        return [i, [event, valid === '1' ? '0x'+data : '—', valid === '1' ? keep : '—', last], text];
+      }
+      const [iv, ir, input, ov, or, output] = row;
+      const push = iv === '1' && ir === '1', pop = ov === '1' && or === '1';
+      const before = queue.join(' ') || 'Empty';
+      if (pop) queue.shift();
+      if (push) queue.push(input);
+      const text = push && pop ? `The receiver takes ${output} while the source supplies ${input}. Occupancy stays at ${queue.length}.`
+        : push ? `Accept ${input}. ${ov === '0' ? 'There is no combinational bypass to the output.' : 'The head remains stable while the receiver waits.'}`
+        : pop ? `The receiver takes ${output}. ${queue.length ? queue[0] + ' becomes the next head.' : 'The buffer is now empty.'}`
+        : ov === '1' ? `The receiver stalls. Keep ${output} visible and leave ${input} with the source until space opens.`
+        : 'No valid word remains. The output bus is ignored.';
+      return [i, [before, push ? input : '—', pop ? output : '—', queue.join(' ') || 'Empty'], text];
+    });
+    return {title: packet ? 'Last beat under backpressure' : name === 'fifo-sync' ? 'Full FIFO · simultaneous pop and push' : 'One slot · stall and replacement',
+            labels: packet ? ['Event','Data','Keep','Last'] : ['Before','Push','Pop','After'], steps, signals, rows};
+  }
+
+  function timingDiagram(signals, rows) {
+    const dx = 64, left = 120, width = left + rows.length * dx;
+    const plot = panel.querySelector('.signal-plot');
+    plot.hidden = false;
+    const tracks = signals.map((name, j) => {
+      const y = 44 + 36*j;
+      const bus = /data|keep/.test(name);
+      const values = rows.map(row => row[j]);
+      let trace = '';
+      if (bus) {
+        for (let i=0; i<rows.length;) {
+          let end = i+1;
+          while (end < rows.length && values[end] === values[i]) end++;
+          const x = left+i*dx, w = (end-i)*dx;
+          trace += `<path d="M${x} ${y} l6 -11 h${w-12} l6 11 -6 11 h-${w-12}Z" fill="#e1e9ee" stroke="#698295"/>
+            <text x="${x+w/2}" y="${y+5}" text-anchor="middle">${values[i]}</text>`;
+          i = end;
+        }
+      } else {
+        const line = values.map((v,i) => (i ? 'V' : 'M120 ') + (v==='1' ? y-10 : y+10) + ' h64').join(' ');
+        trace = `<path d="${line}" stroke="#16496c" stroke-width="2.2" fill="none"/>`;
+      }
+      return trace;
+    }).join('');
+    plot.innerHTML = `<svg role="img" aria-label="RTL signals sampled just before each rising edge" viewBox="0 0 ${width+2} 250">
+      <g font-size="15" font-family="monospace" fill="#18313f">
+      ${rows.map((_,i) => `<path d="M${left+i*dx} 25V245" stroke="#ced9dc" stroke-dasharray="3 3"/>
+        <text x="${left+i*dx+dx/2}" y="16" text-anchor="middle">C${i}</text>`).join('')}
+      ${tracks}
+      <g class="cursor"><rect x="${left+1}" width="62" height="245" fill="#00816a" fill-opacity=".09" stroke="#007861" y="1"/></g>
+      <g class="signal-names">
+        <rect width="119" height="250" fill="white"/>
+        ${signals.map((name,j) => `<text x="5" y="${49+36*j}">${name}</text>`).join('')}
+      </g>
+      </g></svg>`;
+    const names = plot.querySelector('.signal-names');
+    function pinNames() {
+      const offset = plot.scrollLeft * (width + 2) / plot.firstChild.clientWidth;
+      names.setAttribute('transform', `translate(${offset} 0)`);
+    }
+    plot.addEventListener('scroll', pinNames, {passive: true});
+    new ResizeObserver(pinNames).observe(plot);
+  }
+  const builders = {'fifo-sync': waveform, 'stall-register': waveform, 'axis-last': waveform,
+                    'tlm-dma': dma, 'tlm-calibration': memory, 'tensorcore-4x4x4': tensor};
   const build = builders[panel.dataset.case];
   if (!build) return;
   panel.innerHTML = `
     <div class="trace-head"><strong></strong><select aria-label="Address pattern">
       <option>One bank · 0, 4, 8</option><option>Three banks · 0, 1, 2</option><option>Repeated · 0, 0, 0</option>
     </select></div>
+    <div class="signal-plot" hidden tabindex="0" role="region" aria-label="Signal timing diagram"></div>
+    <div class="playback">
+      <button type="button" aria-label="Previous step">←</button>
+      <button type="button">Play</button>
+      <button type="button" aria-label="Next step">→</button>
+      <select aria-label="Playback speed"><option value="3600">0.5×</option><option value="1800" selected>1×</option><option value="900">2×</option></select>
+      <small></small>
+    </div>
     <div class="trace-steps" role="group" aria-label="Select a cycle"></div>
     <div aria-live="polite" aria-atomic="true"><div class="bank-path"></div><dl></dl><p></p></div>`;
   const select = panel.querySelector('select');
   select.hidden = build !== memory;
   const bar = panel.querySelector('.trace-steps');
+  let timer, current = 0, render, last;
+  const controls = panel.querySelector('.playback');
+  const [prev, play, next] = controls.querySelectorAll('button');
+  const speed = controls.querySelector('select');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function pause() {
+    clearInterval(timer);
+    timer = null;
+    play.textContent = current === last ? 'Replay' : 'Play';
+  }
+  function advance() {
+    if (current === last) render(0);
+    play.textContent = 'Pause';
+    timer = setInterval(() => {
+      render(current + 1);
+      if (current === last) pause();
+    }, Number(speed.value));
+  }
+  play.onclick = () => timer ? pause() : advance();
+  prev.onclick = () => { pause(); render(current - 1); };
+  next.onclick = () => { pause(); render(current + 1); };
+  speed.onchange = () => { if (timer) { pause(); advance(); } };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) pause(); }).observe(panel);
   function reset() {
-    const {title, labels, steps} = build(select.selectedIndex);
+    pause();
+    const {title, labels, steps, signals, rows} = build(select.selectedIndex);
+    last = steps.length - 1;
+    if (signals) timingDiagram(signals, rows);
+    controls.querySelector('small').textContent = signals ? 'Reference RTL · sampled before each rising edge'
+      : build === tensor ? 'Selected events · unequal cycle intervals' : 'Illustrative replay · one cycle per step';
     panel.querySelector('strong').textContent = title;
     bar.replaceChildren();
-    function show(i) {
+    render = function show(i) {
+      current = Math.max(0, Math.min(last, i));
+      i = current;
+      prev.disabled = i === 0;
+      next.disabled = i === last;
+      if (!timer) pause();
+      if (signals) {
+        const plot = panel.querySelector('.signal-plot');
+        plot.querySelector('.cursor').style.transform = 'translateX(' + i*64 + 'px)';
+        const scale = plot.firstChild.clientWidth / (122 + 64*rows.length);
+        const x = (152 + 64*i) * scale;
+        const margin = 120 * scale;
+        if (x > plot.scrollLeft + plot.clientWidth - 36 || x < plot.scrollLeft + margin + 32*scale)
+          plot.scrollTo({left: i === 0 ? 0 : x - (plot.clientWidth + margin) / 2, behavior: reduced.matches ? 'instant' : 'smooth'});
+      }
       const [cycle, values, text] = steps[i];
       Array.from(bar.children).forEach((button, j) => button.setAttribute('aria-pressed', String(i === j)));
       if (build === dma) panel.querySelector('.bank-path').innerHTML = bankDiagram(i);
@@ -96,14 +227,14 @@
       button.type = 'button';
       button.textContent = 'C' + cycle;
       button.setAttribute('aria-label', 'Cycle ' + cycle);
-      button.onclick = () => show(i);
+      button.onclick = () => { pause(); render(i); };
       bar.append(button);
     });
-    show(build === memory ? 0 : 2);
+    render(0);
   }
   select.onchange = reset;
-  reset();
   panel.hidden = false;
+  reset();
   const figure = panel.parentElement.querySelector('figure.technical-figure');
   if (figure?.matches('figure')) {
     const details = document.createElement('details');

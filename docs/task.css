@@ -201,3 +201,13 @@ body:has(.case-shell) {
   color: var(--link);
 }
 .case-body [data-topic=""] { margin-block: .3rem; }
+.signal-plot { margin-top: 1rem; overflow-x: auto; }
+.signal-plot svg { width: 100%; min-width: 34rem; display: block; }
+.playback { margin: 1.1rem 0 .4rem; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.playback button:nth-child(2) { min-width: 5.4rem; background: var(--link); color: white; }
+.playback button:disabled { opacity: .4; cursor: default; }
+.playback small { color: var(--muted); font-size: .8rem; }
+.trace .trace-steps { margin-top: .65rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .signal-plot .cursor { transition: transform 160ms ease-out; }
+}

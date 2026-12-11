@@ -32,6 +32,9 @@
     <p class="category">Easy · RTL</p>
     <h1>Synchronous FIFO</h1>
     <p class="case-question">Can a full queue accept a write on the same edge that removes its oldest word?</p>
+    <div class="trace" data-case="fifo-sync" hidden></div>
+    <script defer src="../reference-waves.js"></script>
+    <script defer src="../trace.js"></script>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
         <a href="../assets/diagrams/fifo-sync.svg" title="Open full-size diagram"><img src="../assets/diagrams/fifo-sync.svg" alt="A full circular FIFO can read its head and write to the same address on a single edge."></a>

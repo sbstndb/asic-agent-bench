@@ -32,6 +32,9 @@
     <p class="category">Very easy · RTL</p>
     <h1>Ready/valid register</h1>
     <p class="case-question">Can the register replace a consumed word without losing data when the receiver stalls?</p>
+    <div class="trace" data-case="stall-register" hidden></div>
+    <script defer src="../reference-waves.js"></script>
+    <script defer src="../trace.js"></script>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
         <a href="../assets/diagrams/stall-register.svg" title="Open full-size diagram"><img src="../assets/diagrams/stall-register.svg" alt="Waveform of a one-word register holding A for two cycles, then replacing it with B on the same edge that A leaves."></a>
