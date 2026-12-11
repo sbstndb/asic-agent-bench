@@ -3,7 +3,10 @@
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 prepare=0
-if [[ $# == 3 && $1 == --prepare ]]; then
+if [[ $# == 2 && $1 == --resume-prepare ]]; then
+    prepare=2
+    output=$(realpath "$2")
+elif [[ $# == 3 && $1 == --prepare ]]; then
     prepare=1
     base=$(realpath "$2")
     output=$(realpath -m "$3")
@@ -20,12 +23,13 @@ elif [[ $# == 5 ]]; then
 else
     echo "Usage: $0 BASE.qcow2 TASK HARNESS MODEL OUTPUT" >&2
     echo "       $0 --prepare UBUNTU-CLOUD.qcow2 OUTPUT" >&2
+    echo "       $0 --resume-prepare OUTPUT" >&2
     exit 2
 fi
 for tool in qemu-img qemu-system-x86_64 xorriso ssh ssh-keygen scp; do
     command -v "$tool" >/dev/null
 done
-mkdir "$output"
+if (( prepare != 2 )); then mkdir "$output"; fi
 scratch=$(mktemp -d)
 pid=
 watchdog=
@@ -37,8 +41,12 @@ cleanup() {
 trap cleanup EXIT
 if (( prepare )); then
     disk="$output/base.qcow2"
-    qemu-img convert -f qcow2 -O qcow2 "$base" "$disk"
-    qemu-img resize "$disk" "${BENCH_DISK_SIZE:-30G}"
+    if (( prepare == 1 )); then
+        qemu-img convert -f qcow2 -O qcow2 "$base" "$disk"
+        qemu-img resize "$disk" "${BENCH_DISK_SIZE:-30G}"
+    else
+        test -f "$disk" && test -w "$disk"
+    fi
 else
     disk="$scratch/run.qcow2"
     python3 "$root/scripts/seal-task.py" "$task" "$scratch/task"
@@ -63,7 +71,7 @@ xorriso -as mkisofs -quiet -V cidata -J -R -o "$scratch/seed.iso" "$scratch/user
 port=${BENCH_SSH_PORT:-22992}
 qemu-system-x86_64 -accel "${BENCH_ACCEL:-kvm}" -m "${BENCH_RAM_MIB:-16384}" \
     -smp "${BENCH_VCPUS:-4}" -display none -serial "file:$output/serial.log" \
-    -drive "file=$disk,if=virtio,format=qcow2" \
+    -drive "file=$disk,if=virtio,format=qcow2,discard=unmap" \
     -drive "file=$scratch/seed.iso,format=raw,media=cdrom,readonly=on" \
     -nic "user,model=virtio-net-pci,hostfwd=tcp:127.0.0.1:$port-:22" \
     > "$output/qemu.log" 2>&1 &
@@ -80,6 +88,7 @@ if (( prepare )); then
     scp "${options[@]}" -P "$port" -r "$root/images" "$root/Makefile" "$guest:"
     ssh "${options[@]}" -p "$port" "$guest" bash -s <<'PROVISION'
 set -eu
+sudo fstrim -av
 sudo apt-get update
 sudo apt-get install -y docker.io docker-compose-v2 docker-buildx ca-certificates curl git make
 sudo usermod -aG docker bench
@@ -90,6 +99,8 @@ sudo install -m 755 "$(command -v uv)" /usr/local/bin/uv
 sudo env UV_TOOL_DIR=/opt/bench-tools UV_TOOL_BIN_DIR=/usr/local/bin make tools
 sudo make image
 sudo make physical-image
+sudo apt-get clean
+sudo fstrim -av
 sudo cloud-init clean --logs
 sudo rm -f /home/bench/.ssh/authorized_keys
 sudo poweroff

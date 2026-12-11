@@ -108,3 +108,8 @@ les candidats soumis avant l'arrêt. En mode `oracle`, le runner injecte la
 solution publique pour valider l'infrastructure sans appeler de modèle.
 `BENCH_GRADE_TESTS` permet d'enchaîner la notation indépendante avec des tests
 conservés sur l'hôte.
+
+Si la préparation a été interrompue, `scripts/vm-run.sh --resume-prepare OUTPUT`
+reprend sur le disque de préparation existant. Ce mode concerne uniquement
+l'image de base en cours de construction. Les runs utilisent toujours un
+overlay neuf.
