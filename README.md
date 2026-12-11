@@ -141,6 +141,38 @@ the task and profile matrix. With the flag omitted, the runner executes the
 matrix serially and writes one record per run to `OUTPUT/runs.jsonl`.
 [configs/oracle.toml](configs/oracle.toml) provides an example that runs without a model.
 
+### Running in batches
+
+Use one directory per campaign and one controller at a time per SSH port.
+For example, run one reference trial and then finish the remaining two.
+
+~~~sh
+python3 scripts/campaign.py configs/oracle.toml BASE.qcow2 results/pilot --limit 1
+python3 scripts/campaign.py configs/oracle.toml BASE.qcow2 results/pilot --resume
+python3 scripts/review-campaign.py results/pilot
+~~~
+
+`--limit N` bounds new attempts per invocation. Resume checks the saved plan,
+configuration, scripts, task files, grader inputs, VM file metadata and runtime
+settings. Keep these inputs fixed across batches. A lock prevents concurrent
+writers to the same campaign. Existing campaigns without `inputs.json` can
+still be reviewed and exported.
+
+Every recorded outcome counts, including timeouts and failures. The exit code
+reflects failures across recorded batches. If a trial stopped before its ledger
+entry, inspect its directory and hidden `.started` marker. After checking that
+the old VM has stopped, use `--resume --retry-interrupted` to allow a fresh,
+potentially billable attempt in a suffixed directory. The old attempt stays on disk.
+The ledger and exports include only recorded attempts.
+
+For model trials, add `--tools results/pilot-tools.jsonl` to the review command
+to create a private transcript with run IDs, step numbers, timestamps, tool
+arguments and matching observations. Review checks each indexed evidence file,
+archive and final source against its recorded digest. It reports missing
+trajectories and unmatched tool replies. A matching digest checks integrity
+since indexing. Harness traces can omit activity inside shell commands.
+Keep transcripts and raw logs local because they can contain sensitive data.
+
 Each model profile defines `name`, `harness`, `model`, `version`, and an
 optional `credentials_file`. The credentials file lives outside the repository.
 The `[campaign]` block accepts `repeats`, `ram_mib`, `vcpus`, `eda_threads`,
