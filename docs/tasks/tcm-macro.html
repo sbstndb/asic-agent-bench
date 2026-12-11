@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Four-bank SRAM macro integration · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Hard · ASIC · ASAP7</p>
+    <h1>Four-bank SRAM macro integration</h1>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/tcm-macro.svg" alt="Two requesters feed a bank decoder and per-bank arbitrator, which route transactions to four 256-word SRAM banks.">
+      </div>
+      <figcaption>Four single-port 256×32 macros provide 4 KiB total. Two requests can proceed on one edge when their bank indices differ.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Implement <code>tcm_macro</code> in <code>tcm_macro.sv</code> with the supplied ports. Instantiate exactly four <code>fakeram7_256x32</code> macros. The RTL simulation model and physical LEF and Liberty files are in the installed ASAP7 platform. Name the instances <code>banks[0].ram</code> through <code>banks[3].ram</code> in the elaborated hierarchy.</p>
+      <p>Master 0 occupies the low bits and master 1 the high bits of each packed input and output. Within each 10-bit word address, bits [1:0] select the bank and bits [9:2] select the row. Accept requests on rising edges with <code>req</code> and <code>ready</code> asserted. Distinct banks must accept both requests. For a collision, grant just one request with round-robin preference per bank, master 0 first after reset. Update the preference when the collision is arbitrated. A stalled master holds the request and its fields.</p>
+      <p>On an accepted read, pulse the corresponding <code>rsp</code> and supply its <code>rdata</code> after that edge for one cycle. Writes do not raise <code>rsp</code>. Synchronous active-high reset suppresses acceptance, clears responses and restores arbitration priority. Memory contents are unspecified before the first write to a word.</p>
+      <p>Provide <code>placement.json</code> as an array of four <code>[x, y]</code> lower-left macro coordinates in micrometers, in bank order. Each R0 macro must fit in the core from (2, 2) to (80, 64). Use the supplied <code>./run-flow.sh</code> to route the design. Target the fixed 4,000 ps clock, nonnegative setup and hold slack, and zero detailed-routing violations.</p>
+    </article>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Unit</th><th scope="col">Independent collection</th></tr></thead>
+          <tbody>
+            <tr><td>Memory and arbitration</td><td>Cycle-accurate request and response behaviour</td><td>Icarus runs the platform behavioral macro model and checks the address space, simultaneous transfers, collisions, and reset.</td></tr>
+            <tr><td>Macro integration</td><td>Four placed memory abstracts</td><td>The grader regenerates placement commands from coordinates and checks the final OpenDB database for the macro instances.</td></tr>
+            <tr><td>Physical metrics</td><td>Area in µm², slack in ps, route violations</td><td>Read the independently routed OpenROAD result. Metrics use educational SRAM abstracts and the platform's timing model.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Reference layout</h2>
+      <figure class="technical-figure">
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/tcm-macro.png"><img src="../assets/reference/tcm-macro.png" alt="Actual detailed routing around four SRAM abstracts, with macro boundaries marked from the physical database." loading="lazy"></a>
+        </div>
+        <figcaption>The 4 KiB reference routes at a 4,000 ps clock with +3,344.06 ps setup slack, +44.38 ps hold slack and zero detailed-routing violations. Standard cells occupy 150.04 µm² and the four abstracts occupy 1,404.48 µm². White outlines mark macro boundaries from the final OpenDB database.</figcaption>
+      </figure>
+    </section>
+    <p><a href="tcm-banked.html">TCM RTL task</a> · <a href="https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/tree/master/flow/platforms/asap7">ASAP7 platform source</a></p>
+  </main>
+</body>
+</html>

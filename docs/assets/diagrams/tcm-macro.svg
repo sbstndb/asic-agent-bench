@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="300" viewBox="0 0 920 300">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#156e8b"/>
+    </marker>
+  </defs>
+  <rect width="920" height="300" fill="#f4f7f8"/>
+  <g fill="#e2ecef" stroke="#1b5265" stroke-width="1.5">
+    <rect x="28" y="58" width="143" height="48" rx="8"/>
+    <rect x="28" y="192" width="143" height="48" rx="8"/>
+    <rect x="244" y="52" width="218" height="194" rx="8"/>
+    <rect x="611" y="23" width="280" height="49" rx="8"/>
+    <rect x="611" y="92" width="280" height="49" rx="8"/>
+    <rect x="611" y="161" width="280" height="49" rx="8"/>
+    <rect x="611" y="230" width="280" height="49" rx="8"/>
+  </g>
+  <path d="M171 82H244 M171 216H244 M462 94H515V47H611 M462 125H542V116H611 M462 169H542V185H611 M462 204H515V254H611"
+        fill="none" stroke="#156e8b" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <g fill="#132e43" font-family="sans-serif" font-size="16" text-anchor="middle">
+    <text x="99" y="87">Master 0</text>
+    <text x="99" y="221">Master 1</text>
+    <text x="353" y="121" font-weight="bold">Arbiter and steering</text>
+    <text x="353" y="151">word address[1:0] → bank</text>
+    <text x="353" y="195">Round robin per bank</text>
+    <text x="750" y="53">Bank 0 · 256 words × 32 bits</text>
+    <text x="750" y="122">Bank 1 · 256 words × 32 bits</text>
+    <text x="750" y="191">Bank 2 · 256 words × 32 bits</text>
+    <text x="750" y="260">Bank 3 · 256 words × 32 bits</text>
+  </g>
+</svg>

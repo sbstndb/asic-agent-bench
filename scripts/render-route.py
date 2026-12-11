@@ -45,6 +45,14 @@ px, py = 35, 100
 image.paste(view, (px, py))
 draw.rectangle((px - 1, py - 1, px + view_width, py + view_height), outline=muted, width=1)
 
+for macro in source.get("macros_um", []):
+    x_min, y_min, x_max, y_max = macro["bounds"]
+    x1, x2 = (px + (coordinate - left) * scale for coordinate in (x_min, x_max))
+    y1, y2 = (py + (top - coordinate) * scale for coordinate in (y_max, y_min))
+    draw.rectangle((x1, y1, x2, y2), outline="#f4f7f8", width=2)
+    draw.text(((x1 + x2) / 2, (y1 + y2) / 2), macro["label"],
+              anchor="mm", fill="#f4f7f8", font=small, stroke_width=2, stroke_fill=panel)
+
 legend_x = px + view_width + 32
 draw.text((legend_x, py), "Layers shown", font=body, fill=ink)
 for index, layer in enumerate(source["layers"]):
