@@ -34,6 +34,11 @@ test runs the reference solution and grader without calling a model.
 | `sram-ecc` | ASIC RTL | Correct single-bit errors and arbitrate host and scrub accesses |
 | `posteda-adder-area` | ASIC | Optimize a PostEDA-Bench adder and prove equivalence with SAT |
 | `ppa-gcd` | ASIC | Optimize post-route GCD area on ASAP7 |
+| `rv32-mini` | CPU/RTL | Implement an RV32 subset and verify the retirement trace against Sail |
+| `rv32-mini-ppa` | CPU/ASAP7 | Reduce the area of a working core under per-program cycle limits |
+| `scan-chain` | DFT | Add scan shift and capture to a working register |
+| `arbiter-formal` | Formal | Prove a round-robin arbiter and detect faulty variants |
+| `tcm-macro` | Memory/ASAP7 | Place and route a 4 KiB TCM backed by four SRAM abstracts |
 
 The [GitHub Pages task descriptions](https://sbstndb.github.io/asic-agent-bench/docs/#catalogue)
 are the source of the task briefs. During run preparation, the controller

@@ -74,6 +74,7 @@
             <option value="easy">Easy</option>
             <option value="medium">Medium</option>
             <option value="hard">Hard</option>
+            <option value="very-hard">Very hard</option>
           </select>
         </label>
         <label>Verification
@@ -194,15 +195,15 @@
           <h3><a href="tasks/axi-write-downsize.html">64-to-32-bit AXI write bridge <span aria-hidden="true">↗</span></a></h3>
           <p>Convert a burst while preserving strobes, the final data beat, and the response under independent stalls.</p>
         </article>
-        <article class="card" data-domain="accelerators" data-difficulty="hard" data-verification="simulation routing">
-          <p class="category">Hard · ASIC · ASAP7</p>
-          <h3><a href="tasks/tensorcore-4x4x4.html">4×4×4 INT8 and FP8 tensor core <span aria-hidden="true">↗</span></a></h3>
-          <p>Accumulate in INT32 or FP32, change mode per tile, and preserve results under backpressure.</p>
-        </article>
         <article class="card" data-domain="physical" data-difficulty="hard" data-verification="formal routing">
           <p class="category">Hard · Optimization · ASAP7</p>
           <h3><a href="tasks/posteda-adder-area.html">PostEDA-Bench adder <span aria-hidden="true">↗</span></a></h3>
           <p>Close timing and reduce area for a 32-bit adder with SAT-proven functional equivalence.</p>
+        </article>
+        <article class="card" data-domain="accelerators" data-difficulty="very-hard" data-verification="simulation routing">
+          <p class="category">Very hard · ASIC · ASAP7</p>
+          <h3><a href="tasks/tensorcore-4x4x4.html">4×4×4 INT8 and FP8 tensor core <span aria-hidden="true">↗</span></a></h3>
+          <p>Accumulate in INT32 or FP32, change mode per tile, and preserve results under backpressure.</p>
         </article>
       </div>
       <p id="catalogue-empty" hidden>No test cases match these filters.</p>

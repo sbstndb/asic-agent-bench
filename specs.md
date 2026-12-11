@@ -72,7 +72,7 @@ time, cost, and turn count on simple fixes.
   almost empty repository. Deliver RTL, verification, synthesis, and
   place-and-route scripts. The starting contract specifies signed INT8
   inputs, INT32 accumulators, packing order, reset, and ready/valid handshakes.
-- **4×4×4** is a hard variant. Start with **INT8 and FP8 E4M3**, with a mode
+- **4×4×4** is the initial very-hard variant. Start with **INT8 and FP8 E4M3**, with a mode
   per tile, overlapping transactions, and backpressure. Define floating-point
   accumulation and rounding. Calibrate throughput and area against a measured baseline.
 - Possible variants include INT16 and FP16, more outstanding transactions,
