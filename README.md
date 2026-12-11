@@ -1,10 +1,12 @@
 # ASIC Agent Bench
 
+<img src="assets/logo.png" width="120" alt="Logo ASIC Agent Bench">
+
 Benchmark d'agents pour le développement RTL et ASIC. Harbor orchestre Claude Code,
 Codex, Pi et OpenCode. OpenRouter sert de fournisseur pour les comparaisons entre
-\nLe fichier [specs.md](specs.md) définit les exigences du projet et le catalogue des tâches.
 Pi et OpenCode.
-\nLe fichier [specs.md](specs.md) définit les exigences du projet et le catalogue des tâches.
+
+Le fichier [specs.md](specs.md) définit les exigences du projet et le catalogue des tâches.
 
 ## Validation locale
 
@@ -17,6 +19,8 @@ Le smoke test exécute la solution de référence et le grader sans appeler de m
 | `signed-add` | RTL | Corriger l'extension de signe d'un additionneur |
 | `axis-last` | RTL | Préserver le dernier octet d'un paquet sous backpressure |
 | `yosys-top` | EDA | Produire la netlist du bon module |
+| `modulo-seven` | RTL | Corriger un compteur activable modulo 7 |
+| `report-units` | EDA | Normaliser les unités d'un rapport OpenROAD |
 | `fifo-sync` | RTL | Corriger le retour des pointeurs à profondeur non puissance de deux |
 | `axis-downsize` | RTL | Convertir AXI-Stream 64 → 32 bits sous backpressure |
 | `tensorcore-2x2x2` | ASIC | Concevoir et router un GEMM signé sur ASAP7 |

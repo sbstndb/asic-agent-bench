@@ -8,8 +8,12 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("task", choices=sorted(p.name for p in (root / "tasks").iterdir()))
 parser.add_argument("candidate", type=Path)
 parser.add_argument("output", type=Path)
+parser.add_argument("--tests", type=Path, help="Override with a grader directory held by the controller")
 args = parser.parse_args()
 task = root / "tasks" / args.task
+tests = (args.tests or task / "tests").resolve(strict=True)
+if not (tests / "test.sh").is_file():
+    parser.error("grader directory must contain test.sh")
 candidate = args.candidate.resolve(strict=True)
 output = args.output.resolve()
 output.mkdir(parents=True, exist_ok=False)
@@ -22,7 +26,7 @@ try:
             "docker", "run", "--rm", "--network", "none", "--memory", "8g",
             "--cpus", "2", "--pids-limit", "512", "--entrypoint", "/bin/bash",
             "-v", f"{candidate}:/candidate:ro",
-            "-v", f"{task / 'tests'}:/tests:ro",
+            "-v", f"{tests}:/tests:ro",
             "-v", f"{output}:/logs/verifier",
             image, "-ec", "mkdir -p /workspace; cp -a /candidate/. /workspace; bash /tests/test.sh",
         ],

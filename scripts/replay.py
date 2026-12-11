@@ -13,6 +13,7 @@ parser.add_argument("task")
 parser.add_argument("captures", type=Path)
 parser.add_argument("results", type=Path)
 parser.add_argument("--physical-metric", help="Metric key from the independently generated physical.json")
+parser.add_argument("--tests", type=Path, help="Use a grader held by the controller")
 args = parser.parse_args()
 args.results.mkdir(parents=True, exist_ok=False)
 grade = Path(__file__).with_name("grade.py")
@@ -26,7 +27,10 @@ with (args.results / "checkpoints.jsonl").open("x") as output:
         with tempfile.TemporaryDirectory() as workspace:
             with tarfile.open(args.captures / f"{checkpoint}.tar") as archive:
                 archive.extractall(workspace, filter="data")
-            result = subprocess.run([sys.executable, grade, args.task, workspace, report])
+            command = [sys.executable, grade, args.task, workspace, report]
+            if args.tests:
+                command.extend(["--tests", args.tests])
+            result = subprocess.run(command)
         reward = report / "reward.txt"
         qualified = result.returncode == 0 and reward.is_file() and reward.read_text().strip() == "1"
         record = {
