@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FIFO asynchrone · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+  <script src="../task-plots.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Difficile · CDC</p>
+    <h1>FIFO asynchrone</h1>
+    <figure class="task-diagram">
+      <div class="flow"><span>Horloge écriture</span><span>Mémoire + pointeurs Gray</span><span>Horloge lecture</span></div>
+      <figcaption>Flux fonctionnel de l’exercice.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Implement async_fifo.sv with module async_fifo, parameters WIDTH (default 8) and ADDR (default 2, minimum 1). Depth is 2**ADDR. The write interface is wclk, wreset, wvalid, wready and wdata[WIDTH-1:0]. The read interface is rclk, rreset, rvalid, rready and rdata[WIDTH-1:0].</p>
+<p>Transfers happen on the rising edge of the corresponding clock when both valid and ready are high. Data must remain stable while valid and stalled. A coordinated reset flushes the queue. Both resets are held until both domains have observed at least two reset edges. Release can differ in time, with no traffic until both resets are released. Outside reset the clocks can independently pause and resume.</p>
+<p>Use binary pointers locally and Gray-coded pointer crossings with two destination-clock registering stages per direction. Mark the two stages in each direction with the Yosys async_reg attribute. The payload is stored in the FIFO memory. Keep the module synthesizable and supply a short verification description and a command to exercise the block.</p>
+    </article>
+    <section>
+      <h2>Contraintes et mesures</h2>
+      <dl>
+        <dt>Contraintes</dt><dd>Deux domaines indépendants, reset coordonné, pauses d’horloge acceptées et deux étages de synchronisation marqués dans chaque sens.</dd>
+        <dt>Métriques</dt><dd>Ordre et conservation des données, stabilité, présence des chaînes CDC.</dd>
+        <dt>Collecte</dt><dd>Icarus simule plusieurs profondeurs et ratios d’horloge. Le grader inspecte la netlist JSON Yosys pour les deux chaînes de registres.</dd>
+      </dl>
+      <p>Le contrôleur conserve le temps réel, le CPU cumulé et la télémétrie Harbor disponible. Les cas de validation et le barème restent côté grader.</p>
+    </section>
+    <figure>
+      <canvas class="task-plot" data-step="true" data-points="0,0;1,1;2,2;3,2;4,2;5,1;6,0" data-x="Événement" data-y="Mots en file" aria-label="Occupation illustrative lorsque l’horloge de lecture est arrêtée entre les événements 2 et 4."></canvas>
+      <figcaption>Occupation illustrative lorsque l’horloge de lecture est arrêtée entre les événements 2 et 4.</figcaption>
+    </figure>
+    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/fifo-async">Sources de la tâche</a></p>
+  </main>
+</body>
+</html>

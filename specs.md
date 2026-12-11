@@ -80,6 +80,14 @@ nombre de tours sur des correctifs simples.
   transactions en vol, réduire la bande passante d’entrée ou imposer une
   optimisation de surface à débit et timing fixés.
 
+## Publication des cas-tests
+
+Les fiches canoniques sont publiées sur GitHub Pages. Chaque fiche présente le
+problème, les contraintes d’ingénierie, les métriques et leur méthode de
+collecte. Des schémas et des courbes illustrent les cas où ils rendent le
+comportement plus clair. Les exemples graphiques sont identifiés comme tels.
+L’instruction Harbor est générée depuis la partie publique de la fiche.
+
 ## Validation indépendante
 
 L’agent reçoit le contrat du design, les contraintes d’ingénierie et les

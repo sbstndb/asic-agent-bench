@@ -4,6 +4,7 @@ repeats = 1
 ram_mib = 4096
 vcpus = 2
 checkpoint_seconds = 2
+replay_checkpoints = true
 
 [[profile]]
 name = "reference"

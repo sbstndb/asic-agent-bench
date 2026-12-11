@@ -2,3 +2,5 @@
 /results/
 /.vm/
 __pycache__/
+
+/tasks/*/instruction.md

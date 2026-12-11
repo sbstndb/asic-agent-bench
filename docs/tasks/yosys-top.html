@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module de tête Yosys · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+  <script src="../task-plots.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Très facile · EDA</p>
+    <h1>Module de tête Yosys</h1>
+    <figure class="task-diagram">
+      <div class="flow"><span>Sources Verilog</span><span>Script Yosys</span><span>Netlist JSON</span></div>
+      <figcaption>Flux fonctionnel de l’exercice.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>The project contains two modules. Update <code>synth.ys</code> so running <code>yosys -s synth.ys</code> from this directory writes <code>netlist.json</code> for top module <code>pulse</code>. Keep the RTL intact.</p>
+    </article>
+    <section>
+      <h2>Contraintes et mesures</h2>
+      <dl>
+        <dt>Contraintes</dt><dd>Corriger le script, conserver le RTL et produire une netlist pour pulse.</dd>
+        <dt>Métriques</dt><dd>Exécution reproductible, module, ports et bascule attendus.</dd>
+        <dt>Collecte</dt><dd>Le vérificateur rejoue Yosys et lit les modules, ports et cellules de la netlist JSON.</dd>
+      </dl>
+      <p>Le contrôleur conserve le temps réel, le CPU cumulé et la télémétrie Harbor disponible. Les cas de validation et le barème restent côté grader.</p>
+    </section>
+
+    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/yosys-top">Sources de la tâche</a></p>
+  </main>
+</body>
+</html>

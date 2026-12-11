@@ -30,7 +30,11 @@ Le smoke test exécute la solution de référence et le grader sans appeler de m
 | `tcm-banked` | ASIC RTL | Arbitrer deux maîtres sur quatre banques SRAM |
 | `ppa-gcd` | ASIC | Optimiser la surface post-routage du GCD sur ASAP7 |
 
-Les énoncés, contextes d'image, solutions et tests suivent la structure Harbor.
+Les [fiches GitHub Pages](https://sbstndb.github.io/asic-agent-bench/docs/#catalogue)
+sont la source des énoncés. La VM reçoit uniquement la section publique de
+l’énoncé, transformée en fichier d’instructions Harbor lors de la préparation
+du run. Pour un oracle Harbor local, générer d'abord ce fichier avec
+`python3 scripts/materialize-task.py NOM_DE_TÂCHE`.
 Les contextes Docker des tâches contiennent exclusivement les fichiers de départ.
 Pour les campagnes mesurées, le design est évalué après la session agent. Les
 seuils, tests cachés et solutions doivent être injectés côté grader.

@@ -36,6 +36,18 @@ with (args.campaign / "runs.jsonl").open() as records:
             else "Budget CPU atteint" if run["status"] == 124
             else "Exécution interrompue" if run["status"] else "Non évalué"
         )
+        trajectory = []
+        checkpoints = path / "replay" / "checkpoints.jsonl"
+        if checkpoints.is_file():
+            with checkpoints.open() as samples:
+                for sample in samples:
+                    point = json.loads(sample)
+                    trajectory.append({
+                        "wall_seconds": point["wall_seconds"],
+                        "cpu_seconds": point["cpu_seconds"],
+                        "qualified": point["qualified"],
+                        "quality": point.get("quality"),
+                    })
         rows.append({
             "task": run["task"],
             "harness": run["harness"],
@@ -48,6 +60,7 @@ with (args.campaign / "runs.jsonl").open() as records:
             "turns": data.get("agent_steps"),
             "model_requests": data.get("model_requests"),
             "tool_calls": data.get("tool_calls"),
+            "trajectory": trajectory,
         })
 campaign = {"name": args.name, "runs": rows}
 if args.source:

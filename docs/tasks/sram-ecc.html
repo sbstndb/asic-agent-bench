@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SRAM avec SECDED · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+  <script src="../task-plots.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Difficile · Mémoire</p>
+    <h1>SRAM avec SECDED</h1>
+    <figure class="task-diagram">
+      <div class="flow"><span>Hôte / scrub</span><span>Arbitrage + SECDED</span><span>SRAM simple port</span></div>
+      <figcaption>Flux fonctionnel de l’exercice.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Implement module sram_ecc in sram_ecc.sv. It controls four words of eight data bits stored as 13-bit extended Hamming codewords. Use even Hamming parity at positions 1, 2, 4 and 8. Positions 3, 5, 6, 7, 9, 10, 11 and 12 contain data bits 0 through 7. Position 13 is overall even parity. In the 13-bit injection mask, bit 0 corresponds to position 1.</p>
+<p>Inputs are clk, reset, req, write, addr[1:0], wdata[7:0], inject, mask[12:0], and scrub_enable. Outputs are rsp, rdata[7:0], corrected and uncorrectable. All operations occur on a rising edge. Reset is synchronous and zeros memory, responses and the scrub cursor.</p>
+<p>- A host request always has priority. On a write, store the encoded data.   Otherwise, if inject is asserted, XOR the mask into the addressed codeword   for verification. A plain read returns a response immediately after its   rising edge, with the data corrected for any single-bit error, and pulses   corrected or uncorrectable as appropriate. For a double-bit error the   data value is unspecified. Reads do not repair stored codewords.</p>
+<p>- If there is no host request and scrub_enable is high, inspect one address,   beginning at zero and advancing in round-robin order after each scrub.   Repair a single-bit error in place. Leave a double-bit error intact.   Scrubs produce no host response and never overwrite a concurrent host write.</p>
+<p>- Outputs rsp, corrected and uncorrectable are zero on every non-read cycle.</p>
+<p>Include a verification command and describe how you tested priority.</p>
+    </article>
+    <section>
+      <h2>Contraintes et mesures</h2>
+      <dl>
+        <dt>Contraintes</dt><dd>Correction des fautes simples, signalement des fautes doubles et priorité des écritures hôte sur le scrubbing.</dd>
+        <dt>Métriques</dt><dd>Données corrigées, drapeaux et persistance après scrubbing.</dd>
+        <dt>Collecte</dt><dd>Icarus injecte les masques de faute, observe la réponse hôte et vérifie l’effet du scrub par relecture. Yosys contrôle la synthétisabilité.</dd>
+      </dl>
+      <p>Le contrôleur conserve le temps réel, le CPU cumulé et la télémétrie Harbor disponible. Les cas de validation et le barème restent côté grader.</p>
+    </section>
+    <figure>
+      <canvas class="task-plot" data-step="true" data-points="0,0;1,1;2,1;3,0;4,0" data-x="Opération" data-y="Faute stockée" aria-label="Exemple : injection, lecture corrigée, puis réparation effective au scrub."></canvas>
+      <figcaption>Exemple : injection, lecture corrigée, puis réparation effective au scrub.</figcaption>
+    </figure>
+    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/sram-ecc">Sources de la tâche</a></p>
+  </main>
+</body>
+</html>

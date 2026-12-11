@@ -122,7 +122,7 @@ model_args=()
 version_args=()
 if [[ -n ${BENCH_HARNESS_VERSION:-} ]]; then version_args=(--agent-kwarg "version=$BENCH_HARNESS_VERSION"); fi
 if [[ $agent != oracle ]]; then model_args=(-m "$model"); fi
-printf -v command '%q ' harbor run -p task -e docker -a "$agent" "${model_args[@]}" \
+printf -v command '%q ' bash -c 'echo $$ > "$HOME/harbor.pid"; exec "$@"' harbor-run harbor run -p task -e docker -a "$agent" "${model_args[@]}" \
     --artifact /workspace "${version_args[@]}" "${extra[@]}"
 if [[ -n ${BENCH_CHECKPOINT_INTERVAL:-} ]]; then
     scp "${options[@]}" -P "$port" "$root/scripts/capture.sh" "$guest:capture.sh"
@@ -143,7 +143,9 @@ if [[ -n ${BENCH_CPU_SECONDS:-} ]]; then
             if (( current - cpu_start >= limit )); then
                 touch "$output/cpu-budget-reached"
                 # Give Harbor a chance to tear down and write trial records.
-                ssh "${options[@]}" -p "$port" "$guest"                     'pkill -INT -f "^([^ ]*/)?harbor run " || true; ids=$(docker ps -q --filter label=com.docker.compose.service=main); if [ -n "$ids" ]; then docker stop -t 2 $ids; fi'                     >> "$output/qemu.log" 2>&1 || true
+                ssh "${options[@]}" -p "$port" "$guest" \
+                    'if [ -s "$HOME/harbor.pid" ]; then kill -INT "$(cat "$HOME/harbor.pid")" 2>/dev/null || true; fi; ids=$(docker ps -q --filter label=com.docker.compose.service=main); if [ -n "$ids" ]; then docker stop -t 2 $ids; fi' \
+                    >> "$output/qemu.log" 2>&1 || true
                 exit 0
             fi
             sleep 1
@@ -153,14 +155,14 @@ if [[ -n ${BENCH_CPU_SECONDS:-} ]]; then
 fi
 set +e
 ssh "${options[@]}" -p "$port" "$guest" "$command" > "$output/harbor.log" 2>&1
-status=$?
+harbor_status=$?
+status=$harbor_status
 set -e
 if [[ -n $watchdog ]]; then
     kill "$watchdog" 2>/dev/null || true
     wait "$watchdog" || true
     watchdog=
 fi
-if [[ -f $output/cpu-budget-reached ]]; then status=124; fi
 cpu_end=$(awk '{print $14+$15}' "/proc/$pid/stat")
 scp "${options[@]}" -P "$port" -r "$guest:jobs" "$output/jobs" || status=1
 if [[ -n ${BENCH_CHECKPOINT_INTERVAL:-} ]]; then
@@ -178,17 +180,19 @@ if [[ -n ${BENCH_GRADE_TESTS:-} ]]; then
         status=1
     fi
 fi
-python3 - "$output" "$start" "$cpu_start" "$cpu_end" "$status" "$end" <<'PY'
+if [[ -f $output/cpu-budget-reached ]]; then status=124; fi
+python3 - "$output" "$start" "$cpu_start" "$cpu_end" "$harbor_status" "$status" "$end" <<'PY'
 import json
 import os
 from pathlib import Path
 import sys
 
-output, start, cpu_start, cpu_end, status, end = sys.argv[1:]
+output, start, cpu_start, cpu_end, harbor_status, status, end = sys.argv[1:]
 data = {
     "wall_seconds_including_export": int(end) - int(start),
     "qemu_cpu_seconds": (int(cpu_end) - int(cpu_start)) / os.sysconf("SC_CLK_TCK"),
-    "harbor_exit_status": int(status),
+    "harbor_exit_status": int(harbor_status),
+    "runner_exit_status": int(status),
 }
 (Path(output) / "run.json").write_text(json.dumps(data, indent=2) + "\n")
 PY

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registre ready/valid · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+  <script src="../task-plots.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Très facile · RTL</p>
+    <h1>Registre ready/valid</h1>
+    <figure class="task-diagram">
+      <div class="flow"><span>Producteur</span><span>Registre d’un mot</span><span>Consommateur</span></div>
+      <figcaption>Flux fonctionnel de l’exercice.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Fix stream.v without changing its ports. Implement a one-entry registered ready/valid stage with no fall-through and no bubbles when both sides are ready. Reset is synchronous and clears the valid flag.</p>
+    </article>
+    <section>
+      <h2>Contraintes et mesures</h2>
+      <dl>
+        <dt>Contraintes</dt><dd>Pas de fall-through. En sortie bloquée, valid et la donnée demeurent stables. Un départ et une arrivée peuvent se chevaucher.</dd>
+        <dt>Métriques</dt><dd>Ordre des mots, handshakes et stabilité.</dd>
+        <dt>Collecte</dt><dd>Icarus valide les signaux visibles vis-à-vis d’un modèle de tampon d’un mot.</dd>
+      </dl>
+      <p>Le contrôleur conserve le temps réel, le CPU cumulé et la télémétrie Harbor disponible. Les cas de validation et le barème restent côté grader.</p>
+    </section>
+    <figure>
+      <canvas class="task-plot" data-step="true" data-points="0,0;1,1;2,1;3,1;4,0;5,1" data-x="Cycle" data-y="Occupation" aria-label="Occupation illustrative du registre pendant un stall."></canvas>
+      <figcaption>Occupation illustrative du registre pendant un stall.</figcaption>
+    </figure>
+    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/stall-register">Sources de la tâche</a></p>
+  </main>
+</body>
+</html>

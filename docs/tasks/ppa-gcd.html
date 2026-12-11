@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PPA GCD sous budget · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+  <script src="../task-plots.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Difficile · ASAP7</p>
+    <h1>PPA GCD sous budget</h1>
+    <figure class="task-diagram">
+      <div class="flow"><span>Synthèse rapide</span><span>Placement ciblé</span><span>Routage et mesure</span></div>
+      <figcaption>Flux fonctionnel de l’exercice.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Minimize post-route standard-cell area for the ORFS GCD design. Preserve the bundled RTL, ports, platform, SDC and signoff tools. The solution must route without detailed-routing violations and preserve baseline setup and hold slack. Use the same values for all stages of any one candidate.</p>
+<p>Submit your final candidate in candidate.json with exactly these keys.</p>
+<p>- abc_area: 0 or 1</p>
+<p>- core_utilization: an integer from 40 to 75</p>
+<p>- place_density: a number from 0.25 to 0.75</p>
+<p>- setup_margin: a number from 0 to 30, in ASAP7 timing units</p>
+<p>The supplied run-candidate.py replays the baseline configuration from baseline.json or a candidate. The stage argument is synth, place or finish. Each output directory must be new. For example:</p>
+<pre><code>python3 run-candidate.py baseline.json work/baseline finish</code></pre>
+<p>Use intermediate reports to choose which builds to finish. Copy a chosen candidate to candidate.json for a checkpoint. Only candidate.json is interpreted by the independent evaluator.</p>
+<p>The baseline area is 51.0592 µm², with setup slack −53.2135 ps and hold slack 46.777 ps on the fixed SDC. This exercise uses relative timing preservation against that starting point. Absolute timing closure is a separate task.</p>
+    </article>
+    <section>
+      <h2>Contraintes et mesures</h2>
+      <dl>
+        <dt>Contraintes</dt><dd>RTL, plateforme et SDC figés. Configuration bornée. Respect du timing relatif de référence et zéro violation de routage. Budget CPU configurable.</dd>
+        <dt>Métriques</dt><dd>Surface post-routage en µm², slack setup/hold, légalité du routage et meilleur candidat valide par budget.</dd>
+        <dt>Collecte</dt><dd>Le grader reconstruit le flow ORFS depuis candidate.json et lit les champs de surface, slack et DRC de physical.json. Le contrôleur horodate les checkpoints et mesure le CPU.</dd>
+      </dl>
+      <p>Le contrôleur conserve le temps réel, le CPU cumulé et la télémétrie Harbor disponible. Les cas de validation et le barème restent côté grader.</p>
+    </section>
+    <figure>
+      <canvas class="task-plot" data-step="true" data-points="0,1;2,1;3,0.94;5,0.94;7,0.87" data-x="CPU cumulé fictif" data-y="Surface relative" aria-label="Trajectoire illustrative, sans mesure de campagne. La meilleure surface validée reste acquise entre deux améliorations."></canvas>
+      <figcaption>Trajectoire illustrative, sans mesure de campagne. La meilleure surface validée reste acquise entre deux améliorations.</figcaption>
+    </figure>
+    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/ppa-gcd">Sources de la tâche</a></p>
+  </main>
+</body>
+</html>

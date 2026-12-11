@@ -50,6 +50,8 @@ args.base.resolve(strict=True)
 args.output.mkdir(parents=True)
 (args.output / "plan.json").write_text(json.dumps(plan, indent=2) + "\n")
 by_name = {p["name"]: p for p in profiles}
+runner = root / "scripts" / "vm-run.sh"
+runner_source = runner.read_text()
 with (args.output / "runs.jsonl").open("x") as log:
     exit_code = 0
     for run in plan:
@@ -77,11 +79,25 @@ with (args.output / "runs.jsonl").open("x") as log:
         elif run["harness"] == "oracle":
             env["BENCH_GRADE_TESTS"] = str(root / "tasks" / run["task"] / "tests")
         command = [
-            root / "scripts" / "vm-run.sh", args.base, run["task"],
+            "bash", "-c", runner_source, runner, args.base, run["task"],
             run["harness"], run["model"], output,
         ]
         print(f'{run["task"]} / {run["profile"]} / {run["repeat"]}', flush=True)
         status = subprocess.run(command, env=env).returncode
+        captures = output / "checkpoints"
+        if config["campaign"].get("replay_checkpoints") and (captures / "captures.tsv").is_file():
+            tests = env.get("BENCH_GRADE_TESTS")
+            if tests:
+                replay = [
+                    sys.executable, root / "scripts" / "replay.py", run["task"],
+                    captures, output / "replay", "--tests", tests,
+                ]
+                metric = config.get("physical_metrics", {}).get(run["task"])
+                if metric:
+                    replay.extend(["--physical-metric", metric])
+                replay_status = subprocess.run(replay).returncode
+                if status == 0:
+                    status = replay_status
         print(json.dumps({**run, "status": status, "directory": output.name}), file=log, flush=True)
         if status != 0:
             exit_code = 1

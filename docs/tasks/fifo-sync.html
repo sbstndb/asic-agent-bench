@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FIFO synchrone · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+  <script src="../task-plots.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Navigation principale"><a href="../#catalogue">Cas-tests</a><a href="../#resultats">Résultats</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Facile · RTL</p>
+    <h1>FIFO synchrone</h1>
+    <figure class="task-diagram">
+      <div class="flow"><span>Entrées</span><span>File paramétrable</span><span>Sorties</span></div>
+      <figcaption>Flux fonctionnel de l’exercice.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Fix fifo.v for every WIDTH &gt;= 1 and DEPTH &gt;= 1. Keep the existing interface. Reset is synchronous and clears occupancy. The FIFO accepts a push and a pop in the same cycle, including when full, if the consumer pops that cycle. There is no bypass while empty. The output must remain stable while valid and blocked. Transactions occur on the rising clock edge.</p>
+    </article>
+    <section>
+      <h2>Contraintes et mesures</h2>
+      <dl>
+        <dt>Contraintes</dt><dd>Respecter les profondeurs non puissances de deux et accepter une lecture et une écriture simultanées, y compris à pleine capacité.</dd>
+        <dt>Métriques</dt><dd>Ordre, occupation, débit et stabilité.</dd>
+        <dt>Collecte</dt><dd>Un modèle de file côté Icarus compare les handshakes et la valeur en tête aux fronts d’horloge.</dd>
+      </dl>
+      <p>Le contrôleur conserve le temps réel, le CPU cumulé et la télémétrie Harbor disponible. Les cas de validation et le barème restent côté grader.</p>
+    </section>
+    <figure>
+      <canvas class="task-plot" data-step="true" data-points="0,0;1,1;2,2;3,3;4,3;5,2;6,1" data-x="Cycle" data-y="Occupation" aria-label="FIFO de profondeur 3. Le transfert simultané du cycle 4 conserve l’occupation."></canvas>
+      <figcaption>FIFO de profondeur 3. Le transfert simultané du cycle 4 conserve l’occupation.</figcaption>
+    </figure>
+    <p><a href="../#catalogue">Retour au catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/fifo-sync">Sources de la tâche</a></p>
+  </main>
+</body>
+</html>

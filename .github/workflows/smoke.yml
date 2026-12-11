@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - tasks/**
+      - docs/tasks/**
       - images/**
       - scripts/**
       - Makefile
@@ -11,6 +12,7 @@ on:
     branches: [main]
     paths:
       - tasks/**
+      - docs/tasks/**
       - images/**
       - scripts/**
       - Makefile
@@ -22,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - run: python3 scripts/materialize-task.py
       - run: make image smoke
       - run: python3 -m py_compile scripts/*.py
       - run: for script in scripts/*.sh; do bash -n "$script" || exit; done
