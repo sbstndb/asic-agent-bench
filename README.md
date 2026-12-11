@@ -164,6 +164,12 @@ the four harnesses with pinned CLI versions. Using the same OpenRouter ID
 in the Pi and OpenCode profiles makes it possible to compare them with a
 common provider. Credentials are stored outside the tasks and repository.
 
+The VM runner disables OpenCode's internal Git snapshots through
+`OPENCODE_CONFIG_CONTENT` and records this setting in `provenance.json`.
+This works around repeated broken-pipe errors observed with OpenCode 1.19.6
+under Harbor 0.28.0. Controller checkpoints and explicit submissions still
+capture workspace versions for replay.
+
 The [OpenRouter pilot](configs/openrouter-pilot.example.toml) runs
 `signed-add` once per harness with the same model and a 180-second agent
 timeout. Copy the file next to the example, select the same OpenRouter

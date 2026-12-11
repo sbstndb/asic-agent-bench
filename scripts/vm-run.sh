@@ -49,7 +49,10 @@ else
     exit 2
 fi
 for tool in qemu-img qemu-system-x86_64 xorriso ssh ssh-keygen scp; do
-    command -v "$tool" >/dev/null
+    if ! command -v "$tool" >/dev/null; then
+        echo "Missing VM host dependency on PATH: $tool" >&2
+        exit 127
+    fi
 done
 if (( prepare != 2 )); then mkdir "$output"; fi
 scratch=$(mktemp -d)
@@ -104,6 +107,7 @@ revision = subprocess.run(
         "checkpoint_seconds": 0 if install_only == "1" else int(os.environ.get("BENCH_CHECKPOINT_INTERVAL", "30")),
     },
     "install_only": install_only == "1",
+    "opencode_snapshot": False if harness == "opencode" else None,
     "vm": {
         "acceleration": acceleration, "cpu_model": cpu_model,
         "ram_mib": os.environ.get("BENCH_RAM_MIB", "16384"),
@@ -200,6 +204,10 @@ TIMEOUT
 fi
 if [[ -n ${BENCH_HARNESS_VERSION:-} ]]; then version_args=(--agent-kwarg "version=$BENCH_HARNESS_VERSION"); fi
 if [[ $agent != oracle ]]; then model_args=(-m "$model"); fi
+if [[ $agent == opencode ]]; then
+    # Keep controller checkpoints independent of OpenCode's Git snapshot subprocesses.
+    model_args+=(--agent-env 'OPENCODE_CONFIG_CONTENT={"snapshot":false}')
+fi
 checkpoint_interval=${BENCH_CHECKPOINT_INTERVAL:-30}
 artifact_args=(--artifact /workspace)
 if (( install_only )); then

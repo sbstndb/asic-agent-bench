@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 # Save an explicit proposal for review after the session.
 set -euo pipefail
+if [[ ${1:-} == --help || ${1:-} == -h ]]; then
+    echo "Usage: bench-submit [label]"
+    echo "Save the current workspace for review. The final workspace is graded separately."
+    exit 0
+fi
 if (( $# > 1 )); then
     echo "Usage: bench-submit [label]" >&2
     exit 2
