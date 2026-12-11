@@ -49,3 +49,11 @@ The site plots the evaluated points and the best validated value as a
 function of wall time or cumulative CPU time. The raw series and best-so-far
 series are displayed separately.
 Checkpoint details include invalid rows, including runs where every checkpoint failed.
+
+## GitHub Actions
+
+Pull requests that change benchmark inputs or infrastructure run lightweight
+catalogue and script checks. To run the full RTL smoke suite in GitHub Actions,
+start **Benchmark checks** manually and enable **Build the RTL image and run
+all RTL reference and starter checks**. Physical flows and model campaigns run
+outside the automatic workflow. GitHub Pages deploys separately from `main`.
