@@ -22,7 +22,8 @@ name, a list of runs, and an optional link to detailed data.
 | runs[].task | Test case ID |
 | runs[].harness | Harness and version, when available |
 | runs[].model | Model ID |
-| runs[].verdict | Grader verdict |
+| runs[].execution | Harbor trial completion, including setup failure or a reached CPU budget |
+| runs[].verdict | Independent grader verdict when a submission is available |
 | runs[].wall_seconds | Wall time in seconds |
 | runs[].grader_wall_seconds | Independent grader elapsed time in seconds |
 | runs[].helper_route_attempts | Full routing attempts recorded by the supplied PPA helper |

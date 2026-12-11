@@ -235,28 +235,11 @@ if (( checkpoint_interval )); then
     scp "${options[@]}" -P "$port" "$guest:capture.log" "$output/capture.log" || true
 fi
 end=$(date +%s)
-if (( install_only )); then
-    python3 - "$output" "$agent" "${BENCH_HARNESS_VERSION:-}" <<'CHECK_INSTALL' || status=1
-import json
-from pathlib import Path
-import sys
-
-output, harness, version = sys.argv[1:]
-trials = list(Path(output).glob("jobs/*/*/result.json"))
-if len(trials) != 1:
-    raise SystemExit(f"Expected one install trial, found {len(trials)}")
-trial = json.loads(trials[0].read_text())
-agent = trial.get("agent_info") or {}
-setup = trial.get("agent_setup") or {}
-if (
-    trial.get("exception_info") or trial.get("agent_execution") is not None
-    or agent.get("name") != harness or (version and agent.get("version") != version)
-    or not setup.get("finished_at")
-):
-    raise SystemExit(f"Harbor did not confirm a completed install for {harness}")
-print(f"Installed {harness} {agent.get('version')} in the disposable VM")
-CHECK_INSTALL
-elif [[ -n ${BENCH_GRADE_TESTS:-} ]]; then
+check_args=()
+if (( install_only )); then check_args=(--install-only); fi
+python3 "$root/scripts/trial-status.py" "$output" "$agent" \
+    --version "${BENCH_HARNESS_VERSION:-}" "${check_args[@]}" || status=1
+if (( ! install_only )) && [[ -n ${BENCH_GRADE_TESTS:-} ]]; then
     mapfile -t workspaces < <(find "$output/jobs" -type d -path '*/artifacts/workspace')
     if [[ ${#workspaces[@]} == 1 ]]; then
         python3 "$root/scripts/grade.py" "$task" "${workspaces[0]}" "$output/grade" \

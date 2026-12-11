@@ -29,12 +29,14 @@ with (args.campaign / "runs.jsonl").open() as records:
             )
             data = json.loads(result)
         vm = json.loads((path / "run.json").read_text()) if (path / "run.json").is_file() else {}
+        status_path = path / "trial-status.json"
+        execution = json.loads(status_path.read_text())["execution"] if status_path.is_file() else None
         reward = data.get("final_independent_reward")
         verdict = (
             "Valid" if reward == 1
             else "Grader failed" if reward is not None
-            else "CPU budget reached" if run["status"] == 124
-            else "Interrupted" if run["status"] else "Not graded"
+            else "CPU budget reached" if execution is None and run["status"] == 124
+            else "Interrupted" if execution is None and run["status"] else "Not graded"
         )
         trajectory = []
         checkpoints = path / "replay" / "checkpoints.jsonl"
@@ -55,6 +57,7 @@ with (args.campaign / "runs.jsonl").open() as records:
             "model": run["model"],
             "repeat": run["repeat"],
             "verdict": verdict,
+            "execution": execution,
             "wall_seconds": data.get("wall_seconds"),
             "grader_wall_seconds": data.get("grader_wall_seconds"),
             "helper_route_attempts": data.get("helper_route_attempts"),
