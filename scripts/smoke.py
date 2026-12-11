@@ -1,4 +1,5 @@
 """Verify the starting state fails and the reference solution passes."""
+import argparse
 from pathlib import Path
 import subprocess
 
@@ -11,21 +12,27 @@ bash /tests/test.sh || exit 43
 test "$(cat /logs/verifier/reward.txt)" = 1 || exit 44
 """
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--physical", action="store_true", help="Run the physical-tool exercises")
+args = parser.parse_args()
+kind = "physical" if args.physical else "rtl"
+image = f"asic-agent-bench-{kind}:local"
+
 for task in sorted((ROOT / "tasks").iterdir()):
-    if "-rtl:" not in (task / "environment" / "Dockerfile").read_text():
+    if not (task / "environment" / "Dockerfile").read_text().startswith(f"FROM {image}\n"):
         continue
     if not (task / "solution" / "solve.sh").exists():
         continue
     print(task.name, flush=True)
     subprocess.run(
         [
-            "docker", "run", "--rm", "--network", "none",
+            "docker", "run", "--rm", "--network", "none", "--entrypoint", "bash",
             "-v", f"{task / 'environment' / 'workspace'}:/seed:ro",
             "-v", f"{task / 'tests'}:/tests:ro",
             "-v", f"{task / 'solution'}:/solution:ro",
-            "asic-agent-bench-rtl:local", "bash", "-ec",
+            image, "-ec",
             "mkdir /workspace; cp -a /seed/. /workspace; " + SCRIPT,
         ],
         check=True,
-        timeout=120,
+        timeout=3600 if args.physical else 120,
     )

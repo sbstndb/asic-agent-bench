@@ -52,6 +52,19 @@ if args.dry_run:
     sys.exit(0)
 
 args.base.resolve(strict=True)
+for p in profiles:
+    if "REPLACE_WITH_" in p["model"]:
+        parser.error(f"{p['name']}: set an actual model ID")
+    if "credentials_file" in p:
+        credential_path = args.config.parent / p["credentials_file"]
+        if not credential_path.is_file():
+            parser.error(f"{p['name']}: credentials file is missing at {credential_path}")
+grader_root = config["campaign"].get("grader_root")
+if grader_root:
+    for task in tasks:
+        grader = args.config.parent / grader_root / task / "test.sh"
+        if not grader.is_file():
+            parser.error(f"{task}: grader test.sh is missing at {grader}")
 args.output.mkdir(parents=True)
 (args.output / "plan.json").write_text(json.dumps(plan, indent=2) + "\n")
 by_name = {p["name"]: p for p in profiles}

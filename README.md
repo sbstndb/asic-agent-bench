@@ -140,3 +140,12 @@ situé hors du dépôt. Le bloc `[campaign]` accepte `repeats`, `ram_mib`,
 un JSON relisible avant publication sur Pages. Il sélectionne les métriques
 publiables et omet les runs oracle par défaut. Les traces brutes restent
 dans le dossier local de campagne.
+
+`make smoke-physical` vérifie les cas avec l’image physique déjà construite.
+Le test exécute chaque grader sur l’état initial puis sur la solution de
+référence, avec le réseau désactivé.
+
+[configs/model-matrix.example.toml](configs/model-matrix.example.toml) montre
+la matrice des quatre harness avec des versions de CLI fixées. Le même ID
+OpenRouter dans les profils Pi et OpenCode permet une comparaison à fournisseur
+commun. Les fichiers d’identifiants se trouvent hors des tâches et du dépôt.

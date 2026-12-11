@@ -1,0 +1,44 @@
+# Copy this file next to the example and replace the model identifiers.
+# The ignored .vm directory is a convenient location for local credentials
+# and grader inputs. Every secret file is transferred only to its trial VM.
+[campaign]
+tasks = ["signed-add", "axis-last", "yosys-top", "ppa-gcd"]
+repeats = 1
+ram_mib = 16384
+vcpus = 4
+checkpoint_seconds = 30
+replay_checkpoints = true
+grader_root = "../.vm/private-grader"
+
+[physical_metrics.ppa-gcd]
+key = "finish__design__instance__area__stdcell"
+label = "Surface des cellules (µm²)"
+direction = "min"
+
+[[profile]]
+name = "claude"
+harness = "claude-code"
+model = "anthropic/REPLACE_WITH_MODEL_ID"
+version = "2.1.341"
+credentials_file = "../.vm/anthropic.env"
+
+[[profile]]
+name = "codex"
+harness = "codex"
+model = "openai/REPLACE_WITH_MODEL_ID"
+version = "0.177.1"
+credentials_file = "../.vm/openai.env"
+
+[[profile]]
+name = "opencode"
+harness = "opencode"
+model = "openrouter/REPLACE_WITH_SAME_ORG_AND_MODEL_ID"
+version = "1.19.6"
+credentials_file = "../.vm/openrouter.env"
+
+[[profile]]
+name = "pi"
+harness = "pi"
+model = "openrouter/REPLACE_WITH_SAME_ORG_AND_MODEL_ID"
+version = "1.9.1"
+credentials_file = "../.vm/openrouter.env"

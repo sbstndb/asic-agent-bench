@@ -14,3 +14,7 @@ smoke:
 .PHONY: physical-image
 physical-image:
 	docker build --platform linux/amd64 -f images/physical.Dockerfile -t asic-agent-bench-physical:local .
+
+.PHONY: smoke-physical
+smoke-physical:
+	python3 scripts/smoke.py --physical
