@@ -1,0 +1,55 @@
+"""Export only publication-safe campaign metrics to a GitHub Pages JSON file."""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("campaign", type=Path)
+parser.add_argument("--name", required=True)
+parser.add_argument("--source")
+parser.add_argument("--include-oracles", action="store_true")
+args = parser.parse_args()
+rows = []
+metrics = Path(__file__).with_name("metrics.py")
+with (args.campaign / "runs.jsonl").open() as records:
+    for line in records:
+        run = json.loads(line)
+        if run["harness"] == "oracle" and not args.include_oracles:
+            continue
+        path = args.campaign / run["directory"]
+        trials = sorted(path.glob("jobs/*/*/result.json"))
+        if len(trials) > 1:
+            parser.error(f"{path} contains multiple Harbor trials")
+        data = {}
+        if trials:
+            result = subprocess.check_output(
+                [sys.executable, metrics, trials[0].parent, "--grade", path / "grade"]
+            )
+            data = json.loads(result)
+        vm = json.loads((path / "run.json").read_text()) if (path / "run.json").is_file() else {}
+        reward = data.get("final_independent_reward")
+        verdict = (
+            "Validé" if reward == 1
+            else "Échec du grader" if reward is not None
+            else "Budget CPU atteint" if run["status"] == 124
+            else "Exécution interrompue" if run["status"] else "Non évalué"
+        )
+        rows.append({
+            "task": run["task"],
+            "harness": run["harness"],
+            "model": run["model"],
+            "repeat": run["repeat"],
+            "verdict": verdict,
+            "wall_seconds": data.get("wall_seconds"),
+            "cpu_seconds": vm.get("qemu_cpu_seconds"),
+            "cost_usd": data.get("cost_usd_reported_by_harbor"),
+            "turns": data.get("agent_steps"),
+            "model_requests": data.get("model_requests"),
+            "tool_calls": data.get("tool_calls"),
+        })
+campaign = {"name": args.name, "runs": rows}
+if args.source:
+    campaign["source"] = args.source
+print(json.dumps({"campaigns": [campaign]}, ensure_ascii=False, indent=2))

@@ -1,9 +1,6 @@
 # GitHub Pages
 
-Le workflow publie le contenu du dossier docs sur GitHub Pages à chaque
-modification du site sur main. Activer **Settings → Pages → Source → GitHub
-Actions**, puis lancer **GitHub Pages** depuis l’onglet Actions ou pousser une
-modification du site. Le workflow publie uniquement les fichiers du site.
+Le site est servi par GitHub Pages à partir de la branche main.
 
 Pour prévisualiser le rendu, lancer depuis la racine du dépôt :
 

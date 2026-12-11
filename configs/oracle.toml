@@ -1,0 +1,11 @@
+[campaign]
+tasks = ["signed-add", "axis-last", "yosys-top"]
+repeats = 1
+ram_mib = 4096
+vcpus = 2
+checkpoint_seconds = 2
+
+[[profile]]
+name = "reference"
+harness = "oracle"
+model = "-"

@@ -1,0 +1,88 @@
+"""Run a reproducible, sequential Harbor matrix on fresh VM overlays."""
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tomllib
+
+root = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("config", type=Path)
+parser.add_argument("base", type=Path)
+parser.add_argument("output", type=Path)
+parser.add_argument("--dry-run", action="store_true")
+args = parser.parse_args()
+with args.config.open("rb") as source:
+    config = tomllib.load(source)
+tasks = config["campaign"]["tasks"]
+repeats = config["campaign"].get("repeats", 1)
+profiles = config["profile"]
+if not tasks or len(set(tasks)) != len(tasks) or any(
+    not (root / "tasks" / name / "task.toml").is_file() or "/" in name for name in tasks
+):
+    parser.error("campaign.tasks must list unique local task IDs")
+if type(repeats) is not int or repeats < 1:
+    parser.error("repeats must be a positive integer")
+names = set()
+for p in profiles:
+    name = p["name"]
+    if not name or not name.replace("-", "").isalnum() or name in names:
+        parser.error("profile names must be unique alphanumeric IDs with optional hyphens")
+    names.add(name)
+    if p["harness"] not in {"claude-code", "codex", "pi", "opencode", "oracle"} or not p["model"]:
+        parser.error("invalid harness or model")
+    if p["harness"] != "oracle" and not p.get("version"):
+        parser.error("each model profile must pin its harness version")
+if not profiles:
+    parser.error("at least one profile is required")
+
+plan = [
+    dict(task=task, profile=p["name"], harness=p["harness"], model=p["model"], repeat=i)
+    for task in tasks for p in profiles for i in range(1, repeats + 1)
+]
+if args.dry_run:
+    print(json.dumps(plan, indent=2))
+    sys.exit(0)
+
+args.base.resolve(strict=True)
+args.output.mkdir(parents=True)
+(args.output / "plan.json").write_text(json.dumps(plan, indent=2) + "\n")
+by_name = {p["name"]: p for p in profiles}
+with (args.output / "runs.jsonl").open("x") as log:
+    exit_code = 0
+    for run in plan:
+        p = by_name[run["profile"]]
+        output = args.output / f'{run["task"]}--{run["profile"]}--{run["repeat"]:02}'
+        env = os.environ.copy()
+        env.pop("BENCH_ENV_FILE", None)
+        env.pop("BENCH_GRADE_TESTS", None)
+        for key, var in (
+            ("ram_mib", "BENCH_RAM_MIB"),
+            ("vcpus", "BENCH_VCPUS"),
+            ("checkpoint_seconds", "BENCH_CHECKPOINT_INTERVAL"),
+            ("cpu_seconds", "BENCH_CPU_SECONDS"),
+        ):
+            if key in config["campaign"]:
+                env[var] = str(config["campaign"][key])
+        if "version" in p:
+            env["BENCH_HARNESS_VERSION"] = p["version"]
+        if "credentials_file" in p:
+            env["BENCH_ENV_FILE"] = str((args.config.parent / p["credentials_file"]).resolve(strict=True))
+        grader_root = config["campaign"].get("grader_root")
+        if grader_root:
+            tests = (args.config.parent / grader_root / run["task"]).resolve(strict=True)
+            env["BENCH_GRADE_TESTS"] = str(tests)
+        elif run["harness"] == "oracle":
+            env["BENCH_GRADE_TESTS"] = str(root / "tasks" / run["task"] / "tests")
+        command = [
+            root / "scripts" / "vm-run.sh", args.base, run["task"],
+            run["harness"], run["model"], output,
+        ]
+        print(f'{run["task"]} / {run["profile"]} / {run["repeat"]}', flush=True)
+        status = subprocess.run(command, env=env).returncode
+        print(json.dumps({**run, "status": status, "directory": output.name}), file=log, flush=True)
+        if status != 0:
+            exit_code = 1
+sys.exit(exit_code)

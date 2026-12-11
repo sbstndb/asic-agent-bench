@@ -99,11 +99,26 @@
           <h3><a href="https://github.com/sbstndb/asic-agent-bench/blob/main/tasks/ppa-gcd/instruction.md">PPA sous budget <span aria-hidden="true">↗</span></a></h3>
           <p>Réduire la surface du GCD tout en préservant le timing de référence et la validité du routage.</p>
         </article>
+        <article class="card">
+          <p class="category">RTL · CDC</p>
+          <h3><a href="https://github.com/sbstndb/asic-agent-bench/blob/main/tasks/fifo-async/instruction.md">FIFO asynchrone <span aria-hidden="true">↗</span></a></h3>
+          <p>Transférer un flux ordonné sous backpressure entre deux horloges qui peuvent s’arrêter indépendamment.</p>
+        </article>
+        <article class="card">
+          <p class="category">RTL</p>
+          <h3><a href="https://github.com/sbstndb/asic-agent-bench/blob/main/tasks/stall-register/instruction.md">Registre ready/valid <span aria-hidden="true">↗</span></a></h3>
+          <p>Maintenir la donnée et le signal valid sous backpressure.</p>
+        </article>
+        <article class="card">
+          <p class="category">Scripting EDA</p>
+          <h3><a href="https://github.com/sbstndb/asic-agent-bench/blob/main/tasks/report-completeness/instruction.md">Rapport EDA incomplet <span aria-hidden="true">↗</span></a></h3>
+          <p>Refuser les runs interrompus et les métriques invalides.</p>
+        </article>
       </div>
       <div class="roadmap">
         <h3>Cas prévus</h3>
         <ul>
-          <li>FIFO asynchrone et pont AXI avec transactions en vol</li>
+          <li>Pont AXI avec transactions en vol</li>
           <li>SRAM avec ECC et scrubbing</li>
           <li>Tensor core 4×4×4 en INT8 et FP8</li>
         </ul>

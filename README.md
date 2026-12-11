@@ -20,7 +20,10 @@ Le smoke test exécute la solution de référence et le grader sans appeler de m
 | `axis-last` | RTL | Préserver le dernier octet d'un paquet sous backpressure |
 | `yosys-top` | EDA | Produire la netlist du bon module |
 | `modulo-seven` | RTL | Corriger un compteur activable modulo 7 |
+| `stall-register` | RTL | Stabiliser un registre ready/valid sous blocage |
+| `report-completeness` | EDA | Refuser un rapport physique incomplet ou invalide |
 | `report-units` | EDA | Normaliser les unités d'un rapport OpenROAD |
+| `fifo-async` | RTL/CDC | Transférer un flux entre deux horloges indépendantes |
 | `fifo-sync` | RTL | Corriger le retour des pointeurs à profondeur non puissance de deux |
 | `axis-downsize` | RTL | Convertir AXI-Stream 64 → 32 bits sous backpressure |
 | `tensorcore-2x2x2` | ASIC | Concevoir et router un GEMM signé sur ASAP7 |
@@ -113,3 +116,21 @@ Si la préparation a été interrompue, `scripts/vm-run.sh --resume-prepare OUTP
 reprend sur le disque de préparation existant. Ce mode concerne uniquement
 l'image de base en cours de construction. Les runs utilisent toujours un
 overlay neuf.
+
+## Campagnes
+
+`python3 scripts/campaign.py CONFIG BASE.qcow2 OUTPUT --dry-run` affiche la
+matrice des tâches et profils. Sans l'option, le runner exécute la matrice en
+série et écrit un enregistrement par run dans `OUTPUT/runs.jsonl`.
+[configs/oracle.toml](configs/oracle.toml) fournit un exemple sans modèle.
+
+Chaque profil modèle définit `name`, `harness`, `model`, `version` et,
+si besoin, `credentials_file`. Ce dernier pointe vers un fichier dédié
+situé hors du dépôt. Le bloc `[campaign]` accepte `repeats`, `ram_mib`,
+`vcpus`, `checkpoint_seconds`, `cpu_seconds` et `grader_root`. Le dossier
+`grader_root` contient un sous-dossier par tâche avec son `test.sh`.
+
+`python3 scripts/export-campaign.py OUTPUT --name "Campagne ASIC"` produit
+un JSON relisible avant publication sur Pages. Il sélectionne les métriques
+publiables et omet les runs oracle par défaut. Les traces brutes restent
+dans le dossier local de campagne.
