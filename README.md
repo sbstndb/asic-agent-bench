@@ -93,3 +93,9 @@ exécuter `scripts/vm-run.sh --prepare UBUNTU-CLOUD.qcow2 OUTPUT`. Le résultat
 attendu est `OUTPUT/base.qcow2`. La recette installe Harbor et préconstruit
 les images dans la VM. L'hôte doit fournir QEMU x86-64, qemu-img, xorriso,
 SSH et l'accès KVM, ou utiliser `BENCH_ACCEL=tcg` pour l'émulation.
+
+`python3 scripts/metrics.py TRIAL --grade GRADE_OUTPUT --checkpoints REPLAY_OUTPUT/checkpoints.jsonl`
+résume la durée, la télémétrie Harbor et le verdict indépendant. Les valeurs
+absentes de la trace restent indéterminées. Le coût affiché est celui rapporté
+par Harbor. Les étapes agent, requêtes modèle et appels d’outils ont des
+compteurs distincts.
