@@ -193,8 +193,10 @@ fi
 cpu_end=$(awk '{print $14+$15}' "/proc/$pid/stat")
 receive() {
     local entry=$1
-    ssh "${options[@]}" -p "$port" "$guest" tar -C . -cf - -- "$entry" \
-        | python3 "$root/scripts/receive.py" "$output" "$entry"
+    {
+        ssh "${options[@]}" -p "$port" "$guest" tar -C . -cf - -- "$entry" \
+            | python3 "$root/scripts/receive.py" "$output" "$entry"
+    } 2>> "$output/transport.log"
 }
 receive jobs || status=1
 if (( checkpoint_interval )); then

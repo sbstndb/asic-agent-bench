@@ -106,7 +106,7 @@ else:
     # summarizing potentially significant tool and model outputs.
     evidence = set()
     for pattern in (
-        "harbor.log", "qemu.log", "serial.log", "capture.log",
+        "harbor.log", "qemu.log", "serial.log", "capture.log", "transport.log",
         "grade/*", "replay/*/grader.log", "replay/*/*.json", "replay/checkpoints.jsonl",
         "jobs/*/job.log", "jobs/*/result.json", "jobs/*/*/trial.log",
         "jobs/*/*/result.json", "jobs/*/*/exception.txt",
