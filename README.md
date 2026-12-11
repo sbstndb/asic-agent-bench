@@ -25,6 +25,7 @@ Le smoke test exécute la solution de référence et le grader sans appeler de m
 | `report-units` | EDA | Normaliser les unités d'un rapport OpenROAD |
 | `fifo-async` | RTL/CDC | Transférer un flux entre deux horloges indépendantes |
 | `fifo-sync` | RTL | Corriger le retour des pointeurs à profondeur non puissance de deux |
+| `axi-write-downsize` | RTL/AXI | Convertir des rafales d’écriture 64 → 32 bits |
 | `axis-downsize` | RTL | Convertir AXI-Stream 64 → 32 bits sous backpressure |
 | `tensorcore-2x2x2` | ASIC | Concevoir et router un GEMM signé sur ASAP7 |
 | `tcm-banked` | ASIC RTL | Arbitrer deux maîtres sur quatre banques SRAM |

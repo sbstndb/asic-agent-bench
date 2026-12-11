@@ -121,11 +121,16 @@
           <h3><a href="tasks/sram-ecc.html">SRAM SECDED <span aria-hidden="true">↗</span></a></h3>
           <p>Corriger les fautes simples et donner priorité au port hôte pendant le scrubbing.</p>
         </article>
+        <article class="card">
+          <p class="category">AXI · Mémoire</p>
+          <h3><a href="tasks/axi-write-downsize.html">Pont AXI écriture 64 → 32 bits <span aria-hidden="true">↗</span></a></h3>
+          <p>Convertir une rafale en préservant les strobes, la dernière donnée et la réponse sous blocages indépendants.</p>
+        </article>
       </div>
       <div class="roadmap">
         <h3>Cas prévus</h3>
         <ul>
-          <li>Pont AXI avec transactions en vol</li>
+          <li>Pont AXI avec plusieurs rafales et identifiants en vol</li>
           <li>Tensor core 4×4×4 en INT8 et FP8</li>
         </ul>
       </div>
