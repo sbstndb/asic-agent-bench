@@ -1,5 +1,6 @@
 """Regrade captured workspace archives and emit trajectory records."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -24,8 +25,12 @@ with (args.results / "checkpoints.jsonl").open("x") as output:
             parser.error("invalid checkpoint record")
         checkpoint = f"{stamp}-{digest}"
         report = args.results / checkpoint
+        source = args.captures / f"{checkpoint}.tar"
+        with source.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
+                parser.error(f"{checkpoint}: archive digest mismatch")
         with tempfile.TemporaryDirectory() as workspace:
-            with tarfile.open(args.captures / f"{checkpoint}.tar") as archive:
+            with tarfile.open(source) as archive:
                 archive.extractall(workspace, filter="data")
             command = [sys.executable, grade, args.task, workspace, report]
             if args.tests:

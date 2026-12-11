@@ -41,6 +41,11 @@
       <p>Un run sans violation signalée par le routeur atteste le résultat de ce contrôle de routage. La fiche de la tâche précise les vérifications supplémentaires lorsqu’elles font partie du grader.</p>
     </section>
     <section>
+      <h2>Audit des tentatives</h2>
+      <p>Les propositions explicites, les versions observées et le livrable final restent disponibles côté contrôleur. Un index associe code, horodatage, empreinte, verdict et traces du harness. Les logs bruts et les réponses d’outils peuvent être examinés localement, y compris après un échec.</p>
+      <p>La capture périodique est un échantillonnage. L’agent peut demander une capture nommée via <code>bench-submit</code>. L’examen des hypothèses et des écarts au protocole repose sur les preuves conservées et sur la revue humaine.</p>
+    </section>
+    <section>
       <h2>Validité et trajectoires</h2>
       <p>Pour les exercices à états intermédiaires, le contrôleur horodate les checkpoints pendant la session. Le grader les rejoue après la session et qualifie chacun avec le même protocole. Les courbes de résultats montrent séparément les valeurs qualifiées et la meilleure valeur atteinte à chaque budget. Le résultat final est évalué sur l’artefact effectivement remis.</p>
       <p>Les oracles et les graders publics servent à vérifier l’infrastructure et à documenter le benchmark. Une campagne à l’aveugle fournit au contrôleur son propre grader privé. Elle ne publie que les mesures destinées au catalogue.</p>

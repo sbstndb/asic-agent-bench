@@ -128,6 +128,16 @@ restent côté grader, hors de portée des agents pendant leurs sessions.
   durée des routages complets. Laisser l’agent allouer son budget entre
   diagnostics, exploration et builds complets.
 
+## Audit des tentatives
+
+Conserver côté contrôleur le code final, les propositions explicites et les
+versions observées par capture périodique, avec leurs horodatages et empreintes.
+Garder les traces du harness, les appels d’outils et leurs retours lorsqu’ils
+sont disponibles, les journaux d’exécution et les rapports du grader. Un index
+par run doit relier ces éléments pour permettre un examen manuel ou une
+nouvelle évaluation. L’export public se limite aux mesures validées pour
+publication.
+
 ## Attribution et provenance
 
 Citer **Qingyao Yang, Tianrun Gou, Wendong Xu, Chenchen Ding, Liang Chen,

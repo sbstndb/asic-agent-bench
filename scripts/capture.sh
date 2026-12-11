@@ -13,7 +13,7 @@ while true; do
         container=${containers[0]}
         archive=$(mktemp checkpoints/.capture.XXXXXX)
         if docker exec "$container" tar --sort=name --mtime=@0 --owner=0 --group=0 \
-            --exclude=.git --exclude=logs --exclude=reports --exclude=results \
+            --exclude=.git --exclude=.bench-submissions --exclude=logs --exclude=reports --exclude=results \
             --exclude=objects --exclude=build -C /workspace -cf - . > "$archive"; then
             read -r digest _ < <(sha256sum "$archive")
             if [[ $digest != "$previous" ]]; then

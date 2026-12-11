@@ -91,8 +91,8 @@ Le tensor core 2×2×2 utilise une image ORFS x86-64 figée par digest.
 trajectoire de surface. Une ligne JSONL contient `checkpoint`, `wall_seconds`,
 `cpu_seconds`, `qualified` et, pour un checkpoint validé, `quality`. Les
 colonnes `best` et `best_checkpoint` conservent le meilleur résultat valide
-atteint à ce budget. Activer `BENCH_CHECKPOINT_INTERVAL=30` pour tenter une capture toutes les
-30 secondes. Rejouer les captures après le run avec
+atteint à ce budget. Le runner tente une capture toutes les 30 secondes par défaut. Régler
+`BENCH_CHECKPOINT_INTERVAL` pour adapter la cadence ou choisir zéro pour désactiver la capture périodique. Rejouer les captures après le run avec
 `python3 scripts/replay.py TASK RUN/checkpoints REPLAY_OUTPUT`. L'option
 `--physical-metric KEY` lit la métrique dans le rapport physique du grader.
 Le temps CPU des checkpoints correspond au compteur cumulé de l'invité depuis
@@ -149,3 +149,23 @@ référence, avec le réseau désactivé.
 la matrice des quatre harness avec des versions de CLI fixées. Le même ID
 OpenRouter dans les profils Pi et OpenCode permet une comparaison à fournisseur
 commun. Les fichiers d’identifiants se trouvent hors des tâches et du dépôt.
+
+## Audit local des tentatives
+
+Chaque run conserve le workspace remis, les traces et sorties Harbor
+disponibles, les logs de console et le verdict indépendant. Les checkpoints
+périodiques gardent les versions distinctes observées. Dans la VM,
+`bench-submit "nom du candidat"` capture la version courante sur demande.
+Le workspace final demeure la soumission officielle.
+
+L’index local `RUN/audit/index.json` relie les checkpoints et propositions
+explicites à leurs fichiers, signatures SHA-256 et résultats indépendants
+disponibles. Il référence aussi les logs bruts, la version du contrôleur et
+les empreintes des fichiers envoyés à l’agent. Pour extraire une version
+avant un diff ou un rejeu, utiliser
+`python3 scripts/audit.py RUN --extract IDENTIFIANT DEST`.
+
+L’audit reste manuel. Une capture périodique peut manquer un état transitoire
+et une proposition explicite doit subsister jusqu’à la collecte. Les
+empreintes facilitent les contrôles d’intégrité après collecte. Les traces
+complètes restent locales et peuvent contenir du contenu fourni par l’agent.

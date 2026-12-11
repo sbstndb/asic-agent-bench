@@ -53,6 +53,28 @@ else
     if [[ $agent == oracle ]]; then
         cp -a "$root/tasks/$task/solution" "$scratch/task/solution"
     fi
+    python3 - "$output" "$scratch/task" "$root" "$task" "$agent" "$model" "${BENCH_HARNESS_VERSION:-}" <<'PROVENANCE'
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+out, sealed, root, task, harness, model, version = sys.argv[1:]
+sealed = Path(sealed)
+files = {}
+for path in sorted(sealed.rglob("*")):
+    if path.is_file():
+        with path.open("rb") as source:
+            files[path.relative_to(sealed).as_posix()] = hashlib.file_digest(source, "sha256").hexdigest()
+revision = subprocess.run(
+    ["git", "-C", root, "rev-parse", "HEAD"], capture_output=True, text=True, check=False,
+).stdout.strip()
+(Path(out) / "provenance.json").write_text(json.dumps({
+    "task": task, "harness": harness, "model": model, "version": version or None,
+    "controller_revision": revision or None, "sealed_input_sha256": files,
+}, indent=2) + "\n")
+PROVENANCE
     qemu-img create -f qcow2 -F qcow2 -b "$base" "$disk"
 fi
 ssh-keygen -q -t ed25519 -N '' -f "$scratch/key"
@@ -122,11 +144,16 @@ model_args=()
 version_args=()
 if [[ -n ${BENCH_HARNESS_VERSION:-} ]]; then version_args=(--agent-kwarg "version=$BENCH_HARNESS_VERSION"); fi
 if [[ $agent != oracle ]]; then model_args=(-m "$model"); fi
+checkpoint_interval=${BENCH_CHECKPOINT_INTERVAL:-30}
+if [[ ! $checkpoint_interval =~ ^(0|[1-9][0-9]*)$ ]]; then
+    echo "BENCH_CHECKPOINT_INTERVAL must be a nonnegative integer" >&2
+    exit 2
+fi
 printf -v command '%q ' bash -c 'echo $$ > "$HOME/harbor.pid"; exec "$@"' harbor-run harbor run -p task -e docker -a "$agent" "${model_args[@]}" \
     --artifact /workspace "${version_args[@]}" "${extra[@]}"
-if [[ -n ${BENCH_CHECKPOINT_INTERVAL:-} ]]; then
+if (( checkpoint_interval )); then
     scp "${options[@]}" -P "$port" "$root/scripts/capture.sh" "$guest:capture.sh"
-    printf -v capture_command 'nohup bash capture.sh %q > capture.log 2>&1 < /dev/null & echo $! > capture.pid' "$BENCH_CHECKPOINT_INTERVAL"
+    printf -v capture_command 'nohup bash capture.sh %q > capture.log 2>&1 < /dev/null & echo $! > capture.pid' "$checkpoint_interval"
     ssh "${options[@]}" -p "$port" "$guest" "$capture_command"
 fi
 start=$(date +%s)
@@ -164,10 +191,16 @@ if [[ -n $watchdog ]]; then
     watchdog=
 fi
 cpu_end=$(awk '{print $14+$15}' "/proc/$pid/stat")
-scp "${options[@]}" -P "$port" -r "$guest:jobs" "$output/jobs" || status=1
-if [[ -n ${BENCH_CHECKPOINT_INTERVAL:-} ]]; then
+receive() {
+    local entry=$1
+    ssh "${options[@]}" -p "$port" "$guest" tar -C . -cf - -- "$entry" \
+        | python3 "$root/scripts/receive.py" "$output" "$entry"
+}
+receive jobs || status=1
+if (( checkpoint_interval )); then
     ssh "${options[@]}" -p "$port" "$guest" 'kill "$(cat capture.pid)"' || true
-    scp "${options[@]}" -P "$port" -r "$guest:checkpoints" "$output/checkpoints" || status=1
+    receive checkpoints || status=1
+    scp "${options[@]}" -P "$port" "$guest:capture.log" "$output/capture.log" || true
 fi
 end=$(date +%s)
 if [[ -n ${BENCH_GRADE_TESTS:-} ]]; then
@@ -201,4 +234,5 @@ data = {
 }
 (Path(output) / "run.json").write_text(json.dumps(data, indent=2) + "\n")
 PY
+python3 "$root/scripts/audit.py" "$output" || status=1
 exit "$status"

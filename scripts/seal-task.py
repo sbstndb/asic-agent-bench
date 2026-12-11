@@ -13,9 +13,18 @@ args = parser.parse_args()
 source = root / "tasks" / args.task
 args.output.mkdir(parents=True)
 page = root / "docs" / "tasks" / (args.task + ".html")
-(args.output / "instruction.md").write_text(read_brief(page))
+(args.output / "instruction.md").write_text(
+    read_brief(page)
+    + "\nOptional: run `bench-submit [label]` to preserve an intermediate source proposal for review."
+    + " The final workspace remains the official submission.\n"
+)
 shutil.copyfile(source / "task.toml", args.output / "task.toml")
-shutil.copytree(source / "environment", args.output / "environment")
+environment = args.output / "environment"
+shutil.copytree(source / "environment", environment)
+shutil.copyfile(root / "scripts" / "bench-submit.sh", environment / "bench-submit.sh")
+with (environment / "Dockerfile").open("a") as dockerfile:
+    dockerfile.write("\nCOPY bench-submit.sh /usr/local/bin/bench-submit\n")
+    dockerfile.write("RUN chmod 0755 /usr/local/bin/bench-submit\n")
 tests = args.output / "tests"
 tests.mkdir()
 (tests / "test.sh").write_text(

@@ -116,6 +116,10 @@ with (args.output / "runs.jsonl").open("x") as log:
                 replay_status = subprocess.run(replay).returncode
                 if status == 0:
                     status = replay_status
+        if output.is_dir() and config["campaign"].get("replay_checkpoints"):
+            audit = subprocess.run([sys.executable, root / "scripts" / "audit.py", output])
+            if status == 0:
+                status = audit.returncode
         print(json.dumps({**run, "status": status, "directory": output.name}), file=log, flush=True)
         if status != 0:
             exit_code = 1

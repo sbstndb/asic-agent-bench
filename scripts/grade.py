@@ -28,7 +28,7 @@ try:
             "-v", f"{candidate}:/candidate:ro",
             "-v", f"{tests}:/tests:ro",
             "-v", f"{output}:/logs/verifier",
-            image, "-ec", "mkdir -p /workspace; cp -a /candidate/. /workspace; bash /tests/test.sh",
+            image, "-ec", "set -o pipefail; mkdir -p /workspace; tar -C /candidate --exclude=./.bench-submissions -cf - . | tar -C /workspace -xf -; bash /tests/test.sh",
         ],
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
