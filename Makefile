@@ -1,0 +1,16 @@
+HARBOR_COMMIT := 77a3a305cda7b78305caf605c9ef21a883695344
+HARBOR ?= harbor
+
+.PHONY: tools image smoke
+tools:
+	uv tool install --python 3.13 'git+https://github.com/harbor-framework/harbor.git@$(HARBOR_COMMIT)'
+
+image:
+	docker build --platform linux/amd64 -f images/rtl.Dockerfile -t asic-agent-bench-rtl:local .
+
+smoke:
+	python3 scripts/smoke.py
+
+.PHONY: physical-image
+physical-image:
+	docker build --platform linux/amd64 -f images/physical.Dockerfile -t asic-agent-bench-physical:local .

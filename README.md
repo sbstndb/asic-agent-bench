@@ -1,0 +1,75 @@
+# ASIC Agent Bench
+
+Benchmark d'agents pour le développement RTL et ASIC. Harbor orchestre Claude Code,
+Codex, Pi et OpenCode. OpenRouter sert de fournisseur pour les comparaisons entre
+Pi et OpenCode.
+
+## Validation locale
+
+Sur Linux x86-64 avec Docker, Python et uv, exécuter `make image smoke` pour tester
+les cas sentinelles et `make tools` pour installer la révision Harbor utilisée.
+Le smoke test exécute la solution de référence et le grader sans appeler de modèle.
+
+| Tâche | Format | Objectif |
+|---|---|---|
+| `signed-add` | RTL | Corriger l'extension de signe d'un additionneur |
+| `axis-last` | RTL | Préserver le dernier octet d'un paquet sous backpressure |
+| `yosys-top` | EDA | Produire la netlist du bon module |
+
+Les énoncés, contextes d'image, solutions et tests suivent la structure Harbor.
+Les contextes Docker des tâches contiennent exclusivement les fichiers de départ.
+Pour les campagnes mesurées, le design est évalué après la session agent. Les
+seuils, tests cachés et solutions doivent être injectés côté grader.
+
+## Suite prévue
+
+- Micro-exercices RTL, vérification et scripting.
+- FIFO synchrone et CDC, AXI-Stream, AXI mémoire, SRAM ECC et TCM multibanque.
+- Tensor core 2×2×2 INT8 puis 4×4×4 INT8/FP8 sur ASAP7.
+- Optimisation PPA sous budgets de temps réel et de CPU cumulé.
+- Courbes construites à partir des checkpoints validés, avec statut final,
+  coût fournisseur, tokens, requêtes modèle et actions quand disponibles.
+
+## Sources
+
+Le suivi des trajectoires s'inspire de **IC-Atlas: Benchmarking AI Agents for
+Chip Design from Specifications to Physical Layout**, Qingyao Yang, Tianrun
+Gou, Wendong Xu, Chenchen Ding, Liang Chen, Kuan Li et Ngai Wong, arXiv
+2612.04375. Les tâches sentinelles sont originales.
+
+- [IC-Atlas](https://arxiv.org/abs/2612.04375)
+- [Harbor](https://github.com/harbor-framework/harbor)
+- [OpenROAD Flow Scripts](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts)
+- [PostEDA-Bench](https://github.com/pengjas/posteda-bench)
+- [PULP common_cells](https://github.com/pulp-platform/common_cells)
+- [PULP AXI](https://github.com/pulp-platform/axi)
+- [OpenTitan](https://github.com/lowRISC/opentitan)
+
+## Exécution dans une VM
+
+`scripts/vm-run.sh BASE.qcow2 TASK HARNESS MODEL OUTPUT` démarre une VM x86-64
+à partir d'un disque de base Ubuntu compatible cloud-init et SSH. Il faut
+préinstaller Docker avec Compose et Buildx, Harbor (`make tools`) et les images
+(`make image physical-image`) dans le disque de base. Harbor doit être accessible
+au compte `bench`, via un chemin système. La VM utilise un overlay jetable et
+une clé SSH temporaire. Par défaut, elle reçoit 16 Gio et quatre vCPU.
+`BENCH_RAM_MIB`, `BENCH_VCPUS`, `BENCH_ACCEL` et `BENCH_SSH_PORT` permettent de
+régler la machine. `BENCH_ENV_FILE` accepte un fichier de credentials dédiés.
+
+Le runner envoie une copie de la tâche sans tests officiels ni solution. Le zéro
+du test technique envoyé à Harbor n'est pas le verdict officiel. La collecte
+des livrables utilise les artefacts Harbor. Pour noter un workspace exporté,
+utiliser `python3 scripts/grade.py TASK WORKSPACE OUTPUT` sur un contrôleur de
+confiance. Ce grader relance les outils dans un conteneur neuf sans accès
+réseau et écrit son résultat dans `OUTPUT`. Le runner exporte également les
+traces Harbor et les compteurs VM de fin de run.
+
+Le tensor core 2×2×2 utilise une image ORFS x86-64 figée par digest.
+`make physical-image` prépare sa VM ou le poste de validation.
+
+`scripts/trajectory.py CHECKPOINTS.jsonl --direction min` produit le CSV de la
+trajectoire de surface. Une ligne JSONL contient `checkpoint`, `wall_seconds`,
+`cpu_seconds`, `qualified` et, pour un checkpoint validé, `quality`. Les
+colonnes `best` et `best_checkpoint` conservent le meilleur résultat valide
+atteint à ce budget. L'export de ces checkpoints pendant les sessions et le
+rejeu en série restent à intégrer.

@@ -1,0 +1,3 @@
+read_verilog pulse.v
+synth -top helper
+write_json netlist.json

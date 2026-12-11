@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: ASIC Agent Bench
+message: Cite this project and the IC-Atlas paper for the trajectory protocol.
+authors:
+  - name: ASIC Agent Bench contributors
+references:
+  - type: article
+    title: "IC-Atlas: Benchmarking AI Agents for Chip Design from Specifications to Physical Layout"
+    year: 2026
+    url: https://arxiv.org/abs/2612.04375
+    authors:
+      - given-names: Qingyao
+        family-names: Yang
+      - given-names: Tianrun
+        family-names: Gou
+      - given-names: Wendong
+        family-names: Xu
+      - given-names: Chenchen
+        family-names: Ding
+      - given-names: Liang
+        family-names: Chen
+      - given-names: Kuan
+        family-names: Li
+      - given-names: Ngai
+        family-names: Wong
