@@ -16,21 +16,37 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Timing calibration</dd><dt>Agent time limit</dt><dd>90 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="tlm-quantum.html">Temporal decoupling ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Medium · SystemC / TLM</p>
     <h1>Calibrate a memory timing model</h1>
+    <p class="case-question">Why can two reads of the same memory take different numbers of cycles?</p>
+    <div class="trace" data-case="tlm-calibration" hidden></div>
+    <script defer src="../trace.js"></script>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/tlm-calibration.svg" alt="Request latency · inclusive edge count">
+        <a href="../assets/diagrams/tlm-calibration.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-calibration.svg" alt="Request latency · inclusive edge count"></a>
       </div>
       <figcaption>An illustrative schedule. The blocked edges belong to B, which completes at edge 3.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Infer state-dependent read latency from a four-bank RTL target and repair the TLM timing model.</p>
-      <p>Edit only model.hpp. The supplied ram.v is a fixed characterization target. Preserve the data function and OK response. Reset clears all timing history. Use Model::read for contiguous four-byte TLM READs at word addresses 0 through 255.</p>
-      <p>Issue one request at a time with no gaps. Hold valid and address until ready at a rising edge. Count from the first offered cycle through the accepting edge inclusive. Each cycle costs 1 ns. Add this latency to the incoming annotation without advancing kernel time. Each call starts immediately after the previous acceptance, independent of the incoming annotation.</p>
-      <p>Build a standalone predictor from address history. Do not invoke the RTL during prediction. Characterize sequential traffic, repeated words, concentrated bank traffic and mixed addresses. Minimize latency error and throughput error on unseen sequences.</p>
-      <p>Keep the supplied interfaces. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>verilator --sc --exe --build -j 1 -Wno-fatal --top-module ram ram.v driver.cpp</code>.</p>
+      <p data-topic="Scope">Infer state-dependent read latency from a four-bank RTL target and repair the TLM timing model.</p>
+      <p data-topic="Fixed target">Edit only model.hpp. The supplied ram.v is a fixed characterization target. Preserve the data function and OK response. Reset clears all timing history. Use Model::read for contiguous four-byte TLM READs at word addresses 0 through 255.</p>
+      <p data-topic="Cycle accounting">Issue one request at a time with no gaps. Hold valid and address until ready at a rising edge. Count from the first offered cycle through the accepting edge inclusive. Each cycle costs 1 ns. Add this latency to the incoming annotation without advancing kernel time. Each call starts immediately after the previous acceptance, independent of the incoming annotation.</p>
+      <p data-topic="Characterization">Build a standalone predictor from address history. Do not invoke the RTL during prediction. Characterize sequential traffic, repeated words, concentrated bank traffic and mixed addresses. Minimize latency error and throughput error on unseen sequences.</p>
+      <p data-topic="Local build">Keep the supplied interfaces. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>verilator --sc --exe --build -j 1 -Wno-fatal --top-module ram ram.v driver.cpp</code>.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -56,6 +72,8 @@
       </figure>
     </section>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-calibration">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

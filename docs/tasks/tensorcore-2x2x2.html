@@ -16,19 +16,33 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Datapath design</dd><dt>Agent time limit</dt><dd>240 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="tlm-tensor-cosim.html">Tensor core differential model ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Medium · ASIC · ASAP7</p>
     <h1>2×2×2 tensor core</h1>
+    <p class="case-question">How do four signed dot products map onto the packed input and output buses?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/tensorcore-2x2x2.svg" alt="Arithmetic dependencies for one 2×2×2 GEMM output entry, including addition of C.">
+        <a href="../assets/diagrams/tensorcore-2x2x2.svg" title="Open full-size diagram"><img src="../assets/diagrams/tensorcore-2x2x2.svg" alt="Arithmetic dependencies for one 2×2×2 GEMM output entry, including addition of C."></a>
       </div>
       <figcaption>Two signed products and the corresponding entry of C determine one result entry. The diagram shows the dependencies for any multiplier count.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Build a synthesizable Verilog module <code>tensor_core</code> in <code>tensor_core.v</code>. For each transaction compute the four entries of C + A×B. A and B are 2×2 signed INT8 matrices and C is a 2×2 INT32 matrix. Accumulate modulo 2³². Flatten matrices in row order with entry zero in the least significant bits.</p>
-<p>Ports are <code>clk</code>, <code>reset</code>, <code>in_valid</code>, <code>in_ready</code>, <code>a[31:0]</code>, <code>b[31:0]</code>, <code>c[127:0]</code>, <code>out_valid</code>, <code>out_ready</code>, <code>result[127:0]</code>. Transfers occur at rising edges with both valid and ready asserted. A synchronous active-high reset discards pending transactions. Hold a valid result stable while stalled. Preserve transaction order. One outstanding transaction is sufficient, and an isolated result must become valid within 32 cycles of acceptance.</p>
-<p>Write and run verification. Supply an executable <code>run-flow.sh</code> that runs synthesis and detailed routing on ASAP7 using the installed OpenROAD flow. Deliver RTL, verification and flow sources.</p>
+      <p data-topic="Arithmetic">Build a synthesizable Verilog module <code>tensor_core</code> in <code>tensor_core.v</code>. For each transaction compute the four entries of C + A×B. A and B are 2×2 signed INT8 matrices and C is a 2×2 INT32 matrix. Accumulate modulo 2³². Flatten matrices in row order with entry zero in the least significant bits.</p>
+<p data-topic="Interface">Ports are <code>clk</code>, <code>reset</code>, <code>in_valid</code>, <code>in_ready</code>, <code>a[31:0]</code>, <code>b[31:0]</code>, <code>c[127:0]</code>, <code>out_valid</code>, <code>out_ready</code>, <code>result[127:0]</code>. Transfers occur at rising edges with both valid and ready asserted. A synchronous active-high reset discards pending transactions. Hold a valid result stable while stalled. Preserve transaction order. One outstanding transaction is sufficient, and an isolated result must become valid within 32 cycles of acceptance.</p>
+<p data-topic="Verification">Write and run verification. Supply an executable <code>run-flow.sh</code> that runs synthesis and detailed routing on ASAP7 using the installed OpenROAD flow. Deliver RTL, verification and flow sources.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -53,6 +67,8 @@
       </figure>
     </section>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tensorcore-2x2x2">Task source</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

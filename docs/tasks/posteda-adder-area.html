@@ -16,19 +16,33 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Physical optimization</dd><dt>Agent time limit</dt><dd>240 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="ppa-gcd.html">Budgeted GCD PPA optimization ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Hard · Optimization · ASAP7</p>
     <h1>Reduce the area of a 32-bit adder</h1>
+    <p class="case-question">How much routed area can be saved while keeping every sum correct?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/posteda-adder-area.svg" alt="Two independent grading checks: SAT proof of the adder output, then synthesis and routing with a fixed SDC.">
+        <a href="../assets/diagrams/posteda-adder-area.svg" title="Open full-size diagram"><img src="../assets/diagrams/posteda-adder-area.svg" alt="Two independent grading checks: SAT proof of the adder output, then synthesis and routing with a fixed SDC."></a>
       </div>
       <figcaption>The miter compares the adder to a 33-bit sum. Physical evaluation measures the candidate under the same conditions as the starting design.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Reduce the post-route standard-cell area of the provided PostEDA-Bench adder. Keep module <code>adder32</code> and its combinational interface: unsigned 32-bit inputs A and B, 32-bit output S and carry C32. For every input pair the concatenation <code>{C32,S}</code> is the unsigned 33-bit sum. The grader runs a SAT equivalence proof over the actual submitted RTL.</p>
-      <p>The starting design's standard-cell area is 47.939 µm² under the fixed tool image. Submit your RTL in <code>adder32.v</code> and a JSON object in <code>candidate.json</code> with exactly one key <code>abc_area</code> set to integer 0 or 1. Preserve <code>config.sdc</code> and the interface. The evaluation uses ASAP7, a 500 ps virtual clock and 100 ps input and output delays. Deliver a routable result with nonnegative setup and hold slack and zero detailed-route violations with smaller standard-cell area than the starting design. The grader runs its own fixed synthesis and place-and-route configuration.</p>
-      <p>For a local physical run with the starter flow config, set ABC_AREA to the value declared in candidate.json:</p>
+      <p data-topic="Objective">Reduce the post-route standard-cell area of the provided PostEDA-Bench adder. Keep module <code>adder32</code> and its combinational interface: unsigned 32-bit inputs A and B, 32-bit output S and carry C32. For every input pair the concatenation <code>{C32,S}</code> is the unsigned 33-bit sum. The grader runs a SAT equivalence proof over the actual submitted RTL.</p>
+      <p data-topic="Starting design">The starting design's standard-cell area is 47.939 µm² under the fixed tool image. Submit your RTL in <code>adder32.v</code> and a JSON object in <code>candidate.json</code> with exactly one key <code>abc_area</code> set to integer 0 or 1. Preserve <code>config.sdc</code> and the interface. The evaluation uses ASAP7, a 500 ps virtual clock and 100 ps input and output delays. Deliver a routable result with nonnegative setup and hold slack and zero detailed-route violations with smaller standard-cell area than the starting design. The grader runs its own fixed synthesis and place-and-route configuration.</p>
+      <p data-topic="Local flow">For a local physical run with the starter flow config, set ABC_AREA to the value declared in candidate.json:</p>
       <pre><code>make -C "$ORFS_FLOW" DESIGN_CONFIG="$PWD/config.mk" BENCH_RTL="$PWD/adder32.v" BENCH_SDC="$PWD/config.sdc" WORK_HOME="$PWD/build" SYNTH_USE_SYN=0 ABC_AREA=0 NUM_CORES=2 finish metadata-generate</code></pre>
     </article>
     <section aria-labelledby="measurement-heading">
@@ -55,6 +69,8 @@
       </figure>
     </section>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/pengjas/posteda-bench/tree/ddebd1fe7e1910e9312161a7ca39a1079f24218f/benchmark/ppa_bench/ppa_mono/area/L1/q1">PostEDA-Bench task source</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

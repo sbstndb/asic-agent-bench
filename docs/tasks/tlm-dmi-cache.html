@@ -16,20 +16,34 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Simulation optimization</dd><dt>Agent time limit</dt><dd>60 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="tlm-quantum.html">Temporal decoupling ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Medium · SystemC / TLM</p>
     <h1>Direct memory access cache</h1>
+    <p class="case-question">When is it safe to bypass a bus transaction and access memory directly?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/tlm-dmi-cache.svg" alt="DMI window · byte addressing">
+        <a href="../assets/diagrams/tlm-dmi-cache.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-dmi-cache.svg" alt="DMI window · byte addressing"></a>
       </div>
       <figcaption>A read-only window still needs a normal transport for writes.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Accelerate a blocking initiator with TLM direct memory interface grants.</p>
-      <p>Implement Device::transfer for single-byte reads and writes. Preserve the address, data, status and incoming delay. Use the socket on a miss. A successful target response can advertise DMI. A subsequent get_direct_mem_ptr call may deny access. Cache only successful grants.</p>
-      <p>Use inclusive ranges, offsets relative to the granted start, access permissions and the appropriate read or write latency. An invalidation must revoke any overlapping cached bytes before the next request. The backing buffer may change. Never wait or advance kernel time. Reduce calls to the target on repeated accesses.</p>
-      <p>Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
+      <p data-topic="Scope">Accelerate a blocking initiator with TLM direct memory interface grants.</p>
+      <p data-topic="Transport">Implement Device::transfer for single-byte reads and writes. Preserve the address, data, status and incoming delay. Use the socket on a miss. A successful target response can advertise DMI. A subsequent get_direct_mem_ptr call may deny access. Cache only successful grants.</p>
+      <p data-topic="Grant validity">Use inclusive ranges, offsets relative to the granted start, access permissions and the appropriate read or write latency. An invalidation must revoke any overlapping cached bytes before the next request. The backing buffer may change. Never wait or advance kernel time. Reduce calls to the target on repeated accesses.</p>
+      <p data-topic="Local build">Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -54,6 +68,8 @@
       </figure>
     </section>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-dmi-cache">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

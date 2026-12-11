@@ -16,20 +16,34 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Simulation optimization</dd><dt>Agent time limit</dt><dd>60 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="tlm-delay.html">Accumulated transaction delay ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Hard · SystemC / TLM</p>
     <h1>Temporal decoupling</h1>
+    <p class="case-question">How often must local time catch up with the simulation kernel to preserve observable timing?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/tlm-quantum.svg" alt="Global quantum · crossing a 32 ns boundary">
+        <a href="../assets/diagrams/tlm-quantum.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-quantum.svg" alt="Global quantum · crossing a 32 ns boundary"></a>
       </div>
       <figcaption>Request B crosses the boundary by 3 ns. The next local offset starts at zero.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Reduce kernel synchronizations in an initiator that waits after every transfer.</p>
-      <p>The caller runs on an SC_THREAD. Use the configured TLM global quantum. Preserve one blocking target call per request, in order. The target consumes the current local time offset and adds a positive service delay. Keep the effective time equal to kernel time plus outstanding local delay.</p>
-      <p>Synchronize at a global quantum boundary or after crossing it. Do not lose the overshoot. Device::flush must drain any residual delay. Preserve response data and status. Minimize kernel time advances and delta cycles without changing observable transaction times.</p>
-      <p>Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
+      <p data-topic="Scope">Reduce kernel synchronizations in an initiator that waits after every transfer.</p>
+      <p data-topic="Execution model">The caller runs on an SC_THREAD. Use the configured TLM global quantum. Preserve one blocking target call per request, in order. The target consumes the current local time offset and adds a positive service delay. Keep the effective time equal to kernel time plus outstanding local delay.</p>
+      <p data-topic="Synchronization">Synchronize at a global quantum boundary or after crossing it. Do not lose the overshoot. Device::flush must drain any residual delay. Preserve response data and status. Minimize kernel time advances and delta cycles without changing observable transaction times.</p>
+      <p data-topic="Local build">Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -54,6 +68,8 @@
       </figure>
     </section>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-quantum">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

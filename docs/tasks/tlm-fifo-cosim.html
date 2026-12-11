@@ -16,20 +16,34 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>RTL verification</dd><dt>Agent time limit</dt><dd>60 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="fifo-sync.html">Synchronous FIFO ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Medium · SystemC / TLM</p>
     <h1>FIFO RTL scoreboard</h1>
+    <p class="case-question">Can a checker detect a corrupted output while the receiver is stalled?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/tlm-fifo-cosim.svg" alt="Simultaneous transfer at capacity">
+        <a href="../assets/diagrams/tlm-fifo-cosim.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-fifo-cosim.svg" alt="Simultaneous transfer at capacity"></a>
       </div>
       <figcaption>When the consumer accepts A, the producer may deliver D on the same edge.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Build an independent cycle checker for a Verilated synchronous FIFO.</p>
-      <p>Implement copyable <code>Scoreboard::observe(const Sample&amp;)</code>. Return true for a legal pre-edge sample and false on a mismatch. Start empty. Reset clears the queue and skips all checks. Copies must evolve independently. Leave the supplied RTL unchanged.</p>
-      <p>The FIFO holds three bytes without bypass. Output valid means nonempty. Check the head whenever valid, even during stalls. Input ready means space is available or a pop occurs on this edge. Check outputs first, then pop and push on their respective valid and ready handshakes.</p>
-      <p>Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Build with <code>verilator --sc --exe --build -j 1 -Wno-fatal --top-module fifo fifo.v driver.cpp</code>.</p>
+      <p data-topic="Scope">Build an independent cycle checker for a Verilated synchronous FIFO.</p>
+      <p data-topic="Checker API">Implement copyable <code>Scoreboard::observe(const Sample&amp;)</code>. Return true for a legal pre-edge sample and false on a mismatch. Start empty. Reset clears the queue and skips all checks. Copies must evolve independently. Leave the supplied RTL unchanged.</p>
+      <p data-topic="Queue semantics">The FIFO holds three bytes without bypass. Output valid means nonempty. Check the head whenever valid, even during stalls. Input ready means space is available or a pop occurs on this edge. Check outputs first, then pop and push on their respective valid and ready handshakes.</p>
+      <p data-topic="Local build">Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Build with <code>verilator --sc --exe --build -j 1 -Wno-fatal --top-module fifo fifo.v driver.cpp</code>.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -55,6 +69,8 @@
     </section>
     <p>RTL source · <a href="fifo-sync.html">fifo-sync reference</a> · <a href="https://github.com/verilator/verilator">Verilator</a></p>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-fifo-cosim">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

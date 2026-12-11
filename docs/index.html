@@ -8,11 +8,12 @@
   <link rel="icon" href="assets/logo.png" type="image/png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="task.css">
+  <link rel="stylesheet" href="catalogue.css">
   <script src="task-plots.js" defer></script>
   <script src="results.js" defer></script>
   <script src="catalogue.js" defer></script>
 </head>
-<body>
+<body class="catalogue-page">
   <a class="skip" href="#catalogue">Skip to test cases</a>
   <header class="top">
     <div class="wrap bar">
@@ -20,299 +21,572 @@
       <nav aria-label="Main navigation">
         <a href="#catalogue">Test cases</a>
         <a href="#resultats">Results</a>
+        <a href="methodologie.html">Methodology</a>
         <a class="repo" href="https://github.com/sbstndb/asic-agent-bench">GitHub ↗</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <div class="hero">
-      <div class="wrap hero-inner">
-        <div>
-          <p class="eyebrow">ASIC design benchmark</p>
-          <h1>From RTL<br>to silicon.</h1>
-          <p class="intro">Reproducible test cases for evaluating agents on SystemC/TLM, RTL design, verification, EDA tooling, and physical optimization.</p>
-          <div class="actions">
-            <a class="primary" href="#catalogue">Browse test cases <span aria-hidden="true">↓</span></a>
-            <a class="spec" href="https://github.com/sbstndb/asic-agent-bench/blob/main/specs.md">Specification ↗</a>
+    <section class="catalogue-intro" aria-labelledby="publication-title">
+      <div class="wrap publication">
+        <h1 id="publication-title">ASIC Agent Bench</h1>
+        <p>Evaluate chip design agents on reproducible tasks in SystemC and TLM, RTL, verification, EDA tooling, and physical optimization.</p>
+        <a href="https://github.com/sbstndb/asic-agent-bench/blob/main/specs.md">Read the specification <span aria-hidden="true">↗</span></a>
+      </div>
+      <dl class="wrap bench-stack">
+        <div><dt>Orchestration</dt><dd>Harbor</dd></div>
+        <div><dt>Execution</dt><dd>x86-64 Linux VM</dd></div>
+        <div><dt>Synthesis and routing</dt><dd>Yosys · OpenROAD</dd></div>
+        <div><dt>Platforms</dt><dd>ASAP7 · SKY130</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap catalogue-section" id="catalogue" aria-labelledby="catalogue-heading">
+      <div class="catalogue-title">
+        <h2 id="catalogue-heading">Test cases</h2>
+        <p id="catalogue-count" role="status">43 test cases</p>
+      </div>
+      <div class="catalogue-layout">
+        <form class="catalogue-filters" id="catalogue-filters" role="search" aria-label="Filter test cases" hidden>
+          <label>Search <input name="q" type="search" autocomplete="off" placeholder="e.g. CDC or tensor core"></label>
+          <label>Domain
+            <select name="domain">
+              <option value="">Any</option>
+              <option value="rtl">RTL</option>
+              <option value="systemc">SystemC / TLM</option>
+              <option value="interconnect">Interconnect</option>
+              <option value="memory">Memory</option>
+              <option value="cpu">CPU</option>
+              <option value="accelerators">Accelerators</option>
+              <option value="eda">EDA</option>
+              <option value="physical">Physical design</option>
+              <option value="dft">Design for test</option>
+              <option value="formal">Formal verification</option>
+            </select>
+          </label>
+          <label>Difficulty
+            <select name="difficulty">
+              <option value="">Any</option>
+              <option value="very-easy">Very easy</option>
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+              <option value="very-hard">Very hard</option>
+            </select>
+          </label>
+          <label>Verification
+            <select name="verification">
+              <option value="">Any</option>
+              <option value="simulation">Simulation</option>
+              <option value="formal">Formal proof</option>
+              <option value="flow">Tool output</option>
+              <option value="routing">Detailed routing</option>
+            </select>
+          </label>
+          <button type="reset">Clear filters</button>
+
+        </form>
+        <div id="catalogue-cards">
+          <section class="task-group" data-domain-group="rtl" aria-labelledby="domain-rtl">
+            <div class="group-title">
+              <h3 id="domain-rtl">RTL design</h3>
+              <span class="group-count">3 tasks</span>
+            </div>
+            <article class="task-entry" data-domain="rtl" data-difficulty="very-easy" data-verification="simulation" data-topic="RTL">
+              <div class="task-name">
+                <h4><a href="tasks/signed-add.html">Signed addition</a></h4>
+                <p>Fix sign extension when adding two signed 8-bit values.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Very easy</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="rtl" data-difficulty="very-easy" data-verification="simulation" data-topic="RTL">
+              <div class="task-name">
+                <h4><a href="tasks/modulo-seven.html">Modulo-7 counter</a></h4>
+                <p>Restore wraparound and preserve the behavior of the enable input.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Very easy</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="rtl" data-difficulty="very-easy" data-verification="simulation" data-topic="RTL">
+              <div class="task-name">
+                <h4><a href="tasks/stall-register.html">Ready/valid register</a></h4>
+                <p>Keep data and valid stable under backpressure.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Very easy</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+          </section>
+          <section class="task-group" data-domain-group="systemc" aria-labelledby="domain-systemc">
+            <div class="group-title">
+              <h3 id="domain-systemc">SystemC / TLM</h3>
+              <span class="group-count">20 tasks</span>
+            </div>
+            <article class="task-entry" data-domain="systemc" data-difficulty="very-easy" data-verification="simulation" data-topic="SystemC / TLM">
+              <div class="task-name">
+                <h4><a href="tasks/tlm-axi-id.html">AXI transaction identity</a></h4>
+                <p>Repair a checker that confuses concurrent transactions with distinct IDs.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Very easy</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="systemc" data-difficulty="very-easy" data-verification="simulation" data-topic="SystemC / TLM">
+              <div class="task-name">
+                <h4><a href="tasks/tlm-delay.html">Accumulated transaction delay</a></h4>
+                <p>Repair the time annotation in an existing blocking memory target.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Very easy</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="systemc" data-difficulty="easy" data-verification="simulation" data-topic="SystemC / TLM">
+              <div class="task-name">
+                <h4><a href="tasks/tlm-memory-tests.html">Memory mutation testing</a></h4>
+                <p>Write a regression that distinguishes faulty RAMs from conforming implementations.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Easy</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="systemc" data-difficulty="easy" data-verification="simulation" data-topic="SystemC / TLM">
+              <div class="task-name">
+                <h4><a href="tasks/tlm-clint-reset.html">RISC-V local interrupt reset</a></h4>
+                <p>Repair stale interrupts after resetting an event-driven CLINT model.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Easy</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="systemc" data-difficulty="easy" data-verification="simulation" data-topic="SystemC / TLM">
+              <div class="task-name">
+                <h4><a href="tasks/tlm-w1c.html">Write-one-to-clear registers</a></h4>
+                <p>Repair mixed-access register writes that silently lose pending flags.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Easy</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="systemc" data-difficulty="easy" data-verification="simulation" data-topic="SystemC / TLM">
+              <div class="task-name">
+                <h4><a href="tasks/tlm-byte-enable.html">Repeating byte enables</a></h4>
+                <p>Extend a working memory target to support masked reads and writes.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Easy</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="systemc" data-difficulty="medium" data-verification="simulation" data-topic="SystemC / TLM">
+              <div class="task-name">
+                <h4><a href="tasks/tlm-calibration.html">Calibrate a memory timing model</a></h4>
+                <p>Infer state-dependent read latency from a four-bank RTL target and repair the TLM timing model.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Medium</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="systemc" data-difficulty="medium" data-verification="simulation" data-topic="SystemC / TLM">
+              <div class="task-name">
+                <h4><a href="tasks/tlm-alu-codesign.html">SIMD ALU co-design · saturating add</a></h4>
+                <p>Upgrade a four-lane RTL adder and its transaction model to saturating arithmetic.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Medium</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="systemc" data-difficulty="medium" data-verification="simulation" data-topic="SystemC / TLM">
+              <div class="task-name">
+                <h4><a href="tasks/tlm-fifo-cosim.html">FIFO RTL scoreboard</a></h4>
+                <p>Build an independent cycle checker for a Verilated synchronous FIFO.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Medium</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="systemc" data-difficulty="medium" data-verification="simulation" data-topic="SystemC / TLM">
+              <div class="task-name">
+                <h4><a href="tasks/tlm-gpio.html">GPIO interrupt controller</a></h4>
+                <p>Model an eight-pin edge detector with sticky interrupts.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Medium</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="systemc" data-difficulty="medium" data-verification="simulation" data-topic="SystemC / TLM">
+              <div class="task-name">
+                <h4><a href="tasks/tlm-phase-checker.html">Four-phase trace validation</a></h4>
+                <p>Check overlapping TLM transactions with independent request and response channels.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Medium</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="systemc" data-difficulty="medium" data-verification="simulation" data-topic="SystemC / TLM">
+              <div class="task-name">
+                <h4><a href="tasks/tlm-dmi-cache.html">Direct memory access cache</a></h4>
+                <p>Accelerate a blocking initiator with TLM direct memory interface grants.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Medium</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="systemc" data-difficulty="medium" data-verification="simulation" data-topic="SystemC / TLM">
+              <div class="task-name">
+                <h4><a href="tasks/tlm-uart.html">UART configuration and receive IRQ</a></h4>
+                <p>Repair a UART model whose framing and interrupt state drift after configuration writes.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Medium</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="systemc" data-difficulty="medium" data-verification="simulation" data-topic="SystemC / TLM">
+              <div class="task-name">
+                <h4><a href="tasks/tlm-router.html">Two-window TLM router</a></h4>
+                <p>Integrate a second peripheral into a pass-through blocking interconnect.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Medium</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="systemc" data-difficulty="hard" data-verification="simulation" data-topic="SystemC / TLM">
+              <div class="task-name">
+                <h4><a href="tasks/tlm-dma.html">Strided DMA and banked scratchpad</a></h4>
+                <p>Co-design a two-entry DMA engine and a transaction model for contended 2D copies.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Hard</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="systemc" data-difficulty="hard" data-verification="simulation" data-topic="SystemC / TLM">
+              <div class="task-name">
+                <h4><a href="tasks/tlm-tensor-codesign.html">Tensor core co-design · final saturation</a></h4>
+                <p>Extend a 2 × 2 × 2 matrix unit and its transaction model with signed saturation.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Hard</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="systemc" data-difficulty="hard" data-verification="simulation" data-topic="SystemC / TLM">
+              <div class="task-name">
+                <h4><a href="tasks/tlm-tensor-cosim.html">Tensor core differential model</a></h4>
+                <p>Build a timed TLM model of the signed 2 × 2 × 2 RTL datapath.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Hard</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="systemc" data-difficulty="hard" data-verification="simulation" data-topic="SystemC / TLM">
+              <div class="task-name">
+                <h4><a href="tasks/tlm-watchdog.html">Two-stage watchdog</a></h4>
+                <p>Model a timed interrupt and expiry with cancellable SystemC events.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Hard</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="systemc" data-difficulty="hard" data-verification="simulation" data-topic="SystemC / TLM">
+              <div class="task-name">
+                <h4><a href="tasks/tlm-quantum.html">Temporal decoupling</a></h4>
+                <p>Reduce kernel synchronizations in an initiator that waits after every transfer.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Hard</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="systemc" data-difficulty="hard" data-verification="simulation" data-topic="SystemC / TLM">
+              <div class="task-name">
+                <h4><a href="tasks/tlm-nb-response.html">Non-blocking response engine</a></h4>
+                <p>Build a pipelined read target from a non-blocking socket skeleton.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Hard</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+          </section>
+          <section class="task-group" data-domain-group="interconnect" aria-labelledby="domain-interconnect">
+            <div class="group-title">
+              <h3 id="domain-interconnect">Interconnect</h3>
+              <span class="group-count">5 tasks</span>
+            </div>
+            <article class="task-entry" data-domain="interconnect" data-difficulty="very-easy" data-verification="simulation" data-topic="AXI-Stream">
+              <div class="task-name">
+                <h4><a href="tasks/axis-last.html">Final byte</a></h4>
+                <p>Fix the byte mask on the final packet word under output stalls.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Very easy</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="interconnect" data-difficulty="easy" data-verification="simulation" data-topic="RTL">
+              <div class="task-name">
+                <h4><a href="tasks/fifo-sync.html">Synchronous FIFO</a></h4>
+                <p>Handle a non-power-of-two depth and simultaneous transfers.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Easy</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="interconnect" data-difficulty="medium" data-verification="simulation" data-topic="AXI-Stream">
+              <div class="task-name">
+                <h4><a href="tasks/axis-downsize.html">64-to-32-bit downsizer</a></h4>
+                <p>Preserve valid bytes and packet boundaries under backpressure.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Medium</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="interconnect" data-difficulty="hard" data-verification="simulation" data-topic="RTL · CDC">
+              <div class="task-name">
+                <h4><a href="tasks/fifo-async.html">Asynchronous FIFO</a></h4>
+                <p>Transfer an ordered stream under backpressure between two clocks that can pause independently.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Hard</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="interconnect" data-difficulty="hard" data-verification="simulation" data-topic="AXI · Memory">
+              <div class="task-name">
+                <h4><a href="tasks/axi-write-downsize.html">64-to-32-bit AXI write bridge</a></h4>
+                <p>Convert a burst while preserving strobes, the final data beat, and the response under independent stalls.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Hard</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+          </section>
+          <section class="task-group" data-domain-group="memory" aria-labelledby="domain-memory">
+            <div class="group-title">
+              <h3 id="domain-memory">Memory</h3>
+              <span class="group-count">3 tasks</span>
+            </div>
+            <article class="task-entry" data-domain="memory" data-difficulty="hard" data-verification="simulation routing" data-topic="Memory · ASAP7">
+              <div class="task-name">
+                <h4><a href="tasks/tcm-macro.html">Four-bank SRAM macro integration</a></h4>
+                <p>Integrate and route a 4 KiB TCM backed by four SRAM abstracts.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Hard</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li><li>Detailed routing</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="memory" data-difficulty="hard" data-verification="simulation" data-topic="Memory">
+              <div class="task-name">
+                <h4><a href="tasks/tcm-banked.html">Four-bank TCM</a></h4>
+                <p>Serve two masters in parallel and arbitrate conflicts per bank.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Hard</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="memory" data-difficulty="hard" data-verification="simulation" data-topic="Memory · ECC">
+              <div class="task-name">
+                <h4><a href="tasks/sram-ecc.html">SRAM with SECDED</a></h4>
+                <p>Correct single-bit errors and prioritize the host port over scrubbing.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Hard</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+          </section>
+          <section class="task-group" data-domain-group="cpu" aria-labelledby="domain-cpu">
+            <div class="group-title">
+              <h3 id="domain-cpu">CPU</h3>
+              <span class="group-count">2 tasks</span>
+            </div>
+            <article class="task-entry" data-domain="cpu" data-difficulty="medium" data-verification="simulation" data-topic="CPU · RTL">
+              <div class="task-name">
+                <h4><a href="tasks/rv32-mini.html">Mini RV32 processor</a></h4>
+                <p>Build a processor with a small instruction subset and verify its retirement trace against Sail.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Medium</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="cpu" data-difficulty="hard" data-verification="simulation routing" data-topic="CPU · ASAP7">
+              <div class="task-name">
+                <h4><a href="tasks/rv32-mini-ppa.html">Mini RV32 area optimization</a></h4>
+                <p>Reduce the routed area of a working core while preserving correctness, timing, and cycle budgets.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Hard</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li><li>Detailed routing</li></ul>
+              </div>
+            </article>
+          </section>
+          <section class="task-group" data-domain-group="accelerators" aria-labelledby="domain-accelerators">
+            <div class="group-title">
+              <h3 id="domain-accelerators">Accelerators</h3>
+              <span class="group-count">2 tasks</span>
+            </div>
+            <article class="task-entry" data-domain="accelerators" data-difficulty="medium" data-verification="simulation routing" data-topic="ASIC · ASAP7">
+              <div class="task-name">
+                <h4><a href="tasks/tensorcore-2x2x2.html">2×2×2 tensor core</a></h4>
+                <p>Design, verify, and route signed GEMM with INT8 inputs and INT32 accumulators.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Medium</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li><li>Detailed routing</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="accelerators" data-difficulty="very-hard" data-verification="simulation routing" data-topic="ASIC · ASAP7">
+              <div class="task-name">
+                <h4><a href="tasks/tensorcore-4x4x4.html">4×4×4 INT8 and FP8 tensor core</a></h4>
+                <p>Accumulate in INT32 or FP32, change mode per tile, and preserve results under backpressure.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Very hard</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li><li>Detailed routing</li></ul>
+              </div>
+            </article>
+          </section>
+          <section class="task-group" data-domain-group="eda" aria-labelledby="domain-eda">
+            <div class="group-title">
+              <h3 id="domain-eda">EDA tooling</h3>
+              <span class="group-count">3 tasks</span>
+            </div>
+            <article class="task-entry" data-domain="eda" data-difficulty="very-easy" data-verification="flow" data-topic="EDA scripting">
+              <div class="task-name">
+                <h4><a href="tasks/yosys-top.html">Yosys top module</a></h4>
+                <p>Restore the synthesis entry point and produce the expected JSON netlist.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Very easy</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Tool output</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="eda" data-difficulty="very-easy" data-verification="flow" data-topic="EDA scripting">
+              <div class="task-name">
+                <h4><a href="tasks/report-units.html">Report units</a></h4>
+                <p>Normalize measurements from an OpenROAD report for comparison.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Very easy</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Tool output</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="eda" data-difficulty="very-easy" data-verification="flow" data-topic="EDA scripting">
+              <div class="task-name">
+                <h4><a href="tasks/report-completeness.html">Incomplete EDA report</a></h4>
+                <p>Reject interrupted runs and invalid metrics.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Very easy</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Tool output</li></ul>
+              </div>
+            </article>
+          </section>
+          <section class="task-group" data-domain-group="physical" aria-labelledby="domain-physical">
+            <div class="group-title">
+              <h3 id="domain-physical">Physical design</h3>
+              <span class="group-count">3 tasks</span>
+            </div>
+            <article class="task-entry" data-domain="physical" data-difficulty="medium" data-verification="flow" data-topic="Timing · SKY130">
+              <div class="task-name">
+                <h4><a href="tasks/sdc-generated-clock.html">SDC generated clock</a></h4>
+                <p>Restore timing analysis for a data path between a primary clock and its divided clock.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Medium</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Tool output</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="physical" data-difficulty="hard" data-verification="routing" data-topic="Optimization · ASAP7">
+              <div class="task-name">
+                <h4><a href="tasks/ppa-gcd.html">Budgeted PPA optimization</a></h4>
+                <p>Reduce GCD area while preserving baseline timing and routing validity.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Hard</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Detailed routing</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="physical" data-difficulty="hard" data-verification="formal routing" data-topic="Optimization · ASAP7">
+              <div class="task-name">
+                <h4><a href="tasks/posteda-adder-area.html">PostEDA-Bench adder</a></h4>
+                <p>Close timing and reduce area for a 32-bit adder with SAT-proven functional equivalence.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Hard</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Formal proof</li><li>Detailed routing</li></ul>
+              </div>
+            </article>
+          </section>
+          <section class="task-group" data-domain-group="dft" aria-labelledby="domain-dft">
+            <div class="group-title">
+              <h3 id="domain-dft">Design for test</h3>
+              <span class="group-count">1 task</span>
+            </div>
+            <article class="task-entry" data-domain="dft" data-difficulty="easy" data-verification="simulation" data-topic="DFT · RTL">
+              <div class="task-name">
+                <h4><a href="tasks/scan-chain.html">Scan-chain insertion</a></h4>
+                <p>Add a serial scan path to a working register and preserve functional capture.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Easy</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Simulation</li></ul>
+              </div>
+            </article>
+          </section>
+          <section class="task-group" data-domain-group="formal" aria-labelledby="domain-formal">
+            <div class="group-title">
+              <h3 id="domain-formal">Formal verification</h3>
+              <span class="group-count">1 task</span>
+            </div>
+            <article class="task-entry" data-domain="formal" data-difficulty="medium" data-verification="formal" data-topic="Formal verification">
+              <div class="task-name">
+                <h4><a href="tasks/arbiter-formal.html">Round-robin formal monitor</a></h4>
+                <p>Prove the correct arbiter and expose faulty variants with counterexamples.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Medium</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Formal proof</li></ul>
+              </div>
+            </article>
+          </section>
+          <div id="catalogue-empty" hidden>
+            <h3>No matching test cases</h3>
+            <p>Try a shorter search or clear a filter.</p>
           </div>
         </div>
-        <dl class="architecture">
-          <div><dt>Orchestration</dt><dd>Harbor</dd></div>
-          <div><dt>Execution</dt><dd>x86-64 Linux VM</dd></div>
-          <div><dt>Synthesis and routing</dt><dd>Yosys · OpenROAD</dd></div>
-          <div><dt>Platforms</dt><dd>ASAP7 · SKY130</dd></div>
-        </dl>
       </div>
-    </div>
-
-    <section class="wrap section" id="catalogue">
-      <div class="section-head">
-        <h2>Test cases</h2>
-
-      </div>
-      <form class="catalogue-filters" id="catalogue-filters" role="search" aria-label="Filter test cases" hidden>
-        <label>Search <input name="q" type="search" autocomplete="off"></label>
-        <label>Domain
-          <select name="domain">
-            <option value="">All</option>
-            <option value="rtl">RTL</option>
-            <option value="systemc">SystemC / TLM</option>
-            <option value="interconnect">Interconnect</option>
-            <option value="memory">Memory</option>
-            <option value="cpu">CPU</option>
-            <option value="accelerators">Accelerators</option>
-            <option value="eda">EDA</option>
-            <option value="physical">Physical design</option>
-            <option value="dft">Design for test</option>
-            <option value="formal">Formal verification</option>
-          </select>
-        </label>
-        <label>Difficulty
-          <select name="difficulty">
-            <option value="">All</option>
-            <option value="very-easy">Very easy</option>
-            <option value="easy">Easy</option>
-            <option value="medium">Medium</option>
-            <option value="hard">Hard</option>
-            <option value="very-hard">Very hard</option>
-          </select>
-        </label>
-        <label>Verification
-          <select name="verification">
-            <option value="">All</option>
-            <option value="simulation">Simulation</option>
-            <option value="formal">Formal proof</option>
-            <option value="flow">Tool output</option>
-            <option value="routing">Detailed routing</option>
-          </select>
-        </label>
-        <button type="reset">Clear filters</button>
-        <p id="catalogue-count" role="status"></p>
-      </form>
-      <div class="cards" id="catalogue-cards">
-        <article class="card" data-domain="systemc" data-difficulty="medium" data-verification="simulation">
-          <p class="category">Medium · SystemC / TLM</p>
-          <h3><a href="tasks/tlm-calibration.html">Calibrate a memory timing model <span aria-hidden="true">↗</span></a></h3>
-          <p>Infer state-dependent read latency from a four-bank RTL target and repair the TLM timing model.</p>
-        </article>
-        <article class="card" data-domain="systemc" data-difficulty="hard" data-verification="simulation">
-          <p class="category">Hard · SystemC / TLM</p>
-          <h3><a href="tasks/tlm-dma.html">Strided DMA and banked scratchpad <span aria-hidden="true">↗</span></a></h3>
-          <p>Co-design a two-entry DMA engine and a transaction model for contended 2D copies.</p>
-        </article>
-        <article class="card" data-domain="systemc" data-difficulty="medium" data-verification="simulation">
-          <p class="category">Medium · SystemC / TLM</p>
-          <h3><a href="tasks/tlm-alu-codesign.html">SIMD ALU co-design · saturating add <span aria-hidden="true">↗</span></a></h3>
-          <p>Upgrade a four-lane RTL adder and its transaction model to saturating arithmetic.</p>
-        </article>
-        <article class="card" data-domain="systemc" data-difficulty="hard" data-verification="simulation">
-          <p class="category">Hard · SystemC / TLM</p>
-          <h3><a href="tasks/tlm-tensor-codesign.html">Tensor core co-design · final saturation <span aria-hidden="true">↗</span></a></h3>
-          <p>Extend a 2 × 2 × 2 matrix unit and its transaction model with signed saturation.</p>
-        </article>
-        <article class="card" data-domain="systemc" data-difficulty="hard" data-verification="simulation">
-          <p class="category">Hard · SystemC / TLM</p>
-          <h3><a href="tasks/tlm-tensor-cosim.html">Tensor core differential model <span aria-hidden="true">↗</span></a></h3>
-          <p>Build a timed TLM model of the signed 2 × 2 × 2 RTL datapath.</p>
-        </article>
-        <article class="card" data-domain="systemc" data-difficulty="medium" data-verification="simulation">
-          <p class="category">Medium · SystemC / TLM</p>
-          <h3><a href="tasks/tlm-fifo-cosim.html">FIFO RTL scoreboard <span aria-hidden="true">↗</span></a></h3>
-          <p>Build an independent cycle checker for a Verilated synchronous FIFO.</p>
-        </article>
-        <article class="card" data-domain="systemc" data-difficulty="hard" data-verification="simulation">
-          <p class="category">Hard · SystemC / TLM</p>
-          <h3><a href="tasks/tlm-watchdog.html">Two-stage watchdog <span aria-hidden="true">↗</span></a></h3>
-          <p>Model a timed interrupt and expiry with cancellable SystemC events.</p>
-        </article>
-        <article class="card" data-domain="systemc" data-difficulty="medium" data-verification="simulation">
-          <p class="category">Medium · SystemC / TLM</p>
-          <h3><a href="tasks/tlm-gpio.html">GPIO interrupt controller <span aria-hidden="true">↗</span></a></h3>
-          <p>Model an eight-pin edge detector with sticky interrupts.</p>
-        </article>
-        <article class="card" data-domain="systemc" data-difficulty="medium" data-verification="simulation">
-          <p class="category">Medium · SystemC / TLM</p>
-          <h3><a href="tasks/tlm-phase-checker.html">Four-phase trace validation <span aria-hidden="true">↗</span></a></h3>
-          <p>Check overlapping TLM transactions with independent request and response channels.</p>
-        </article>
-        <article class="card" data-domain="systemc" data-difficulty="easy" data-verification="simulation">
-          <p class="category">Easy · SystemC / TLM</p>
-          <h3><a href="tasks/tlm-memory-tests.html">Memory mutation testing <span aria-hidden="true">↗</span></a></h3>
-          <p>Write a regression that distinguishes faulty RAMs from conforming implementations.</p>
-        </article>
-        <article class="card" data-domain="systemc" data-difficulty="hard" data-verification="simulation">
-          <p class="category">Hard · SystemC / TLM</p>
-          <h3><a href="tasks/tlm-quantum.html">Temporal decoupling <span aria-hidden="true">↗</span></a></h3>
-          <p>Reduce kernel synchronizations in an initiator that waits after every transfer.</p>
-        </article>
-        <article class="card" data-domain="systemc" data-difficulty="medium" data-verification="simulation">
-          <p class="category">Medium · SystemC / TLM</p>
-          <h3><a href="tasks/tlm-dmi-cache.html">Direct memory access cache <span aria-hidden="true">↗</span></a></h3>
-          <p>Accelerate a blocking initiator with TLM direct memory interface grants.</p>
-        </article>
-        <article class="card" data-domain="systemc" data-difficulty="medium" data-verification="simulation">
-          <p class="category">Medium · SystemC / TLM</p>
-          <h3><a href="tasks/tlm-uart.html">UART configuration and receive IRQ <span aria-hidden="true">↗</span></a></h3>
-          <p>Repair a UART model whose framing and interrupt state drift after configuration writes.</p>
-        </article>
-        <article class="card" data-domain="systemc" data-difficulty="easy" data-verification="simulation">
-          <p class="category">Easy · SystemC / TLM</p>
-          <h3><a href="tasks/tlm-clint-reset.html">RISC-V local interrupt reset <span aria-hidden="true">↗</span></a></h3>
-          <p>Repair stale interrupts after resetting an event-driven CLINT model.</p>
-        </article>
-        <article class="card" data-domain="systemc" data-difficulty="easy" data-verification="simulation">
-          <p class="category">Easy · SystemC / TLM</p>
-          <h3><a href="tasks/tlm-w1c.html">Write-one-to-clear registers <span aria-hidden="true">↗</span></a></h3>
-          <p>Repair mixed-access register writes that silently lose pending flags.</p>
-        </article>
-        <article class="card" data-domain="systemc" data-difficulty="very-easy" data-verification="simulation">
-          <p class="category">Very easy · SystemC / TLM</p>
-          <h3><a href="tasks/tlm-axi-id.html">AXI transaction identity <span aria-hidden="true">↗</span></a></h3>
-          <p>Repair a checker that confuses concurrent transactions with distinct IDs.</p>
-        </article>
-        <article class="card" data-domain="systemc" data-difficulty="hard" data-verification="simulation">
-          <p class="category">Hard · SystemC / TLM</p>
-          <h3><a href="tasks/tlm-nb-response.html">Non-blocking response engine <span aria-hidden="true">↗</span></a></h3>
-          <p>Build a pipelined read target from a non-blocking socket skeleton.</p>
-        </article>
-        <article class="card" data-domain="systemc" data-difficulty="medium" data-verification="simulation">
-          <p class="category">Medium · SystemC / TLM</p>
-          <h3><a href="tasks/tlm-router.html">Two-window TLM router <span aria-hidden="true">↗</span></a></h3>
-          <p>Integrate a second peripheral into a pass-through blocking interconnect.</p>
-        </article>
-        <article class="card" data-domain="systemc" data-difficulty="easy" data-verification="simulation">
-          <p class="category">Easy · SystemC / TLM</p>
-          <h3><a href="tasks/tlm-byte-enable.html">Repeating byte enables <span aria-hidden="true">↗</span></a></h3>
-          <p>Extend a working memory target to support masked reads and writes.</p>
-        </article>
-        <article class="card" data-domain="systemc" data-difficulty="very-easy" data-verification="simulation">
-          <p class="category">Very easy · SystemC / TLM</p>
-          <h3><a href="tasks/tlm-delay.html">Accumulated transaction delay <span aria-hidden="true">↗</span></a></h3>
-          <p>Repair the time annotation in an existing blocking memory target.</p>
-        </article>
-        <article class="card" data-domain="rtl" data-difficulty="very-easy" data-verification="simulation">
-          <p class="category">Very easy · RTL</p>
-          <h3><a href="tasks/signed-add.html">Signed addition <span aria-hidden="true">↗</span></a></h3>
-          <p>Fix sign extension when adding two signed 8-bit values.</p>
-        </article>
-        <article class="card" data-domain="interconnect" data-difficulty="very-easy" data-verification="simulation">
-          <p class="category">Very easy · AXI-Stream</p>
-          <h3><a href="tasks/axis-last.html">Final byte <span aria-hidden="true">↗</span></a></h3>
-          <p>Fix the byte mask on the final packet word under output stalls.</p>
-        </article>
-        <article class="card" data-domain="eda" data-difficulty="very-easy" data-verification="flow">
-          <p class="category">Very easy · EDA scripting</p>
-          <h3><a href="tasks/yosys-top.html">Yosys top module <span aria-hidden="true">↗</span></a></h3>
-          <p>Restore the synthesis entry point and produce the expected JSON netlist.</p>
-        </article>
-        <article class="card" data-domain="rtl" data-difficulty="very-easy" data-verification="simulation">
-          <p class="category">Very easy · RTL</p>
-          <h3><a href="tasks/modulo-seven.html">Modulo-7 counter <span aria-hidden="true">↗</span></a></h3>
-          <p>Restore wraparound and preserve the behavior of the enable input.</p>
-        </article>
-        <article class="card" data-domain="eda" data-difficulty="very-easy" data-verification="flow">
-          <p class="category">Very easy · EDA scripting</p>
-          <h3><a href="tasks/report-units.html">Report units <span aria-hidden="true">↗</span></a></h3>
-          <p>Normalize measurements from an OpenROAD report for comparison.</p>
-        </article>
-        <article class="card" data-domain="rtl" data-difficulty="very-easy" data-verification="simulation">
-          <p class="category">Very easy · RTL</p>
-          <h3><a href="tasks/stall-register.html">Ready/valid register <span aria-hidden="true">↗</span></a></h3>
-          <p>Keep data and valid stable under backpressure.</p>
-        </article>
-        <article class="card" data-domain="eda" data-difficulty="very-easy" data-verification="flow">
-          <p class="category">Very easy · EDA scripting</p>
-          <h3><a href="tasks/report-completeness.html">Incomplete EDA report <span aria-hidden="true">↗</span></a></h3>
-          <p>Reject interrupted runs and invalid metrics.</p>
-        </article>
-        <article class="card" data-domain="interconnect" data-difficulty="easy" data-verification="simulation">
-          <p class="category">Easy · RTL</p>
-          <h3><a href="tasks/fifo-sync.html">Synchronous FIFO <span aria-hidden="true">↗</span></a></h3>
-          <p>Handle a non-power-of-two depth and simultaneous transfers.</p>
-        </article>
-        <article class="card" data-domain="dft" data-difficulty="easy" data-verification="simulation">
-          <p class="category">Easy · DFT · RTL</p>
-          <h3><a href="tasks/scan-chain.html">Scan-chain insertion <span aria-hidden="true">↗</span></a></h3>
-          <p>Add a serial scan path to a working register and preserve functional capture.</p>
-        </article>
-        <article class="card" data-domain="interconnect" data-difficulty="medium" data-verification="simulation">
-          <p class="category">Medium · AXI-Stream</p>
-          <h3><a href="tasks/axis-downsize.html">64-to-32-bit downsizer <span aria-hidden="true">↗</span></a></h3>
-          <p>Preserve valid bytes and packet boundaries under backpressure.</p>
-        </article>
-        <article class="card" data-domain="formal" data-difficulty="medium" data-verification="formal">
-          <p class="category">Medium · Formal verification</p>
-          <h3><a href="tasks/arbiter-formal.html">Round-robin formal monitor <span aria-hidden="true">↗</span></a></h3>
-          <p>Prove the correct arbiter and expose faulty variants with counterexamples.</p>
-        </article>
-        <article class="card" data-domain="cpu" data-difficulty="medium" data-verification="simulation">
-          <p class="category">Medium · CPU · RTL</p>
-          <h3><a href="tasks/rv32-mini.html">Mini RV32 processor <span aria-hidden="true">↗</span></a></h3>
-          <p>Build a processor with a small instruction subset and verify its retirement trace against Sail.</p>
-        </article>
-        <article class="card" data-domain="accelerators" data-difficulty="medium" data-verification="simulation routing">
-          <p class="category">Medium · ASIC · ASAP7</p>
-          <h3><a href="tasks/tensorcore-2x2x2.html">2×2×2 tensor core <span aria-hidden="true">↗</span></a></h3>
-          <p>Design, verify, and route signed GEMM with INT8 inputs and INT32 accumulators.</p>
-        </article>
-        <article class="card" data-domain="physical" data-difficulty="medium" data-verification="flow">
-          <p class="category">Medium · Timing · SKY130</p>
-          <h3><a href="tasks/sdc-generated-clock.html">SDC generated clock <span aria-hidden="true">↗</span></a></h3>
-          <p>Restore timing analysis for a data path between a primary clock and its divided clock.</p>
-        </article>
-        <article class="card" data-domain="memory" data-difficulty="hard" data-verification="simulation routing">
-          <p class="category">Hard · Memory · ASAP7</p>
-          <h3><a href="tasks/tcm-macro.html">Four-bank SRAM macro integration <span aria-hidden="true">↗</span></a></h3>
-          <p>Integrate and route a 4 KiB TCM backed by four SRAM abstracts.</p>
-        </article>
-        <article class="card" data-domain="cpu" data-difficulty="hard" data-verification="simulation routing">
-          <p class="category">Hard · CPU · ASAP7</p>
-          <h3><a href="tasks/rv32-mini-ppa.html">Mini RV32 area optimization <span aria-hidden="true">↗</span></a></h3>
-          <p>Reduce the routed area of a working core while preserving correctness, timing, and cycle budgets.</p>
-        </article>
-        <article class="card" data-domain="memory" data-difficulty="hard" data-verification="simulation">
-          <p class="category">Hard · Memory</p>
-          <h3><a href="tasks/tcm-banked.html">Four-bank TCM <span aria-hidden="true">↗</span></a></h3>
-          <p>Serve two masters in parallel and arbitrate conflicts per bank.</p>
-        </article>
-        <article class="card" data-domain="physical" data-difficulty="hard" data-verification="routing">
-          <p class="category">Hard · Optimization · ASAP7</p>
-          <h3><a href="tasks/ppa-gcd.html">Budgeted PPA optimization <span aria-hidden="true">↗</span></a></h3>
-          <p>Reduce GCD area while preserving baseline timing and routing validity.</p>
-        </article>
-        <article class="card" data-domain="interconnect" data-difficulty="hard" data-verification="simulation">
-          <p class="category">Hard · RTL · CDC</p>
-          <h3><a href="tasks/fifo-async.html">Asynchronous FIFO <span aria-hidden="true">↗</span></a></h3>
-          <p>Transfer an ordered stream under backpressure between two clocks that can pause independently.</p>
-        </article>
-        <article class="card" data-domain="memory" data-difficulty="hard" data-verification="simulation">
-          <p class="category">Hard · Memory · ECC</p>
-          <h3><a href="tasks/sram-ecc.html">SRAM with SECDED <span aria-hidden="true">↗</span></a></h3>
-          <p>Correct single-bit errors and prioritize the host port over scrubbing.</p>
-        </article>
-        <article class="card" data-domain="interconnect" data-difficulty="hard" data-verification="simulation">
-          <p class="category">Hard · AXI · Memory</p>
-          <h3><a href="tasks/axi-write-downsize.html">64-to-32-bit AXI write bridge <span aria-hidden="true">↗</span></a></h3>
-          <p>Convert a burst while preserving strobes, the final data beat, and the response under independent stalls.</p>
-        </article>
-        <article class="card" data-domain="physical" data-difficulty="hard" data-verification="formal routing">
-          <p class="category">Hard · Optimization · ASAP7</p>
-          <h3><a href="tasks/posteda-adder-area.html">PostEDA-Bench adder <span aria-hidden="true">↗</span></a></h3>
-          <p>Close timing and reduce area for a 32-bit adder with SAT-proven functional equivalence.</p>
-        </article>
-        <article class="card" data-domain="accelerators" data-difficulty="very-hard" data-verification="simulation routing">
-          <p class="category">Very hard · ASIC · ASAP7</p>
-          <h3><a href="tasks/tensorcore-4x4x4.html">4×4×4 INT8 and FP8 tensor core <span aria-hidden="true">↗</span></a></h3>
-          <p>Accumulate in INT32 or FP32, change mode per tile, and preserve results under backpressure.</p>
-        </article>
-      </div>
-      <p id="catalogue-empty" hidden>No test cases match these filters.</p>
-      <div class="roadmap">
-        <h3>Planned cases</h3>
-        <ul>
-          <li>AXI bridge with multiple outstanding bursts and IDs</li>
-        </ul>
+      <div class="catalogue-planned">
+        <h3>Planned</h3>
+        <p>AXI bridge with multiple outstanding bursts and IDs</p>
       </div>
     </section>
 

@@ -16,19 +16,33 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Clock crossing</dd><dt>Agent time limit</dt><dd>120 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="fifo-sync.html">Synchronous FIFO ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Hard · CDC</p>
     <h1>Asynchronous FIFO</h1>
+    <p class="case-question">How can each clock domain decide whether it is safe to advance without observing the other pointer directly?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/fifo-async.svg" alt="Shared memory across two clock domains with two pointer crossings in opposite directions, each using a two-register chain.">
+        <a href="../assets/diagrams/fifo-async.svg" title="Open full-size diagram"><img src="../assets/diagrams/fifo-async.svg" alt="Shared memory across two clock domains with two pointer crossings in opposite directions, each using a two-register chain."></a>
       </div>
       <figcaption>Binary pointers index memory locally. Each domain uses the synchronized Gray-code pointer from the other domain to compute its full or empty flag.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Implement async_fifo.sv with module async_fifo, parameters WIDTH (default 8) and ADDR (default 2, minimum 1). Depth is 2**ADDR. The write interface is wclk, wreset, wvalid, wready and wdata[WIDTH-1:0]. The read interface is rclk, rreset, rvalid, rready and rdata[WIDTH-1:0].</p>
-<p>Transfers happen on the rising edge of the corresponding clock when both valid and ready are high. Data must remain stable while valid and stalled. A coordinated reset flushes the queue. Both resets are held until both domains have observed at least two reset edges. Release can differ in time, with no traffic until both resets are released. Outside reset the clocks can independently pause and resume.</p>
-<p>Use binary pointers locally and Gray-coded pointer crossings with two destination-clock registering stages per direction. Mark the two stages in each direction with the Yosys async_reg attribute. The payload is stored in the FIFO memory. Keep the module synthesizable and supply a short verification description and a command to exercise the block.</p>
+      <p data-topic="Module">Implement async_fifo.sv with module async_fifo, parameters WIDTH (default 8) and ADDR (default 2, minimum 1). Depth is 2**ADDR. The write interface is wclk, wreset, wvalid, wready and wdata[WIDTH-1:0]. The read interface is rclk, rreset, rvalid, rready and rdata[WIDTH-1:0].</p>
+<p data-topic="Transfers">Transfers happen on the rising edge of the corresponding clock when both valid and ready are high. Data must remain stable while valid and stalled. A coordinated reset flushes the queue. Both resets are held until both domains have observed at least two reset edges. Release can differ in time, with no traffic until both resets are released. Outside reset the clocks can independently pause and resume.</p>
+<p data-topic="Clock crossing">Use binary pointers locally and Gray-coded pointer crossings with two destination-clock registering stages per direction. Mark the two stages in each direction with the Yosys async_reg attribute. The payload is stored in the FIFO memory. Keep the module synthesizable and supply a short verification description and a command to exercise the block.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -53,6 +67,8 @@
       </figure>
     </section>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/fifo-async">Task source</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

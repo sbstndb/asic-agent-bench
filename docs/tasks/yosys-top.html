@@ -16,11 +16,25 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Tool repair</dd><dt>Agent time limit</dt><dd>15 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="report-completeness.html">Incomplete EDA report ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Very easy · EDA</p>
     <h1>Yosys top module</h1>
+    <p class="case-question">Which module will the synthesis tool actually elaborate?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/yosys-top.svg" alt="Synthesis selects pulse from two modules in one file, then the grader inspects its netlist.">
+        <a href="../assets/diagrams/yosys-top.svg" title="Open full-size diagram"><img src="../assets/diagrams/yosys-top.svg" alt="Synthesis selects pulse from two modules in one file, then the grader inspects its netlist."></a>
       </div>
       <figcaption>The grader checks the selected hierarchy, the three ports, and the sequential cell in the Yosys JSON output.</figcaption>
     </figure>
@@ -51,6 +65,8 @@
       </figure>
     </section>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/yosys-top">Task source</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

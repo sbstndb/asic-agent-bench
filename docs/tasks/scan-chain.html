@@ -16,18 +16,32 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Testability</dd><dt>Agent time limit</dt><dd>15 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="stall-register.html">Ready/valid register ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Easy · DFT</p>
     <h1>Scan-chain insertion</h1>
+    <p class="case-question">How can a test pattern reach every state bit while preserving normal operation?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/scan-chain.svg" alt="The existing state register loads either its functional next state or the serial shift result. The most significant state bit drives scan output.">
+        <a href="../assets/diagrams/scan-chain.svg" title="Open full-size diagram"><img src="../assets/diagrams/scan-chain.svg" alt="The existing state register loads either its functional next state or the serial shift result. The most significant state bit drives scan output."></a>
       </div>
       <figcaption>Scan and functional capture share the same eight state bits. During each shift edge the low bit takes <code>scan_in</code>, and the pre-edge high bit is shifted out.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Add scan support to the working module <code>scan_chain</code> in <code>scan_chain.v</code>. Keep its ports and the existing 8-bit functional update. When <code>enable</code> is high in functional mode, the next state is the low eight bits of <code>(state + data) XOR 0x5A</code>. Otherwise the functional state holds.</p>
-      <p>All state updates occur on rising clock edges. Synchronous active-high <code>reset</code> clears state and takes priority over both modes. With <code>scan_enable</code> high, shift state left by one bit and load <code>scan_in</code> into bit zero, regardless of <code>enable</code>. Drive <code>scan_out</code> from the current state bit seven and <code>value</code> from the current state. Returning to functional mode uses the state loaded via scan.</p>
+      <p data-topic="Module">Add scan support to the working module <code>scan_chain</code> in <code>scan_chain.v</code>. Keep its ports and the existing 8-bit functional update. When <code>enable</code> is high in functional mode, the next state is the low eight bits of <code>(state + data) XOR 0x5A</code>. Otherwise the functional state holds.</p>
+      <p data-topic="State transitions">All state updates occur on rising clock edges. Synchronous active-high <code>reset</code> clears state and takes priority over both modes. With <code>scan_enable</code> high, shift state left by one bit and load <code>scan_in</code> into bit zero, regardless of <code>enable</code>. Drive <code>scan_out</code> from the current state bit seven and <code>value</code> from the current state. Returning to functional mode uses the state loaded via scan.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -52,6 +66,8 @@
       </figure>
     </section>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/scan-chain">Task source</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

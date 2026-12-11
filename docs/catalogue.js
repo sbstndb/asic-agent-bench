@@ -6,24 +6,36 @@
   const empty = document.getElementById("catalogue-empty");
   const facets = [...form.querySelectorAll("select")];
   const controls = [form.elements.q, ...facets];
-  const cards = [...document.querySelectorAll("#catalogue-cards .card")];
   const normalize = (value) => value.toLowerCase().replaceAll("×", "x");
-  const indexed = cards.map((card) => ({
-    card,
-    text: normalize(card.textContent + " " + card.querySelector("a").getAttribute("href")),
+  const groups = [...document.querySelectorAll(".task-group")].map((group) => ({
+    group,
+    count: group.querySelector(".group-count"),
+    entries: [...group.querySelectorAll(".task-entry")].map((entry) => ({
+      entry,
+      text: normalize([entry.textContent, entry.dataset.topic, entry.querySelector("a").getAttribute("href")].join(" ")),
+    })),
   }));
+  const total = groups.reduce((sum, { entries }) => sum + entries.length, 0);
 
   const apply = () => {
     const terms = normalize(form.elements.q.value).trim().split(/\s+/).filter(Boolean);
     let shown = 0;
-    for (const { card, text } of indexed) {
-      const match = facets.every(({ name, value }) =>
-        !value || card.dataset[name].split(" ").includes(value));
-      const visible = match && terms.every((term) => text.includes(term));
-      card.hidden = !visible;
-      shown += Number(visible);
+    for (const { group, count: groupCount, entries } of groups) {
+      let visibleInGroup = 0;
+      for (const { entry, text } of entries) {
+        const match = facets.every(({ name, value }) =>
+          !value || entry.dataset[name].split(" ").includes(value));
+        const visible = match && terms.every((term) => text.includes(term));
+        entry.hidden = !visible;
+        visibleInGroup += Number(visible);
+      }
+      group.hidden = visibleInGroup === 0;
+      groupCount.textContent = visibleInGroup < entries.length
+        ? `${visibleInGroup} of ${entries.length} tasks`
+        : `${entries.length} ${entries.length === 1 ? "task" : "tasks"}`;
+      shown += visibleInGroup;
     }
-    count.textContent = `${shown} of ${cards.length} test cases`;
+    count.textContent = shown === total ? `${total} test cases` : `${shown} of ${total} test cases`;
     empty.hidden = shown !== 0;
   };
 

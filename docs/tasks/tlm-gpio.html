@@ -16,20 +16,34 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Peripheral design</dd><dt>Agent time limit</dt><dd>60 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="tlm-w1c.html">Write-one-to-clear registers ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Medium · SystemC / TLM</p>
     <h1>GPIO interrupt controller</h1>
+    <p class="case-question">Should a masked edge become visible when interrupts are enabled later?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/tlm-gpio.svg" alt="Pin interrupt path">
+        <a href="../assets/diagrams/tlm-gpio.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-gpio.svg" alt="Pin interrupt path"></a>
       </div>
       <figcaption>Reduce the eight masked pending bits with OR to produce IRQ.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Model an eight-pin edge detector with sticky interrupts.</p>
-      <p>Implement Device::sample(uint8_t) and the register logic. Reset all registers, previous inputs and IRQ to zero. Offset 0 reads live inputs and ignores writes. Offset 4 selects rising edges with ones and falling edges with zeros. Offset 8 enables interrupts. Offset 12 reads pending bits and clears each bit written as one.</p>
-      <p>Use the low byte of aligned 32-bit accesses and return zero in upper bits. Capture selected edges even when disabled. IRQ is true whenever pending and enabled bits intersect. Preserve the supplied transport timing and status handling.</p>
-      <p>Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
+      <p data-topic="Scope">Model an eight-pin edge detector with sticky interrupts.</p>
+      <p data-topic="Register map">Implement Device::sample(uint8_t) and the register logic. Reset all registers, previous inputs and IRQ to zero. Offset 0 reads live inputs and ignores writes. Offset 4 selects rising edges with ones and falling edges with zeros. Offset 8 enables interrupts. Offset 12 reads pending bits and clears each bit written as one.</p>
+      <p data-topic="Edge capture">Use the low byte of aligned 32-bit accesses and return zero in upper bits. Capture selected edges even when disabled. IRQ is true whenever pending and enabled bits intersect. Preserve the supplied transport timing and status handling.</p>
+      <p data-topic="Local build">Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -54,6 +68,8 @@
       </figure>
     </section>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-gpio">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

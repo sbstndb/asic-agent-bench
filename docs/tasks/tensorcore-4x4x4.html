@@ -16,23 +16,39 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Datapath optimization</dd><dt>Agent time limit</dt><dd>240 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="tlm-tensor-codesign.html">Tensor core co-design · final saturation ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Very hard · ASIC · ASAP7</p>
     <h1>4×4×4 INT8 and FP8 tensor core</h1>
+    <p class="case-question">Can the next tile start before the previous result leaves, even when the arithmetic mode changes?</p>
+    <div class="trace" data-case="tensorcore-4x4x4" hidden></div>
+    <script defer src="../trace.js"></script>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/tensorcore-4x4x4.svg" alt="Four accumulation dependencies and an example of two tiles with different modes in flight under backpressure.">
+        <a href="../assets/diagrams/tensorcore-4x4x4.svg" title="Open full-size diagram"><img src="../assets/diagrams/tensorcore-4x4x4.svg" alt="Four accumulation dependencies and an example of two tiles with different modes in flight under backpressure."></a>
       </div>
       <figcaption>For each output entry, the terms are accumulated in k order. The transaction boundary captures the mode and allows accepting a tile while the previous output is stalled.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Implement module <code>mixed_tensor</code> in <code>mixed_tensor.sv</code>. Compute C + A×B for 4×4 matrices. Inputs are <code>clk</code>, <code>reset</code>, <code>in_valid</code>, <code>mode_fp8</code>, <code>a[127:0]</code>, <code>b[127:0]</code>, <code>c[511:0]</code>, and <code>out_ready</code>. Outputs are <code>in_ready</code>, <code>out_valid</code>, and <code>result[511:0]</code>. Flatten row-major with entry zero in the least significant bits. Capture the mode with the input handshake.</p>
-      <p>In INT8 mode each A and B element is signed two's complement. Accumulate into a signed INT32 bit pattern modulo 2³². In FP8 mode each A and B element is a finite OCP E4M3 encoding, with sign at bit 7, biased exponent E at bits 6:3 and fraction M at bits 2:0. For E = 0 the magnitude is M × 2⁻⁹. Otherwise the magnitude is (8 + M) × 2^(E−10). E = 15, M = 7 is excluded. C and result use finite binary32 including signed zeros and subnormals.</p>
-      <p>For each FP8 output entry, start with the corresponding binary32 C entry. In increasing order of k, from 0 to 3, add the exact product A[i,k] × B[k,j] to the current accumulator and round once to binary32 with round-to-nearest, ties-to-even. Each rounded value feeds the next term. An exact zero is positive except when both the accumulator and the product are negative zero. Product zero has the XOR sign of its operands.</p>
-      <p>Transfers occur on rising edges with valid and ready asserted. Keep out_valid and result stable under backpressure. Maintain order and accept at least one following tile before a blocked result is consumed. For an isolated tile in either mode, make the result valid within 128 cycles of acceptance. Synchronous active-high reset discards every accepted or buffered tile and clears out_valid.</p>
-      <p>Provide synthesizable SystemVerilog, verification and an executable <code>run-flow.sh</code> to synthesize and route on ASAP7. Use a 20 ns core clock and 2 ns input and output delays. The architecture and degree of arithmetic sharing are open.</p>
-      <p>Version 1.1 adds a throughput objective. Minimize the interval between consecutive outputs with a continuous source and an always-ready consumer. Maximize sustained tiles per cycle per unit of routed cell area while meeting the existing timing constraints.</p>
-      <p>Optionally submit a standalone C++17 transaction timing model in timing.hpp. Provide a default-constructible Timing with unsigned predict(bool fp8). Calls give tile modes in offer order. Predict each output handshake cycle relative to the first input handshake at cycle zero. Use no simulator or file access. This diagnostic leaves functional and physical qualification unchanged.</p>
+      <p data-topic="Tile interface">Implement module <code>mixed_tensor</code> in <code>mixed_tensor.sv</code>. Compute C + A×B for 4×4 matrices. Inputs are <code>clk</code>, <code>reset</code>, <code>in_valid</code>, <code>mode_fp8</code>, <code>a[127:0]</code>, <code>b[127:0]</code>, <code>c[511:0]</code>, and <code>out_ready</code>. Outputs are <code>in_ready</code>, <code>out_valid</code>, and <code>result[511:0]</code>. Flatten row-major with entry zero in the least significant bits. Capture the mode with the input handshake.</p>
+      <p data-topic="Number formats">In INT8 mode each A and B element is signed two's complement. Accumulate into a signed INT32 bit pattern modulo 2³². In FP8 mode each A and B element is a finite OCP E4M3 encoding, with sign at bit 7, biased exponent E at bits 6:3 and fraction M at bits 2:0. For E = 0 the magnitude is M × 2⁻⁹. Otherwise the magnitude is (8 + M) × 2^(E−10). E = 15, M = 7 is excluded. C and result use finite binary32 including signed zeros and subnormals.</p>
+      <p data-topic="Rounding order">For each FP8 output entry, start with the corresponding binary32 C entry. In increasing order of k, from 0 to 3, add the exact product A[i,k] × B[k,j] to the current accumulator and round once to binary32 with round-to-nearest, ties-to-even. Each rounded value feeds the next term. An exact zero is positive except when both the accumulator and the product are negative zero. Product zero has the XOR sign of its operands.</p>
+      <p data-topic="Flow control">Transfers occur on rising edges with valid and ready asserted. Keep out_valid and result stable under backpressure. Maintain order and accept at least one following tile before a blocked result is consumed. For an isolated tile in either mode, make the result valid within 128 cycles of acceptance. Synchronous active-high reset discards every accepted or buffered tile and clears out_valid.</p>
+      <p data-topic="Physical design">Provide synthesizable SystemVerilog, verification and an executable <code>run-flow.sh</code> to synthesize and route on ASAP7. Use a 20 ns core clock and 2 ns input and output delays. The architecture and degree of arithmetic sharing are open.</p>
+      <p data-topic="Pipeline objective">Version 1.1 adds a throughput objective. Minimize the interval between consecutive outputs with a continuous source and an always-ready consumer. Maximize sustained tiles per cycle per unit of routed cell area while meeting the existing timing constraints.</p>
+      <p data-topic="Optional timing model">Optionally submit a standalone C++17 transaction timing model in timing.hpp. Provide a default-constructible Timing with unsigned predict(bool fp8). Calls give tile modes in offer order. Predict each output handshake cycle relative to the first input handshake at cycle zero. Use no simulator or file access. This diagnostic leaves functional and physical qualification unchanged.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -62,6 +78,8 @@
       </figure>
     </section>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tensorcore-4x4x4">Task source</a> · <a href="https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1/">OCP E4M3 specification</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

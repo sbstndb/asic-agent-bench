@@ -16,22 +16,36 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Memory design</dd><dt>Agent time limit</dt><dd>120 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="tcm-banked.html">Four-bank TCM ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Hard · Memory</p>
     <h1>SRAM with SECDED</h1>
+    <p class="case-question">How can a read distinguish a correctable single-bit error from a double-bit fault?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/sram-ecc.svg" alt="Placement of eight data bits and five SECDED parity bits in the SRAM word, with host and scrub arbitration.">
+        <a href="../assets/diagrams/sram-ecc.svg" title="Open full-size diagram"><img src="../assets/diagrams/sram-ecc.svg" alt="Placement of eight data bits and five SECDED parity bits in the SRAM word, with host and scrub arbitration."></a>
       </div>
       <figcaption>Bit 13 is the overall parity bit. The scrubber can repair a single-bit error only on a cycle with no host request.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Implement module sram_ecc in sram_ecc.sv. It controls four words of eight data bits stored as 13-bit extended Hamming codewords. Use even Hamming parity at positions 1, 2, 4 and 8. Positions 3, 5, 6, 7, 9, 10, 11 and 12 contain data bits 0 through 7. Position 13 is overall even parity. In the 13-bit injection mask, bit 0 corresponds to position 1.</p>
-<p>Inputs are clk, reset, req, write, addr[1:0], wdata[7:0], inject, mask[12:0], and scrub_enable. Outputs are rsp, rdata[7:0], corrected and uncorrectable. All operations occur on a rising edge. Reset is synchronous and zeros memory, responses and the scrub cursor.</p>
-<p>- A host request always has priority. On a write, store the encoded data.   Otherwise, if inject is asserted, XOR the mask into the addressed codeword   for verification. A plain read returns a response immediately after its   rising edge, with the data corrected for any single-bit error, and pulses   corrected or uncorrectable as appropriate. For a double-bit error the   data value is unspecified. Reads do not repair stored codewords.</p>
-<p>- If there is no host request and scrub_enable is high, inspect one address,   beginning at zero and advancing in round-robin order after each scrub.   Repair a single-bit error in place. Leave a double-bit error intact.   Scrubs produce no host response and never overwrite a concurrent host write.</p>
-<p>- Outputs rsp, corrected and uncorrectable are zero on every non-read cycle.</p>
-<p>Include a verification command and describe how you tested priority.</p>
+      <p data-topic="Module">Implement module sram_ecc in sram_ecc.sv. It controls four words of eight data bits stored as 13-bit extended Hamming codewords. Use even Hamming parity at positions 1, 2, 4 and 8. Positions 3, 5, 6, 7, 9, 10, 11 and 12 contain data bits 0 through 7. Position 13 is overall even parity. In the 13-bit injection mask, bit 0 corresponds to position 1.</p>
+<p data-topic="Ports">Inputs are clk, reset, req, write, addr[1:0], wdata[7:0], inject, mask[12:0], and scrub_enable. Outputs are rsp, rdata[7:0], corrected and uncorrectable. All operations occur on a rising edge. Reset is synchronous and zeros memory, responses and the scrub cursor.</p>
+<p data-topic="Host priority">- A host request always has priority. On a write, store the encoded data.   Otherwise, if inject is asserted, XOR the mask into the addressed codeword   for verification. A plain read returns a response immediately after its   rising edge, with the data corrected for any single-bit error, and pulses   corrected or uncorrectable as appropriate. For a double-bit error the   data value is unspecified. Reads do not repair stored codewords.</p>
+<p data-topic="Background work">- If there is no host request and scrub_enable is high, inspect one address,   beginning at zero and advancing in round-robin order after each scrub.   Repair a single-bit error in place. Leave a double-bit error intact.   Scrubs produce no host response and never overwrite a concurrent host write.</p>
+<p data-topic="Responses">- Outputs rsp, corrected and uncorrectable are zero on every non-read cycle.</p>
+<p data-topic="Verification">Include a verification command and describe how you tested priority.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -56,6 +70,8 @@
       </figure>
     </section>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/sram-ecc">Task source</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

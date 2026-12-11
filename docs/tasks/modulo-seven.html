@@ -16,11 +16,25 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>RTL repair</dd><dt>Agent time limit</dt><dd>15 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="signed-add.html">Signed addition ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Very easy · RTL</p>
     <h1>Modulo-7 counter</h1>
+    <p class="case-question">Which enabled edge wraps the counter, and what happens if counting pauses just before it?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/modulo-seven.svg" alt="Sequence of states 0 through 6 with direct wrap to zero and reset priority.">
+        <a href="../assets/diagrams/modulo-seven.svg" title="Open full-size diagram"><img src="../assets/diagrams/modulo-seven.svg" alt="Sequence of states 0 through 6 with direct wrap to zero and reset priority."></a>
       </div>
       <figcaption>The counter advances only on a rising edge. It wraps after state 6 even though the physical register has three bits.</figcaption>
     </figure>
@@ -50,6 +64,8 @@
       </figure>
     </section>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/modulo-seven">Task source</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

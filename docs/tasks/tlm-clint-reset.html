@@ -16,20 +16,34 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Historical repair</dd><dt>Agent time limit</dt><dd>30 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="tlm-watchdog.html">Two-stage watchdog ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Easy · SystemC / TLM</p>
     <h1>RISC-V local interrupt reset</h1>
+    <p class="case-question">Can a timer event scheduled before reset raise an interrupt after reset?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/tlm-clint-reset.svg" alt="Reset race · scheduled timer">
+        <a href="../assets/diagrams/tlm-clint-reset.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-clint-reset.svg" alt="Reset race · scheduled timer"></a>
       </div>
       <figcaption>The deadline from the previous epoch must never reassert the interrupt.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Repair stale interrupts after resetting an event-driven CLINT model.</p>
-      <p>The reduced controller uses sparse maps of software and timer interrupt lines. Reset must call the base reset once, record the current kernel timestamp, cancel the pending timer notification and drive every connected line low. Signal writes become visible after the normal SystemC update phase.</p>
-      <p>Do not advance time during reset. A newly scheduled event after reset must still invoke update_timer. Preserve the callback counter and all existing bindings.</p>
-      <p>Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
+      <p data-topic="Scope">Repair stale interrupts after resetting an event-driven CLINT model.</p>
+      <p data-topic="Interrupt state">The reduced controller uses sparse maps of software and timer interrupt lines. Reset must call the base reset once, record the current kernel timestamp, cancel the pending timer notification and drive every connected line low. Signal writes become visible after the normal SystemC update phase.</p>
+      <p data-topic="Timing">Do not advance time during reset. A newly scheduled event after reset must still invoke update_timer. Preserve the callback counter and all existing bindings.</p>
+      <p data-topic="Local build">Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -59,6 +73,8 @@
       <p>Kept the reset routine and pending SystemC event. Replaced VCML peripherals with sparse signal maps and a callback counter.</p>
     </section>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-clint-reset">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

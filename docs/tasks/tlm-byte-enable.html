@@ -16,21 +16,35 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Model extension</dd><dt>Agent time limit</dt><dd>30 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="tlm-router.html">Two-window TLM router ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Easy · SystemC / TLM</p>
     <h1>Repeating byte enables</h1>
+    <p class="case-question">Which bytes survive when a short enable mask repeats across a longer transfer?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/tlm-byte-enable.svg" alt="Masked write · mask period two">
+        <a href="../assets/diagrams/tlm-byte-enable.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-byte-enable.svg" alt="Masked write · mask period two"></a>
       </div>
       <figcaption>The mask repeats from the first transfer byte, even when the start address is unaligned.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Extend a working memory target to support masked reads and writes.</p>
-      <p>The target stores 64 bytes, initially zero. Transactions use a valid buffer, READ or WRITE and a contiguous length of 1–8 bytes. Reads add 3 ns and writes add 5 ns to the incoming annotation. Set TLM_OK_RESPONSE on success. A transfer outside bytes 0–63 returns TLM_ADDRESS_ERROR_RESPONSE without changing memory, data or delay. Never call wait in b_transport.</p>
-      <p>A null byte-enable pointer enables every byte. Otherwise repeat the mask starting at index zero for each transfer. Values are 0xFF (enabled) or 0x00 (disabled). A disabled lane preserves the memory byte on write and the caller’s buffer byte on read. Charge the normal delay even for an all-disabled transfer.</p>
-      <p>Check address bounds first. A non-null mask of length zero returns TLM_BYTE_ENABLE_ERROR_RESPONSE with no side effects.</p>
-      <p>Keep the public Device module and socket names in <code>model.hpp</code>. Deliver a self-contained header. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
+      <p data-topic="Scope">Extend a working memory target to support masked reads and writes.</p>
+      <p data-topic="Memory">The target stores 64 bytes, initially zero. Transactions use a valid buffer, READ or WRITE and a contiguous length of 1–8 bytes. Reads add 3 ns and writes add 5 ns to the incoming annotation. Set TLM_OK_RESPONSE on success. A transfer outside bytes 0–63 returns TLM_ADDRESS_ERROR_RESPONSE without changing memory, data or delay. Never call wait in b_transport.</p>
+      <p data-topic="Mask semantics">A null byte-enable pointer enables every byte. Otherwise repeat the mask starting at index zero for each transfer. Values are 0xFF (enabled) or 0x00 (disabled). A disabled lane preserves the memory byte on write and the caller’s buffer byte on read. Charge the normal delay even for an all-disabled transfer.</p>
+      <p data-topic="Error handling">Check address bounds first. A non-null mask of length zero returns TLM_BYTE_ENABLE_ERROR_RESPONSE with no side effects.</p>
+      <p data-topic="Local build">Keep the public Device module and socket names in <code>model.hpp</code>. Deliver a self-contained header. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -55,6 +69,8 @@
       </figure>
     </section>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-byte-enable">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

@@ -16,21 +16,35 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Interconnect integration</dd><dt>Agent time limit</dt><dd>60 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="tlm-byte-enable.html">Repeating byte enables ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Medium · SystemC / TLM</p>
     <h1>Two-window TLM router</h1>
+    <p class="case-question">Which address should each target see, and what address should the initiator get back?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/tlm-router.svg" alt="Address translation · 64-bit byte addresses">
+        <a href="../assets/diagrams/tlm-router.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-router.svg" alt="Address translation · 64-bit byte addresses"></a>
       </div>
       <figcaption>Ranges are hexadecimal. All bytes must fit in a single window before forwarding.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Integrate a second peripheral into a pass-through blocking interconnect.</p>
-      <p>Map global addresses 0x1000–0x10FF to the ram initiator socket and 0x8000–0x801F to io. Both windows use inclusive byte addresses. Accept contiguous READ or WRITE requests of 1–8 bytes with no byte enables. Use the full 64-bit address.</p>
-      <p>Forward the original payload exactly once with the window base subtracted. Add 2 ns to the incoming delay before calling the target. Restore the global address on return, including downstream errors. Preserve the target’s data, status and additional delay. Never wait.</p>
-      <p>If any byte is unmapped or a burst crosses a window boundary, return TLM_ADDRESS_ERROR_RESPONSE without calling either target or changing data or delay.</p>
-      <p>Keep the public Device module and socket names in <code>model.hpp</code>. Deliver a self-contained header. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
+      <p data-topic="Scope">Integrate a second peripheral into a pass-through blocking interconnect.</p>
+      <p data-topic="Address map">Map global addresses 0x1000–0x10FF to the ram initiator socket and 0x8000–0x801F to io. Both windows use inclusive byte addresses. Accept contiguous READ or WRITE requests of 1–8 bytes with no byte enables. Use the full 64-bit address.</p>
+      <p data-topic="Forwarding">Forward the original payload exactly once with the window base subtracted. Add 2 ns to the incoming delay before calling the target. Restore the global address on return, including downstream errors. Preserve the target’s data, status and additional delay. Never wait.</p>
+      <p data-topic="Errors">If any byte is unmapped or a burst crosses a window boundary, return TLM_ADDRESS_ERROR_RESPONSE without calling either target or changing data or delay.</p>
+      <p data-topic="Local build">Keep the public Device module and socket names in <code>model.hpp</code>. Deliver a self-contained header. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -55,6 +69,8 @@
       </figure>
     </section>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-router">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

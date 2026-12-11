@@ -16,22 +16,36 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Co-design</dd><dt>Agent time limit</dt><dd>90 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="tensorcore-4x4x4.html">4×4×4 INT8 and FP8 tensor core ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Hard · SystemC / TLM</p>
     <h1>Tensor core co-design · final saturation</h1>
+    <p class="case-question">What if the first product overflows the accumulator but the second brings it back into range?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/tlm-tensor-codesign.svg" alt="Cancellation near the signed upper limit">
+        <a href="../assets/diagrams/tlm-tensor-codesign.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-tensor-codesign.svg" alt="Cancellation near the signed upper limit"></a>
       </div>
       <figcaption>MAX = 2³¹ − 1. Early clipping loses 99 units even though the exact result fits.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Extend a 2 × 2 × 2 matrix unit and its transaction model with signed saturation.</p>
-      <p>Change both <code>model.hpp</code> and <code>tensor_core.v</code>. The supplied pair agrees on wrapping arithmetic. Keep all interfaces and provide synthesizable RTL. Byte zero maps to the least significant bits of each bus.</p>
-      <p>Use a 24-byte blocking WRITE. A and B are row-major signed INT8 matrices in bytes 0–3 and 4–7. Bytes 8–23 hold four row-major little-endian signed INT32 accumulators C. Replace C in place with clamp(C + A × B, −2³¹, 2³¹−1), entry by entry. Sum both products and the accumulator at full precision before clipping.</p>
-      <p>Preserve both operands, return TLM_OK_RESPONSE and add 2 ns to the incoming annotation without waiting. Only the described payload is used.</p>
-      <p>Use one output slot. Synchronous active-high reset empties it. Assert in_ready exactly when empty. Capture on a rising edge with in_valid and in_ready. Present the registered result immediately after that edge. Keep out_valid and the data stable until a rising edge with out_ready. No simultaneous replacement.</p>
-      <p>Keep the public Device module and socket names in <code>model.hpp</code>.  Use SystemC 2.3.4 and C++17. Compile your own driver with <code>verilator --sc --exe --build -j 1 -Wno-fatal --top-module tensor_core tensor_core.v driver.cpp</code>.</p>
+      <p data-topic="Scope">Extend a 2 × 2 × 2 matrix unit and its transaction model with signed saturation.</p>
+      <p data-topic="Deliverables">Change both <code>model.hpp</code> and <code>tensor_core.v</code>. The supplied pair agrees on wrapping arithmetic. Keep all interfaces and provide synthesizable RTL. Byte zero maps to the least significant bits of each bus.</p>
+      <p data-topic="Arithmetic">Use a 24-byte blocking WRITE. A and B are row-major signed INT8 matrices in bytes 0–3 and 4–7. Bytes 8–23 hold four row-major little-endian signed INT32 accumulators C. Replace C in place with clamp(C + A × B, −2³¹, 2³¹−1), entry by entry. Sum both products and the accumulator at full precision before clipping.</p>
+      <p data-topic="Time annotation">Preserve both operands, return TLM_OK_RESPONSE and add 2 ns to the incoming annotation without waiting. Only the described payload is used.</p>
+      <p data-topic="Handshake">Use one output slot. Synchronous active-high reset empties it. Assert in_ready exactly when empty. Capture on a rising edge with in_valid and in_ready. Present the registered result immediately after that edge. Keep out_valid and the data stable until a rising edge with out_ready. No simultaneous replacement.</p>
+      <p data-topic="Local build">Keep the public Device module and socket names in <code>model.hpp</code>.  Use SystemC 2.3.4 and C++17. Compile your own driver with <code>verilator --sc --exe --build -j 1 -Wno-fatal --top-module tensor_core tensor_core.v driver.cpp</code>.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -57,6 +71,8 @@
     </section>
     <p>Starter adapted from the <a href="tlm-tensor-cosim.html">tensor co-simulation reference</a>.</p>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-tensor-codesign">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

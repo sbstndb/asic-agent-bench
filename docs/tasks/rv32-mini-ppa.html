@@ -16,19 +16,33 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Physical optimization</dd><dt>Agent time limit</dt><dd>240 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="rv32-mini.html">Mini RV32 processor ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Hard · ASIC · ASAP7</p>
     <h1>Mini RV32 area optimization</h1>
+    <p class="case-question">How much logic can the processor share before timing or architectural behavior changes?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/rv32-mini-ppa.svg" alt="The grader validates the trace and cycle budget, reroutes on ASAP7, checks timing and violations, and measures standard-cell area.">
+        <a href="../assets/diagrams/rv32-mini-ppa.svg" title="Open full-size diagram"><img src="../assets/diagrams/rv32-mini-ppa.svg" alt="The grader validates the trace and cycle budget, reroutes on ASAP7, checks timing and violations, and measures standard-cell area."></a>
       </div>
       <figcaption>Area is evaluated after architectural, cycle-budget, timing, and routing checks.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Reduce the post-route standard-cell area of the working multicycle processor in <code>core.sv</code>. Submit a synthesizable implementation of the same top module and ports. Internal datapath, state encoding, register-file implementation, and scheduling may change.</p>
-      <p>Keep the original behaviour for the RV32I subset ADD, SUB, ADDI, AND, OR, XOR, LW, SW, BEQ, BNE, and JAL. Reset starts the PC and registers at zero, cancels pending requests, and x0 always reads as zero. Keep the two separate ready/valid memory interfaces, stable request payloads under backpressure, one outstanding request per port, and one data request per load or store. The response may first arrive on the edge after acceptance. Retire instructions in order with the original PC, instruction word, register effects, and store effects. A memory instruction retires on or after the edge accepting its data response.</p>
-      <p>Keep each program at or below its cycle count on the supplied RTL under the same memory schedule. Target the supplied ASAP7 configuration and 4,000 ps clock, with nonnegative setup and hold slack and zero detailed-routing violations. Use <code>./run-flow.sh</code> for local measurements. The submitted <code>core.sv</code> is the optimization input.</p>
+      <p data-topic="Objective">Reduce the post-route standard-cell area of the working multicycle processor in <code>core.sv</code>. Submit a synthesizable implementation of the same top module and ports. Internal datapath, state encoding, register-file implementation, and scheduling may change.</p>
+      <p data-topic="Design constraints">Keep the original behaviour for the RV32I subset ADD, SUB, ADDI, AND, OR, XOR, LW, SW, BEQ, BNE, and JAL. Reset starts the PC and registers at zero, cancels pending requests, and x0 always reads as zero. Keep the two separate ready/valid memory interfaces, stable request payloads under backpressure, one outstanding request per port, and one data request per load or store. The response may first arrive on the edge after acceptance. Retire instructions in order with the original PC, instruction word, register effects, and store effects. A memory instruction retires on or after the edge accepting its data response.</p>
+      <p data-topic="Program limits">Keep each program at or below its cycle count on the supplied RTL under the same memory schedule. Target the supplied ASAP7 configuration and 4,000 ps clock, with nonnegative setup and hold slack and zero detailed-routing violations. Use <code>./run-flow.sh</code> for local measurements. The submitted <code>core.sv</code> is the optimization input.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -53,6 +67,8 @@
       </figure>
     </section>
     <p><a href="rv32-mini.html">Mini RV32 design task</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/rv32-mini-ppa">Task source</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

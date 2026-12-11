@@ -16,20 +16,34 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Historical repair</dd><dt>Agent time limit</dt><dd>30 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="tlm-gpio.html">GPIO interrupt controller ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Easy · SystemC / TLM</p>
     <h1>Write-one-to-clear registers</h1>
+    <p class="case-question">How can software clear one pending flag without disturbing neighboring fields?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/tlm-w1c.svg" alt="Mixed register · write policy">
+        <a href="../assets/diagrams/tlm-w1c.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-w1c.svg" alt="Mixed register · write policy"></a>
       </div>
       <figcaption>For W1C fields, a zero leaves a pending interrupt untouched.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Repair mixed-access register writes that silently lose pending flags.</p>
-      <p>Device::access takes a read flag, a valid register index and a 32-bit data word. Each register has independent field masks. On write, preserve the read-only, reserved and unimplemented fields. Clear a W1C bit only if its incoming bit is one. Replace all remaining writable bits with the incoming bits. Return the updated word.</p>
-      <p>On read, return the previous value, then clear the clear-on-read mask. Keep the two registers independent. Masks for read-only, reserved, unimplemented and W1C fields are disjoint.</p>
-      <p>Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
+      <p data-topic="Scope">Repair mixed-access register writes that silently lose pending flags.</p>
+      <p data-topic="Access format">Device::access takes a read flag, a valid register index and a 32-bit data word. Each register has independent field masks. On write, preserve the read-only, reserved and unimplemented fields. Clear a W1C bit only if its incoming bit is one. Replace all remaining writable bits with the incoming bits. Return the updated word.</p>
+      <p data-topic="Register behavior">On read, return the previous value, then clear the clear-on-read mask. Keep the two registers independent. Masks for read-only, reserved, unimplemented and W1C fields are disjoint.</p>
+      <p data-topic="Local build">Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -59,6 +73,8 @@
       <p>Extracted the regapi read/write policy with two registers. The adapter replaces bus decoding and debug output.</p>
     </section>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-w1c">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

@@ -16,23 +16,39 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Co-design</dd><dt>Agent time limit</dt><dd>90 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="tcm-banked.html">Four-bank TCM ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Hard · SystemC / TLM</p>
     <h1>Strided DMA and banked scratchpad</h1>
+    <p class="case-question">Can a younger word reach a free bank while an older word waits for the consumer?</p>
+    <div class="trace" data-case="tlm-dma" hidden></div>
+    <script defer src="../trace.js"></script>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/tlm-dma.svg" alt="Two-entry window · consumer blocks bank 0">
+        <a href="../assets/diagrams/tlm-dma.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-dma.svg" alt="Two-entry window · consumer blocks bank 0"></a>
       </div>
       <figcaption>Bypassing A lets the free bank accept B. The last write drains the window.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Co-design a two-entry DMA engine and a transaction model for contended 2D copies.</p>
-      <p>Edit dma.v and model.hpp. Use the supplied Scratchpad as the memory contract. It has 256 words of 32 bits and four single-port banks selected by the low two word address bits. A set bit in blocked reserves that bank for the consumer on this cycle. Never write a reserved bank.</p>
-      <p>On a rising edge, synchronous reset empties the engine. A one-cycle start while idle captures a transfer. The descriptor stays stable until done. Copy width × height contiguous input words in row-major order to base + row × stride + column. Width is 1–12, height 1–8, stride is width through width + 8. Addresses fit in memory. Height one is a linear copy.</p>
-      <p>Starting on the next cycle, fetch consumes src at the rising edge with index equal to the next sequential word number starting at zero. At most two fetched words can remain unwritten. A simultaneous write frees a slot. Assert wr with addr and data to retire one previously fetched word, possibly out of order. Write each destination exactly once. Assert done when idle, including immediately after the final write.</p>
-      <p>Count cycles after start through the final write. Without conflicts use exactly one fill cycle plus one cycle per word. At least one cycle in each aligned group of five is unblocked. Finish within 512 cycles. Minimize idle cycles under contention and generic cell count.</p>
-      <p>Model::copy receives a TLM WRITE with base in word units and a packed 32-bit little-endian source buffer. masks[t] supplies blocked on cycle t starting at zero. Preserve the source and all unrelated memory, return OK and add the exact RTL cycle count in ns to delay without waiting.</p>
-      <p>Keep the supplied interfaces. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>verilator --sc --exe --build -j 1 -Wno-fatal --top-module dma dma.v driver.cpp</code>.</p>
+      <p data-topic="Scope">Co-design a two-entry DMA engine and a transaction model for contended 2D copies.</p>
+      <p data-topic="Bank ownership">Edit dma.v and model.hpp. Use the supplied Scratchpad as the memory contract. It has 256 words of 32 bits and four single-port banks selected by the low two word address bits. A set bit in blocked reserves that bank for the consumer on this cycle. Never write a reserved bank.</p>
+      <p data-topic="Descriptor">On a rising edge, synchronous reset empties the engine. A one-cycle start while idle captures a transfer. The descriptor stays stable until done. Copy width × height contiguous input words in row-major order to base + row × stride + column. Width is 1–12, height 1–8, stride is width through width + 8. Addresses fit in memory. Height one is a linear copy.</p>
+      <p data-topic="Transfer window">Starting on the next cycle, fetch consumes src at the rising edge with index equal to the next sequential word number starting at zero. At most two fetched words can remain unwritten. A simultaneous write frees a slot. Assert wr with addr and data to retire one previously fetched word, possibly out of order. Write each destination exactly once. Assert done when idle, including immediately after the final write.</p>
+      <p data-topic="Cycle budget">Count cycles after start through the final write. Without conflicts use exactly one fill cycle plus one cycle per word. At least one cycle in each aligned group of five is unblocked. Finish within 512 cycles. Minimize idle cycles under contention and generic cell count.</p>
+      <p data-topic="Transaction model">Model::copy receives a TLM WRITE with base in word units and a packed 32-bit little-endian source buffer. masks[t] supplies blocked on cycle t starting at zero. Preserve the source and all unrelated memory, return OK and add the exact RTL cycle count in ns to delay without waiting.</p>
+      <p data-topic="Local build">Keep the supplied interfaces. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>verilator --sc --exe --build -j 1 -Wno-fatal --top-module dma dma.v driver.cpp</code>.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -58,6 +74,8 @@
       </figure>
     </section>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-dma">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

@@ -16,20 +16,34 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Differential modeling</dd><dt>Agent time limit</dt><dd>90 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="tlm-tensor-codesign.html">Tensor core co-design · final saturation ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Hard · SystemC / TLM</p>
     <h1>Tensor core differential model</h1>
+    <p class="case-question">How do you match a timed transaction to its RTL result when the output stalls?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/tlm-tensor-cosim.svg" alt="Signed dot product for output 00">
+        <a href="../assets/diagrams/tlm-tensor-cosim.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-tensor-cosim.svg" alt="Signed dot product for output 00"></a>
       </div>
       <figcaption>Each product is signed. Keep the low 32 bits of the accumulated result.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Build a timed TLM model of the signed 2 × 2 × 2 RTL datapath.</p>
-      <p>Implement Device::compute for a blocking WRITE of 24 contiguous bytes. Bytes 0–3 and 4–7 contain row-major signed INT8 matrices A and B. Bytes 8–23 hold four row-major little-endian 32-bit accumulators C.</p>
-      <p>Preserve A and B. Replace C in place with C + A × B modulo 2³². Return TLM_OK_RESPONSE and add 2 ns to the incoming delay without waiting. Only this payload format is used. Leave the supplied RTL unchanged.</p>
-      <p>Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Build with <code>verilator --sc --exe --build -j 1 -Wno-fatal --top-module tensor_core tensor_core.v driver.cpp</code>.</p>
+      <p data-topic="Scope">Build a timed TLM model of the signed 2 × 2 × 2 RTL datapath.</p>
+      <p data-topic="Payload">Implement Device::compute for a blocking WRITE of 24 contiguous bytes. Bytes 0–3 and 4–7 contain row-major signed INT8 matrices A and B. Bytes 8–23 hold four row-major little-endian 32-bit accumulators C.</p>
+      <p data-topic="Arithmetic and timing">Preserve A and B. Replace C in place with C + A × B modulo 2³². Return TLM_OK_RESPONSE and add 2 ns to the incoming delay without waiting. Only this payload format is used. Leave the supplied RTL unchanged.</p>
+      <p data-topic="Local build">Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Build with <code>verilator --sc --exe --build -j 1 -Wno-fatal --top-module tensor_core tensor_core.v driver.cpp</code>.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -55,6 +69,8 @@
     </section>
     <p>RTL source · <a href="tensorcore-2x2x2.html">tensorcore-2x2x2 reference</a> · <a href="https://github.com/verilator/verilator">Verilator</a></p>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-tensor-cosim">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

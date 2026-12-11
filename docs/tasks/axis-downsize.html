@@ -16,20 +16,34 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Bridge design</dd><dt>Agent time limit</dt><dd>120 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="axi-write-downsize.html">64-to-32-bit AXI write bridge ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Medium · RTL</p>
     <h1>64-to-32-bit AXI-Stream downsizer</h1>
+    <p class="case-question">Which output beat carries the packet boundary when the final input word is only partly valid?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/axis-downsize.svg" alt="Mapping of the eight bytes and mask 0x93 to the two output beats.">
+        <a href="../assets/diagrams/axis-downsize.svg" title="Open full-size diagram"><img src="../assets/diagrams/axis-downsize.svg" alt="Mapping of the eight bytes and mask 0x93 to the two output beats."></a>
       </div>
       <figcaption>The lower half-word goes first. Byte positions are preserved within each half-word. If the upper half-word is emitted, it carries TLAST.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Implement the Verilog module <code>axis_downsize</code> in <code>axis_downsize.v</code>. An input transfer occurs on a rising edge when <code>s_tvalid</code> and <code>s_tready</code> are both high. An output transfer uses <code>m_tvalid</code> and <code>m_tready</code> in the same way.</p>
-<p>Split each accepted input beat into a low 32-bit half followed by a high 32-bit half. Each half carries its corresponding four bits of <code>s_tkeep</code>, where bit zero qualifies the least significant byte. Suppress any half whose keep mask is zero. When <code>s_tlast</code> is high, mark the final emitted half with <code>m_tlast</code>. If both halves have a zero keep mask and <code>s_tlast</code> is high, emit one zero-keep beat with <code>m_tlast</code> high to preserve the packet boundary. Discard a zero-keep input beat with <code>s_tlast</code> low. Preserve the positions and values of qualified bytes within each half. Unqualified byte values are unspecified.</p>
-<p>Keep <code>m_tvalid</code>, <code>m_tdata</code>, <code>m_tkeep</code> and <code>m_tlast</code> stable while an output beat waits for readiness. Allow the source to present a new beat on the cycle after each acceptance. Preserve order under arbitrary backpressure. With output ready and no further input, any buffered output must drain within eight cycles. No minimum sustained throughput is required.</p>
-<p>Reset is synchronous and active high. It discards all pending data and clears output valid before the next cycle. Preserve the provided port names, directions and widths. Deliver synthesizable RTL and run a simulation that exercises packet endings and backpressure.</p>
+      <p data-topic="Module">Implement the Verilog module <code>axis_downsize</code> in <code>axis_downsize.v</code>. An input transfer occurs on a rising edge when <code>s_tvalid</code> and <code>s_tready</code> are both high. An output transfer uses <code>m_tvalid</code> and <code>m_tready</code> in the same way.</p>
+<p data-topic="Beat mapping">Split each accepted input beat into a low 32-bit half followed by a high 32-bit half. Each half carries its corresponding four bits of <code>s_tkeep</code>, where bit zero qualifies the least significant byte. Suppress any half whose keep mask is zero. When <code>s_tlast</code> is high, mark the final emitted half with <code>m_tlast</code>. If both halves have a zero keep mask and <code>s_tlast</code> is high, emit one zero-keep beat with <code>m_tlast</code> high to preserve the packet boundary. Discard a zero-keep input beat with <code>s_tlast</code> low. Preserve the positions and values of qualified bytes within each half. Unqualified byte values are unspecified.</p>
+<p data-topic="Stall behavior">Keep <code>m_tvalid</code>, <code>m_tdata</code>, <code>m_tkeep</code> and <code>m_tlast</code> stable while an output beat waits for readiness. Allow the source to present a new beat on the cycle after each acceptance. Preserve order under arbitrary backpressure. With output ready and no further input, any buffered output must drain within eight cycles. No minimum sustained throughput is required.</p>
+<p data-topic="Reset">Reset is synchronous and active high. It discards all pending data and clears output valid before the next cycle. Preserve the provided port names, directions and widths. Deliver synthesizable RTL and run a simulation that exercises packet endings and backpressure.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -55,6 +69,8 @@
       </figure>
     </section>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/axis-downsize">Task source</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

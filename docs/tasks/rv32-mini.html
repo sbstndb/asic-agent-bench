@@ -16,19 +16,33 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Processor design</dd><dt>Agent time limit</dt><dd>60 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="rv32-mini-ppa.html">Mini RV32 area optimization ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Medium · RTL</p>
     <h1>Mini RV32 processor</h1>
+    <p class="case-question">Can a processor with a different internal schedule retire the same architectural state changes?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/rv32-mini.svg" alt="The core exchanges requests and responses with separate instruction and data memories, and sends retirement records to a scoreboard.">
+        <a href="../assets/diagrams/rv32-mini.svg" title="Open full-size diagram"><img src="../assets/diagrams/rv32-mini.svg" alt="The core exchanges requests and responses with separate instruction and data memories, and sends retirement records to a scoreboard."></a>
       </div>
       <figcaption>Each memory port has its own request and response handshakes. The scoreboard compares retired instructions independently of their cycle numbers.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Implement the synthesizable module <code>core</code> in <code>core.sv</code> using the supplied ports. Support RV32I encodings for ADD, SUB, ADDI, AND, OR, XOR, LW, SW, BEQ, BNE and JAL. Programs use only those instructions with aligned accesses. Synchronous active-high reset sets PC and architectural registers to zero and cancels outstanding requests on both sides. Register x0 always reads as zero.</p>
-      <p>All transfers occur on rising edges with valid and ready asserted. Keep each request and its payload stable until accepted. Allow at most one outstanding request per memory port. A response arrives no earlier than the cycle after its request and remains valid until accepted. The instruction response is the addressed word. Data requests carry an aligned byte address, a write flag and a write value. A write response acknowledges the store and carries no meaningful read data. Issue exactly one data request per LW or SW in program order. Instruction and data memories are separate.</p>
-      <p>Assert <code>retire_valid</code> for each instruction at its retirement edge in program order. Output its original PC and instruction word. Set <code>retire_reg_write</code> for writes to x1–x31 and drive <code>retire_rd</code> and <code>retire_value</code>. Set <code>retire_store</code> for SW and drive <code>retire_addr</code> and <code>retire_data</code>. Inactive payload fields are ignored. Retire a load or store on or after the edge accepting its data response. The testbench ends when a store to <code>0x200</code> retires. The implementation may choose any internal schedule, and must make progress under finite memory delays.</p>
+      <p data-topic="Core interface">Implement the synthesizable module <code>core</code> in <code>core.sv</code> using the supplied ports. Support RV32I encodings for ADD, SUB, ADDI, AND, OR, XOR, LW, SW, BEQ, BNE and JAL. Programs use only those instructions with aligned accesses. Synchronous active-high reset sets PC and architectural registers to zero and cancels outstanding requests on both sides. Register x0 always reads as zero.</p>
+      <p data-topic="Bus protocol">All transfers occur on rising edges with valid and ready asserted. Keep each request and its payload stable until accepted. Allow at most one outstanding request per memory port. A response arrives no earlier than the cycle after its request and remains valid until accepted. The instruction response is the addressed word. Data requests carry an aligned byte address, a write flag and a write value. A write response acknowledges the store and carries no meaningful read data. Issue exactly one data request per LW or SW in program order. Instruction and data memories are separate.</p>
+      <p data-topic="Retirement">Assert <code>retire_valid</code> for each instruction at its retirement edge in program order. Output its original PC and instruction word. Set <code>retire_reg_write</code> for writes to x1–x31 and drive <code>retire_rd</code> and <code>retire_value</code>. Set <code>retire_store</code> for SW and drive <code>retire_addr</code> and <code>retire_data</code>. Inactive payload fields are ignored. Retire a load or store on or after the edge accepting its data response. The testbench ends when a store to <code>0x200</code> retires. The implementation may choose any internal schedule, and must make progress under finite memory delays.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -56,6 +70,8 @@
       </figure>
     </section>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/examples/cpu">Public example and Sail trace generator</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

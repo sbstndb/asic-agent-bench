@@ -16,11 +16,25 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>RTL repair</dd><dt>Agent time limit</dt><dd>15 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="axis-downsize.html">64-to-32-bit AXI-Stream downsizer ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Very easy · RTL</p>
     <h1>Final AXI-Stream byte</h1>
+    <p class="case-question">What happens to the last beat when the receiver stops accepting data?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/axis-last.svg" alt="Tabular waveform of two AXI-Stream transfers separated by stalls.">
+        <a href="../assets/diagrams/axis-last.svg" title="Open full-size diagram"><img src="../assets/diagrams/axis-last.svg" alt="Tabular waveform of two AXI-Stream transfers separated by stalls."></a>
       </div>
       <figcaption>The cells show signals before the rising edge. Bytes transfer only in cycles 1 and 3. TDATA, TKEEP, and TLAST remain stable during each stall.</figcaption>
     </figure>
@@ -51,6 +65,8 @@
       </figure>
     </section>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/axis-last">Task source</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

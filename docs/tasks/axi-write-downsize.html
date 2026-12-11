@@ -16,22 +16,36 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Bridge design</dd><dt>Agent time limit</dt><dd>120 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="axis-downsize.html">64-to-32-bit AXI-Stream downsizer ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Hard · Interconnect</p>
     <h1>64-to-32-bit AXI write bridge</h1>
+    <p class="case-question">How do you split a write burst while preserving addresses, byte strobes and one response per transaction?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/axi-write-downsize.svg" alt="Per-channel conversion of two 64-bit burst beats into four 32-bit beats.">
+        <a href="../assets/diagrams/axi-write-downsize.svg" title="Open full-size diagram"><img src="../assets/diagrams/axi-write-downsize.svg" alt="Per-channel conversion of two 64-bit burst beats into four 32-bit beats."></a>
       </div>
       <figcaption>AW and W handshake independently. A burst of two beats produces four beats, with WLAST asserted only on the final beat. The response carries the stored ID.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Implement <code>axi_write_downsize</code> in <code>axi_write_downsize.sv</code>. This write-only interface has one outstanding burst. Reset is synchronous, active high and discards all pending state. Handshakes occur on rising edges with valid and ready asserted. Output valid and payload must remain stable under backpressure.</p>
-      <p>Inputs from the source: <code>s_awvalid</code>, <code>s_awaddr[31:0]</code>, <code>s_awlen[7:0]</code>, <code>s_awid[3:0]</code>, <code>s_wvalid</code>, <code>s_wdata[63:0]</code>, <code>s_wstrb[7:0]</code>, <code>s_wlast</code>, <code>s_bready</code>. Outputs to the source: <code>s_awready</code>, <code>s_wready</code>, <code>s_bvalid</code>, <code>s_bresp[1:0]</code>, <code>s_bid[3:0]</code>.</p>
-      <p>Inputs from the destination: <code>m_awready</code>, <code>m_wready</code>, <code>m_bvalid</code>, <code>m_bresp[1:0]</code>. Outputs to the destination: <code>m_awvalid</code>, <code>m_awaddr[31:0]</code>, <code>m_awlen[7:0]</code>, <code>m_wvalid</code>, <code>m_wdata[31:0]</code>, <code>m_wstrb[3:0]</code>, <code>m_wlast</code>, <code>m_bready</code>. The clock and reset ports are <code>clk</code> and <code>reset</code>.</p>
-      <p>All source bursts increment addresses, start on an eight-byte boundary, carry one to 128 beats, and fit in a 4 KiB page. The source and destination transfer sizes are implicit, eight and four bytes respectively. AWLEN encodes beats minus one. Forward the same starting address and set destination AWLEN to twice the source AWLEN plus one. Forward the low half of every accepted source W beat before its high half, with matching strobes. Emit both halves even when their strobes are zero. Assert destination WLAST on the upper half of the final source beat only.</p>
-      <p>The destination can stall AW and W independently, including delaying AWREADY until it has accepted a W beat. After accepting source AW, the bridge must be able to receive and forward W even while destination AW is stalled. The source may present W before AW. It holds each payload until acceptance. Once the source AW is accepted, the one outstanding slot stays occupied until the source accepts B. Deliver exactly one source response per destination response, with the original source ID. The destination issues its response after accepting AW and the final W beat.</p>
-      <p>Deliver synthesizable SystemVerilog and a simulation command demonstrating independent stalls on address, data and response.</p>
+      <p data-topic="Module">Implement <code>axi_write_downsize</code> in <code>axi_write_downsize.sv</code>. This write-only interface has one outstanding burst. Reset is synchronous, active high and discards all pending state. Handshakes occur on rising edges with valid and ready asserted. Output valid and payload must remain stable under backpressure.</p>
+      <p data-topic="Source interface">Inputs from the source: <code>s_awvalid</code>, <code>s_awaddr[31:0]</code>, <code>s_awlen[7:0]</code>, <code>s_awid[3:0]</code>, <code>s_wvalid</code>, <code>s_wdata[63:0]</code>, <code>s_wstrb[7:0]</code>, <code>s_wlast</code>, <code>s_bready</code>. Outputs to the source: <code>s_awready</code>, <code>s_wready</code>, <code>s_bvalid</code>, <code>s_bresp[1:0]</code>, <code>s_bid[3:0]</code>.</p>
+      <p data-topic="Destination interface">Inputs from the destination: <code>m_awready</code>, <code>m_wready</code>, <code>m_bvalid</code>, <code>m_bresp[1:0]</code>. Outputs to the destination: <code>m_awvalid</code>, <code>m_awaddr[31:0]</code>, <code>m_awlen[7:0]</code>, <code>m_wvalid</code>, <code>m_wdata[31:0]</code>, <code>m_wstrb[3:0]</code>, <code>m_wlast</code>, <code>m_bready</code>. The clock and reset ports are <code>clk</code> and <code>reset</code>.</p>
+      <p data-topic="Burst mapping">All source bursts increment addresses, start on an eight-byte boundary, carry one to 128 beats, and fit in a 4 KiB page. The source and destination transfer sizes are implicit, eight and four bytes respectively. AWLEN encodes beats minus one. Forward the same starting address and set destination AWLEN to twice the source AWLEN plus one. Forward the low half of every accepted source W beat before its high half, with matching strobes. Emit both halves even when their strobes are zero. Assert destination WLAST on the upper half of the final source beat only.</p>
+      <p data-topic="Flow control">The destination can stall AW and W independently, including delaying AWREADY until it has accepted a W beat. After accepting source AW, the bridge must be able to receive and forward W even while destination AW is stalled. The source may present W before AW. It holds each payload until acceptance. Once the source AW is accepted, the one outstanding slot stays occupied until the source accepts B. Deliver exactly one source response per destination response, with the original source ID. The destination issues its response after accepting AW and the final W beat.</p>
+      <p data-topic="Deliverables">Deliver synthesizable SystemVerilog and a simulation command demonstrating independent stalls on address, data and response.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -56,6 +70,8 @@
       </figure>
     </section>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/axi-write-downsize">Task source</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

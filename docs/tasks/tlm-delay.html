@@ -16,20 +16,34 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Timing repair</dd><dt>Agent time limit</dt><dd>15 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="tlm-calibration.html">Calibrate a memory timing model ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Very easy · SystemC / TLM</p>
     <h1>Accumulated transaction delay</h1>
+    <p class="case-question">What happens to the initiator’s accumulated delay when a target adds its own service time?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/tlm-delay.svg" alt="Blocking transport · local clock">
+        <a href="../assets/diagrams/tlm-delay.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-delay.svg" alt="Blocking transport · local clock"></a>
       </div>
       <figcaption>The initiator owns the local clock. The target adds service time without advancing the kernel.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Repair the time annotation in an existing blocking memory target.</p>
-      <p>The target stores 64 bytes, initially zero. Transactions use a valid buffer, READ or WRITE and a contiguous length of 1–8 bytes. Reads add 3 ns and writes add 5 ns to the incoming annotation. Set TLM_OK_RESPONSE on success. A transfer outside bytes 0–63 returns TLM_ADDRESS_ERROR_RESPONSE without changing memory, data or delay. Never call wait in b_transport.</p>
-      <p>The initiator can reuse the same delay across calls or replace it with a fractional number of nanoseconds. Byte enables are absent. Preserve the existing read and write behaviour.</p>
-      <p>Keep the public Device module and socket names in <code>model.hpp</code>. Deliver a self-contained header. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
+      <p data-topic="Scope">Repair the time annotation in an existing blocking memory target.</p>
+      <p data-topic="Transaction format">The target stores 64 bytes, initially zero. Transactions use a valid buffer, READ or WRITE and a contiguous length of 1–8 bytes. Reads add 3 ns and writes add 5 ns to the incoming annotation. Set TLM_OK_RESPONSE on success. A transfer outside bytes 0–63 returns TLM_ADDRESS_ERROR_RESPONSE without changing memory, data or delay. Never call wait in b_transport.</p>
+      <p data-topic="Time annotation">The initiator can reuse the same delay across calls or replace it with a fractional number of nanoseconds. Byte enables are absent. Preserve the existing read and write behaviour.</p>
+      <p data-topic="Local build">Keep the public Device module and socket names in <code>model.hpp</code>. Deliver a self-contained header. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -54,6 +68,8 @@
       </figure>
     </section>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-delay">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

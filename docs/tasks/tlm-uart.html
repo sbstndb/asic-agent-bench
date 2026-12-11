@@ -16,20 +16,34 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Historical repair</dd><dt>Agent time limit</dt><dd>60 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="tlm-gpio.html">GPIO interrupt controller ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Medium · SystemC / TLM</p>
     <h1>UART configuration and receive IRQ</h1>
+    <p class="case-question">Which receive and framing decisions must change when software reconfigures the UART?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/tlm-uart.svg" alt="Line control register · LCR">
+        <a href="../assets/diagrams/tlm-uart.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-uart.svg" alt="Line control register · LCR"></a>
       </div>
       <figcaption>Bit 2 changes the stop duration. Bit 5 changes the parity mode independently.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Repair a UART model whose framing and interrupt state drift after configuration writes.</p>
-      <p>Decode the 8250 line-control byte. Bits 1:0 encode five through eight data bits. Bit 2 selects extended stop duration, 1.5 bits for a five-bit word and two otherwise. The default is one stop bit. Bit 3 enables parity. With bit 5 clear, bit 4 selects odd (0) or even (1). With bit 5 set it selects mark (0) or space (1).</p>
-      <p>FIFO control bits 7:6 select thresholds 1, 4, 8 and 14 in ascending order. Bit 1 clears pending bytes. Recompute the level IRQ immediately after every control write. It is asserted iff pending is at least the new threshold.</p>
-      <p>Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
+      <p data-topic="Scope">Repair a UART model whose framing and interrupt state drift after configuration writes.</p>
+      <p data-topic="Line control">Decode the 8250 line-control byte. Bits 1:0 encode five through eight data bits. Bit 2 selects extended stop duration, 1.5 bits for a five-bit word and two otherwise. The default is one stop bit. Bit 3 enables parity. With bit 5 clear, bit 4 selects odd (0) or even (1). With bit 5 set it selects mark (0) or space (1).</p>
+      <p data-topic="Receive interrupt">FIFO control bits 7:6 select thresholds 1, 4, 8 and 14 in ascending order. Bit 1 clears pending bytes. Recompute the level IRQ immediately after every control write. It is asserted iff pending is at least the new threshold.</p>
+      <p data-topic="Local build">Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -59,6 +73,8 @@
       <p>Retained LCR decoding and reduced FIFO control to threshold and reset behaviour. Excluded host serial I/O and line-status writeback.</p>
     </section>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-uart">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>

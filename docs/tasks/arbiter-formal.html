@@ -16,19 +16,33 @@
     </div>
   </header>
   <main class="wrap section task-page">
+    <div class="case-shell">
+    <aside class="case-rail">
+      <a class="case-back" href="../#catalogue">← All test cases</a>
+      <nav aria-label="On this page">
+        <a href="#overview">01 &nbsp; Overview</a>
+        <a href="#agent-brief">02 &nbsp; Specification</a>
+        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
+        <a href="#reference-heading">04 &nbsp; Reference</a>
+      </nav>
+      <dl><dt>Mission</dt><dd>Verification</dd><dt>Agent time limit</dt><dd>15 min</dd></dl>
+      <div class="related"><small>Related case</small><a href="tlm-phase-checker.html">Four-phase trace validation ↗</a></div>
+    </aside>
+    <div class="case-body" id="overview">
     <p class="category">Medium · Formal verification</p>
     <h1>Round-robin formal monitor</h1>
+    <p class="case-question">Can a requester wait forever even when every individual grant looks legal?</p>
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <img src="../assets/diagrams/arbiter-formal.svg" alt="The arbiter and its monitor observe the same inputs. Assertions compare the arbiter's grant to the required grant derived from accepted transfers.">
+        <a href="../assets/diagrams/arbiter-formal.svg" title="Open full-size diagram"><img src="../assets/diagrams/arbiter-formal.svg" alt="The arbiter and its monitor observe the same inputs. Assertions compare the arbiter's grant to the required grant derived from accepted transfers."></a>
       </div>
       <figcaption>The monitor observes public ports and may track accepted transfers in its own state. The DUT can be the correct arbiter or an independently supplied faulty version.</figcaption>
     </figure>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p>Implement the formal monitor in <code>monitor.sv</code>. Keep its ports and write assertions supported by Yosys <code>read_verilog -formal -sv</code>. The monitor observes the port signals only and can use local state. Run <code>./prove.sh</code> to check it against the supplied arbiter.</p>
-      <p>The arbiter handles two requesters. During active-high reset the grant is zero and priority returns to requester 0 at the rising edge. Otherwise a sole requester receives the grant and an idle request vector receives no grant. On simultaneous requests the requester that did not win the last accepted transfer receives the grant, with requester 0 first after reset. Every rising edge with <code>ready</code> high and a nonzero grant accepts a transfer and sets the next priority to the other requester, including transfers made without contention. The grant is allowed to recompute as requests change. Ready gates acceptance. Requests and priority determine selection.</p>
-      <p>The first sampled edge is in reset. After that, requests, ready, and reset may change arbitrarily. Your assertions must hold on the correct arbiter and reveal departures from the contract on faulty implementations.</p>
+      <p data-topic="Monitor">Implement the formal monitor in <code>monitor.sv</code>. Keep its ports and write assertions supported by Yosys <code>read_verilog -formal -sv</code>. The monitor observes the port signals only and can use local state. Run <code>./prove.sh</code> to check it against the supplied arbiter.</p>
+      <p data-topic="Arbitration">The arbiter handles two requesters. During active-high reset the grant is zero and priority returns to requester 0 at the rising edge. Otherwise a sole requester receives the grant and an idle request vector receives no grant. On simultaneous requests the requester that did not win the last accepted transfer receives the grant, with requester 0 first after reset. Every rising edge with <code>ready</code> high and a nonzero grant accepts a transfer and sets the next priority to the other requester, including transfers made without contention. The grant is allowed to recompute as requests change. Ready gates acceptance. Requests and priority determine selection.</p>
+      <p data-topic="Initial state">The first sampled edge is in reset. After that, requests, ready, and reset may change arbitrarily. Your assertions must hold on the correct arbiter and reveal departures from the contract on faulty implementations.</p>
     </article>
     <section aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Constraints and measurement protocol</h2>
@@ -59,6 +73,8 @@
       </figure>
     </section>
     <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/arbiter-formal">Task source</a></p>
+    </div>
+    </div>
   </main>
 </body>
 </html>
