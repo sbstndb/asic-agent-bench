@@ -76,7 +76,7 @@ with Compose and Buildx, Harbor (`make tools`), and the images
 (`make image physical-image`) on the base disk. Harbor must be on the system
 path for the `bench` account. The VM uses a disposable overlay and a temporary
 SSH key. It defaults to 16 GiB of RAM and four vCPUs. Configure the VM with
-`BENCH_RAM_MIB`, `BENCH_VCPUS`, `BENCH_ACCEL`, and `BENCH_SSH_PORT`.
+`BENCH_RAM_MIB`, `BENCH_VCPUS`, `BENCH_ACCEL`, `BENCH_CPU_MODEL`, and `BENCH_SSH_PORT`.
 `BENCH_ENV_FILE` accepts a dedicated credentials file.
 
 The runner sends a copy of the task without the official tests or solution.
@@ -107,7 +107,9 @@ To create the base disk from an Ubuntu 24.04 Cloud amd64 image, run
 `scripts/vm-run.sh --prepare UBUNTU-CLOUD.qcow2 OUTPUT`. The expected output
 is `OUTPUT/base.qcow2`. Preparation installs Harbor and prebuilds the images
 in the VM. The host needs x86-64 QEMU, qemu-img, xorriso, SSH, and access to
-KVM. Set `BENCH_ACCEL=tcg` to use emulation.
+KVM. Set `BENCH_ACCEL=tcg` to use emulation. The guest uses host CPU
+features with KVM and QEMU's `max` CPU model with TCG. Override the CPU model
+with `BENCH_CPU_MODEL` when needed.
 
 `python3 scripts/metrics.py TRIAL --grade GRADE_OUTPUT --checkpoints REPLAY_OUTPUT/checkpoints.jsonl`
 summarizes duration, Harbor telemetry, and the independent verdict. Values
@@ -156,6 +158,18 @@ solution with network access disabled.
 the four harnesses with pinned CLI versions. Using the same OpenRouter ID
 in the Pi and OpenCode profiles makes it possible to compare them with a
 common provider. Credentials are stored outside the tasks and repository.
+
+Use the VM runner's installation-only mode to check a pinned harness before
+a campaign. For example, with the Pi profile's version:
+
+~~~sh
+BENCH_INSTALL_ONLY=1 BENCH_HARNESS_VERSION=1.9.1 \
+  scripts/vm-run.sh BASE.qcow2 signed-add pi openrouter/openai/gpt-5.4 INSTALL_OUTPUT
+~~~
+
+This mode uses a fresh VM and an ungraded task. It skips credentials,
+inference, workspace capture, and grading. The runner retains the setup
+logs and checks that Harbor reported a completed installation.
 
 ## Local audit of attempts
 

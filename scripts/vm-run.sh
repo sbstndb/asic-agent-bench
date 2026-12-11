@@ -3,6 +3,9 @@
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 prepare=0
+acceleration=${BENCH_ACCEL:-kvm}
+cpu_model=${BENCH_CPU_MODEL:-host}
+if [[ $acceleration != kvm && -z ${BENCH_CPU_MODEL:-} ]]; then cpu_model=max; fi
 if [[ $# == 2 && $1 == --resume-prepare ]]; then
     prepare=2
     output=$(realpath "$2")
@@ -19,6 +22,15 @@ elif [[ $# == 5 ]]; then
     eda_threads=${BENCH_EDA_THREADS:-2}
     if [[ ! $eda_threads =~ ^[1-9][0-9]*$ ]]; then
         echo "BENCH_EDA_THREADS must be a positive integer" >&2
+        exit 2
+    fi
+    install_only=${BENCH_INSTALL_ONLY:-0}
+    if [[ $install_only != 0 && $install_only != 1 ]]; then
+        echo "BENCH_INSTALL_ONLY must be 0 or 1" >&2
+        exit 2
+    fi
+    if (( install_only )) && [[ $agent == oracle ]]; then
+        echo "Select a model harness for an install-only run" >&2
         exit 2
     fi
     case "$agent" in
@@ -58,14 +70,15 @@ else
     if [[ $agent == oracle ]]; then
         cp -a "$root/tasks/$task/solution" "$scratch/task/solution"
     fi
-    python3 - "$output" "$scratch/task" "$root" "$task" "$agent" "$model" "${BENCH_HARNESS_VERSION:-}" "$eda_threads" <<'PROVENANCE'
+    python3 - "$output" "$scratch/task" "$root" "$task" "$agent" "$model" "${BENCH_HARNESS_VERSION:-}" "$eda_threads" "$install_only" "$acceleration" "$cpu_model" <<'PROVENANCE'
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 
-out, sealed, root, task, harness, model, version, eda_threads = sys.argv[1:]
+out, sealed, root, task, harness, model, version, eda_threads, install_only, acceleration, cpu_model = sys.argv[1:]
 sealed = Path(sealed)
 files = {}
 for path in sorted(sealed.rglob("*")):
@@ -78,6 +91,12 @@ revision = subprocess.run(
 (Path(out) / "provenance.json").write_text(json.dumps({
     "task": task, "harness": harness, "model": model, "version": version or None,
     "eda_threads": int(eda_threads),
+    "install_only": install_only == "1",
+    "vm": {
+        "acceleration": acceleration, "cpu_model": cpu_model,
+        "ram_mib": os.environ.get("BENCH_RAM_MIB", "16384"),
+        "vcpus": os.environ.get("BENCH_VCPUS", "4"),
+    },
     "controller_revision": revision or None, "sealed_input_sha256": files,
 }, indent=2) + "\n")
 PROVENANCE
@@ -97,7 +116,7 @@ CLOUD
 printf 'instance-id: %s\nlocal-hostname: asic-bench\n' "$(basename "$scratch")" > "$scratch/meta-data"
 xorriso -as mkisofs -quiet -V cidata -J -R -o "$scratch/seed.iso" "$scratch/user-data" "$scratch/meta-data"
 port=${BENCH_SSH_PORT:-22992}
-qemu-system-x86_64 -accel "${BENCH_ACCEL:-kvm}" -m "${BENCH_RAM_MIB:-16384}" \
+qemu-system-x86_64 -accel "$acceleration" -cpu "$cpu_model" -m "${BENCH_RAM_MIB:-16384}" \
     -smp "${BENCH_VCPUS:-4}" -display none -serial "file:$output/serial.log" \
     -drive "file=$disk,if=virtio,format=qcow2,discard=unmap" \
     -drive "file=$scratch/seed.iso,format=raw,media=cdrom,readonly=on" \
@@ -142,7 +161,7 @@ ssh "${options[@]}" -p "$port" "$guest" 'docker info >/dev/null && harbor --vers
 scp "${options[@]}" -P "$port" -r "$scratch/task" "$guest:task"
 # Copy only a dedicated benchmark credential file when supplied.
 extra=()
-if [[ -n ${BENCH_ENV_FILE:-} ]]; then
+if (( ! install_only )) && [[ -n ${BENCH_ENV_FILE:-} ]]; then
     scp "${options[@]}" -P "$port" "$BENCH_ENV_FILE" "$guest:bench.env"
     extra=(--env-file bench.env)
 fi
@@ -151,12 +170,17 @@ version_args=()
 if [[ -n ${BENCH_HARNESS_VERSION:-} ]]; then version_args=(--agent-kwarg "version=$BENCH_HARNESS_VERSION"); fi
 if [[ $agent != oracle ]]; then model_args=(-m "$model"); fi
 checkpoint_interval=${BENCH_CHECKPOINT_INTERVAL:-30}
+artifact_args=(--artifact /workspace)
+if (( install_only )); then
+    artifact_args=(--install-only)
+    checkpoint_interval=0
+fi
 if [[ ! $checkpoint_interval =~ ^(0|[1-9][0-9]*)$ ]]; then
     echo "BENCH_CHECKPOINT_INTERVAL must be a nonnegative integer" >&2
     exit 2
 fi
 printf -v command '%q ' bash -c 'echo $$ > "$HOME/harbor.pid"; exec "$@"' harbor-run harbor run -p task -e docker -a "$agent" "${model_args[@]}" \
-    --artifact /workspace --agent-env "BENCH_EDA_THREADS=$eda_threads" "${version_args[@]}" "${extra[@]}"
+    "${artifact_args[@]}" --agent-env "BENCH_EDA_THREADS=$eda_threads" "${version_args[@]}" "${extra[@]}"
 if (( checkpoint_interval )); then
     scp "${options[@]}" -P "$port" "$root/scripts/capture.sh" "$guest:capture.sh"
     printf -v capture_command 'nohup bash capture.sh %q > capture.log 2>&1 < /dev/null & echo $! > capture.pid' "$checkpoint_interval"
@@ -211,7 +235,28 @@ if (( checkpoint_interval )); then
     scp "${options[@]}" -P "$port" "$guest:capture.log" "$output/capture.log" || true
 fi
 end=$(date +%s)
-if [[ -n ${BENCH_GRADE_TESTS:-} ]]; then
+if (( install_only )); then
+    python3 - "$output" "$agent" "${BENCH_HARNESS_VERSION:-}" <<'CHECK_INSTALL' || status=1
+import json
+from pathlib import Path
+import sys
+
+output, harness, version = sys.argv[1:]
+trials = list(Path(output).glob("jobs/*/*/result.json"))
+if len(trials) != 1:
+    raise SystemExit(f"Expected one install trial, found {len(trials)}")
+trial = json.loads(trials[0].read_text())
+agent = trial.get("agent_info") or {}
+setup = trial.get("agent_setup") or {}
+if (
+    trial.get("exception_info") or trial.get("agent_execution") is not None
+    or agent.get("name") != harness or (version and agent.get("version") != version)
+    or not setup.get("finished_at")
+):
+    raise SystemExit(f"Harbor did not confirm a completed install for {harness}")
+print(f"Installed {harness} {agent.get('version')} in the disposable VM")
+CHECK_INSTALL
+elif [[ -n ${BENCH_GRADE_TESTS:-} ]]; then
     mapfile -t workspaces < <(find "$output/jobs" -type d -path '*/artifacts/workspace')
     if [[ ${#workspaces[@]} == 1 ]]; then
         python3 "$root/scripts/grade.py" "$task" "${workspaces[0]}" "$output/grade" \
