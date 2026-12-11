@@ -16,6 +16,8 @@ test runs the reference solution and grader without calling a model.
 
 | Task | Format | Goal |
 |---|---|---|
+| [tlm-alu-codesign](docs/tasks/tlm-alu-codesign.html) | SystemC / RTL | Saturating SIMD addition |
+| [tlm-tensor-codesign](docs/tasks/tlm-tensor-codesign.html) | SystemC / RTL | Final accumulator saturation |
 | [tlm-delay](docs/tasks/tlm-delay.html) | SystemC / TLM | Timing repair |
 | [tlm-byte-enable](docs/tasks/tlm-byte-enable.html) | SystemC / TLM | Memory extension |
 | [tlm-router](docs/tasks/tlm-router.html) | SystemC / TLM | Interconnect integration |

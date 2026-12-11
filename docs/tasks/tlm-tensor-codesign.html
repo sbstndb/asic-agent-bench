@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tensor core co-design · final saturation · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Hard · SystemC / TLM</p>
+    <h1>Tensor core co-design · final saturation</h1>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/tlm-tensor-codesign.svg" alt="Cancellation near the signed upper limit">
+      </div>
+      <figcaption>MAX = 2³¹ − 1. Early clipping loses 99 units even though the exact result fits.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Extend a 2 × 2 × 2 matrix unit and its transaction model with signed saturation.</p>
+      <p>Change both <code>model.hpp</code> and <code>tensor_core.v</code>. The supplied pair agrees on wrapping arithmetic. Keep all interfaces and provide synthesizable RTL. Byte zero maps to the least significant bits of each bus.</p>
+      <p>Use a 24-byte blocking WRITE. A and B are row-major signed INT8 matrices in bytes 0–3 and 4–7. Bytes 8–23 hold four row-major little-endian signed INT32 accumulators C. Replace C in place with clamp(C + A × B, −2³¹, 2³¹−1), entry by entry. Sum both products and the accumulator at full precision before clipping.</p>
+      <p>Preserve both operands, return TLM_OK_RESPONSE and add 2 ns to the incoming annotation without waiting. Only the described payload is used.</p>
+      <p>Use one output slot. Synchronous active-high reset empties it. Assert in_ready exactly when empty. Capture on a rising edge with in_valid and in_ready. Present the registered result immediately after that edge. Keep out_valid and the data stable until a rising edge with out_ready. No simultaneous replacement.</p>
+      <p>Keep the public Device module and socket names in <code>model.hpp</code>.  Use SystemC 2.3.4 and C++17. Compile your own driver with <code>verilator --sc --exe --build -j 1 -Wno-fatal --top-module tensor_core tensor_core.v driver.cpp</code>.</p>
+    </article>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">The controller compiles both submitted files with an independent SystemC driver. Simulation time is separate from agent wall time.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
+          <tbody>
+          <tr><td>Arithmetic</td><td>Exact agreement</td><td>Compare each implementation separately to a wide integer oracle.</td></tr>
+          <tr><td>Protocol</td><td>No mismatches</td><td>Sample ready, valid and result through stalls and resets. Check payload, status, kernel time and delay at each return.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Reference result</h2>
+      <figure class="technical-figure">
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/tlm-tensor-codesign.svg"><img src="../assets/reference/tlm-tensor-codesign.svg" alt="Reference replay · one output slot" loading="lazy"></a>
+        </div>
+        <figcaption>The delay column counts TLM service time plus the initial offset, excluding RTL stalls.</figcaption>
+      </figure>
+    </section>
+    <p>Starter adapted from the <a href="tlm-tensor-cosim.html">tensor co-simulation reference</a>.</p>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-tensor-codesign">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+  </main>
+</body>
+</html>

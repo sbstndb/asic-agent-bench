@@ -56,7 +56,7 @@ time, cost, and turn count on simple fixes.
 
 | Family | Planned or candidate tasks |
 |---|---|
-| SystemC / TLM-2.0 | Cover very easy through hard tasks in repair, extension, integration, peripheral modeling, simulation optimization, mutation testing, protocol checking and RTL co-simulation. Pin the source revision and credit the original fix for reduced historical cases. Use independent C++ drivers and report simulated time separately from agent execution time. |
+| SystemC / TLM-2.0 | Cover very easy through hard tasks in repair, extension, integration, peripheral modeling, simulation optimization, mutation testing, protocol checking and RTL co-simulation. Co-design tasks require changing both TLM and RTL and checking each against an independent arithmetic oracle. Pin the source revision and credit the original fix for reduced historical cases. Use independent C++ drivers and report simulated time separately from agent execution time. |
 | RTL microtasks | Sign extension, modulo counter, ready/valid stability, FIFO pointer wrap |
 | Verification microtasks | Signed overflow, final AXI-Stream byte, mid-transaction reset, FIFO assertion |
 | Tooling microtasks | Yosys top module, source ordering, JSON OpenROAD reports, incomplete CI reports |

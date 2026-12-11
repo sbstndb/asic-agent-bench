@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIMD ALU co-design · saturating add · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Medium · SystemC / TLM</p>
+    <h1>SIMD ALU co-design · saturating add</h1>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/tlm-alu-codesign.svg" alt="Independent signed byte lanes">
+      </div>
+      <figcaption>Lane 0 occupies bits 7 through 0. Only the first two lanes overflow.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Upgrade a four-lane RTL adder and its transaction model to saturating arithmetic.</p>
+      <p>Change both <code>model.hpp</code> and <code>alu.v</code>. The supplied pair agrees on wrapping arithmetic. Keep all interfaces and provide synthesizable RTL. Byte zero maps to the least significant bits of each bus.</p>
+      <p>Use a 12-byte blocking WRITE. Bytes 0–3 and 4–7 are two vectors of four signed INT8 lanes. Write bytes 8–11 with each corresponding sum clamped to [−128, 127]. No carry propagates between lanes.</p>
+      <p>Preserve both operands, return TLM_OK_RESPONSE and add 2 ns to the incoming annotation without waiting. Only the described payload is used.</p>
+      <p>Use one output slot. Synchronous active-high reset empties it. Assert in_ready exactly when empty. Capture on a rising edge with in_valid and in_ready. Present the registered result immediately after that edge. Keep out_valid and the data stable until a rising edge with out_ready. No simultaneous replacement.</p>
+      <p>Keep the public Device module and socket names in <code>model.hpp</code>.  Use SystemC 2.3.4 and C++17. Compile your own driver with <code>verilator --sc --exe --build -j 1 -Wno-fatal --top-module alu alu.v driver.cpp</code>.</p>
+    </article>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <p class="task-assumptions">The controller compiles both submitted files with an independent SystemC driver. Simulation time is separate from agent wall time.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Criterion or unit</th><th scope="col">Independent measurement</th></tr></thead>
+          <tbody>
+          <tr><td>Arithmetic</td><td>Exact agreement</td><td>Compare each implementation separately to a wide integer oracle.</td></tr>
+          <tr><td>Protocol</td><td>No mismatches</td><td>Sample ready, valid and result through stalls and resets. Check payload, status, kernel time and delay at each return.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Reference result</h2>
+      <figure class="technical-figure">
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
+          <a href="../assets/reference/tlm-alu-codesign.svg"><img src="../assets/reference/tlm-alu-codesign.svg" alt="Reference replay · one output slot" loading="lazy"></a>
+        </div>
+        <figcaption>The delay column counts TLM service time plus the initial offset, excluding RTL stalls.</figcaption>
+      </figure>
+    </section>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-alu-codesign">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
+  </main>
+</body>
+</html>

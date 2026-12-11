@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 346" role="img" aria-labelledby="title desc">
+<title id="title">Independent signed byte lanes</title><desc id="desc">Lane 0 occupies bits 7 through 0. Only the first two lanes overflow.</desc>
+<style>text{font:17px monospace;fill:#16344a} .title{font:bold 23px sans-serif} .note{font:17px sans-serif} .head{font:bold 16px monospace;fill:#165e64}</style>
+<rect width="100%" height="100%" fill="#f7fafb"/>
+<text x="22.0" y="33" text-anchor="start" class="title">Independent signed byte lanes</text>
+<text x="288.8" y="71" text-anchor="middle" class="head">Lane 0</text>
+<text x="466.2" y="71" text-anchor="middle" class="head">Lane 1</text>
+<text x="643.8" y="71" text-anchor="middle" class="head">Lane 2</text>
+<text x="821.2" y="71" text-anchor="middle" class="head">Lane 3</text>
+<text x="22.0" y="113" text-anchor="start" class="head">A</text>
+<rect x="200.0" y="84" width="174.5" height="46" fill="#e6edf3"/>
+<text x="288.8" y="113" text-anchor="middle" class="">120</text>
+<rect x="377.5" y="84" width="174.5" height="46" fill="#e6edf3"/>
+<text x="466.2" y="113" text-anchor="middle" class="">−120</text>
+<rect x="555.0" y="84" width="174.5" height="46" fill="#e6edf3"/>
+<text x="643.8" y="113" text-anchor="middle" class="">−5</text>
+<rect x="732.5" y="84" width="174.5" height="46" fill="#e6edf3"/>
+<text x="821.2" y="113" text-anchor="middle" class="">127</text>
+<text x="22.0" y="163" text-anchor="start" class="head">B</text>
+<rect x="200.0" y="134" width="174.5" height="46" fill="#e6edf3"/>
+<text x="288.8" y="163" text-anchor="middle" class="">20</text>
+<rect x="377.5" y="134" width="174.5" height="46" fill="#e6edf3"/>
+<text x="466.2" y="163" text-anchor="middle" class="">−20</text>
+<rect x="555.0" y="134" width="174.5" height="46" fill="#e6edf3"/>
+<text x="643.8" y="163" text-anchor="middle" class="">6</text>
+<rect x="732.5" y="134" width="174.5" height="46" fill="#e6edf3"/>
+<text x="821.2" y="163" text-anchor="middle" class="">−1</text>
+<text x="22.0" y="213" text-anchor="start" class="head">Wide sum</text>
+<rect x="200.0" y="184" width="174.5" height="46" fill="#e6edf3"/>
+<text x="288.8" y="213" text-anchor="middle" class="">140</text>
+<rect x="377.5" y="184" width="174.5" height="46" fill="#e6edf3"/>
+<text x="466.2" y="213" text-anchor="middle" class="">−140</text>
+<rect x="555.0" y="184" width="174.5" height="46" fill="#e6edf3"/>
+<text x="643.8" y="213" text-anchor="middle" class="">1</text>
+<rect x="732.5" y="184" width="174.5" height="46" fill="#e6edf3"/>
+<text x="821.2" y="213" text-anchor="middle" class="">126</text>
+<text x="22.0" y="263" text-anchor="start" class="head">Output</text>
+<rect x="200.0" y="234" width="174.5" height="46" fill="#d7efe9"/>
+<text x="288.8" y="263" text-anchor="middle" class="">127</text>
+<rect x="377.5" y="234" width="174.5" height="46" fill="#d7efe9"/>
+<text x="466.2" y="263" text-anchor="middle" class="">−128</text>
+<rect x="555.0" y="234" width="174.5" height="46" fill="#e6edf3"/>
+<text x="643.8" y="263" text-anchor="middle" class="">1</text>
+<rect x="732.5" y="234" width="174.5" height="46" fill="#e6edf3"/>
+<text x="821.2" y="263" text-anchor="middle" class="">126</text>
+<text x="22.0" y="323" text-anchor="start" class="note">Lane 0 occupies bits 7 through 0. Only the first two lanes overflow.</text>
+</svg>
