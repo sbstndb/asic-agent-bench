@@ -56,6 +56,7 @@ with (args.campaign / "runs.jsonl").open() as records:
             "repeat": run["repeat"],
             "verdict": verdict,
             "wall_seconds": data.get("wall_seconds"),
+            "grader_wall_seconds": data.get("grader_wall_seconds"),
             "cpu_seconds": vm.get("qemu_cpu_seconds"),
             "cost_usd": data.get("cost_usd_reported_by_harbor"),
             "turns": data.get("agent_steps"),

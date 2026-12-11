@@ -5,10 +5,11 @@ const columns = [
   ["harness", "Harness"],
   ["model", "Modèle"],
   ["verdict", "Verdict"],
-  ["wall_seconds", "Durée (s)"],
+  ["wall_seconds", "Agent (s)"],
+  ["grader_wall_seconds", "Grader (s)"],
   ["cpu_seconds", "CPU (s)"],
   ["cost_usd", "Coût (USD)"],
-  ["turns", "Tours"],
+  ["turns", "Étapes agent"],
 ];
 
 function create(tag, text) {
@@ -17,13 +18,49 @@ function create(tag, text) {
   return element;
 }
 
+const number = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 6 });
+
+function display(value) {
+  if (typeof value === "number") return number.format(value);
+  return value ?? "—";
+}
+
+function checkpointTable(run) {
+  const wrapper = create("div");
+  wrapper.className = "table-wrap";
+  wrapper.tabIndex = 0;
+  wrapper.setAttribute("role", "region");
+  wrapper.setAttribute("aria-label", "Checkpoints évalués");
+  const table = create("table");
+  const head = table.createTHead().insertRow();
+  for (const label of ["Temps réel (s)", "CPU cumulé (s)", "Validation", run.metric_label || "Score"]) {
+    const cell = create("th", label);
+    cell.scope = "col";
+    head.append(cell);
+  }
+  const body = table.createTBody();
+  for (const point of run.trajectory) {
+    const row = body.insertRow();
+    const verdict = point.qualified ? "Validé" : "Invalide";
+    for (const value of [point.wall_seconds, point.cpu_seconds, verdict, point.qualified ? point.quality : null]) {
+      row.append(create("td", display(value)));
+    }
+  }
+  wrapper.append(table);
+  return wrapper;
+}
+
 function renderTrajectory(run) {
   const valid = run.trajectory.filter((point) =>
     point.qualified && Number.isFinite(point.quality));
-  if (!valid.length) return null;
   const details = create("details");
   details.className = "run-trajectory";
   details.append(create("summary", `${run.task} · ${run.harness} · ${run.model}`));
+  const checkpoints = checkpointTable(run);
+  if (!valid.length) {
+    details.append(checkpoints);
+    return details;
+  }
   const options = create("label", "Axe horizontal ");
   const axis = create("select");
   for (const [value, title] of [["wall_seconds", "Temps réel (s)"], ["cpu_seconds", "CPU cumulé (s)"]]) {
@@ -40,7 +77,7 @@ function renderTrajectory(run) {
   const best = create("canvas");
   actual.className = best.className = "task-plot";
   figure.append(actual, best, caption);
-  details.append(figure);
+  details.append(figure, checkpoints);
   const axisTitle = run.metric_label || "Score";
   const refresh = () => {
     const key = axis.value;
@@ -90,7 +127,7 @@ function renderCampaign(campaign) {
   const body = create("tbody");
   for (const run of campaign.runs) {
     const row = create("tr");
-    for (const [key] of columns) row.append(create("td", run[key] ?? "—"));
+    for (const [key] of columns) row.append(create("td", display(run[key])));
     body.append(row);
   }
   table.append(body);
@@ -98,8 +135,7 @@ function renderCampaign(campaign) {
   section.append(tableWrapper);
   for (const run of campaign.runs) {
     if (!Array.isArray(run.trajectory) || !run.trajectory.length) continue;
-    const plot = renderTrajectory(run);
-    if (plot) section.append(plot);
+    section.append(renderTrajectory(run));
   }
 
   if (campaign.source) {

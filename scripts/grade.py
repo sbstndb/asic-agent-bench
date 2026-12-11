@@ -1,7 +1,9 @@
 """Recompute a candidate's score in a fresh, offline container."""
 import argparse
+import json
 from pathlib import Path
 import subprocess
+import time
 
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
@@ -20,6 +22,7 @@ output.mkdir(parents=True, exist_ok=False)
 image = (task / "environment" / "Dockerfile").read_text().splitlines()[0].split()[1]
 # Only submitted data is copied into the writable workspace. Tools, grader
 # sources and the starting image come from the controller.
+started = time.monotonic()
 try:
     result = subprocess.run(
         [
@@ -35,7 +38,12 @@ try:
         timeout=3600,
     )
     (output / "grader.log").write_bytes(result.stdout)
-    raise SystemExit(result.returncode)
+    status = result.returncode
 except subprocess.TimeoutExpired as failure:
     (output / "grader.log").write_bytes((failure.stdout or b"") + b"\nGrader timed out\n")
-    raise SystemExit(124)
+    status = 124
+(output / "timing.json").write_text(json.dumps({
+    "wall_seconds": time.monotonic() - started,
+    "exit_status": status,
+}, indent=2) + "\n")
+raise SystemExit(status)

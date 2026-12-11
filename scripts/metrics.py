@@ -28,12 +28,15 @@ if args.checkpoints:
         first = next((row for line in records if (row := json.loads(line))["qualified"]), None)
 reward_path = args.grade / "reward.txt" if args.grade else None
 final = float(reward_path.read_text().strip()) if reward_path and reward_path.is_file() else None
+timing_path = args.grade / "timing.json" if args.grade else None
+timing = json.loads(timing_path.read_text()) if timing_path and timing_path.is_file() else {}
 data = {
     "task": trial.get("task_name"),
     "harness": agent.get("name"),
     "harness_version": agent.get("version"),
     "model": agent.get("model_info"),
     "wall_seconds": wall,
+    "grader_wall_seconds": timing.get("wall_seconds"),
     "input_tokens": usage.get("n_input_tokens"),
     "cached_tokens": usage.get("n_cache_tokens"),
     "output_tokens": usage.get("n_output_tokens"),

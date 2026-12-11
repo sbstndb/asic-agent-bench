@@ -30,7 +30,7 @@ command = [
     "make", "-C", str(flow),
     f"DESIGN_CONFIG={flow / 'designs/asap7/gcd/config.mk'}",
     f"WORK_HOME={args.output.resolve()}",
-    "NUM_CORES=2", "SYNTH_USE_SYN=0",
+    f"NUM_CORES={os.environ.get('BENCH_EDA_THREADS', '2')}", "SYNTH_USE_SYN=0",
     f"ABC_AREA={params['abc_area']}",
     f"CORE_UTILIZATION={params['core_utilization']}",
     f"PLACE_DENSITY={params['place_density']}",

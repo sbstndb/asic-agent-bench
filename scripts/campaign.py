@@ -18,6 +18,9 @@ with args.config.open("rb") as source:
     config = tomllib.load(source)
 tasks = config["campaign"]["tasks"]
 repeats = config["campaign"].get("repeats", 1)
+eda_threads = config["campaign"].get("eda_threads", 2)
+if type(eda_threads) is not int or eda_threads < 1:
+    parser.error("eda_threads must be a positive integer")
 profiles = config["profile"]
 if not tasks or len(set(tasks)) != len(tasks) or any(
     not (root / "tasks" / name / "task.toml").is_file() or "/" in name for name in tasks
@@ -78,6 +81,8 @@ with (args.output / "runs.jsonl").open("x") as log:
         env = os.environ.copy()
         env.pop("BENCH_ENV_FILE", None)
         env.pop("BENCH_GRADE_TESTS", None)
+        if "eda_threads" in config["campaign"]:
+            env["BENCH_EDA_THREADS"] = str(eda_threads)
         for key, var in (
             ("ram_mib", "BENCH_RAM_MIB"),
             ("vcpus", "BENCH_VCPUS"),

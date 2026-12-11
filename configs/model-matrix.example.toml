@@ -6,6 +6,7 @@ tasks = ["signed-add", "axis-last", "yosys-top", "ppa-gcd"]
 repeats = 1
 ram_mib = 16384
 vcpus = 4
+eda_threads = 2
 checkpoint_seconds = 30
 replay_checkpoints = true
 grader_root = "../.vm/private-grader"

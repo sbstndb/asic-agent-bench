@@ -16,6 +16,11 @@ elif [[ $# == 5 ]]; then
     agent=$3
     model=$4
     output=$(realpath -m "$5")
+    eda_threads=${BENCH_EDA_THREADS:-2}
+    if [[ ! $eda_threads =~ ^[1-9][0-9]*$ ]]; then
+        echo "BENCH_EDA_THREADS must be a positive integer" >&2
+        exit 2
+    fi
     case "$agent" in
         claude-code|codex|pi|opencode|oracle) ;;
         *) echo "Unsupported harness: $agent" >&2; exit 2 ;;
@@ -53,14 +58,14 @@ else
     if [[ $agent == oracle ]]; then
         cp -a "$root/tasks/$task/solution" "$scratch/task/solution"
     fi
-    python3 - "$output" "$scratch/task" "$root" "$task" "$agent" "$model" "${BENCH_HARNESS_VERSION:-}" <<'PROVENANCE'
+    python3 - "$output" "$scratch/task" "$root" "$task" "$agent" "$model" "${BENCH_HARNESS_VERSION:-}" "$eda_threads" <<'PROVENANCE'
 import hashlib
 import json
 from pathlib import Path
 import subprocess
 import sys
 
-out, sealed, root, task, harness, model, version = sys.argv[1:]
+out, sealed, root, task, harness, model, version, eda_threads = sys.argv[1:]
 sealed = Path(sealed)
 files = {}
 for path in sorted(sealed.rglob("*")):
@@ -72,6 +77,7 @@ revision = subprocess.run(
 ).stdout.strip()
 (Path(out) / "provenance.json").write_text(json.dumps({
     "task": task, "harness": harness, "model": model, "version": version or None,
+    "eda_threads": int(eda_threads),
     "controller_revision": revision or None, "sealed_input_sha256": files,
 }, indent=2) + "\n")
 PROVENANCE
@@ -150,7 +156,7 @@ if [[ ! $checkpoint_interval =~ ^(0|[1-9][0-9]*)$ ]]; then
     exit 2
 fi
 printf -v command '%q ' bash -c 'echo $$ > "$HOME/harbor.pid"; exec "$@"' harbor-run harbor run -p task -e docker -a "$agent" "${model_args[@]}" \
-    --artifact /workspace "${version_args[@]}" "${extra[@]}"
+    --artifact /workspace --agent-env "BENCH_EDA_THREADS=$eda_threads" "${version_args[@]}" "${extra[@]}"
 if (( checkpoint_interval )); then
     scp "${options[@]}" -P "$port" "$root/scripts/capture.sh" "$guest:capture.sh"
     printf -v capture_command 'nohup bash capture.sh %q > capture.log 2>&1 < /dev/null & echo $! > capture.pid' "$checkpoint_interval"

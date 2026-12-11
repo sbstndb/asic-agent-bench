@@ -27,13 +27,77 @@ module tensor_core(
     else if (out_ready) out_valid <= 1'b0;
 endmodule
 RTL
+cat > verify.sh <<'VERIFY'
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+iverilog -g2012 -s verify_tensor -o "$work/sim" tensor_core.v verify_tensor.sv
+vvp "$work/sim"
+VERIFY
+cat > verify_tensor.sv <<'TB'
+module verify_tensor;
+  reg clk = 0;
+  always #5 clk = ~clk;
+  reg reset = 1, in_valid = 0, out_ready = 0;
+  wire in_ready, out_valid;
+  reg [31:0] a = 0, b = 0;
+  reg [127:0] c = 0;
+  wire [127:0] result;
+  tensor_core dut (.*);
+
+  task automatic send_tile;
+    @(negedge clk);
+    // Row order with the first entry in the least significant bits.
+    a = {-8'sd5, 8'sd4, 8'sd3, -8'sd2};
+    b = {8'sd9, -8'sd8, -8'sd7, 8'sd6};
+    c = {32'd4, 32'd3, 32'd2, 32'd1};
+    in_valid = 1;
+    @(posedge clk);
+    while (!in_ready) @(posedge clk);
+    @(negedge clk);
+    in_valid = 0;
+  endtask
+
+  task automatic check_stalled_result;
+    wait (out_valid);
+    repeat (3) begin
+      @(negedge clk);
+      if (out_valid !== 1'b1 || result !== {-32'sd69, 32'sd67, 32'sd43, -32'sd35})
+        $fatal(1, "wrong or unstable result: %h", result);
+    end
+  endtask
+
+  initial begin
+    @(negedge clk);
+    reset = 0;
+    send_tile();
+    check_stalled_result();
+    reset = 1;
+    @(negedge clk);
+    if (out_valid !== 1'b0) $fatal(1, "reset did not discard result");
+    reset = 0;
+
+    send_tile();
+    check_stalled_result();
+    out_ready = 1;
+    @(negedge clk);
+    if (out_valid !== 1'b0) $fatal(1, "extra result after transfer");
+    $display("PASS: signed tile, stalled output, reset and recovery");
+    $finish;
+  end
+
+  initial #1000 $fatal(1, "verification timed out");
+endmodule
+TB
 cat > run-flow.sh <<'FLOW'
 #!/usr/bin/env bash
 set -eu
 cd "$(dirname "$0")"
 make -C "${ORFS_FLOW:?}" DESIGN_CONFIG="$PWD/config.mk" \
     BENCH_RTL="$PWD/tensor_core.v" BENCH_SDC="$PWD/constraint.sdc" \
-    WORK_HOME="$PWD/build" NUM_CORES=2 finish metadata-generate
+    WORK_HOME="$PWD/build" NUM_CORES="${BENCH_EDA_THREADS:-2}" finish metadata-generate
 FLOW
 # The oracle can use its own Flow configuration, independently of grading.
 cat > config.mk <<'CONFIG'
@@ -49,4 +113,4 @@ create_clock -name core -period 2000 [get_ports clk]
 set_input_delay 200 -clock core [get_ports {reset in_valid a* b* c* out_ready}]
 set_output_delay 200 -clock core [all_outputs]
 SDC
-chmod +x run-flow.sh
+chmod +x verify.sh run-flow.sh

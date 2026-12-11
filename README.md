@@ -109,7 +109,7 @@ SSH et l'accès KVM, ou utiliser `BENCH_ACCEL=tcg` pour l'émulation.
 `python3 scripts/metrics.py TRIAL --grade GRADE_OUTPUT --checkpoints REPLAY_OUTPUT/checkpoints.jsonl`
 résume la durée, la télémétrie Harbor et le verdict indépendant. Les valeurs
 absentes de la trace restent indéterminées. Le coût affiché est celui rapporté
-par Harbor. Les étapes agent, requêtes modèle et appels d’outils ont des
+par Harbor. La durée du grader indépendant est mesurée séparément. Les étapes agent, requêtes modèle et appels d’outils ont des
 compteurs distincts.
 
 Pour le cas PPA, `BENCH_CPU_SECONDS` permet d'arrêter la session quand le
@@ -135,7 +135,11 @@ série et écrit un enregistrement par run dans `OUTPUT/runs.jsonl`.
 Chaque profil modèle définit `name`, `harness`, `model`, `version` et,
 si besoin, `credentials_file`. Ce dernier pointe vers un fichier dédié
 situé hors du dépôt. Le bloc `[campaign]` accepte `repeats`, `ram_mib`,
-`vcpus`, `checkpoint_seconds`, `cpu_seconds` et `grader_root`. Le dossier
+`vcpus`, `eda_threads`, `checkpoint_seconds`, `cpu_seconds` et `grader_root`.
+`eda_threads` (ou `BENCH_EDA_THREADS` avec le runner direct) renseigne le nombre
+de threads proposé au harness et utilisé par les scripts de flow qui lisent
+cette variable. Les rejeux officiels conservent leurs paramètres fixes.
+Le dossier
 `grader_root` contient un sous-dossier par tâche avec son `test.sh`.
 
 `python3 scripts/export-campaign.py OUTPUT --name "Campagne ASIC"` produit
