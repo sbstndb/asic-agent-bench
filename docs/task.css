@@ -113,3 +113,17 @@
     font-size: .75rem;
   }
 }
+
+.comparison-legend {
+  display: grid;
+  padding: 0;
+  gap: .45rem;
+  list-style: none;
+  font-size: .9rem;
+}
+.comparison-legend li {
+  border-inline-start: .25rem solid var(--series-color, var(--line));
+  padding-inline-start: .55rem;
+  overflow-wrap: anywhere;
+}
+.comparison-legend .dashed-series { border-inline-start-style: dashed; }

@@ -77,6 +77,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tomllib
 
 out, sealed, root, task, harness, model, version, eda_threads, install_only, acceleration, cpu_model = sys.argv[1:]
 sealed = Path(sealed)
@@ -91,6 +92,11 @@ revision = subprocess.run(
 (Path(out) / "provenance.json").write_text(json.dumps({
     "task": task, "harness": harness, "model": model, "version": version or None,
     "eda_threads": int(eda_threads),
+    "budget": {
+        "agent_seconds": tomllib.loads((sealed / "task.toml").read_text())["agent"]["timeout_sec"],
+        "cpu_seconds": int(os.environ["BENCH_CPU_SECONDS"]) if os.environ.get("BENCH_CPU_SECONDS") else None,
+        "checkpoint_seconds": 0 if install_only == "1" else int(os.environ.get("BENCH_CHECKPOINT_INTERVAL", "30")),
+    },
     "install_only": install_only == "1",
     "vm": {
         "acceleration": acceleration, "cpu_model": cpu_model,

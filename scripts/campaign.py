@@ -1,6 +1,7 @@
 """Run a reproducible, sequential Harbor matrix on fresh VM overlays."""
 import argparse
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -46,6 +47,10 @@ metrics = config.get("physical_metrics", {})
 for task, spec in metrics.items():
     if task not in tasks or not spec.get("key") or spec.get("direction") not in {"min", "max"}:
         parser.error("physical metric must select a campaign task, a report key and min/max direction")
+    if "reference" in spec and (
+        type(spec["reference"]) not in (int, float) or not math.isfinite(spec["reference"])
+    ):
+        parser.error("physical metric reference must be a finite number")
 
 run_tasks = tasks[:1] if args.install_only else tasks
 run_profiles = [p for p in profiles if p["harness"] != "oracle"] if args.install_only else profiles

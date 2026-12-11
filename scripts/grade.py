@@ -1,5 +1,6 @@
 """Recompute a candidate's score in a fresh, offline container."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -23,6 +24,18 @@ image = (task / "environment" / "Dockerfile").read_text().splitlines()[0].split(
 image_id = subprocess.check_output(
     ["docker", "image", "inspect", "--format", "{{.Id}}", image], text=True, timeout=30
 ).strip()
+# Hash the grading bundle independently of its location on the controller.
+test_hashes = {}
+for path in sorted(tests.rglob("*")):
+    if "__pycache__" in path.relative_to(tests).parts:
+        continue
+    name = path.relative_to(tests).as_posix()
+    if path.is_symlink():
+        test_hashes[name] = ["symlink", path.readlink().as_posix()]
+    elif path.is_file():
+        with path.open("rb") as source:
+            test_hashes[name] = [path.stat().st_mode & 0o777, hashlib.file_digest(source, "sha256").hexdigest()]
+tests_sha256 = hashlib.sha256(json.dumps(test_hashes, sort_keys=True).encode()).hexdigest()
 # Only submitted data is copied into the writable workspace. Tools, grader
 # sources and the starting image come from the controller.
 started = time.monotonic()
@@ -49,5 +62,6 @@ except subprocess.TimeoutExpired as failure:
     "wall_seconds": time.monotonic() - started,
     "exit_status": status,
     "image": {"name": image, "id": image_id},
+    "tests_sha256": tests_sha256,
 }, indent=2) + "\n")
 raise SystemExit(status)

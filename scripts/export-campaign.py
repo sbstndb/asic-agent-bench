@@ -1,5 +1,6 @@
 """Export only publication-safe campaign metrics to a GitHub Pages JSON file."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -13,6 +14,41 @@ parser.add_argument("--include-oracles", action="store_true")
 args = parser.parse_args()
 rows = []
 metrics = Path(__file__).with_name("metrics.py")
+def read_object(path):
+    return json.loads(path.read_text()) if path.is_file() else {}
+
+
+def comparison_conditions(path, replays):
+    if not replays or None in replays:
+        return None
+    provenance = read_object(path / "provenance.json")
+    environment = read_object(path / "environment.json")
+    vm = provenance.get("vm") or {}
+    budget = provenance.get("budget") or {}
+    timing = [read_object(path / "replay" / name / "timing.json") for name in sorted(replays)]
+    grader = {
+        ((row.get("image") or {}).get("id"), row.get("tests_sha256")) for row in timing
+    }
+    source = provenance.get("sealed_input_sha256")
+    image = (environment.get("image") or {}).get("id")
+    if len(grader) != 1 or not all(next(iter(grader))) or not source or not image:
+        return None
+    if not all(key in budget for key in ("agent_seconds", "cpu_seconds", "checkpoint_seconds")):
+        return None
+    if not vm or not provenance.get("eda_threads") or not environment.get("harbor") or not environment.get("system"):
+        return None
+    settings = {
+        "vm": vm,
+        "budget": budget,
+        "eda_threads": provenance["eda_threads"],
+    }
+    identity = [settings, source, image, environment["system"], environment["harbor"], next(iter(grader))]
+    return {
+        **settings,
+        "id": hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest(),
+    }
+
+
 with (args.campaign / "runs.jsonl").open() as records:
     for line in records:
         run = json.loads(line)
@@ -40,10 +76,14 @@ with (args.campaign / "runs.jsonl").open() as records:
             else "Interrupted" if execution is None and run["status"] else "Not graded"
         )
         trajectory = []
+        replays = set()
         if checkpoints.is_file():
             with checkpoints.open() as samples:
                 for sample in samples:
                     point = json.loads(sample)
+                    name = point.get("grader_directory")
+                    valid_name = isinstance(name, str) and Path(name).name == name and name != ".."
+                    replays.add(name if valid_name else None)
                     trajectory.append({
                         "wall_seconds": point["wall_seconds"],
                         "cpu_seconds": point["cpu_seconds"],
@@ -76,6 +116,9 @@ with (args.campaign / "runs.jsonl").open() as records:
             "model_requests": data.get("model_requests"),
             "tool_calls": data.get("tool_calls"),
             "trajectory": trajectory,
+            "comparison": comparison_conditions(path, replays),
+            "metric_key": metric.get("key"),
+            "metric_reference": metric.get("reference"),
             "metric_label": metric.get("label") or metric.get("key") or "Verdict",
             "metric_direction": metric.get("direction", "max"),
         })

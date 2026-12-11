@@ -56,12 +56,18 @@ physical metric.
 key = "finish__design__instance__area__stdcell"
 label = "Standard-cell area (µm²)"
 direction = "min"
+reference = 51.0592
 ~~~
 
 The site plots the evaluated points and the best validated value as a
 function of wall time or cumulative CPU time. The raw series and best-so-far
 series are displayed separately.
 Checkpoint details include invalid rows, including runs where every checkpoint failed.
+The optional `reference` value draws a horizontal benchmark line. Comparisons
+group runs in the same campaign by task, metric, sealed input, image and grader,
+and matching VM and budget settings. The chart ends at the shortest observed
+checkpoint horizon in the group. Individual tables retain the full evaluated
+sequence.
 
 ## GitHub Actions
 

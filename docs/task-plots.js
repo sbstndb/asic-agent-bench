@@ -52,7 +52,8 @@ function ticksFor(scale, count) {
     scale.min + (index * scale.range) / count);
 }
 
-function drawPlot(canvas, points) {
+function drawPlot(canvas, series, options = {}) {
+  const points = series.flatMap(({ points }) => points);
   const context = canvas.getContext("2d");
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
@@ -68,8 +69,12 @@ function drawPlot(canvas, points) {
   const line = colors.getPropertyValue("--line") || "#cdd7db";
   const accent = colors.getPropertyValue("--link") || "#075853";
 
-  const x = scaleFor(points.map(([value]) => value));
-  const y = scaleFor(points.map(([, value]) => value));
+  const x = options.budget == null
+    ? scaleFor(points.map(([value]) => value))
+    : { min: 0, max: options.budget, range: options.budget };
+  const yValues = points.map(([, value]) => value);
+  if (Number.isFinite(options.reference)) yValues.push(options.reference);
+  const y = scaleFor(yValues);
   const xTicks = ticksFor(x, width > 500 ? 5 : 3);
   const yTicks = ticksFor(y, 4);
 
@@ -122,30 +127,53 @@ function drawPlot(canvas, points) {
   context.fillText(canvas.dataset.y || "Y", 0, 0, bottom - top);
   context.restore();
 
-  context.strokeStyle = accent;
-  context.fillStyle = accent;
-  context.lineWidth = 2;
-  context.lineJoin = "round";
-  context.beginPath();
-  points.forEach(([px, py], index) => {
-    const column = atX(px);
-    const row = atY(py);
-    if (!index) context.moveTo(column, row);
-    else {
-      if (canvas.dataset.step === "true") context.lineTo(column, atY(points[index - 1][1]));
-      context.lineTo(column, row);
-    }
-  });
-  context.stroke();
-
-  for (const [px, py] of points) {
+  if (Number.isFinite(options.reference)) {
+    const row = atY(options.reference);
+    context.strokeStyle = muted;
+    context.setLineDash([6, 4]);
     context.beginPath();
-    context.arc(atX(px), atY(py), 3, 0, Math.PI * 2);
-    context.fill();
+    context.moveTo(left, row);
+    context.lineTo(right, row);
+    context.stroke();
   }
+
+  for (const trace of series) {
+    context.setLineDash(trace.dash || []);
+    context.strokeStyle = trace.color || accent;
+    context.fillStyle = trace.color || accent;
+    context.lineWidth = 2;
+    context.lineJoin = "round";
+    context.beginPath();
+    trace.points.forEach(([px, py], index) => {
+      const column = atX(px);
+      const row = atY(py);
+      if (!index) context.moveTo(column, row);
+      else {
+        if (canvas.dataset.step === "true") context.lineTo(column, atY(trace.points[index - 1][1]));
+        context.lineTo(column, row);
+      }
+    });
+    if (trace.extend) context.lineTo(atX(options.budget), atY(trace.points.at(-1)[1]));
+    context.stroke();
+
+    for (const [px, py] of trace.points) {
+      context.beginPath();
+      context.arc(atX(px), atY(py), 3, 0, Math.PI * 2);
+      context.fill();
+    }
+  }
+  context.setLineDash([]);
+
 }
 
 const plotObservers = new WeakMap();
+
+function observePlot(canvas, series, options) {
+  plotObservers.get(canvas)?.disconnect();
+  const observer = new ResizeObserver(() => drawPlot(canvas, series, options));
+  plotObservers.set(canvas, observer);
+  observer.observe(canvas);
+}
 
 function attachTaskPlot(canvas) {
   const points = readPoints(canvas.dataset.points);
@@ -163,10 +191,7 @@ function attachTaskPlot(canvas) {
     canvas.setAttribute("aria-description", `Points listed as ${xLabel}, ${yLabel}: ${samples}`);
   }
 
-  plotObservers.get(canvas)?.disconnect();
-  const observer = new ResizeObserver(() => drawPlot(canvas, points));
-  plotObservers.set(canvas, observer);
-  observer.observe(canvas);
+  observePlot(canvas, [{ points }]);
 }
 
 for (const canvas of document.querySelectorAll("canvas.task-plot")) attachTaskPlot(canvas);

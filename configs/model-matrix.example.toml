@@ -15,6 +15,7 @@ grader_root = "../.vm/private-grader"
 key = "finish__design__instance__area__stdcell"
 label = "Standard-cell area (µm²)"
 direction = "min"
+reference = 51.0592
 
 [[profile]]
 name = "claude"

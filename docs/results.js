@@ -126,6 +126,111 @@ function runTelemetry(run) {
   return details;
 }
 
+const comparisonColors = ["#075853", "#9d4418", "#304ca3", "#8c416c", "#405a19", "#6a4934"];
+
+function renderComparison(runs) {
+  const block = create("details");
+  block.className = "run-trajectory trajectory-comparison";
+  const first = runs[0];
+  const { vm, budget, eda_threads: threads } = first.comparison;
+  block.append(create("summary", first.task + " · Compare " + runs.length + " trajectories"));
+  const conditions = [
+    vm.vcpus + " vCPUs", vm.ram_mib + " MiB RAM", threads + " EDA threads",
+    vm.acceleration + "/" + vm.cpu_model, "agent limit " + display(budget.agent_seconds) + " s",
+    "CPU limit " + (budget.cpu_seconds == null ? "none" : display(budget.cpu_seconds) + " s"),
+    "checkpoint interval " + display(budget.checkpoint_seconds) + " s",
+  ];
+  block.append(create("p", conditions.join(" · ")));
+
+  const options = create("label", "Horizontal axis ");
+  const axis = create("select");
+  for (const [key, title] of [["wall_seconds", "Wall time (s)"], ["cpu_seconds", "Cumulative CPU time (s)"]]) {
+    const option = create("option", title);
+    option.value = key;
+    axis.append(option);
+  }
+  if (Number.isFinite(budget.cpu_seconds)) axis.value = "cpu_seconds";
+  options.append(axis);
+  block.append(options);
+
+  const figure = create("figure");
+  const legend = create("ul");
+  legend.className = "comparison-legend";
+  const canvas = create("canvas");
+  canvas.className = "task-plot";
+  canvas.dataset.step = "true";
+  canvas.dataset.y = "Best validated · " + (first.metric_label || "Score");
+  canvas.setAttribute("role", "img");
+  const caption = create("figcaption");
+  caption.setAttribute("role", "status");
+  figure.append(legend, canvas, caption);
+  block.append(figure);
+
+  const refresh = () => {
+    legend.replaceChildren();
+    const key = axis.value;
+    const sampled = runs.map((run) => run.trajectory
+      .filter((point) => Number.isFinite(point[key]) && point[key] >= 0)
+      .sort((a, b) => a[key] - b[key]));
+    const shared = Math.min(...sampled.map((points) => points.at(-1)?.[key] ?? 0));
+    const series = [];
+    const reference = runs.every((run) => run.metric_reference === first.metric_reference)
+      ? first.metric_reference : null;
+    runs.forEach((run, index) => {
+      const compare = run.metric_direction === "min" ? Math.min : Math.max;
+      const withinBudget = sampled[index].filter((point) => point[key] <= shared);
+      let best;
+      const points = [];
+      let invalid = 0;
+      for (const point of withinBudget) {
+        if (!point.qualified) invalid++;
+        if (point.qualified && Number.isFinite(point.quality)) {
+          best = best === undefined ? point.quality : compare(best, point.quality);
+          points.push([point[key], best]);
+        }
+      }
+      const color = comparisonColors[index % comparisonColors.length];
+      const dash = index < comparisonColors.length ? [] : [2 + 2 * Math.floor(index / comparisonColors.length), 4];
+      const model = [run.model, [run.harness, run.harness_version].filter(Boolean).join(" "), "run " + run.repeat];
+      const detail = points.length ? "best " + display(best) : "no validated score";
+      const item = create("li", [...model, detail, invalid + " invalid"].join(" · "));
+      if (points.length) {
+        item.style.setProperty("--series-color", color);
+        if (dash.length) item.className = "dashed-series";
+        series.push({ points, color, dash, extend: true });
+      }
+      legend.append(item);
+    });
+
+    canvas.hidden = shared <= 0 || !series.length;
+    const referenceLabel = Number.isFinite(reference) ? " Dashed reference: " + display(reference) + "." : "";
+    caption.textContent = shared > 0
+      ? "Common observed budget: " + display(shared) + " s." + referenceLabel + " Full checkpoint tables are available below."
+      : "No shared checkpoint interval on this axis.";
+    if (!canvas.hidden) {
+      canvas.dataset.x = axis.selectedOptions[0].textContent;
+      canvas.setAttribute("aria-label", canvas.dataset.y + " versus " + canvas.dataset.x + ", through " + display(shared) + " seconds");
+      observePlot(canvas, series, { budget: shared, reference });
+    }
+  };
+  axis.addEventListener("change", refresh);
+  refresh();
+  return block;
+}
+
+function appendComparisons(section, runs) {
+  const groups = new Map();
+  for (const run of runs) {
+    if (!run.comparison?.id || !run.trajectory?.length) continue;
+    const key = JSON.stringify([run.task, run.comparison.id, run.metric_key, run.metric_label, run.metric_direction]);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(run);
+  }
+  for (const group of groups.values()) {
+    if (group.length > 1) section.append(renderComparison(group));
+  }
+}
+
 function renderCampaign(campaign) {
   const section = create("section");
   section.className = "campaign";
@@ -162,6 +267,7 @@ function renderCampaign(campaign) {
   table.append(body);
   tableWrapper.append(table);
   section.append(tableWrapper);
+  appendComparisons(section, campaign.runs);
   for (const run of campaign.runs) {
     const details = runTelemetry(run);
     if (details) section.append(details);
