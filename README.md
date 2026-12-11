@@ -2,7 +2,9 @@
 
 Benchmark d'agents pour le développement RTL et ASIC. Harbor orchestre Claude Code,
 Codex, Pi et OpenCode. OpenRouter sert de fournisseur pour les comparaisons entre
+\nLe fichier [specs.md](specs.md) définit les exigences du projet et le catalogue des tâches.
 Pi et OpenCode.
+\nLe fichier [specs.md](specs.md) définit les exigences du projet et le catalogue des tâches.
 
 ## Validation locale
 
