@@ -1,0 +1,180 @@
+{
+  "reference": "Sail RISC-V 0.17.1",
+  "instructions": [
+    {
+      "pc": 0,
+      "instruction": 268435603,
+      "register_write": {
+        "register": 1,
+        "value": 256
+      },
+      "memory_access": null
+    },
+    {
+      "pc": 4,
+      "instruction": 3146003,
+      "register_write": {
+        "register": 2,
+        "value": 3
+      },
+      "memory_access": null
+    },
+    {
+      "pc": 8,
+      "instruction": 403,
+      "register_write": {
+        "register": 3,
+        "value": 0
+      },
+      "memory_access": null
+    },
+    {
+      "pc": 12,
+      "instruction": 41475,
+      "register_write": {
+        "register": 4,
+        "value": 11
+      },
+      "memory_access": {
+        "operation": "read",
+        "address": 256,
+        "value": 11
+      }
+    },
+    {
+      "pc": 16,
+      "instruction": 4293043,
+      "register_write": {
+        "register": 3,
+        "value": 11
+      },
+      "memory_access": null
+    },
+    {
+      "pc": 20,
+      "instruction": 4227219,
+      "register_write": {
+        "register": 1,
+        "value": 260
+      },
+      "memory_access": null
+    },
+    {
+      "pc": 24,
+      "instruction": 4293984531,
+      "register_write": {
+        "register": 2,
+        "value": 2
+      },
+      "memory_access": null
+    },
+    {
+      "pc": 28,
+      "instruction": 4261484771,
+      "register_write": null,
+      "memory_access": null
+    },
+    {
+      "pc": 12,
+      "instruction": 41475,
+      "register_write": {
+        "register": 4,
+        "value": 4294967289
+      },
+      "memory_access": {
+        "operation": "read",
+        "address": 260,
+        "value": 4294967289
+      }
+    },
+    {
+      "pc": 16,
+      "instruction": 4293043,
+      "register_write": {
+        "register": 3,
+        "value": 4
+      },
+      "memory_access": null
+    },
+    {
+      "pc": 20,
+      "instruction": 4227219,
+      "register_write": {
+        "register": 1,
+        "value": 264
+      },
+      "memory_access": null
+    },
+    {
+      "pc": 24,
+      "instruction": 4293984531,
+      "register_write": {
+        "register": 2,
+        "value": 1
+      },
+      "memory_access": null
+    },
+    {
+      "pc": 28,
+      "instruction": 4261484771,
+      "register_write": null,
+      "memory_access": null
+    },
+    {
+      "pc": 12,
+      "instruction": 41475,
+      "register_write": {
+        "register": 4,
+        "value": 23
+      },
+      "memory_access": {
+        "operation": "read",
+        "address": 264,
+        "value": 23
+      }
+    },
+    {
+      "pc": 16,
+      "instruction": 4293043,
+      "register_write": {
+        "register": 3,
+        "value": 27
+      },
+      "memory_access": null
+    },
+    {
+      "pc": 20,
+      "instruction": 4227219,
+      "register_write": {
+        "register": 1,
+        "value": 268
+      },
+      "memory_access": null
+    },
+    {
+      "pc": 24,
+      "instruction": 4293984531,
+      "register_write": {
+        "register": 2,
+        "value": 0
+      },
+      "memory_access": null
+    },
+    {
+      "pc": 28,
+      "instruction": 4261484771,
+      "register_write": null,
+      "memory_access": null
+    },
+    {
+      "pc": 32,
+      "instruction": 540024867,
+      "register_write": null,
+      "memory_access": {
+        "operation": "write",
+        "address": 512,
+        "value": 27
+      }
+    }
+  ]
+}

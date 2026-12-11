@@ -76,11 +76,11 @@ time, cost, and turn count on simple fixes.
 - Possible variants include INT16 and FP16, more outstanding transactions,
   lower input bandwidth, or area optimization at fixed throughput and timing.
 
-### Candidate: small 32-bit processor
+### Small 32-bit processor
 
-Use one public functional contract for a design task starting from a port
-skeleton and a later optimization task starting from a measured multicycle
-reference.
+The [functional design task](docs/tasks/rv32-mini.html) starts from a port
+skeleton. A later optimization variant can reuse the same public contract
+and start from the measured multicycle reference.
 
 - Instruction subset: `ADD`, `SUB`, `ADDI`, `AND`, `OR`, `XOR`, `LW`,
   `SW`, `BEQ`, `BNE`, and `JAL`. The testbench supplies legal programs with

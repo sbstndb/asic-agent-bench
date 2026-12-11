@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" width="920" height="300">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#156e8b"/>
+    </marker>
+  </defs>
+  <rect width="920" height="300" fill="#f4f7f8"/>
+  <g fill="#e2ecef" stroke="#1b5265" stroke-width="1.5">
+    <rect x="28" y="103" width="158" height="104" rx="8"/>
+    <rect x="382" y="33" width="230" height="86" rx="8"/>
+    <rect x="382" y="183" width="230" height="86" rx="8"/>
+    <rect x="733" y="105" width="158" height="99" rx="8"/>
+  </g>
+  <g fill="none" stroke="#156e8b" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M186 120H235V57H382"/><path d="M382 96H271V139H186"/>
+    <path d="M186 169H235V224H382"/><path d="M382 251H271V189H186"/>
+    <path d="M186 155H733"/>
+  </g>
+  <g fill="#132e43" font-family="sans-serif" font-size="17">
+    <text x="107" y="160" text-anchor="middle" font-weight="bold">CPU core</text>
+    <text x="497" y="69" text-anchor="middle" font-weight="bold">Instruction memory</text>
+    <text x="497" y="93" text-anchor="middle">Fetch address → word</text>
+    <text x="497" y="218" text-anchor="middle" font-weight="bold">Data memory</text>
+    <text x="497" y="242" text-anchor="middle">Read data or store ACK</text>
+    <text x="812" y="146" text-anchor="middle" font-weight="bold">Scoreboard</text>
+    <text x="812" y="174" text-anchor="middle">Compare with Sail</text>
+    <text x="410" y="144">Retirement record</text>
+  </g>
+</svg>

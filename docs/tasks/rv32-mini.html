@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini RV32 processor · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+    </div>
+  </header>
+  <main class="wrap section task-page">
+    <p class="category">Medium · RTL</p>
+    <h1>Mini RV32 processor</h1>
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <img src="../assets/diagrams/rv32-mini.svg" alt="The core exchanges requests and responses with separate instruction and data memories, and sends retirement records to a scoreboard.">
+      </div>
+      <figcaption>Each memory port has its own request and response handshakes. The scoreboard compares retired instructions independently of their cycle numbers.</figcaption>
+    </figure>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p>Implement the synthesizable module <code>core</code> in <code>core.sv</code> using the supplied ports. Support RV32I encodings for ADD, SUB, ADDI, AND, OR, XOR, LW, SW, BEQ, BNE and JAL. Programs use only those instructions with aligned accesses. Synchronous active-high reset sets PC and architectural registers to zero and cancels outstanding requests on both sides. Register x0 always reads as zero.</p>
+      <p>All transfers occur on rising edges with valid and ready asserted. Keep each request and its payload stable until accepted. Allow at most one outstanding request per memory port. A response arrives no earlier than the cycle after its request and remains valid until accepted. The instruction response is the addressed word. Data requests carry an aligned byte address, a write flag and a write value. A write response acknowledges the store and carries no meaningful read data. Issue exactly one data request per LW or SW in program order. Instruction and data memories are separate.</p>
+      <p>Assert <code>retire_valid</code> for each instruction at its retirement edge in program order. Output its original PC and instruction word. Set <code>retire_reg_write</code> for writes to x1–x31 and drive <code>retire_rd</code> and <code>retire_value</code>. Set <code>retire_store</code> for SW and drive <code>retire_addr</code> and <code>retire_data</code>. Inactive payload fields are ignored. Retire a load or store on or after the edge accepting its data response. The testbench ends when a store to <code>0x200</code> retires. The implementation may choose any internal schedule, and must make progress under finite memory delays.</p>
+    </article>
+    <section aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Unit</th><th scope="col">Independent collection</th></tr></thead>
+          <tbody>
+            <tr><td>Architectural behaviour</td><td>Instruction sequence and effects</td><td>Icarus compares retired instructions and transferred data requests against Sail-generated records.</td></tr>
+            <tr><td>Handshake behaviour</td><td>Valid and payload stability</td><td>The bench inserts request stalls and response delays. Memory operations can retire only once their responses have been accepted.</td></tr>
+            <tr><td>Performance</td><td>Clock cycles</td><td>Count from reset release to the ending store under fast and delayed memory profiles.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Reference result</h2>
+      <figure class="technical-figure">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Measured reference cycle counts">
+          <table class="protocol-table">
+            <thead><tr><th scope="col">Program</th><th scope="col">Retired instructions</th><th scope="col">Fast memory (cycles)</th><th scope="col">Delayed memory (cycles)</th></tr></thead>
+            <tbody><tr><td>Three-word sum</td><td>19</td><td>65</td><td>122</td></tr></tbody>
+          </table>
+        </div>
+        <figcaption>Icarus measurements for the multicycle reference. The program writes 27 to <code>0x200</code> in both profiles.</figcaption>
+      </figure>
+    </section>
+    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/examples/cpu">Public example and Sail trace generator</a></p>
+  </main>
+</body>
+</html>
