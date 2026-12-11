@@ -96,7 +96,7 @@ sudo systemctl enable --now docker
 curl -fsSL https://astral.sh/uv/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"
 sudo install -m 755 "$(command -v uv)" /usr/local/bin/uv
-sudo env UV_TOOL_DIR=/opt/bench-tools UV_TOOL_BIN_DIR=/usr/local/bin make tools
+sudo env UV_TOOL_DIR=/opt/bench-tools UV_TOOL_BIN_DIR=/usr/local/bin UV_PYTHON_INSTALL_DIR=/opt/bench-python make tools UV_TOOL_ARGS=--reinstall
 sudo make image
 sudo make physical-image
 sudo apt-get clean
@@ -119,9 +119,11 @@ if [[ -n ${BENCH_ENV_FILE:-} ]]; then
     extra=(--env-file bench.env)
 fi
 model_args=()
+version_args=()
+if [[ -n ${BENCH_HARNESS_VERSION:-} ]]; then version_args=(--agent-kwarg "version=$BENCH_HARNESS_VERSION"); fi
 if [[ $agent != oracle ]]; then model_args=(-m "$model"); fi
 printf -v command '%q ' harbor run -p task -e docker -a "$agent" "${model_args[@]}" \
-    --artifact /workspace "${extra[@]}"
+    --artifact /workspace "${version_args[@]}" "${extra[@]}"
 if [[ -n ${BENCH_CHECKPOINT_INTERVAL:-} ]]; then
     scp "${options[@]}" -P "$port" "$root/scripts/capture.sh" "$guest:capture.sh"
     printf -v capture_command 'nohup bash capture.sh %q > capture.log 2>&1 < /dev/null & echo $! > capture.pid' "$BENCH_CHECKPOINT_INTERVAL"

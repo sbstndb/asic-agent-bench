@@ -1,0 +1,27 @@
+name: Benchmark smoke tests
+on:
+  pull_request:
+    paths:
+      - tasks/**
+      - images/**
+      - scripts/**
+      - Makefile
+      - .github/workflows/smoke.yml
+  push:
+    branches: [main]
+    paths:
+      - tasks/**
+      - images/**
+      - scripts/**
+      - Makefile
+      - .github/workflows/smoke.yml
+permissions:
+  contents: read
+jobs:
+  rtl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: make image smoke
+      - run: python3 -m py_compile scripts/*.py
+      - run: for script in scripts/*.sh; do bash -n "$script" || exit; done

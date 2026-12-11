@@ -3,7 +3,7 @@ HARBOR ?= harbor
 
 .PHONY: tools image smoke
 tools:
-	uv tool install --python 3.13 'git+https://github.com/harbor-framework/harbor.git@$(HARBOR_COMMIT)'
+	uv tool install $(UV_TOOL_ARGS) --python 3.13 'git+https://github.com/harbor-framework/harbor.git@$(HARBOR_COMMIT)'
 
 image:
 	docker build --platform linux/amd64 -f images/rtl.Dockerfile -t asic-agent-bench-rtl:local .

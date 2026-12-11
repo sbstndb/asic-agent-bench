@@ -32,3 +32,8 @@ a un nom, des runs et, si disponibles, un lien vers les données détaillées.
 Omettre toute mesure indisponible ou utiliser null. Publier les trajectoires,
 les tokens et les détails de provenance dans les données liées de la campagne.
 Conserver uniquement les données destinées à être publiques dans ce dossier.
+
+Le dépôt est actuellement publié depuis la branche `main` à la racine.
+L'adresse `/asic-agent-bench/docs/` sert le catalogue et l'index racine le
+redirige vers cette adresse. Le workflow personnalisé reste déclenchable
+manuellement si la source Pages passe à GitHub Actions.
