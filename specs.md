@@ -109,6 +109,10 @@ reference.
   constraints, and cycle budget using the measured reference. Report program
   cycles separately from agent wall time, CPU time, and provider cost.
 
+The [public CPU oracle example](examples/cpu/README.md) uses Sail RISC-V
+0.17.1 to generate expected instruction and memory effects offline. The
+memory-delay schedule and cycle count belong to the RTL testbench.
+
 ## Publishing test cases
 
 Publish canonical task descriptions on GitHub Pages. Each description presents
