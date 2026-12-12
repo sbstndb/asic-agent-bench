@@ -149,9 +149,9 @@
           "cost_coverage": 8,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "iverilog": 2,
+            "vvp": 2,
             "verilator": 1,
-            "vvp": 2
+            "iverilog": 2
           },
           "nonzero_shell_results": 0,
           "difficulty": "very-easy"
@@ -226,9 +226,9 @@
           "cost_coverage": 10,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "iverilog": 3,
+            "vvp": 3,
             "verilator": 2,
-            "vvp": 3
+            "iverilog": 3
           },
           "nonzero_shell_results": 0,
           "difficulty": "very-easy"
@@ -469,9 +469,9 @@
           "cost_coverage": 10,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "iverilog": 4,
+            "vvp": 4,
             "verilator": 2,
-            "vvp": 4
+            "iverilog": 4
           },
           "nonzero_shell_results": 0,
           "difficulty": "very-easy"
@@ -1148,9 +1148,9 @@
           "cost_coverage": 22,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "iverilog": 9,
+            "vvp": 7,
             "verilator": 2,
-            "vvp": 7
+            "iverilog": 9
           },
           "nonzero_shell_results": 2,
           "difficulty": "easy"
@@ -1541,28 +1541,32 @@
               "cpu_seconds": 73.59292,
               "qualified": true,
               "quality": 1,
-              "logged_requests": 49
+              "logged_requests": 49,
+              "logged_cost_usd": 0.023237336
             },
             {
               "wall_seconds": 1176,
               "cpu_seconds": 75.51557,
               "qualified": true,
               "quality": 1,
-              "logged_requests": 51
+              "logged_requests": 51,
+              "logged_cost_usd": 0.023609676
             },
             {
               "wall_seconds": 1206,
               "cpu_seconds": 82.489561,
               "qualified": true,
               "quality": 1,
-              "logged_requests": 54
+              "logged_requests": 54,
+              "logged_cost_usd": 0.026199247
             },
             {
               "wall_seconds": 1206,
               "cpu_seconds": 82.581503,
               "qualified": true,
               "quality": 1,
-              "logged_requests": 54
+              "logged_requests": 54,
+              "logged_cost_usd": 0.026199247
             }
           ],
           "comparison": {
@@ -1699,6 +1703,88 @@
             "g++": 6
           },
           "nonzero_shell_results": 3,
+          "difficulty": "medium"
+        },
+        {
+          "task": "tlm-fifo-cosim",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/qwen/qwen4-35b-a3b",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 306.624901,
+          "grader_wall_seconds": 6.843431711895391,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 94.33,
+          "cost_usd": null,
+          "input_tokens": 2035591,
+          "cached_tokens": 1767168,
+          "output_tokens": 46242,
+          "first_qualified_wall_seconds": 91,
+          "first_qualified_cpu_seconds": 13.729289,
+          "turns": 48,
+          "model_requests": 48,
+          "tool_calls": 47,
+          "trajectory": [
+            {
+              "wall_seconds": 30,
+              "cpu_seconds": 11.542384,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.00108384
+            },
+            {
+              "wall_seconds": 91,
+              "cpu_seconds": 13.729289,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 8,
+              "logged_cost_usd": 0.006513468
+            },
+            {
+              "wall_seconds": 301,
+              "cpu_seconds": 59.920498,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 44
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 3600,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "0894f083cc01090023eb1410500eb005016a3cd38fab9949c6ae816ee19a4705"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 330,
+          "checkpoint_count": 3,
+          "valid_checkpoints": 2,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 48,
+          "cost_coverage": 42,
+          "tool_mentions": {
+            "g++": 9,
+            "verilator": 17
+          },
+          "nonzero_shell_results": 4,
           "difficulty": "medium"
         }
       ],
