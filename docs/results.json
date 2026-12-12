@@ -1410,8 +1410,8 @@
           "input_tokens": 2258470,
           "cached_tokens": 1570816,
           "output_tokens": 39738,
-          "first_qualified_wall_seconds": null,
-          "first_qualified_cpu_seconds": null,
+          "first_qualified_wall_seconds": 844,
+          "first_qualified_cpu_seconds": 55.249708,
           "turns": 55,
           "model_requests": 55,
           "tool_calls": 54,
@@ -1439,6 +1439,130 @@
               "quality": null,
               "logged_requests": 12,
               "logged_cost_usd": 0.005312432
+            },
+            {
+              "wall_seconds": 302,
+              "cpu_seconds": 21.626643,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 16,
+              "logged_cost_usd": 0.006273943
+            },
+            {
+              "wall_seconds": 332,
+              "cpu_seconds": 25.629603,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 21,
+              "logged_cost_usd": 0.006896687
+            },
+            {
+              "wall_seconds": 362,
+              "cpu_seconds": 33.143947,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 26,
+              "logged_cost_usd": 0.007416885
+            },
+            {
+              "wall_seconds": 392,
+              "cpu_seconds": 35.852361,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 30,
+              "logged_cost_usd": 0.007845126
+            },
+            {
+              "wall_seconds": 483,
+              "cpu_seconds": 38.13195,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 31,
+              "logged_cost_usd": 0.008678847
+            },
+            {
+              "wall_seconds": 513,
+              "cpu_seconds": 45.773466,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 34,
+              "logged_cost_usd": 0.010925818
+            },
+            {
+              "wall_seconds": 784,
+              "cpu_seconds": 54.520832,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 35,
+              "logged_cost_usd": 0.01157603
+            },
+            {
+              "wall_seconds": 844,
+              "cpu_seconds": 55.249708,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 37,
+              "logged_cost_usd": 0.017530932
+            },
+            {
+              "wall_seconds": 874,
+              "cpu_seconds": 56.509296,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 38,
+              "logged_cost_usd": 0.0184654
+            },
+            {
+              "wall_seconds": 905,
+              "cpu_seconds": 60.844613,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 41,
+              "logged_cost_usd": 0.02027246
+            },
+            {
+              "wall_seconds": 965,
+              "cpu_seconds": 63.424109,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 43,
+              "logged_cost_usd": 0.020985322
+            },
+            {
+              "wall_seconds": 995,
+              "cpu_seconds": 70.003867,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 44,
+              "logged_cost_usd": 0.022418784
+            },
+            {
+              "wall_seconds": 1146,
+              "cpu_seconds": 73.59292,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 49
+            },
+            {
+              "wall_seconds": 1176,
+              "cpu_seconds": 75.51557,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 51
+            },
+            {
+              "wall_seconds": 1206,
+              "cpu_seconds": 82.489561,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 54
+            },
+            {
+              "wall_seconds": 1206,
+              "cpu_seconds": 82.581503,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 54
             }
           ],
           "comparison": {
@@ -1461,8 +1585,8 @@
           "metric_label": "Verdict",
           "metric_direction": "max",
           "wall_seconds_including_export": 1225,
-          "checkpoint_count": 3,
-          "valid_checkpoints": 0,
+          "checkpoint_count": 19,
+          "valid_checkpoints": 9,
           "observed_regressions": 0,
           "native_turns": 1,
           "provider_requests": 55,
@@ -1473,7 +1597,8 @@
             "make": 12
           },
           "nonzero_shell_results": 6,
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "finding": "All 19 snapshots were replayed after relocating a guest workspace symlink during extraction. The submitted model and final grade are unchanged."
         }
       ],
       "kind": "qwen4-through-medium-v1",
