@@ -149,8 +149,8 @@
           "cost_coverage": 8,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "vvp": 2,
             "iverilog": 2,
+            "vvp": 2,
             "verilator": 1
           },
           "nonzero_shell_results": 0,
@@ -226,9 +226,9 @@
           "cost_coverage": 10,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "verilator": 2,
+            "iverilog": 3,
             "vvp": 3,
-            "iverilog": 3
+            "verilator": 2
           },
           "nonzero_shell_results": 0,
           "difficulty": "very-easy"
@@ -469,9 +469,9 @@
           "cost_coverage": 10,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "verilator": 2,
+            "iverilog": 4,
             "vvp": 4,
-            "iverilog": 4
+            "verilator": 2
           },
           "nonzero_shell_results": 0,
           "difficulty": "very-easy"
@@ -1148,9 +1148,9 @@
           "cost_coverage": 22,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "verilator": 2,
+            "iverilog": 9,
             "vvp": 7,
-            "iverilog": 9
+            "verilator": 2
           },
           "nonzero_shell_results": 2,
           "difficulty": "easy"
@@ -1597,8 +1597,8 @@
           "cost_coverage": 55,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "verilator": 18,
             "g++": 3,
+            "verilator": 18,
             "make": 12
           },
           "nonzero_shell_results": 6,
@@ -1783,8 +1783,8 @@
           "cost_coverage": 48,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "verilator": 17,
-            "g++": 9
+            "g++": 9,
+            "verilator": 17
           },
           "nonzero_shell_results": 4,
           "difficulty": "medium"
@@ -2225,6 +2225,115 @@
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
             "g++": 6
+          },
+          "nonzero_shell_results": 3,
+          "difficulty": "medium"
+        },
+        {
+          "task": "axis-downsize",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/qwen/qwen4-35b-a3b",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 264.122315,
+          "grader_wall_seconds": 0.6962256929837167,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 40.65,
+          "cost_usd": 0.040810244,
+          "input_tokens": 2031147,
+          "cached_tokens": 1628928,
+          "output_tokens": 48908,
+          "first_qualified_wall_seconds": 152,
+          "first_qualified_cpu_seconds": 14.094652,
+          "turns": 35,
+          "model_requests": 35,
+          "tool_calls": 37,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 11.101803,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.0007981
+            },
+            {
+              "wall_seconds": 152,
+              "cpu_seconds": 14.094652,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 4,
+              "logged_cost_usd": 0.01018642
+            },
+            {
+              "wall_seconds": 182,
+              "cpu_seconds": 14.947516,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 10,
+              "logged_cost_usd": 0.020948396
+            },
+            {
+              "wall_seconds": 212,
+              "cpu_seconds": 15.954106,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 18,
+              "logged_cost_usd": 0.030038348
+            },
+            {
+              "wall_seconds": 242,
+              "cpu_seconds": 17.1957,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 29,
+              "logged_cost_usd": 0.03610022
+            },
+            {
+              "wall_seconds": 272,
+              "cpu_seconds": 18.56953,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 34,
+              "logged_cost_usd": 0.039955676
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 7200,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "18ca577c28043304e52c4be77fc7bf43598daa40afb70c8de649805ed38a7fa2"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 286,
+          "checkpoint_count": 6,
+          "valid_checkpoints": 5,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 35,
+          "cost_coverage": 35,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "iverilog": 11,
+            "vvp": 12,
+            "verilator": 5
           },
           "nonzero_shell_results": 3,
           "difficulty": "medium"
