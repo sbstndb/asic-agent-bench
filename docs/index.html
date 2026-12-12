@@ -45,7 +45,7 @@
     <section class="wrap catalogue-section" id="catalogue" aria-labelledby="catalogue-heading">
       <div class="catalogue-title">
         <h2 id="catalogue-heading">Test cases</h2>
-        <p id="catalogue-count" role="status">43 test cases</p>
+        <p id="catalogue-count" role="status">47 test cases</p>
       </div>
       <div class="catalogue-layout">
         <form class="catalogue-filters" id="catalogue-filters" role="search" aria-label="Filter test cases" hidden>
@@ -565,12 +565,52 @@
           <section class="task-group" data-domain-group="formal" aria-labelledby="domain-formal">
             <div class="group-title">
               <h3 id="domain-formal">Formal verification</h3>
-              <span class="group-count">1 task</span>
+              <span class="group-count">5 tasks</span>
             </div>
+            <article class="task-entry" data-domain="formal" data-difficulty="easy" data-verification="formal" data-topic="Formal verification">
+              <div class="task-name">
+                <h4><a href="tasks/formal-gray.html">Gray code equivalence</a></h4>
+                <p>Repair an eight-bit encoder and decoder and establish equivalence over every input pair.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Easy</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Formal proof</li></ul>
+              </div>
+            </article>
             <article class="task-entry" data-domain="formal" data-difficulty="medium" data-verification="formal" data-topic="Formal verification">
               <div class="task-name">
                 <h4><a href="tasks/arbiter-formal.html">Round-robin formal monitor</a></h4>
                 <p>Prove the correct arbiter and expose faulty variants with counterexamples.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Medium</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Formal proof</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="formal" data-difficulty="medium" data-verification="formal" data-topic="Formal verification">
+              <div class="task-name">
+                <h4><a href="tasks/formal-credit.html">Shortest credit counterexample</a></h4>
+                <p>Find the shortest sequence that makes a flow-control counter disagree with its specification.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Medium</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Formal proof</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="formal" data-difficulty="hard" data-verification="formal" data-topic="Formal verification">
+              <div class="task-name">
+                <h4><a href="tasks/formal-fifo.html">FIFO refinement by induction</a></h4>
+                <p>Prove a two-entry circular FIFO refines an abstract queue for arbitrary stalls and transfers.</p>
+              </div>
+              <div class="task-facts">
+                <span class="task-level">Hard</span>
+                <ul class="task-checks" aria-label="Verification methods"><li>Formal proof</li></ul>
+              </div>
+            </article>
+            <article class="task-entry" data-domain="formal" data-difficulty="medium" data-verification="formal" data-topic="Formal verification">
+              <div class="task-name">
+                <h4><a href="tasks/lean-sat8.html">Saturating addition in Lean 4</a></h4>
+                <p>Implement a signed byte adder and prove its output equal to a wider saturation model in Lean 4.</p>
               </div>
               <div class="task-facts">
                 <span class="task-level">Medium</span>

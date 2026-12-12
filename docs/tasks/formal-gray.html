@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gray code equivalence · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/formal-gray">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>Formal verification<span>/</span>formal-gray</div>
+          <h1>Gray code equivalence</h1>
+          <p>Repair an eight-bit encoder and decoder and establish equivalence over every input pair.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Circuit repair</dd></div>
+          <div><dt>Difficulty</dt><dd>Easy</dd></div>
+          <div><dt>Agent limit</dt><dd>30 min</dd></div>
+          <div><dt>Verification</dt><dd>Formal proof</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
+      </nav>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>Does incrementing the binary counter change exactly one transmitted bit, including at wraparound?</p>
+      </div>
+      <div class="exhibit">
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <a href="../assets/diagrams/formal-gray.svg" title="Open full-size diagram"><img src="../assets/diagrams/formal-gray.svg" alt="Cyclic adjacency · 255 → 0"></a>
+      </div>
+      <figcaption>The wraparound transition exercises the most significant bit. A round trip alone would also accept the identity function.</figcaption>
+    </figure>
+      </div>
+    </section>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p data-topic="Interface">Edit only <code>codec.sv</code>. Keep the module name and ports. Provide combinational, synthesizable SystemVerilog with no assumptions or internal state.</p>
+      <p data-topic="Encoding">Encode unsigned byte b as b XOR (b shifted logically right by one). Independently decode any byte g into its unique unsigned binary value. Require an exact round trip and a one-bit change between the codes for b and b + 1 modulo 256.</p>
+      <p data-topic="Local proof">Use Yosys SAT with a combinational miter. Check the decoder on arbitrary g, including values unrelated to the encoder input.</p>
+    </article>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Unit</th><th scope="col">Independent collection</th></tr></thead>
+          <tbody>
+            <tr><td>Codec</td><td>Universal equality</td><td>Prove the canonical encoding, inverse and round trip.</td></tr>
+            <tr><td>Adjacency</td><td>Hamming distance 1</td><td>Check that XOR of successive codes is a nonzero power of two.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="reference-heading" id="reference">
+      <h2 id="reference-heading">Reference result</h2>
+      <figure class="technical-figure"><div class="table-wrap" tabindex="0" role="region" aria-label="Proof obligations">
+        <table class="protocol-table"><thead><tr><th scope="col">Obligation</th><th scope="col">Domain</th><th scope="col">Outcome</th></tr></thead><tbody>
+          <tr><td data-col="Obligation">Combined miter</td><td data-col="Domain">65,536 input pairs</td><td data-col="Outcome">Proved</td></tr>
+          <tr><td data-col="Obligation">Wraparound</td><td data-col="Domain">255 to 0</td><td data-col="Outcome">One bit changes</td></tr>
+        </tbody></table></div>
+        <figcaption>The SAT solver excludes a violating assignment for all pairs of eight-bit ports.</figcaption>
+      </figure>
+    </section>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/formal-gray">Task source</a> · <a href="https://github.com/YosysHQ/yosys">Yosys</a></p>
+    </div>
+  </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="fifo-async.html">Asynchronous FIFO ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
+</body>
+</html>

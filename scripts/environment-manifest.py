@@ -63,6 +63,7 @@ printf '%s\t%s\n' "yosys" "$yosys_version"
 yosys_sha=$(sha256sum "$(command -v "$yosys_path")")
 printf '%s\t%s\n' "yosys_executable_sha256" "${yosys_sha%% *}"
 version iverilog iverilog -V
+if command -v lean >/dev/null; then version lean lean --version; fi
 if [[ -f /usr/include/systemc ]]; then
     version systemc dpkg-query -W libsystemc-dev
     version g++ g++ --version

@@ -57,6 +57,10 @@ test runs the reference solution and grader without calling a model.
 | `rv32-mini` | CPU/RTL | Implement an RV32 subset and verify the retirement trace against Sail |
 | `rv32-mini-ppa` | CPU/ASAP7 | Reduce the area of a working core under per-program cycle limits |
 | `scan-chain` | DFT | Add scan shift and capture to a working register |
+| [formal-gray](docs/tasks/formal-gray.html) | Formal | Prove Gray encoding, decoding and adjacency |
+| [formal-credit](docs/tasks/formal-credit.html) | Formal | Find a shortest counterexample |
+| [formal-fifo](docs/tasks/formal-fifo.html) | Formal | Construct an inductive FIFO refinement relation |
+| [lean-sat8](docs/tasks/lean-sat8.html) | Lean 4 | Prove equivalence of a saturating byte adder |
 | `arbiter-formal` | Formal | Prove a round-robin arbiter and detect faulty variants |
 | `tcm-macro` | Memory/ASAP7 | Place and route a 4 KiB TCM backed by four SRAM abstracts |
 
@@ -135,6 +139,53 @@ in the VM. The host needs x86-64 QEMU, qemu-img, xorriso, SSH, and access to
 KVM. Set `BENCH_ACCEL=tcg` to use emulation. The guest uses host CPU
 features with KVM and QEMU's `max` CPU model with TCG. Override the CPU model
 with `BENCH_CPU_MODEL` when needed.
+
+### Offline qualification
+
+Run the following on the controller with all four images installed. Select a
+fresh directory on a volume with space for logs and keep the raw data private.
+
+```sh
+python3 scripts/check-sealed.py
+for control in reference starter mutant
+do
+  python3 scripts/qualify-suite.py results/qualification --control "$control" || exit 1
+done
+python3 scripts/qualification-report.py results/qualification
+```
+
+Each trusted control gets a new offline container. The reference must pass, the
+starter must fail and one targeted change to the reference must be detected.
+A missing file in an empty starter can be intentional. Inspect the negative
+logs for infrastructure errors before interpreting a rejection as a detected
+fault. The controls exercise individual faults, without estimating exhaustive
+mutation coverage. Use `--grader-root` with task IDs to qualify separate local
+test packs. The report accepts `--prior` pointing to an earlier run with the
+same directory layout to compare standard-cell area, setup and hold slack and
+routing violations. The GCD benchmark uses relative timing preservation.
+
+The bundle audit checks the generated brief, stub verifier and selected file
+hashes. It does not prevent an agent from retrieving a public repository over
+the network. Keep campaign inputs separate and review transcripts.
+
+### Formal verification
+
+The three RTL proof missions and the arbiter monitor use Yosys SAT in the RTL image.
+For the optional [Lean 4.22.0](https://github.com/leanprover/lean4/releases/tag/v4.22.0)
+case, install zstd and curl on the x86-64 host. Build the RTL image first. The
+Lean extension verifies the release SHA-256 and uses the bundled CaDiCaL solver.
+
+```sh
+make lean-image
+make smoke-lean
+scripts/vm-run.sh --add-lean PREINSTALLED.qcow2 lean-guest
+```
+
+The last command extends a prepared VM with cached RTL harnesses. Use
+`lean-guest/base.qcow2` for Lean runs. Set `LEAN_ARCHIVE` to an existing
+release archive to avoid another download. The proof checker restricts
+the term language and tactics and records the actual axiom dependencies.
+The trust base includes native reduction via `Lean.ofReduceBool`.
 
 ### SystemC environment
 

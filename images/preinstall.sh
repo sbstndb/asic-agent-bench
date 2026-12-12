@@ -11,6 +11,13 @@ do
     read -r name version cli package <<< "$spec"
     tag="$name-$version"
     rtl="asic-agent-bench-rtl:$tag"
+    if [[ ${1:-} == lean ]]; then
+        lean="asic-agent-bench-lean:$tag"
+        docker build --progress plain --build-arg "RTL=$rtl" --build-arg BASE=asic-agent-bench-lean:local \
+            -t "$lean" - < harness-physical.Dockerfile
+        docker run --rm --network none --entrypoint "$cli" "$lean" --version | grep -F "$version"
+        continue
+    fi
     if [[ ${1:-} != systemc ]]; then
         docker build --progress plain --build-arg "PACKAGE=$package" --build-arg "VERSION=$version" \
             -t "$rtl" - < harness.Dockerfile

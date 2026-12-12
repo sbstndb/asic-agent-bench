@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 264" role="img" aria-labelledby="title description">
+<title id="title">Refinement · one word, read pointer 1</title><desc id="description">The relation must allow stale values in unused storage. Reset does not initialize the data arrays.</desc>
+<rect width="900" height="264" fill="#f3f7f8"/>
+<g fill="#18384b" font-family="system-ui,sans-serif"><text x="24" y="35" font-size="21" font-weight="600">Refinement · one word, read pointer 1</text>
+<rect x="24" y="66" width="252" height="88" rx="4" fill="#fff" stroke="#7199a6"/>
+<g text-anchor="middle" font-size="18"><text x="150" y="99">Physical slots</text>
+<text x="150" y="132" font-family="monospace">x = ?   y = 0xB</text><text x="150" y="195" font-size="16">Unused slot is arbitrary</text></g>
+<path d="M276 110h46m-9 -6l9 6 -9 6" fill="none" stroke="#147069" stroke-width="2"/>
+<rect x="324" y="66" width="252" height="88" rx="4" fill="#fff" stroke="#7199a6"/>
+<g text-anchor="middle" font-size="18"><text x="450" y="99">Read pointer</text>
+<text x="450" y="132" font-family="monospace">rd = 1   count = 1</text><text x="450" y="195" font-size="16">Select the valid word</text></g>
+<path d="M576 110h46m-9 -6l9 6 -9 6" fill="none" stroke="#147069" stroke-width="2"/>
+<rect x="624" y="66" width="252" height="88" rx="4" fill="#d4efe9" stroke="#7199a6"/>
+<g text-anchor="middle" font-size="18"><text x="750" y="99">Abstract queue</text>
+<text x="750" y="132" font-family="monospace">head = 0xB   n = 1</text><text x="750" y="195" font-size="16">Tail is unconstrained</text></g>
+</g></svg>

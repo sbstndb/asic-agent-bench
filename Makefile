@@ -25,3 +25,10 @@ systemc-image:
 
 smoke-systemc:
 	python3 scripts/smoke.py --systemc
+
+.PHONY: lean-image smoke-lean
+lean-image:
+	bash images/build-lean.sh
+
+smoke-lean:
+	python3 scripts/smoke.py --lean

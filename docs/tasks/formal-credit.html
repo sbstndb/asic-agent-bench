@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shortest credit counterexample · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/formal-credit">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>Formal verification<span>/</span>formal-credit</div>
+          <h1>Shortest credit counterexample</h1>
+          <p>Find the shortest sequence that makes a flow-control counter disagree with its specification.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Counterexample search</dd></div>
+          <div><dt>Difficulty</dt><dd>Medium</dd></div>
+          <div><dt>Agent limit</dt><dd>45 min</dd></div>
+          <div><dt>Verification</dt><dd>Formal proof</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
+      </nav>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>What happens when a refund arrives on the same edge as a request that cannot issue?</p>
+      </div>
+      <div class="exhibit">
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <a href="../assets/diagrams/formal-credit.svg" title="Open full-size diagram"><img src="../assets/diagrams/formal-credit.svg" alt="State transition · one rising edge"></a>
+      </div>
+      <figcaption>A request and a refund are independent events. The issue decision uses the pre-edge credit balance.</figcaption>
+    </figure>
+      </div>
+    </section>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p data-topic="Design">The fixed <code>credits.sv</code> starts with four credits. Each edge has independent send and refund inputs. A send consumes one credit only if at least one was available before the edge. Then apply the refund, saturating at four. Compare the resulting state after every edge.</p>
+      <p data-topic="Deliverable">Submit <code>trace.txt</code> with one pair of binary digits per line, send first and refund second, no separators. Supply 1–16 pairs. The final state must differ and no shorter input sequence may expose any mismatch. Leave the RTL untouched.</p>
+      <p data-topic="Local proof">Use Yosys sequential SAT to identify a witness. The initial state precedes the first input pair.</p>
+    </article>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Unit</th><th scope="col">Independent collection</th></tr></thead>
+          <tbody>
+            <tr><td>Witness</td><td>Definite mismatch</td><td>Constrain each input pair and prove divergence at the last state.</td></tr>
+            <tr><td>Minimality</td><td>Edges</td><td>Leave inputs free and exclude any mismatch through the preceding state.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="reference-heading" id="reference">
+      <h2 id="reference-heading">Reference result</h2>
+      <figure class="technical-figure"><div class="table-wrap" tabindex="0" role="region" aria-label="Proof obligations">
+        <table class="protocol-table"><thead><tr><th scope="col">Edges</th><th scope="col">Inputs</th><th scope="col">Result</th></tr></thead><tbody>
+          <tr><td data-col="Edges">1–4</td><td data-col="Inputs">Unconstrained</td><td data-col="Result">No mismatch</td></tr>
+          <tr><td data-col="Edges">5</td><td data-col="Inputs">Reference witness</td><td data-col="Result">Mismatch</td></tr>
+        </tbody></table></div>
+        <figcaption>SAT frame one holds the initial state. Five transitions require six frames.</figcaption>
+      </figure>
+    </section>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/formal-credit">Task source</a> · <a href="https://github.com/YosysHQ/yosys">Yosys</a></p>
+    </div>
+  </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="arbiter-formal.html">Round-robin formal monitor ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
+</body>
+</html>

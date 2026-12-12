@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 264" role="img" aria-labelledby="title description">
+<title id="title">State transition · one rising edge</title><desc id="description">A request and a refund are independent events. The issue decision uses the pre-edge credit balance.</desc>
+<rect width="900" height="264" fill="#f3f7f8"/>
+<g fill="#18384b" font-family="system-ui,sans-serif"><text x="24" y="35" font-size="21" font-weight="600">State transition · one rising edge</text>
+<rect x="24" y="66" width="252" height="88" rx="4" fill="#fff" stroke="#7199a6"/>
+<g text-anchor="middle" font-size="18"><text x="150" y="99">Available</text>
+<text x="150" y="132" font-family="monospace">c ∈ {0, 1, 2, 3, 4}</text><text x="150" y="195" font-size="16">Sample before the edge</text></g>
+<path d="M276 110h46m-9 -6l9 6 -9 6" fill="none" stroke="#147069" stroke-width="2"/>
+<rect x="324" y="66" width="252" height="88" rx="4" fill="#fff" stroke="#7199a6"/>
+<g text-anchor="middle" font-size="18"><text x="450" y="99">Issue</text>
+<text x="450" y="132" font-family="monospace">i = send ∧ (c &gt; 0)</text><text x="450" y="195" font-size="16">Issue depends on old state</text></g>
+<path d="M576 110h46m-9 -6l9 6 -9 6" fill="none" stroke="#147069" stroke-width="2"/>
+<rect x="624" y="66" width="252" height="88" rx="4" fill="#d4efe9" stroke="#7199a6"/>
+<g text-anchor="middle" font-size="18"><text x="750" y="99">Reference state</text>
+<text x="750" y="132" font-family="monospace">min(4, c − i + refund)</text><text x="750" y="195" font-size="16">Compare after the edge</text></g>
+</g></svg>

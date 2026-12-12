@@ -6,9 +6,10 @@ prepare=0
 acceleration=${BENCH_ACCEL:-kvm}
 cpu_model=${BENCH_CPU_MODEL:-host}
 if [[ $acceleration != kvm && -z ${BENCH_CPU_MODEL:-} ]]; then cpu_model=max; fi
-if [[ $# == 3 && ( $1 == --preinstall || $1 == --add-systemc ) ]]; then
+if [[ $# == 3 && ( $1 == --preinstall || $1 == --add-systemc || $1 == --add-lean ) ]]; then
     prepare=3
     if [[ $1 == --add-systemc ]]; then prepare=4; fi
+    if [[ $1 == --add-lean ]]; then prepare=5; fi
     base=$(realpath -e "$2")
     output=$(realpath -m "$3")
 elif [[ $# == 2 && $1 == --resume-prepare ]]; then
@@ -51,6 +52,7 @@ else
     echo "Usage: $0 BASE.qcow2 TASK HARNESS MODEL OUTPUT" >&2
     echo "       $0 --prepare UBUNTU-CLOUD.qcow2 OUTPUT" >&2
     echo "       $0 --resume-prepare OUTPUT" >&2
+    echo "       $0 --add-lean FAST.qcow2 OUTPUT" >&2
     echo "       $0 --add-systemc FAST.qcow2 OUTPUT" >&2
     echo "       $0 --preinstall PREPARED.qcow2 OUTPUT" >&2
     exit 2
@@ -158,6 +160,9 @@ done
 ssh "${options[@]}" -p "$port" "$guest" 'cloud-init status --wait'
 if (( prepare )); then
     scp "${options[@]}" -P "$port" -r "$root/images" "$root/Makefile" "$root/scripts/environment-manifest.py" "$guest:"
+    if (( prepare == 5 )); then
+        docker save asic-agent-bench-lean:local | ssh "${options[@]}" -p "$port" "$guest" sudo docker load
+    fi
     ssh "${options[@]}" -p "$port" "$guest" bash -s -- "$prepare" <<'PROVISION'
 set -eu
 if (( $1 < 3 )); then
@@ -176,11 +181,15 @@ if (( $1 < 3 )); then
     sudo python3 environment-manifest.py asic-agent-bench-physical:local
     sudo apt-get clean
 fi
-sudo make systemc-image
-if [[ $1 == 4 ]]; then
-    sudo bash images/preinstall.sh systemc
+if [[ $1 == 5 ]]; then
+    sudo bash images/preinstall.sh lean
 else
-    sudo bash images/preinstall.sh
+    sudo make systemc-image
+    if [[ $1 == 4 ]]; then
+        sudo bash images/preinstall.sh systemc
+    else
+        sudo bash images/preinstall.sh
+    fi
 fi
 sudo fstrim -av
 sudo cloud-init clean --logs

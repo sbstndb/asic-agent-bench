@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saturating addition in Lean 4 · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/lean-sat8">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>Formal verification<span>/</span>lean-sat8</div>
+          <h1>Saturating addition in Lean 4</h1>
+          <p>Implement a signed byte adder and prove its output equal to a wider saturation model in Lean 4.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Machine-checked proof</dd></div>
+          <div><dt>Difficulty</dt><dd>Medium</dd></div>
+          <div><dt>Agent limit</dt><dd>60 min</dd></div>
+          <div><dt>Verification</dt><dd>Formal proof</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
+      </nav>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>How can an eight-bit datapath detect overflow after the high bit has already been discarded?</p>
+      </div>
+      <div class="exhibit">
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <a href="../assets/diagrams/lean-sat8.svg" title="Open full-size diagram"><img src="../assets/diagrams/lean-sat8.svg" alt="Signed addition · positive overflow"></a>
+      </div>
+      <figcaption>The theorem quantifies over both bytes. The drawing shows one overflow case, not an exhaustive simulation.</figcaption>
+    </figure>
+      </div>
+    </section>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p data-topic="Contract">Edit <code>Proof.lean</code>. Keep the import, specification and theorem signature exactly as supplied. The reference sign-extends both operands to nine bits, adds exactly, clamps to [−128, 127] and returns the low byte. In nine bits, 384 represents −128.</p>
+      <p data-topic="Circuit">Replace the body of circuit with a single eight-bit Lean expression. Use a, b, an optional let s binding, byte literals such as 127#8, addition, .msb, if–then–else and Boolean operations. Only the identifiers a, b, s, let, if, then, else, msb, true and false are accepted in the expression. Use ASCII without comments or new declarations and keep the file below 4 KiB.</p>
+      <p data-topic="Proof">Replace sorry with two tactic lines. Unfold both definitions in either order, then use <code>bv_decide</code>. Keep the final axiom report. Run <code>lean -j1 Proof.lean</code> with Lean 4.22 and its bundled solver. No external packages are required.</p>
+    </article>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Unit</th><th scope="col">Independent collection</th></tr></thead>
+          <tbody>
+            <tr><td>Equivalence</td><td>All 65,536 pairs</td><td>Lean checks the quantified bit-vector equality.</td></tr>
+            <tr><td>Trust boundary</td><td>Axiom report</td><td>Reject proof holes and additional axioms. The bundled decision procedure uses native reduction via Lean.ofReduceBool.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="reference-heading" id="reference">
+      <h2 id="reference-heading">Reference result</h2>
+      <figure class="technical-figure"><div class="table-wrap" tabindex="0" role="region" aria-label="Proof obligations">
+        <table class="protocol-table"><thead><tr><th scope="col">Operands</th><th scope="col">Wrapped sum</th><th scope="col">Clamped sum</th></tr></thead><tbody>
+          <tr><td data-col="Operands">100 + 50</td><td data-col="Wrapped sum">−106</td><td data-col="Clamped sum">127</td></tr>
+          <tr><td data-col="Operands">−100 − 50</td><td data-col="Wrapped sum">106</td><td data-col="Clamped sum">−128</td></tr>
+          <tr><td data-col="Operands">−100 + 50</td><td data-col="Wrapped sum">−50</td><td data-col="Clamped sum">−50</td></tr>
+        </tbody></table></div>
+        <figcaption>The reference theorem covers every signed byte pair. This checks the arithmetic model, without a Verilog equivalence claim.</figcaption>
+      </figure>
+    </section>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/lean-sat8">Task source</a> · <a href="https://lean-lang.org/doc/reference/latest/Basic-Types/Bitvectors/">Lean bit vectors</a></p>
+    </div>
+  </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="tlm-alu-codesign.html">SIMD ALU co-design ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
+</body>
+</html>

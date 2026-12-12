@@ -14,10 +14,11 @@ test "$(cat /logs/verifier/reward.txt)" = 1 || exit 44
 
 parser = argparse.ArgumentParser(description=__doc__)
 group = parser.add_mutually_exclusive_group()
+group.add_argument("--lean", action="store_true", help="Run Lean bit-vector proofs")
 group.add_argument("--systemc", action="store_true", help="Run the SystemC TLM exercises")
 group.add_argument("--physical", action="store_true", help="Run the physical-tool exercises")
 args = parser.parse_args()
-kind = "physical" if args.physical else "systemc" if args.systemc else "rtl"
+kind = "lean" if args.lean else "physical" if args.physical else "systemc" if args.systemc else "rtl"
 image = f"asic-agent-bench-{kind}:local"
 
 for task in sorted((ROOT / "tasks").iterdir()):
@@ -26,7 +27,7 @@ for task in sorted((ROOT / "tasks").iterdir()):
     if not (task / "solution" / "solve.sh").exists():
         continue
     print(task.name, flush=True)
-    limits = ["--cpus", "2", "--memory", "2g"] if args.systemc else []
+    limits = ["--cpus", "2", "--memory", "2g"] if args.systemc or args.lean else []
     subprocess.run(
         [
             "docker", "run", "--rm", *limits, "--network", "none", "--entrypoint", "bash",

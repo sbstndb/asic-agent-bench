@@ -20,7 +20,7 @@ page = root / "docs" / "tasks" / (args.task + ".html")
 )
 shutil.copyfile(source / "task.toml", args.output / "task.toml")
 environment = args.output / "environment"
-shutil.copytree(source / "environment", environment)
+shutil.copytree(source / "environment", environment, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
 shutil.copyfile(root / "scripts" / "bench-submit.sh", environment / "bench-submit.sh")
 with (environment / "Dockerfile").open("a") as dockerfile:
     dockerfile.write("\nCOPY bench-submit.sh /usr/local/bin/bench-submit\n")

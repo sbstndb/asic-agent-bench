@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FIFO refinement by induction · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/formal-fifo">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>Formal verification<span>/</span>formal-fifo</div>
+          <h1>FIFO refinement by induction</h1>
+          <p>Prove a two-entry circular FIFO refines an abstract queue for arbitrary stalls and transfers.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Invariant design</dd></div>
+          <div><dt>Difficulty</dt><dd>Hard</dd></div>
+          <div><dt>Agent limit</dt><dd>90 min</dd></div>
+          <div><dt>Verification</dt><dd>Formal proof</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
+      </nav>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>Which physical storage bits matter when only one of the two slots is occupied?</p>
+      </div>
+      <div class="exhibit">
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <a href="../assets/diagrams/formal-fifo.svg" title="Open full-size diagram"><img src="../assets/diagrams/formal-fifo.svg" alt="Refinement · one word, read pointer 1"></a>
+      </div>
+      <figcaption>The relation must allow stale values in unused storage. Reset does not initialize the data arrays.</figcaption>
+    </figure>
+      </div>
+    </section>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p data-topic="Submission">Implement <code>relation.sv</code> as a purely combinational relation between the two states in the supplied <code>step.sv</code>. Preserve the ports and leave step.sv unchanged. Do not introduce assumptions, state or external modules.</p>
+      <p data-topic="State">The ring contains count four-bit words, with read pointer rd selecting x or y. The abstract queue holds n words in head and tail. Both start empty with rd zero and arbitrary contents. Each cycle has arbitrary offer, take and data. A full buffer can replace a consumed word on the same edge.</p>
+      <p data-topic="Proof">Prove initialization, observable agreement and preservation for every related state and input. Agreement covers legal occupancy, output validity, input readiness and valid output data. Use Yosys SAT on the supplied step module with unconstrained defined inputs. A finite trace sample alone is insufficient.</p>
+    </article>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
+        <table class="protocol-table">
+          <thead><tr><th scope="col">Observable</th><th scope="col">Unit</th><th scope="col">Independent collection</th></tr></thead>
+          <tbody>
+            <tr><td>Base</td><td>All reset states</td><td>Prove the relation for arbitrary empty storage.</td></tr>
+            <tr><td>Safety</td><td>All related states</td><td>Check capacity and externally observable outputs.</td></tr>
+            <tr><td>Step</td><td>All inputs</td><td>Prove both successor states remain related after one edge.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="reference-heading" id="reference">
+      <h2 id="reference-heading">Reference result</h2>
+      <figure class="technical-figure"><div class="table-wrap" tabindex="0" role="region" aria-label="Proof obligations">
+        <table class="protocol-table"><thead><tr><th scope="col">Query</th><th scope="col">Symbolic domain</th><th scope="col">Result</th></tr></thead><tbody>
+          <tr><td data-col="Query">Initialization</td><td data-col="Symbolic domain">Reset data</td><td data-col="Result">Proved</td></tr>
+          <tr><td data-col="Query">Safety</td><td data-col="Symbolic domain">Related states</td><td data-col="Result">Proved</td></tr>
+          <tr><td data-col="Query">Preservation</td><td data-col="Symbolic domain">States × inputs</td><td data-col="Result">Proved</td></tr>
+        </tbody></table></div>
+        <figcaption>Induction covers every finite execution length of the supplied transition system.</figcaption>
+      </figure>
+    </section>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/formal-fifo">Task source</a> · <a href="https://github.com/YosysHQ/yosys">Yosys</a></p>
+    </div>
+  </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="fifo-sync.html">Synchronous FIFO ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
+</body>
+</html>
