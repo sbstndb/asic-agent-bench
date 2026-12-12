@@ -1,0 +1,23 @@
+[campaign]
+tasks = ["signed-add", "modulo-seven", "stall-register", "tlm-axi-id", "tlm-delay", "axis-last", "yosys-top", "report-units", "report-completeness", "tlm-memory-tests", "tlm-clint-reset", "tlm-w1c", "tlm-byte-enable", "fifo-sync", "scan-chain", "formal-gray", "lean-sat8", "tlm-calibration", "tlm-alu-codesign", "tlm-fifo-cosim", "tlm-gpio", "tlm-phase-checker", "tlm-dmi-cache", "tlm-uart", "tlm-router", "axis-downsize", "rv32-mini", "sdc-generated-clock", "arbiter-formal", "formal-credit", "lean-barrel", "tensorcore-2x2x2"]
+repeats = 1
+ram_mib = 4096
+vcpus = 2
+eda_threads = 2
+checkpoint_seconds = 30
+replay_checkpoints = true
+grader_root = "graders"
+
+[[profile]]
+name = "inkling"
+harness = "codex"
+model = "openrouter/thinkingmachines/inkling-2-mini"
+version = "0.177.1"
+credentials_file = "codex.env"
+
+
+[physical_metrics.tensorcore-2x2x2]
+key = "finish__design__instance__area__stdcell"
+direction = "min"
+label = "Standard-cell area (µm²)"
+reference = 586.247

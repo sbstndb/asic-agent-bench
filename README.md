@@ -336,6 +336,13 @@ python3 scripts/pilot-analysis.py results/pilot --name "Inkling 2 Mini · Codex 
   --inkling-pilot --receipts results/receipts.json --fetch-costs > results/analysis.json
 ```
 
+The [through-medium configuration](configs/inkling-through-medium.example.toml)
+lists all 32 eligible cases at revision 75e731d. Copy it beside your local
+`codex.env` and `graders/TASK/test.sh` bundles. To run with only public
+graders, populate each `graders/TASK` with the corresponding `tasks/TASK/tests`
+directory contents. The published cohort reused eight private variants.
+See the [case measurements](docs/inkling-through-medium.csv).
+
 The published pilot uses the `inkling-pilot-v1` campaign kind for its
 single-attempt display. Verify the cohort and settings before using that view.
 See the [measurement protocol](docs/methodologie.html) for limitations.

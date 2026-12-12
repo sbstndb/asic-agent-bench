@@ -246,11 +246,46 @@ function appendComparisons(section, runs) {
   }
 }
 
-function renderPilot(section, {runs, finding}) {
+function coverageTable(runs) {
+  const box = create("div");
+  box.className = "table-wrap";
+  box.tabIndex = 0;
+  const table = create("table");
+  const head = table.createTHead().insertRow();
+  for (const title of ["Difficulty", "Passed", "Median agent time", "Tool calls", "Inference cost"]) {
+    const cell = create("th", title);
+    cell.scope = "col";
+    head.append(cell);
+  }
+  const body = table.createTBody();
+  for (const level of ["very-easy", "easy", "medium"]) {
+    const group = runs.filter(r => r.difficulty === level);
+    if (!group.length) continue;
+    const durations = group.map(r => r.wall_seconds).filter(Number.isFinite).sort((a,b) => a-b);
+    const mid = Math.floor(durations.length / 2);
+    const median = durations.length % 2 ? durations[mid] : (durations[mid-1]+durations[mid])/2;
+    const row = body.insertRow();
+    const label = create("th", level[0].toUpperCase()+level.slice(1).replace("-", " "));
+    label.scope = "row";
+    row.append(label);
+    const cost = group.every(r => r.cost_source && r.cost_coverage === r.provider_requests)
+      ? "$" + group.reduce((v,r) => v+r.cost_usd, 0).toFixed(5) : "Partial";
+    for (const value of [group.filter(r => r.verdict === "Valid").length + " / " + group.length,
+      Number.isFinite(median) ? median.toFixed(1) + " s" : "—",
+      display(group.reduce((v,r) => v+r.tool_calls, 0)), cost]) row.append(create("td", value));
+  }
+  box.append(table);
+  return box;
+}
+
+function renderPilot(section, {runs, finding, kind}) {
+  const full = kind === "inkling-through-medium-v1";
   const total = key => runs.reduce((n, r) => n + r[key], 0);
   const passed = runs.filter(r => r.verdict === "Valid").length;
   const complete = runs.every(r => r.cost_source && r.cost_coverage === r.provider_requests);
-  section.append(create("p", "One attempt per case · very easy through medium · private grading variants · 2 vCPUs and 4 GiB per guest. This pilot measures individual attempts. It cannot establish repeatability or rank models."));
+  section.append(create("p", full
+    ? "One attempt on each of 32 cases · Codex 0.177.1 · 2 vCPUs and 4 GiB per guest · 30 s sampling plus explicit submissions. Eight cases use private grading variants. The other 24 use the repository graders. All grading runs outside the agent VM. The earlier pilot is separate."
+    : "One attempt per case · very easy through medium · private grading variants · 2 vCPUs and 4 GiB per guest. This pilot measures individual attempts. It cannot establish repeatability or rank models."));
   const metrics = create("dl");
   metrics.className = "pilot-stats";
   for (const [label, value] of [
@@ -263,7 +298,9 @@ function renderPilot(section, {runs, finding}) {
     pair.append(create("dt", label), create("dd", value));
     metrics.append(pair);
   }
-  section.append(metrics, create("p", "Each square represents one graded snapshot in capture order. Green squares passed and striped squares failed. Spacing shows order only. Open a row for timestamps and usage."));
+  section.append(metrics);
+  if (full) section.append(coverageTable(runs));
+  section.append(create("p", "Each square represents one graded snapshot in capture order. Green squares passed and striped squares failed. Spacing shows order only. Open a row for timestamps and usage."));
   for (const run of runs) {
     const details = create("details");
     details.className = "pilot-case";
@@ -282,12 +319,15 @@ function renderPilot(section, {runs, finding}) {
       if (point.qualified) square.className = "passed";
       strip.append(square);
     }
-    summary.append(title, strip, create("span", run.wall_seconds.toFixed(1) + " s"),
+    if (!run.trajectory.length) strip.textContent = "No sample";
+    summary.append(title, strip, create("span", Number.isFinite(run.wall_seconds) ? run.wall_seconds.toFixed(1) + " s" : "—"),
       create("span", run.cost_source ? "$" + run.cost_usd.toFixed(5) : "—"),
       create("b", run.verdict === "Valid" ? "Pass" : run.verdict === "Grader failed" ? "Fail" : run.verdict));
     const link = create("a", "Read the case ↗");
     link.href = path;
-    details.append(summary, link,
+    details.append(summary, link);
+    if (run.finding) details.append(create("p", run.finding));
+    details.append(
       create("p", [run.execution, run.native_turns + " Codex turn(s)", run.turns + " agent steps",
         run.tool_calls + " tool calls", run.cost_coverage + "/" + run.provider_requests + " generation receipts",
         display(run.input_tokens) + " input tokens (" + display(run.cached_tokens) + " cached)",
@@ -295,7 +335,11 @@ function renderPilot(section, {runs, finding}) {
         display(run.wall_seconds_including_export) + " s including setup and export",
         display(run.grader_wall_seconds) + " s final grading",
         run.valid_checkpoints + "/" + run.checkpoint_count + " snapshots passed",
-        run.observed_regressions + " observed regressions"].join(" · ")), checkpointTable(run));
+        run.observed_regressions + " observed regressions"].join(" · ")));
+    if (run.trajectory.length) {
+      if (run.proof_progress || run.metric_key) details.append(renderTrajectory(run));
+      else details.append(checkpointTable(run));
+    }
     section.append(details);
   }
   section.append(create("p", "Agent seconds measure Codex execution. Snapshot clocks start before Harbor setup and record elapsed time and guest CPU usage. Explicit submissions and periodic captures can coincide. A first pass marks detection, not the exact edit time. Costs cover recorded OpenRouter generations only."));
@@ -304,6 +348,12 @@ function renderPilot(section, {runs, finding}) {
   data.href = "results.json";
   data.download = "results.json";
   section.append(data);
+  if (full) {
+    const csv = create("a", "Download 32 runs (CSV) ↓");
+    csv.href = "inkling-through-medium.csv";
+    csv.download = "inkling-through-medium.csv";
+    section.append(" · ", csv);
+  }
   return section;
 }
 
@@ -311,7 +361,7 @@ function renderCampaign(campaign) {
   const section = create("section");
   section.className = "campaign";
   section.append(create("h3", campaign.name));
-  if (campaign.kind === "inkling-pilot-v1") return renderPilot(section, campaign);
+  if (["inkling-pilot-v1", "inkling-through-medium-v1"].includes(campaign.kind)) return renderPilot(section, campaign);
 
   const tableWrapper = create("div");
   tableWrapper.className = "table-wrap";

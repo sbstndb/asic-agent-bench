@@ -1,6 +1,3189 @@
 {
   "campaigns": [
     {
+      "name": "Inkling 2 Mini · through medium",
+      "runs": [
+        {
+          "task": "signed-add",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 24.328186,
+          "grader_wall_seconds": 0.46921523101627827,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 24.98,
+          "cost_usd": 0.00389508,
+          "input_tokens": 75180,
+          "cached_tokens": 40832,
+          "output_tokens": 2355,
+          "first_qualified_wall_seconds": 31,
+          "first_qualified_cpu_seconds": 12.705225,
+          "turns": 7,
+          "model_requests": 7,
+          "tool_calls": 6,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 12.705225,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 4,
+              "logged_cost_usd": 0.002583975
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "30f8e910d8803e86adec5d4155ff256dccf250a502eaab0e8f9820989e13cc14"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 49,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 7,
+          "cost_coverage": 7,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "iverilog": 2,
+            "vvp": 2
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "very-easy"
+        },
+        {
+          "task": "modulo-seven",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 28.561532,
+          "grader_wall_seconds": 0.38827933999709785,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 24.55,
+          "cost_usd": 0.00486168,
+          "input_tokens": 135596,
+          "cached_tokens": 104832,
+          "output_tokens": 3273,
+          "first_qualified_wall_seconds": 32,
+          "first_qualified_cpu_seconds": 12.362565,
+          "turns": 12,
+          "model_requests": 12,
+          "tool_calls": 11,
+          "trajectory": [
+            {
+              "wall_seconds": 32,
+              "cpu_seconds": 12.362565,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 8,
+              "logged_cost_usd": 0.002470275
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "740457e710245c82da1f9f7ce9d3a6e3fe4fba10fdda8cd29a820d741d098963"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 51,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 12,
+          "cost_coverage": 12,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "iverilog": 4,
+            "vvp": 3
+          },
+          "nonzero_shell_results": 1,
+          "difficulty": "very-easy"
+        },
+        {
+          "task": "stall-register",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 58.268021,
+          "grader_wall_seconds": 0.33388082310557365,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 29.48,
+          "cost_usd": 0.01001217,
+          "input_tokens": 212218,
+          "cached_tokens": 155008,
+          "output_tokens": 11321,
+          "first_qualified_wall_seconds": 62,
+          "first_qualified_cpu_seconds": 14.374776,
+          "turns": 14,
+          "model_requests": 14,
+          "tool_calls": 13,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 12.827012,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 4,
+              "logged_cost_usd": 0.001908885
+            },
+            {
+              "wall_seconds": 32,
+              "cpu_seconds": 12.930012,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 4,
+              "logged_cost_usd": 0.001908885
+            },
+            {
+              "wall_seconds": 62,
+              "cpu_seconds": 14.374776,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 10,
+              "logged_cost_usd": 0.00709518
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "4d9c40d2d6862e8c9fe69fcc7be30fee13ac46f9624e8eff7a26cd9a040e65cf"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 83,
+          "checkpoint_count": 3,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 14,
+          "cost_coverage": 14,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "iverilog": 2,
+            "vvp": 2,
+            "yosys": 1,
+            "verilator": 2
+          },
+          "nonzero_shell_results": 2,
+          "difficulty": "very-easy"
+        },
+        {
+          "task": "tlm-axi-id",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 27.870005,
+          "grader_wall_seconds": 1.1430727720726281,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 27.04,
+          "cost_usd": 0.004112025,
+          "input_tokens": 126739,
+          "cached_tokens": 106880,
+          "output_tokens": 3398,
+          "first_qualified_wall_seconds": 31,
+          "first_qualified_cpu_seconds": 13.520498,
+          "turns": 10,
+          "model_requests": 10,
+          "tool_calls": 9,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 13.520498,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 6,
+              "logged_cost_usd": 0.002298765
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "3e113683d3c27204029f318a67321f2a5690b20963026af4ad365db395b534ff"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 51,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 10,
+          "cost_coverage": 10,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 3
+          },
+          "nonzero_shell_results": 1,
+          "difficulty": "very-easy"
+        },
+        {
+          "task": "tlm-delay",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 52.647211,
+          "grader_wall_seconds": 1.3988830070011318,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 32.9,
+          "cost_usd": 0.01115268,
+          "input_tokens": 330628,
+          "cached_tokens": 282112,
+          "output_tokens": 10941,
+          "first_qualified_wall_seconds": 62,
+          "first_qualified_cpu_seconds": 19.103958,
+          "turns": 17,
+          "model_requests": 17,
+          "tool_calls": 16,
+          "trajectory": [
+            {
+              "wall_seconds": 32,
+              "cpu_seconds": 13.068075,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 5,
+              "logged_cost_usd": 0.002027565
+            },
+            {
+              "wall_seconds": 62,
+              "cpu_seconds": 19.003958,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 16,
+              "logged_cost_usd": 0.01057428
+            },
+            {
+              "wall_seconds": 62,
+              "cpu_seconds": 19.103958,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 16,
+              "logged_cost_usd": 0.01057428
+            },
+            {
+              "wall_seconds": 62,
+              "cpu_seconds": 19.183892,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 16,
+              "logged_cost_usd": 0.01057428
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "b185a28ce07d4a7f3dc8a928e1680aa046a1f70863c00d6f6af4c50320910c66"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 77,
+          "checkpoint_count": 4,
+          "valid_checkpoints": 2,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 17,
+          "cost_coverage": 17,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 5
+          },
+          "nonzero_shell_results": 2,
+          "difficulty": "very-easy"
+        },
+        {
+          "task": "axis-last",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 65.665485,
+          "grader_wall_seconds": 0.9546154320705682,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 28.01,
+          "cost_usd": 0.00762171,
+          "input_tokens": 147050,
+          "cached_tokens": 121344,
+          "output_tokens": 12912,
+          "first_qualified_wall_seconds": 61,
+          "first_qualified_cpu_seconds": 13.422307,
+          "turns": 9,
+          "model_requests": 9,
+          "tool_calls": 8,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 12.020497,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.00040602
+            },
+            {
+              "wall_seconds": 61,
+              "cpu_seconds": 13.422307,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 5,
+              "logged_cost_usd": 0.004076565
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "6094a7af7f9ebe72797fac32366d86a7038dd7b1c9b80e342ddea0d73ca4a2de"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 89,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 9,
+          "cost_coverage": 9,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "iverilog": 3
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "very-easy"
+        },
+        {
+          "task": "yosys-top",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 17.796587,
+          "grader_wall_seconds": 0.3323107420001179,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 21.31,
+          "cost_usd": 0.002596605,
+          "input_tokens": 71919,
+          "cached_tokens": 52352,
+          "output_tokens": 1146,
+          "first_qualified_wall_seconds": 31,
+          "first_qualified_cpu_seconds": 12.394296,
+          "turns": 6,
+          "model_requests": 6,
+          "tool_calls": 5,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 12.394296,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 6,
+              "logged_cost_usd": 0.002596605
+            },
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 12.492296,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 6,
+              "logged_cost_usd": 0.002596605
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "7be9c79d5e7059d3eb35b281908a9570c993713b5971d7e80348fdf79ed7aea5"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 39,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 2,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 6,
+          "cost_coverage": 6,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "yosys": 1
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "very-easy"
+        },
+        {
+          "task": "report-units",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 25.760717,
+          "grader_wall_seconds": 0.3577699977904558,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 21.58,
+          "cost_usd": 0.00330072,
+          "input_tokens": 105148,
+          "cached_tokens": 90368,
+          "output_tokens": 2789,
+          "first_qualified_wall_seconds": 31,
+          "first_qualified_cpu_seconds": 11.060324,
+          "turns": 9,
+          "model_requests": 9,
+          "tool_calls": 8,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 10.951335,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 6,
+              "logged_cost_usd": 0.00249867
+            },
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 11.060324,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 6,
+              "logged_cost_usd": 0.00249867
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "a345c60e7f355f824bc1f8b8f58cf7f0cdb502d404c65dc0772a5e1ab1e48e55"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 47,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 9,
+          "cost_coverage": 9,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {},
+          "nonzero_shell_results": 0,
+          "difficulty": "very-easy"
+        },
+        {
+          "task": "report-completeness",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 33.583609,
+          "grader_wall_seconds": 0.39208458503708243,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 21.73,
+          "cost_usd": 0.003579735,
+          "input_tokens": 99885,
+          "cached_tokens": 89344,
+          "output_tokens": 4830,
+          "first_qualified_wall_seconds": null,
+          "first_qualified_cpu_seconds": null,
+          "turns": 8,
+          "model_requests": 8,
+          "tool_calls": 7,
+          "trajectory": [
+            {
+              "wall_seconds": 30,
+              "cpu_seconds": 10.529203,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 3,
+              "logged_cost_usd": 0.000566865
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "1acd27b1d4f7ae99d0c4b7679ec1d300e6b9c2e570117dadc6c93895aba5d285"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 55,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 0,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 8,
+          "cost_coverage": 8,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {},
+          "nonzero_shell_results": 1,
+          "difficulty": "very-easy"
+        },
+        {
+          "task": "tlm-memory-tests",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Grader failed",
+          "execution": "Completed",
+          "wall_seconds": 233.524283,
+          "grader_wall_seconds": 1.190333689795807,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 47.27,
+          "cost_usd": 0.057966675,
+          "input_tokens": 2373149,
+          "cached_tokens": 2234880,
+          "output_tokens": 46911,
+          "first_qualified_wall_seconds": null,
+          "first_qualified_cpu_seconds": null,
+          "turns": 52,
+          "model_requests": 52,
+          "tool_calls": 51,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 10.938673,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 8,
+              "logged_cost_usd": 0.00225477
+            },
+            {
+              "wall_seconds": 182,
+              "cpu_seconds": 19.505621,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 31,
+              "logged_cost_usd": 0.02813598
+            },
+            {
+              "wall_seconds": 212,
+              "cpu_seconds": 24.577347,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 39,
+              "logged_cost_usd": 0.03999702
+            },
+            {
+              "wall_seconds": 242,
+              "cpu_seconds": 27.468297,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 51,
+              "logged_cost_usd": 0.056290305
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 1800,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "40050c3ffac7f644a68431295ffc349ff51c7ad3fe57b879594e641f8a919562"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 255,
+          "checkpoint_count": 4,
+          "valid_checkpoints": 0,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 52,
+          "cost_coverage": 52,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 17
+          },
+          "nonzero_shell_results": 3,
+          "difficulty": "easy",
+          "finding": "The regression detected six of seven faulty memories with no false positives. Valid writes used 0x10 through 0x1F, leaving the high bit untested."
+        },
+        {
+          "task": "tlm-clint-reset",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 70.206341,
+          "grader_wall_seconds": 0.9659974279347807,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 30.92,
+          "cost_usd": 0.02084043,
+          "input_tokens": 713878,
+          "cached_tokens": 635392,
+          "output_tokens": 18077,
+          "first_qualified_wall_seconds": null,
+          "first_qualified_cpu_seconds": null,
+          "turns": 30,
+          "model_requests": 30,
+          "tool_calls": 29,
+          "trajectory": [
+            {
+              "wall_seconds": 32,
+              "cpu_seconds": 10.790535,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 10,
+              "logged_cost_usd": 0.004717515
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 1800,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "a7fee5f246fb543dd865082e057bc79a1b423a80c148c91cb4aba4510d137f6f"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 92,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 0,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 30,
+          "cost_coverage": 30,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 10
+          },
+          "nonzero_shell_results": 5,
+          "difficulty": "easy"
+        },
+        {
+          "task": "tlm-w1c",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 118.129267,
+          "grader_wall_seconds": 1.1976636729668826,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 34.4,
+          "cost_usd": 0.020536035,
+          "input_tokens": 693721,
+          "cached_tokens": 650624,
+          "output_tokens": 25148,
+          "first_qualified_wall_seconds": 61,
+          "first_qualified_cpu_seconds": 13.275359,
+          "turns": 26,
+          "model_requests": 26,
+          "tool_calls": 25,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 10.468265,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 4,
+              "logged_cost_usd": 0.00211248
+            },
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 10.55925,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 4,
+              "logged_cost_usd": 0.00211248
+            },
+            {
+              "wall_seconds": 61,
+              "cpu_seconds": 13.275359,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 8,
+              "logged_cost_usd": 0.006287565
+            },
+            {
+              "wall_seconds": 92,
+              "cpu_seconds": 17.426302,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 17,
+              "logged_cost_usd": 0.011859765
+            },
+            {
+              "wall_seconds": 122,
+              "cpu_seconds": 20.140114,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 23,
+              "logged_cost_usd": 0.01824363
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 1800,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "cb22dac7b9070261cc285db0764762553cfca47b4f2e704b96d8d77b04a87a4d"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 140,
+          "checkpoint_count": 5,
+          "valid_checkpoints": 3,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 26,
+          "cost_coverage": 26,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 14
+          },
+          "nonzero_shell_results": 7,
+          "difficulty": "easy"
+        },
+        {
+          "task": "tlm-byte-enable",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 129.305651,
+          "grader_wall_seconds": 1.3106865789741278,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 82.09,
+          "cost_usd": 0.03898458,
+          "input_tokens": 1660836,
+          "cached_tokens": 1548672,
+          "output_tokens": 24474,
+          "first_qualified_wall_seconds": 92,
+          "first_qualified_cpu_seconds": 15.339811,
+          "turns": 50,
+          "model_requests": 50,
+          "tool_calls": 49,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 10.727541,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 11,
+              "logged_cost_usd": 0.004031265
+            },
+            {
+              "wall_seconds": 92,
+              "cpu_seconds": 15.339811,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 39,
+              "logged_cost_usd": 0.02742342
+            },
+            {
+              "wall_seconds": 122,
+              "cpu_seconds": 42.915362,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 43,
+              "logged_cost_usd": 0.031094955
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 1800,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "dacc712dd577e3128f32581ca9dd9b1ae3b7fb369464185d3af0087902bd97a5"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 151,
+          "checkpoint_count": 3,
+          "valid_checkpoints": 2,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 50,
+          "cost_coverage": 50,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 7
+          },
+          "nonzero_shell_results": 3,
+          "difficulty": "easy"
+        },
+        {
+          "task": "fifo-sync",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 92.407853,
+          "grader_wall_seconds": 0.24953859183005989,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 31.98,
+          "cost_usd": 0.018381405,
+          "input_tokens": 575235,
+          "cached_tokens": 511232,
+          "output_tokens": 19709,
+          "first_qualified_wall_seconds": 61,
+          "first_qualified_cpu_seconds": 11.653793,
+          "turns": 22,
+          "model_requests": 22,
+          "tool_calls": 21,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 10.480872,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 3,
+              "logged_cost_usd": 0.001170225
+            },
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 10.575865,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 3,
+              "logged_cost_usd": 0.001170225
+            },
+            {
+              "wall_seconds": 61,
+              "cpu_seconds": 11.653793,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 5,
+              "logged_cost_usd": 0.00397359
+            },
+            {
+              "wall_seconds": 91,
+              "cpu_seconds": 16.990221,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 17,
+              "logged_cost_usd": 0.01466649
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "28510a410a99430c992d404c09c98945c4ab8a107102852b2a2d7638b0d68d66"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 114,
+          "checkpoint_count": 4,
+          "valid_checkpoints": 2,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 22,
+          "cost_coverage": 22,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "iverilog": 4,
+            "verilator": 1,
+            "vvp": 6
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "easy"
+        },
+        {
+          "task": "scan-chain",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 43.547162,
+          "grader_wall_seconds": 0.25301285018213093,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 23.5,
+          "cost_usd": 0.004398405,
+          "input_tokens": 112507,
+          "cached_tokens": 95872,
+          "output_tokens": 5709,
+          "first_qualified_wall_seconds": 31,
+          "first_qualified_cpu_seconds": 10.733221,
+          "turns": 9,
+          "model_requests": 9,
+          "tool_calls": 8,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 10.733221,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 5,
+              "logged_cost_usd": 0.002055675
+            },
+            {
+              "wall_seconds": 61,
+              "cpu_seconds": 12.964069,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 9,
+              "logged_cost_usd": 0.004398405
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "fe7fadf06ae68d3853d5dcf3fd476bf90328c35d4afa1006983acde0d114140e"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 65,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 2,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 9,
+          "cost_coverage": 9,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "iverilog": 3,
+            "vvp": 3,
+            "verilator": 1
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "easy"
+        },
+        {
+          "task": "formal-gray",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 76.117242,
+          "grader_wall_seconds": 0.27523380308412015,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 29.62,
+          "cost_usd": 0.011249256,
+          "input_tokens": 424606,
+          "cached_tokens": 373248,
+          "output_tokens": 15370,
+          "first_qualified_wall_seconds": 31,
+          "first_qualified_cpu_seconds": 11.100843,
+          "turns": 19,
+          "model_requests": 19,
+          "tool_calls": 18,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 11.100843,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 3,
+              "logged_cost_usd": 0.001592592
+            },
+            {
+              "wall_seconds": 91,
+              "cpu_seconds": 16.274129,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 19,
+              "logged_cost_usd": 0.011249256
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 1800,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "512bc104726eaea09a6604641e4d41607fb15025c52a31a29bd25c5d9fd690d2"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 98,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 2,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 19,
+          "cost_coverage": 19,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "yosys": 13
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "easy"
+        },
+        {
+          "task": "lean-sat8",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 37.968059,
+          "grader_wall_seconds": 1.3931890060193837,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 24.56,
+          "cost_usd": 0.00498093,
+          "input_tokens": 90774,
+          "cached_tokens": 63232,
+          "output_tokens": 6556,
+          "first_qualified_wall_seconds": null,
+          "first_qualified_cpu_seconds": null,
+          "turns": 7,
+          "model_requests": 7,
+          "tool_calls": 6,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 10.775945,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 3,
+              "logged_cost_usd": 0.002579445
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 3600,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "7950863e77232f45d1b7eb1858f5e62339a7c82c5f630614b7f430397b482fbe"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 59,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 0,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 7,
+          "cost_coverage": 7,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "lean": 4
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "easy"
+        },
+        {
+          "task": "tlm-calibration",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 2006.225492,
+          "grader_wall_seconds": 6.255892991088331,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 357.32,
+          "cost_usd": 0.447091935,
+          "input_tokens": 17161784,
+          "cached_tokens": 15681664,
+          "output_tokens": 274067,
+          "first_qualified_wall_seconds": 1056,
+          "first_qualified_cpu_seconds": 99.193063,
+          "turns": 152,
+          "model_requests": 152,
+          "tool_calls": 151,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 10.46171,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.000974265
+            },
+            {
+              "wall_seconds": 122,
+              "cpu_seconds": 13.279446,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 5,
+              "logged_cost_usd": 0.00737889
+            },
+            {
+              "wall_seconds": 333,
+              "cpu_seconds": 22.884895,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 15,
+              "logged_cost_usd": 0.030074205
+            },
+            {
+              "wall_seconds": 363,
+              "cpu_seconds": 24.384534,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 16,
+              "logged_cost_usd": 0.03235872
+            },
+            {
+              "wall_seconds": 453,
+              "cpu_seconds": 27.553286,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 20,
+              "logged_cost_usd": 0.04553145
+            },
+            {
+              "wall_seconds": 483,
+              "cpu_seconds": 34.476189,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 22,
+              "logged_cost_usd": 0.0507576
+            },
+            {
+              "wall_seconds": 513,
+              "cpu_seconds": 40.383735,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 25,
+              "logged_cost_usd": 0.056616525
+            },
+            {
+              "wall_seconds": 574,
+              "cpu_seconds": 41.418688,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 31,
+              "logged_cost_usd": 0.069213675
+            },
+            {
+              "wall_seconds": 604,
+              "cpu_seconds": 47.97858,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 32,
+              "logged_cost_usd": 0.07175886
+            },
+            {
+              "wall_seconds": 634,
+              "cpu_seconds": 53.444496,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 32,
+              "logged_cost_usd": 0.07175886
+            },
+            {
+              "wall_seconds": 664,
+              "cpu_seconds": 53.993923,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 33,
+              "logged_cost_usd": 0.07575663
+            },
+            {
+              "wall_seconds": 694,
+              "cpu_seconds": 59.795693,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 34,
+              "logged_cost_usd": 0.07904364
+            },
+            {
+              "wall_seconds": 785,
+              "cpu_seconds": 67.203991,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 47,
+              "logged_cost_usd": 0.117046755
+            },
+            {
+              "wall_seconds": 815,
+              "cpu_seconds": 72.948786,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 49,
+              "logged_cost_usd": 0.12234624
+            },
+            {
+              "wall_seconds": 845,
+              "cpu_seconds": 78.912466,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 50,
+              "logged_cost_usd": 0.12545088
+            },
+            {
+              "wall_seconds": 935,
+              "cpu_seconds": 85.898365,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 52,
+              "logged_cost_usd": 0.143045955
+            },
+            {
+              "wall_seconds": 966,
+              "cpu_seconds": 95.691587,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 54,
+              "logged_cost_usd": 0.14926989
+            },
+            {
+              "wall_seconds": 996,
+              "cpu_seconds": 97.785255,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 54,
+              "logged_cost_usd": 0.14926989
+            },
+            {
+              "wall_seconds": 1056,
+              "cpu_seconds": 99.193063,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 60,
+              "logged_cost_usd": 0.178342875
+            },
+            {
+              "wall_seconds": 1086,
+              "cpu_seconds": 101.534777,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 64,
+              "logged_cost_usd": 0.19138851
+            },
+            {
+              "wall_seconds": 1116,
+              "cpu_seconds": 108.709435,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 67,
+              "logged_cost_usd": 0.200105655
+            },
+            {
+              "wall_seconds": 1146,
+              "cpu_seconds": 135.811451,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 68,
+              "logged_cost_usd": 0.204270465
+            },
+            {
+              "wall_seconds": 1207,
+              "cpu_seconds": 166.206274,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 75,
+              "logged_cost_usd": 0.227882955
+            },
+            {
+              "wall_seconds": 1267,
+              "cpu_seconds": 178.06402,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 79,
+              "logged_cost_usd": 0.242629335
+            },
+            {
+              "wall_seconds": 1297,
+              "cpu_seconds": 183.962047,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 80,
+              "logged_cost_usd": 0.24692844
+            },
+            {
+              "wall_seconds": 1327,
+              "cpu_seconds": 190.093001,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 82,
+              "logged_cost_usd": 0.25495845
+            },
+            {
+              "wall_seconds": 1357,
+              "cpu_seconds": 192.41369,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 85,
+              "logged_cost_usd": 0.26623731
+            },
+            {
+              "wall_seconds": 1388,
+              "cpu_seconds": 195.278401,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 93,
+              "logged_cost_usd": 0.29569701
+            },
+            {
+              "wall_seconds": 1508,
+              "cpu_seconds": 198.458758,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 100,
+              "logged_cost_usd": 0.329600265
+            },
+            {
+              "wall_seconds": 1990,
+              "cpu_seconds": 267.890898,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 151,
+              "logged_cost_usd": 0.43442178
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 5400,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "f112b3d9bdb19fd6b8f7c4b8b2ad133de480a297c6c65a6f3aae87ca205f39ae"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 2029,
+          "checkpoint_count": 30,
+          "valid_checkpoints": 12,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 153,
+          "cost_coverage": 153,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "verilator": 45,
+            "g++": 9,
+            "make": 1
+          },
+          "nonzero_shell_results": 8,
+          "difficulty": "medium",
+          "finding": "The first passing snapshot was observed at 1,056 s. That snapshot and the 11 that followed all passed."
+        },
+        {
+          "task": "tlm-alu-codesign",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 1038.399628,
+          "grader_wall_seconds": 6.5456064799800515,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 108.39,
+          "cost_usd": 0.116480025,
+          "input_tokens": 4416463,
+          "cached_tokens": 3962880,
+          "output_tokens": 76727,
+          "first_qualified_wall_seconds": 212,
+          "first_qualified_cpu_seconds": 13.15094,
+          "turns": 65,
+          "model_requests": 65,
+          "tool_calls": 64,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 10.309008,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 0,
+              "logged_cost_usd": 0.0
+            },
+            {
+              "wall_seconds": 212,
+              "cpu_seconds": 13.15094,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 10,
+              "logged_cost_usd": 0.009015495
+            },
+            {
+              "wall_seconds": 483,
+              "cpu_seconds": 22.293779,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 19,
+              "logged_cost_usd": 0.02339055
+            },
+            {
+              "wall_seconds": 513,
+              "cpu_seconds": 22.704743,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 21,
+              "logged_cost_usd": 0.024988815
+            },
+            {
+              "wall_seconds": 694,
+              "cpu_seconds": 32.540055,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 28,
+              "logged_cost_usd": 0.03944256
+            },
+            {
+              "wall_seconds": 754,
+              "cpu_seconds": 33.421742,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 30,
+              "logged_cost_usd": 0.047295015
+            },
+            {
+              "wall_seconds": 785,
+              "cpu_seconds": 39.944013,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 34,
+              "logged_cost_usd": 0.05294457
+            },
+            {
+              "wall_seconds": 845,
+              "cpu_seconds": 42.239631,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 36,
+              "logged_cost_usd": 0.05855427
+            },
+            {
+              "wall_seconds": 996,
+              "cpu_seconds": 49.112079,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 54,
+              "logged_cost_usd": 0.095505405
+            },
+            {
+              "wall_seconds": 1026,
+              "cpu_seconds": 56.386902,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 62,
+              "logged_cost_usd": 0.110626725
+            },
+            {
+              "wall_seconds": 1056,
+              "cpu_seconds": 64.527274,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 65,
+              "logged_cost_usd": 0.116480025
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 5400,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "5c3cc6897d554fee601852936c649b6df72beedd51bbaaa7cb52b538080a1e21"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 1060,
+          "checkpoint_count": 11,
+          "valid_checkpoints": 9,
+          "observed_regressions": 1,
+          "native_turns": 1,
+          "provider_requests": 65,
+          "cost_coverage": 65,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "verilator": 17,
+            "make": 1,
+            "g++": 6
+          },
+          "nonzero_shell_results": 2,
+          "difficulty": "medium",
+          "finding": "After a pass at 212 s, an invalid signed Verilog literal broke compilation at 483 s. The next sample passed at 513 s."
+        },
+        {
+          "task": "tlm-fifo-cosim",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 744.058532,
+          "grader_wall_seconds": 6.043012688169256,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 67.78,
+          "cost_usd": 0.0345354,
+          "input_tokens": 1117180,
+          "cached_tokens": 980480,
+          "output_tokens": 31919,
+          "first_qualified_wall_seconds": 242,
+          "first_qualified_cpu_seconds": 13.537453,
+          "turns": 35,
+          "model_requests": 35,
+          "tool_calls": 34,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 10.542912,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.00109512
+            },
+            {
+              "wall_seconds": 242,
+              "cpu_seconds": 13.537453,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 7,
+              "logged_cost_usd": 0.006549735
+            },
+            {
+              "wall_seconds": 423,
+              "cpu_seconds": 23.364491,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 23,
+              "logged_cost_usd": 0.01867515
+            },
+            {
+              "wall_seconds": 574,
+              "cpu_seconds": 26.122987,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 24,
+              "logged_cost_usd": 0.0212097
+            },
+            {
+              "wall_seconds": 755,
+              "cpu_seconds": 34.78426,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 35,
+              "logged_cost_usd": 0.0345354
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 3600,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "0894f083cc01090023eb1410500eb005016a3cd38fab9949c6ae816ee19a4705"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 766,
+          "checkpoint_count": 5,
+          "valid_checkpoints": 4,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 35,
+          "cost_coverage": 35,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "verilator": 9,
+            "g++": 7
+          },
+          "nonzero_shell_results": 9,
+          "difficulty": "medium"
+        },
+        {
+          "task": "tlm-gpio",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 331.295073,
+          "grader_wall_seconds": 1.319109827047214,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 44.91,
+          "cost_usd": 0.063315525,
+          "input_tokens": 1885119,
+          "cached_tokens": 1452800,
+          "output_tokens": 30332,
+          "first_qualified_wall_seconds": 152,
+          "first_qualified_cpu_seconds": 12.592001,
+          "turns": 54,
+          "model_requests": 54,
+          "tool_calls": 53,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 10.496185,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.00094227
+            },
+            {
+              "wall_seconds": 152,
+              "cpu_seconds": 12.592001,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 13,
+              "logged_cost_usd": 0.0115038
+            },
+            {
+              "wall_seconds": 242,
+              "cpu_seconds": 15.515434,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 34,
+              "logged_cost_usd": 0.02949111
+            },
+            {
+              "wall_seconds": 272,
+              "cpu_seconds": 17.712707,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 41,
+              "logged_cost_usd": 0.03992568
+            },
+            {
+              "wall_seconds": 302,
+              "cpu_seconds": 19.375597,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 47,
+              "logged_cost_usd": 0.048189405
+            },
+            {
+              "wall_seconds": 332,
+              "cpu_seconds": 22.159383,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 51,
+              "logged_cost_usd": 0.058581
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 3600,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "e9bce55da9bafbd6e1dc9eb2196b9f26a9c1aa0c541a2989d202a945425ac310"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 353,
+          "checkpoint_count": 6,
+          "valid_checkpoints": 5,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 54,
+          "cost_coverage": 54,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 10
+          },
+          "nonzero_shell_results": 7,
+          "difficulty": "medium"
+        },
+        {
+          "task": "tlm-phase-checker",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 146.308594,
+          "grader_wall_seconds": 1.1108780310023576,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 30.06,
+          "cost_usd": 0.02381499,
+          "input_tokens": 515526,
+          "cached_tokens": 318976,
+          "output_tokens": 14297,
+          "first_qualified_wall_seconds": 122,
+          "first_qualified_cpu_seconds": 12.743514,
+          "turns": 27,
+          "model_requests": 27,
+          "tool_calls": 26,
+          "trajectory": [
+            {
+              "wall_seconds": 32,
+              "cpu_seconds": 10.521902,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 4,
+              "logged_cost_usd": 0.0034827
+            },
+            {
+              "wall_seconds": 122,
+              "cpu_seconds": 12.743514,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 17,
+              "logged_cost_usd": 0.01236369
+            },
+            {
+              "wall_seconds": 152,
+              "cpu_seconds": 15.844346,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 26,
+              "logged_cost_usd": 0.02319684
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 3600,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "474489ad90b080644f60398de3a0d42962dca972817c98c46d5661a9e873b0b2"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 168,
+          "checkpoint_count": 3,
+          "valid_checkpoints": 2,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 27,
+          "cost_coverage": 27,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 5
+          },
+          "nonzero_shell_results": 2,
+          "difficulty": "medium"
+        },
+        {
+          "task": "tlm-dmi-cache",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Grader failed",
+          "execution": "Completed",
+          "wall_seconds": 651.08921,
+          "grader_wall_seconds": 1.4289196978788823,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 62.26,
+          "cost_usd": 0.063761739,
+          "input_tokens": 3648139,
+          "cached_tokens": 2339456,
+          "output_tokens": 57558,
+          "first_qualified_wall_seconds": null,
+          "first_qualified_cpu_seconds": null,
+          "turns": 63,
+          "model_requests": 63,
+          "tool_calls": 62,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 10.330214,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.000491194
+            },
+            {
+              "wall_seconds": 392,
+              "cpu_seconds": 17.124612,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 36,
+              "logged_cost_usd": 0.024324003
+            },
+            {
+              "wall_seconds": 483,
+              "cpu_seconds": 18.502471,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 44,
+              "logged_cost_usd": 0.034779999
+            },
+            {
+              "wall_seconds": 513,
+              "cpu_seconds": 20.241284,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 48,
+              "logged_cost_usd": 0.041329573
+            },
+            {
+              "wall_seconds": 543,
+              "cpu_seconds": 22.967083,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 52,
+              "logged_cost_usd": 0.045924935
+            },
+            {
+              "wall_seconds": 573,
+              "cpu_seconds": 24.077559,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 54,
+              "logged_cost_usd": 0.049600413
+            },
+            {
+              "wall_seconds": 603,
+              "cpu_seconds": 26.21796,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 58,
+              "logged_cost_usd": 0.05555384
+            },
+            {
+              "wall_seconds": 633,
+              "cpu_seconds": 28.264569,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 60,
+              "logged_cost_usd": 0.059292818
+            },
+            {
+              "wall_seconds": 664,
+              "cpu_seconds": 30.715249,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 63,
+              "logged_cost_usd": 0.063761739
+            },
+            {
+              "wall_seconds": 664,
+              "cpu_seconds": 30.799244,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 63,
+              "logged_cost_usd": 0.063761739
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 3600,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "b9e18d0d8587e946c1b1553f3350cbb38f1e710d77f15168df89168d24cc2ac1"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 672,
+          "checkpoint_count": 10,
+          "valid_checkpoints": 0,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 63,
+          "cost_coverage": 63,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 9
+          },
+          "nonzero_shell_results": 3,
+          "difficulty": "medium",
+          "finding": "The cache-hit path replaced the incoming delay with the granted latency. The contract requires adding the read or write latency to the incoming delay."
+        },
+        {
+          "task": "tlm-uart",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 83.588577,
+          "grader_wall_seconds": 0.883260193048045,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 25.58,
+          "cost_usd": 0.014258985,
+          "input_tokens": 263047,
+          "cached_tokens": 137344,
+          "output_tokens": 9237,
+          "first_qualified_wall_seconds": 61,
+          "first_qualified_cpu_seconds": 12.221939,
+          "turns": 15,
+          "model_requests": 15,
+          "tool_calls": 14,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 10.709994,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.001633125
+            },
+            {
+              "wall_seconds": 61,
+              "cpu_seconds": 12.221939,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 6,
+              "logged_cost_usd": 0.006386865
+            },
+            {
+              "wall_seconds": 91,
+              "cpu_seconds": 14.219264,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 14,
+              "logged_cost_usd": 0.012998295
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 3600,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "19f1d3d688f22606407ec82ec441f2292d7748e1c6466edd7e00c7f90df19345"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 105,
+          "checkpoint_count": 3,
+          "valid_checkpoints": 2,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 15,
+          "cost_coverage": 15,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 4
+          },
+          "nonzero_shell_results": 1,
+          "difficulty": "medium"
+        },
+        {
+          "task": "tlm-router",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 137.791136,
+          "grader_wall_seconds": 1.4095728897955269,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 32.78,
+          "cost_usd": 0.03288096,
+          "input_tokens": 814508,
+          "cached_tokens": 598144,
+          "output_tokens": 25605,
+          "first_qualified_wall_seconds": 92,
+          "first_qualified_cpu_seconds": 12.348954,
+          "turns": 28,
+          "model_requests": 28,
+          "tool_calls": 27,
+          "trajectory": [
+            {
+              "wall_seconds": 32,
+              "cpu_seconds": 10.684151,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 8,
+              "logged_cost_usd": 0.00485532
+            },
+            {
+              "wall_seconds": 92,
+              "cpu_seconds": 12.348954,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 13,
+              "logged_cost_usd": 0.012896115
+            },
+            {
+              "wall_seconds": 122,
+              "cpu_seconds": 14.115652,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 23,
+              "logged_cost_usd": 0.0252915
+            },
+            {
+              "wall_seconds": 152,
+              "cpu_seconds": 19.533245,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 28,
+              "logged_cost_usd": 0.03288096
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 3600,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "473cb38888e73f0c138a8887ec62478aaae4b169c572b29bacc4aa1840de24cf"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 159,
+          "checkpoint_count": 4,
+          "valid_checkpoints": 3,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 28,
+          "cost_coverage": 28,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 4
+          },
+          "nonzero_shell_results": 3,
+          "difficulty": "medium"
+        },
+        {
+          "task": "axis-downsize",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 482.909085,
+          "grader_wall_seconds": 0.8125888709910214,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 51.31,
+          "cost_usd": 0.093052005,
+          "input_tokens": 2602779,
+          "cached_tokens": 2171392,
+          "output_tokens": 93757,
+          "first_qualified_wall_seconds": 181,
+          "first_qualified_cpu_seconds": 13.821788,
+          "turns": 34,
+          "model_requests": 34,
+          "tool_calls": 33,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 10.660129,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.001576575
+            },
+            {
+              "wall_seconds": 181,
+              "cpu_seconds": 13.821788,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 3,
+              "logged_cost_usd": 0.012636
+            },
+            {
+              "wall_seconds": 211,
+              "cpu_seconds": 14.792532,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 11,
+              "logged_cost_usd": 0.030338505
+            },
+            {
+              "wall_seconds": 241,
+              "cpu_seconds": 15.51447,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 13,
+              "logged_cost_usd": 0.03406401
+            },
+            {
+              "wall_seconds": 302,
+              "cpu_seconds": 16.711386,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 15,
+              "logged_cost_usd": 0.042319185
+            },
+            {
+              "wall_seconds": 332,
+              "cpu_seconds": 17.265184,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 16,
+              "logged_cost_usd": 0.04527969
+            },
+            {
+              "wall_seconds": 362,
+              "cpu_seconds": 17.824917,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 18,
+              "logged_cost_usd": 0.0508392
+            },
+            {
+              "wall_seconds": 392,
+              "cpu_seconds": 18.844605,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 22,
+              "logged_cost_usd": 0.05921313
+            },
+            {
+              "wall_seconds": 422,
+              "cpu_seconds": 19.56957,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 24,
+              "logged_cost_usd": 0.063838365
+            },
+            {
+              "wall_seconds": 452,
+              "cpu_seconds": 20.193544,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 25,
+              "logged_cost_usd": 0.06727671
+            },
+            {
+              "wall_seconds": 483,
+              "cpu_seconds": 21.033058,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 32,
+              "logged_cost_usd": 0.08895525
+            },
+            {
+              "wall_seconds": 483,
+              "cpu_seconds": 21.126033,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 32,
+              "logged_cost_usd": 0.08895525
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 7200,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "18ca577c28043304e52c4be77fc7bf43598daa40afb70c8de649805ed38a7fa2"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 505,
+          "checkpoint_count": 12,
+          "valid_checkpoints": 11,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 34,
+          "cost_coverage": 34,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "iverilog": 19,
+            "vvp": 20,
+            "verilator": 8
+          },
+          "nonzero_shell_results": 5,
+          "difficulty": "medium"
+        },
+        {
+          "task": "rv32-mini",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 1222.008023,
+          "grader_wall_seconds": 0.30089006712660193,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 86.02,
+          "cost_usd": 0.19528604,
+          "input_tokens": 4534905,
+          "cached_tokens": 3484416,
+          "output_tokens": 133501,
+          "first_qualified_wall_seconds": 935,
+          "first_qualified_cpu_seconds": 27.198165,
+          "turns": 61,
+          "model_requests": 61,
+          "tool_calls": 62,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 10.422923,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.0015708
+            },
+            {
+              "wall_seconds": 272,
+              "cpu_seconds": 15.996218,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 5,
+              "logged_cost_usd": 0.01393761
+            },
+            {
+              "wall_seconds": 453,
+              "cpu_seconds": 18.436331,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 8,
+              "logged_cost_usd": 0.03314931
+            },
+            {
+              "wall_seconds": 935,
+              "cpu_seconds": 27.198165,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 48,
+              "logged_cost_usd": 0.15152645
+            },
+            {
+              "wall_seconds": 1236,
+              "cpu_seconds": 33.652271,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 62,
+              "logged_cost_usd": 0.19528604
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 3600,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "703666d8aaf2d116953a1d05086630be25ffb032aebfecfb75ff665eaef42474"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 1243,
+          "checkpoint_count": 5,
+          "valid_checkpoints": 2,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 62,
+          "cost_coverage": 62,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "iverilog": 23,
+            "vvp": 14,
+            "yosys": 1,
+            "verilator": 19,
+            "make": 2
+          },
+          "nonzero_shell_results": 3,
+          "difficulty": "medium",
+          "finding": "Both test programs passed with fast and delayed responses. The control program retired 15 instructions in 50 and 106 cycles respectively."
+        },
+        {
+          "task": "sdc-generated-clock",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 120.147373,
+          "grader_wall_seconds": 0.9537594269495457,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 30.72,
+          "cost_usd": 0.040338135,
+          "input_tokens": 364257,
+          "cached_tokens": 178944,
+          "output_tokens": 10570,
+          "first_qualified_wall_seconds": 61,
+          "first_qualified_cpu_seconds": 12.939825,
+          "turns": 13,
+          "model_requests": 13,
+          "tool_calls": 12,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 11.113342,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.001581225
+            },
+            {
+              "wall_seconds": 61,
+              "cpu_seconds": 12.939825,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 6,
+              "logged_cost_usd": 0.00451701
+            },
+            {
+              "wall_seconds": 122,
+              "cpu_seconds": 15.125112,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 12,
+              "logged_cost_usd": 0.03944274
+            },
+            {
+              "wall_seconds": 122,
+              "cpu_seconds": 15.208112,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 12,
+              "logged_cost_usd": 0.03944274
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 7200,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "dadcf4763dc576ccc449361404f3c11ededa9aaf31333e7ac8bb138433ebf269"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 142,
+          "checkpoint_count": 4,
+          "valid_checkpoints": 3,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 13,
+          "cost_coverage": 13,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {},
+          "nonzero_shell_results": 0,
+          "difficulty": "medium"
+        },
+        {
+          "task": "arbiter-formal",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 221.649664,
+          "grader_wall_seconds": 0.8124030898325145,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 35.49,
+          "cost_usd": 0.038517685,
+          "input_tokens": 738591,
+          "cached_tokens": 545664,
+          "output_tokens": 29544,
+          "first_qualified_wall_seconds": 181,
+          "first_qualified_cpu_seconds": 14.491796,
+          "turns": 22,
+          "model_requests": 22,
+          "tool_calls": 21,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 10.611594,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.001558125
+            },
+            {
+              "wall_seconds": 181,
+              "cpu_seconds": 14.491796,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 13,
+              "logged_cost_usd": 0.02754406
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "403f88770444dc8f4433b6f85e37bef0118bb41dc4c0fd6f721a7de4f47a34d7"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 244,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 22,
+          "cost_coverage": 22,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "yosys": 3
+          },
+          "nonzero_shell_results": 1,
+          "difficulty": "medium"
+        },
+        {
+          "task": "formal-credit",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 126.699763,
+          "grader_wall_seconds": 0.30617477698251605,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 29.93,
+          "cost_usd": 0.01932024,
+          "input_tokens": 459276,
+          "cached_tokens": 328576,
+          "output_tokens": 15297,
+          "first_qualified_wall_seconds": null,
+          "first_qualified_cpu_seconds": null,
+          "turns": 20,
+          "model_requests": 20,
+          "tool_calls": 19,
+          "trajectory": [
+            {
+              "wall_seconds": 30,
+              "cpu_seconds": 10.37447,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 1,
+              "logged_cost_usd": 0.000754875
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 2700,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "acd5c163db583ff3777451b6c4a2a560efd52119d59f061dffa904b1b1896999"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 148,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 0,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 20,
+          "cost_coverage": 20,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "yosys": 11
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "medium"
+        },
+        {
+          "task": "lean-barrel",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 113.490564,
+          "grader_wall_seconds": 4.620470436057076,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 41.38,
+          "cost_usd": 0.009814515,
+          "input_tokens": 288553,
+          "cached_tokens": 247296,
+          "output_tokens": 10036,
+          "first_qualified_wall_seconds": 122,
+          "first_qualified_cpu_seconds": 23.092374,
+          "turns": 18,
+          "model_requests": 18,
+          "tool_calls": 17,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 10.510348,
+              "qualified": false,
+              "quality": null,
+              "proved": 0,
+              "obligations": 3,
+              "verification_seconds": 0,
+              "peak_rss_kib": null,
+              "best_proved": 0,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.002246625
+            },
+            {
+              "wall_seconds": 122,
+              "cpu_seconds": 23.092374,
+              "qualified": true,
+              "quality": 1,
+              "proved": 3,
+              "obligations": 3,
+              "verification_seconds": 3.5157035670708865,
+              "peak_rss_kib": 451516,
+              "best_proved": 3,
+              "logged_requests": 17,
+              "logged_cost_usd": 0.009344265
+            },
+            {
+              "wall_seconds": 122,
+              "cpu_seconds": 23.186374,
+              "qualified": true,
+              "quality": 1,
+              "proved": 3,
+              "obligations": 3,
+              "verification_seconds": 3.5157035670708865,
+              "peak_rss_kib": 451516,
+              "best_proved": 3,
+              "logged_requests": 17,
+              "logged_cost_usd": 0.009344265
+            }
+          ],
+          "proof_progress": {
+            "final": {
+              "proved": 3,
+              "obligations": 3,
+              "verification_seconds": 4.349019514163956,
+              "peak_rss_kib": 436912
+            },
+            "first_observations": [
+              {
+                "proved": 3,
+                "wall_seconds": 122,
+                "cpu_seconds": 23.092374
+              }
+            ],
+            "regressions": 0,
+            "best_sampled": 3
+          },
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 3600,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "1b503dbf102f2e28e34ae06b86bcb609f278a5e27e1df4a6502a85e58a468ffe"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 135,
+          "checkpoint_count": 3,
+          "valid_checkpoints": 2,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 18,
+          "cost_coverage": 18,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "lean": 13
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "medium",
+          "finding": "The final proof discharges all three shift-mode obligations. Replaying a duplicate source digest reuses its earlier verification result."
+        },
+        {
+          "task": "tensorcore-2x2x2",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 1212.570416,
+          "grader_wall_seconds": 179.18850323022343,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 418.31,
+          "cost_usd": 0.30552858,
+          "input_tokens": 15918196,
+          "cached_tokens": 15487232,
+          "output_tokens": 136326,
+          "first_qualified_wall_seconds": 845,
+          "first_qualified_cpu_seconds": 38.604224,
+          "turns": 120,
+          "model_requests": 120,
+          "tool_calls": 119,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 12.160565,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 7,
+              "logged_cost_usd": 0.00301278
+            },
+            {
+              "wall_seconds": 514,
+              "cpu_seconds": 19.94326,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 27,
+              "logged_cost_usd": 0.037812075
+            },
+            {
+              "wall_seconds": 574,
+              "cpu_seconds": 21.651694,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 37,
+              "logged_cost_usd": 0.05628249
+            },
+            {
+              "wall_seconds": 634,
+              "cpu_seconds": 23.213988,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 39,
+              "logged_cost_usd": 0.064357425
+            },
+            {
+              "wall_seconds": 664,
+              "cpu_seconds": 24.318966,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 43,
+              "logged_cost_usd": 0.07226871
+            },
+            {
+              "wall_seconds": 694,
+              "cpu_seconds": 25.123897,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 45,
+              "logged_cost_usd": 0.083465295
+            },
+            {
+              "wall_seconds": 725,
+              "cpu_seconds": 25.841754,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 46,
+              "logged_cost_usd": 0.087089025
+            },
+            {
+              "wall_seconds": 755,
+              "cpu_seconds": 26.536604,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 47,
+              "logged_cost_usd": 0.09256632
+            },
+            {
+              "wall_seconds": 785,
+              "cpu_seconds": 27.339285,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 51,
+              "logged_cost_usd": 0.10211751
+            },
+            {
+              "wall_seconds": 815,
+              "cpu_seconds": 28.323258,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 59,
+              "logged_cost_usd": 0.123638925
+            },
+            {
+              "wall_seconds": 845,
+              "cpu_seconds": 38.604224,
+              "qualified": true,
+              "quality": 703.718,
+              "logged_requests": 65,
+              "logged_cost_usd": 0.13955847
+            },
+            {
+              "wall_seconds": 1086,
+              "cpu_seconds": 351.500049,
+              "qualified": true,
+              "quality": 703.718,
+              "logged_requests": 92,
+              "logged_cost_usd": 0.2146065
+            },
+            {
+              "wall_seconds": 1117,
+              "cpu_seconds": 352.368946,
+              "qualified": true,
+              "quality": 703.718,
+              "logged_requests": 97,
+              "logged_cost_usd": 0.230013585
+            },
+            {
+              "wall_seconds": 1147,
+              "cpu_seconds": 353.321447,
+              "qualified": true,
+              "quality": 703.718,
+              "logged_requests": 101,
+              "logged_cost_usd": 0.24398814
+            },
+            {
+              "wall_seconds": 1177,
+              "cpu_seconds": 354.446252,
+              "qualified": true,
+              "quality": 703.718,
+              "logged_requests": 110,
+              "logged_cost_usd": 0.272437635
+            },
+            {
+              "wall_seconds": 1207,
+              "cpu_seconds": 355.42512,
+              "qualified": true,
+              "quality": 703.718,
+              "logged_requests": 117,
+              "logged_cost_usd": 0.29529426
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 14400,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "7e2ef8a37f9a001128ba397e72fc4f5b34ba7be7b74cdb3b175e4b3bcc08729f"
+          },
+          "metric_key": "finish__design__instance__area__stdcell",
+          "metric_reference": 586.247,
+          "metric_label": "Standard-cell area (µm²)",
+          "metric_direction": "min",
+          "wall_seconds_including_export": 1237,
+          "checkpoint_count": 16,
+          "valid_checkpoints": 6,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 120,
+          "cost_coverage": 120,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "openroad": 3,
+            "yosys": 3,
+            "iverilog": 24,
+            "vvp": 26,
+            "make": 3
+          },
+          "nonzero_shell_results": 2,
+          "difficulty": "medium",
+          "finding": "The independent ASAP7 flow reported 703.718 µm² of standard cells, +1,089.36 ps setup slack, +46.08 ps hold slack and zero detailed-route DRC errors. The cell area is 20.0% above the 586.247 µm² reference. Area is descriptive and does not determine the pass."
+        }
+      ],
+      "kind": "inkling-through-medium-v1"
+    },
+    {
       "name": "Inkling 2 Mini · Codex pilot",
       "runs": [
         {
