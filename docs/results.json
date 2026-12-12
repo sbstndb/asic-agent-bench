@@ -149,9 +149,86 @@
           "cost_coverage": 8,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "vvp": 2,
+            "verilator": 1,
             "iverilog": 2,
-            "verilator": 1
+            "vvp": 2
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "very-easy"
+        },
+        {
+          "task": "stall-register",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/qwen/qwen4-35b-a3b",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 122.104902,
+          "grader_wall_seconds": 0.2240405771881342,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 30.23,
+          "cost_usd": 0.01017872,
+          "input_tokens": 194909,
+          "cached_tokens": 170560,
+          "output_tokens": 23446,
+          "first_qualified_wall_seconds": 121,
+          "first_qualified_cpu_seconds": 14.130832,
+          "turns": 10,
+          "model_requests": 10,
+          "tool_calls": 9,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 11.01867,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.000136118
+            },
+            {
+              "wall_seconds": 121,
+              "cpu_seconds": 14.130832,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 6,
+              "logged_cost_usd": 0.007654938
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "4d9c40d2d6862e8c9fe69fcc7be30fee13ac46f9624e8eff7a26cd9a040e65cf"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 143,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 10,
+          "cost_coverage": 10,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "verilator": 2,
+            "iverilog": 3,
+            "vvp": 3
           },
           "nonzero_shell_results": 0,
           "difficulty": "very-easy"
