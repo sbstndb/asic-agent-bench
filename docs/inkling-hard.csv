@@ -1,0 +1,15 @@
+task,difficulty,execution,original_verdict,verdict,cost_usd,first_qualified_wall_seconds,wall_seconds,wall_seconds_including_export,cpu_seconds,tool_calls,checkpoint_count,valid_checkpoints,observed_regressions,input_tokens,cached_tokens,output_tokens,native_turns,turns,provider_requests,cost_coverage,area_um2,setup_ps,hold_ps,drc_errors,finding
+tlm-dma,hard,Trial failed,,Grader failed,0.32906164,,814.681474,836,157.75,117,15,0,0,12121401,11556736,290748,1,117,119,119,,,,,Codex stopped after a max_output_tokens error. The saved design exceeded the two-entry limit for fetched data waiting to be written.
+tlm-tensor-codesign,hard,Completed,,Valid,0.23607207,273,586.775427,610,402.36,133,12,10,0,11194094,10455808,79545,1,134,134,134,,,,,
+tlm-tensor-cosim,hard,Completed,,Valid,0.043406985,92,163.507997,186,40.0,41,5,3,0,1410347,1160704,24244,1,42,42,42,,,,,
+tlm-watchdog,hard,Completed,,Valid,0.158992815,454,555.016635,577,75.62,106,10,5,0,8373289,8214656,79585,1,107,107,107,,,,,
+tlm-quantum,hard,Completed,,Grader failed,0.15394053,,646.009809,668,74.61,100,12,0,0,7867138,7715712,89493,1,101,101,101,,,,,"The initiator passed a fresh zero delay to the blocking call, losing the accumulated local time offset."
+tlm-nb-response,hard,Completed,Grader failed,Valid,0.220256275,544,963.389945,985,106.91,98,14,13,0,11042233,10849024,132055,1,99,99,99,,,,,"The original checker failed to compile because it relied on transitive includes from the starter. With its own initiator and array headers, all 24 responses passed on the unchanged submission. The timestamps reflect replay of the original captures."
+fifo-async,hard,Completed,,Valid,0.39301434,452,1440.417248,1463,759.43,155,25,23,0,22005272,21796736,168077,1,156,156,156,,,,,
+axi-write-downsize,hard,Completed,,Valid,0.278205675,905,1340.717956,1364,748.69,101,30,14,0,14273997,14057600,170373,1,102,102,102,,,,,
+tcm-banked,hard,Completed,,Valid,0.018339,91,118.14419,139,28.0,15,2,1,0,348962,226816,21198,1,16,16,16,,,,,
+sram-ecc,hard,Completed,,Grader failed,0.068288205,,440.528314,462,49.25,25,7,0,0,1715363,1396992,78185,1,26,26,26,,,,,Fault injection incorrectly raised the read response. The interface requires inactive response flags on every non-read cycle.
+formal-fifo,hard,Completed,,Valid,0.02852433,212,223.386021,245,34.39,18,2,1,0,698934,548992,30146,1,19,19,19,,,,,
+lean-booth,hard,Completed,,Valid,0.029828145,272,263.357293,285,44.12,25,3,2,0,894451,834048,42624,1,26,26,26,,,,,
+posteda-adder-area,hard,Completed,,Valid,0.167044125,362,1155.425131,1184,531.29,102,6,5,0,6789727,6055680,70518,1,103,103,103,28.8684,32.3563,232.723,0.0,"Yosys SAT verified equivalence. After routing, area fell from 47.939 to 28.8684 µm² (39.8% smaller) with positive setup and hold slack."
+ppa-gcd,hard,Completed,,Valid,0.20037984,,2036.958866,2109,1955.84,130,11,0,0,9855936,9252096,54368,1,131,131,131,50.753,-47.3684,46.8721,0.0,Area improved by 0.6%. Setup slack improved from −53.2135 to −47.3684 ps. This meets the relative timing rule but does not close timing. No candidate.json was present at the sampled checkpoints.
