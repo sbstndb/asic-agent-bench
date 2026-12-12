@@ -24,7 +24,7 @@
   const verdict = r => passed(r) ? "pass" : r.verdict === "Grader failed" ? "fail" : "other";
   const names = {pass:"Pass", fail:"Fail", other:"Unscored"};
   const modelKey = r => JSON.stringify([r.model, r.harness, r.harness_version]);
-  const modelLabel = r => r.model === "openrouter/thinkingmachines/inkling-2-mini" ?
+  const modelLabel = r => r.model === "gpt-6-luna" ? "GPT-6 Luna" : r.model === "openrouter/thinkingmachines/inkling-2-mini" ?
     "Inkling 2 Mini" : r.model === "openrouter/qwen/qwen4-35b-a3b" ? "Qwen4 35B" : r.model.replace(/^openrouter\//, "");
   const harness = r => [r.harness, r.harness_version].filter(Boolean).join(" ");
   const by = (items, key) => {
@@ -66,7 +66,7 @@
     })));
     ui("scope").add(new Option("Main campaigns", "main"));
     campaigns.forEach((c,i) => ui("scope").add(new Option(c.name,String(i))));
-    if (campaigns.every(c => c.kind === "inkling-pilot-v1")) ui("scope").value = "0";
+    if (campaigns.every(c => c.kind?.includes("-pilot-"))) ui("scope").value = "0";
     for (const key of levels) ui("level").add(new Option(label(key),key));
     for (const key of [...new Set(all.map(r => r.info.domain))].sort()) ui("domain").add(new Option(key,key));
     const selected = new Set();
@@ -74,7 +74,7 @@
     const size = 12;
     function changeScope() {
       const scope = ui("scope").value;
-      cohort = all.filter(r => scope === "main" ? campaigns[r.campaign].kind !== "inkling-pilot-v1" : String(r.campaign) === scope);
+      cohort = all.filter(r => scope === "main" ? !campaigns[r.campaign].kind?.includes("-pilot-") : String(r.campaign) === scope);
       models = by(cohort,modelKey);
       selected.clear();
       [...models.keys()].slice(0,3).forEach(key => selected.add(key));

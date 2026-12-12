@@ -10540,6 +10540,81 @@
       ],
       "kind": "inkling-pilot-v1",
       "finding": "The AXI-Stream downsizer passed 16 of 18 snapshots. TLM calibration passed only the last of eight. Both final submissions passed. The RV32 core failed because its decoder executed SUB as ADD. All eight harness sessions completed."
+    },
+    {
+      "kind": "luna-pilot-v1",
+      "name": "GPT-6 Luna · VM pilot",
+      "planned": 5,
+      "finding": "High reasoning effort. Codex ran on the host and executed shell commands through a dedicated tool in an offline guest. The task inputs and independent graders match the Qwen campaign. The execution path differs, so this pilot is excluded from matched comparisons. Subscription billing gives no per-run USD cost. One setup attempt was excluded before any guest command ran.",
+      "runs": [
+        {
+          "task": "signed-add",
+          "difficulty": "very-easy",
+          "model": "gpt-6-luna",
+          "harness": "Codex + VM tool",
+          "harness_version": "0.177.1",
+          "provider": "ChatGPT",
+          "repeat": 1,
+          "execution": "Completed",
+          "verdict": "Valid",
+          "wall_seconds": 23.829,
+          "grader_wall_seconds": 0.3667576350271702,
+          "tool_calls": 3,
+          "cost_usd": null,
+          "input_tokens": 57120,
+          "cached_tokens": 33152,
+          "output_tokens": 824,
+          "reasoning_output_tokens": 205,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 0,
+          "trajectory": [
+            {
+              "wall_seconds": 0,
+              "cpu_seconds": 0.140996,
+              "qualified": false
+            }
+          ],
+          "first_qualified_wall_seconds": null,
+          "observed_regressions": 0,
+          "comparison": null
+        },
+        {
+          "task": "fifo-sync",
+          "difficulty": "easy",
+          "model": "gpt-6-luna",
+          "harness": "Codex + VM tool",
+          "harness_version": "0.177.1",
+          "provider": "ChatGPT",
+          "repeat": 1,
+          "execution": "Completed",
+          "verdict": "Valid",
+          "wall_seconds": 39.643,
+          "grader_wall_seconds": 0.2665644730441272,
+          "tool_calls": 4,
+          "cost_usd": null,
+          "input_tokens": 73457,
+          "cached_tokens": 43648,
+          "output_tokens": 1518,
+          "reasoning_output_tokens": 752,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 1,
+          "trajectory": [
+            {
+              "wall_seconds": 1,
+              "cpu_seconds": 0.11499,
+              "qualified": false
+            },
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 0.886805,
+              "qualified": true
+            }
+          ],
+          "first_qualified_wall_seconds": 31,
+          "observed_regressions": 0,
+          "comparison": null
+        }
+      ]
     }
   ]
 }
