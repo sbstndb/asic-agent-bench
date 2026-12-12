@@ -11344,6 +11344,37 @@
           "first_qualified_wall_seconds": null,
           "observed_regressions": 0,
           "comparison": null
+        },
+        {
+          "task": "tlm-phase-checker",
+          "difficulty": "medium",
+          "model": "gpt-6-luna",
+          "harness": "Codex + VM tool",
+          "harness_version": "0.177.1",
+          "provider": "ChatGPT",
+          "repeat": 1,
+          "execution": "Completed",
+          "verdict": "Valid",
+          "wall_seconds": 50.155,
+          "grader_wall_seconds": 1.213023026008159,
+          "tool_calls": 4,
+          "cost_usd": null,
+          "input_tokens": 72269,
+          "cached_tokens": 57600,
+          "output_tokens": 2204,
+          "reasoning_output_tokens": 1170,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 0,
+          "trajectory": [
+            {
+              "wall_seconds": 0,
+              "cpu_seconds": 0.154951,
+              "qualified": false
+            }
+          ],
+          "first_qualified_wall_seconds": null,
+          "observed_regressions": 0,
+          "comparison": null
         }
       ]
     }
