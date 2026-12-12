@@ -10,6 +10,7 @@ import tarfile
 import tempfile
 
 from proof_progress import proof_metrics
+from workspace_archive import workspace_filter
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("task")
@@ -50,7 +51,7 @@ with (args.results / "checkpoints.jsonl").open("x") as output:
             report = args.results / checkpoint
             with tempfile.TemporaryDirectory() as workspace:
                 with tarfile.open(source) as archive:
-                    archive.extractall(workspace, filter="data")
+                    archive.extractall(workspace, filter=workspace_filter)
                 command = [sys.executable, grade, args.task, workspace, report]
                 if args.tests:
                     command.extend(["--tests", args.tests])
