@@ -149,8 +149,8 @@
           "cost_coverage": 8,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "iverilog": 2,
             "verilator": 1,
+            "iverilog": 2,
             "vvp": 2
           },
           "nonzero_shell_results": 0,
@@ -226,8 +226,8 @@
           "cost_coverage": 10,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "iverilog": 3,
             "verilator": 2,
+            "iverilog": 3,
             "vvp": 3
           },
           "nonzero_shell_results": 0,
@@ -469,8 +469,8 @@
           "cost_coverage": 10,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "iverilog": 4,
             "verilator": 2,
+            "iverilog": 4,
             "vvp": 4
           },
           "nonzero_shell_results": 0,
@@ -1148,8 +1148,8 @@
           "cost_coverage": 22,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "iverilog": 9,
             "verilator": 2,
+            "iverilog": 9,
             "vvp": 7
           },
           "nonzero_shell_results": 2,
@@ -1304,6 +1304,89 @@
             "yosys": 8
           },
           "nonzero_shell_results": 0,
+          "difficulty": "easy"
+        },
+        {
+          "task": "lean-sat8",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/qwen/qwen4-35b-a3b",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Grader failed",
+          "execution": "Completed",
+          "wall_seconds": 48.263006,
+          "grader_wall_seconds": 0.2715605548582971,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 32.29,
+          "cost_usd": 0.002268532,
+          "input_tokens": 70555,
+          "cached_tokens": 65024,
+          "output_tokens": 4976,
+          "first_qualified_wall_seconds": null,
+          "first_qualified_cpu_seconds": null,
+          "turns": 6,
+          "model_requests": 6,
+          "tool_calls": 5,
+          "trajectory": [
+            {
+              "wall_seconds": 30,
+              "cpu_seconds": 12.996307,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 1,
+              "logged_cost_usd": 8.0452e-05
+            },
+            {
+              "wall_seconds": 60,
+              "cpu_seconds": 18.911822,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 6,
+              "logged_cost_usd": 0.002268532
+            },
+            {
+              "wall_seconds": 60,
+              "cpu_seconds": 19.017688,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 6,
+              "logged_cost_usd": 0.002268532
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 3600,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "7950863e77232f45d1b7eb1858f5e62339a7c82c5f630614b7f430397b482fbe"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 72,
+          "checkpoint_count": 3,
+          "valid_checkpoints": 0,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 6,
+          "cost_coverage": 6,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "lean": 4
+          },
+          "nonzero_shell_results": 1,
           "difficulty": "easy"
         }
       ],
