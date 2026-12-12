@@ -1313,10 +1313,10 @@
           "model": "openrouter/qwen/qwen4-35b-a3b",
           "provider": "openrouter",
           "repeat": 1,
-          "verdict": "Grader failed",
+          "verdict": "Valid",
           "execution": "Completed",
           "wall_seconds": 48.263006,
-          "grader_wall_seconds": 0.2715605548582971,
+          "grader_wall_seconds": 1.7894262238405645,
           "helper_route_attempts": null,
           "helper_route_attempts_without_end": null,
           "helper_route_wall_seconds": null,
@@ -1325,8 +1325,8 @@
           "input_tokens": 70555,
           "cached_tokens": 65024,
           "output_tokens": 4976,
-          "first_qualified_wall_seconds": null,
-          "first_qualified_cpu_seconds": null,
+          "first_qualified_wall_seconds": 60,
+          "first_qualified_cpu_seconds": 18.911822,
           "turns": 6,
           "model_requests": 6,
           "tool_calls": 5,
@@ -1342,16 +1342,16 @@
             {
               "wall_seconds": 60,
               "cpu_seconds": 18.911822,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 6,
               "logged_cost_usd": 0.002268532
             },
             {
               "wall_seconds": 60,
               "cpu_seconds": 19.017688,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 6,
               "logged_cost_usd": 0.002268532
             }
@@ -1369,7 +1369,7 @@
               "checkpoint_seconds": 30
             },
             "eda_threads": 2,
-            "id": "7950863e77232f45d1b7eb1858f5e62339a7c82c5f630614b7f430397b482fbe"
+            "id": "b3f7f2b8baa85e75f95603f845dcd54e46f7bd97a2d697668fc8497cd68474cd"
           },
           "metric_key": null,
           "metric_reference": null,
@@ -1377,7 +1377,7 @@
           "metric_direction": "max",
           "wall_seconds_including_export": 72,
           "checkpoint_count": 3,
-          "valid_checkpoints": 0,
+          "valid_checkpoints": 2,
           "observed_regressions": 0,
           "native_turns": 1,
           "provider_requests": 6,
@@ -1387,7 +1387,9 @@
             "lean": 4
           },
           "nonzero_shell_results": 1,
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "finding": "Both submissions were regraded after accepting a semicolon in the permitted Lean let expression. No source was changed. The initial Qwen grade rejected the separator before invoking Lean.",
+          "original_verdict": "Grader failed"
         }
       ],
       "kind": "qwen4-through-medium-v1",
@@ -5029,7 +5031,7 @@
           "verdict": "Valid",
           "execution": "Completed",
           "wall_seconds": 37.968059,
-          "grader_wall_seconds": 1.3931890060193837,
+          "grader_wall_seconds": 1.6693032588809729,
           "helper_route_attempts": null,
           "helper_route_attempts_without_end": null,
           "helper_route_wall_seconds": null,
@@ -5066,7 +5068,7 @@
               "checkpoint_seconds": 30
             },
             "eda_threads": 2,
-            "id": "7950863e77232f45d1b7eb1858f5e62339a7c82c5f630614b7f430397b482fbe"
+            "id": "b3f7f2b8baa85e75f95603f845dcd54e46f7bd97a2d697668fc8497cd68474cd"
           },
           "metric_key": null,
           "metric_reference": null,
@@ -5084,7 +5086,8 @@
             "lean": 4
           },
           "nonzero_shell_results": 0,
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "finding": "Both submissions were regraded after accepting a semicolon in the permitted Lean let expression. No source was changed."
         },
         {
           "task": "tlm-calibration",

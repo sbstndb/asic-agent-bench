@@ -13,7 +13,7 @@ if len(raw) > 4096 or not raw.startswith(prefix) or raw.count(theorem) != 1:
 expr, proof = raw[len(prefix):].split(theorem)
 # Allow only the advertised eight-bit circuit grammar. In particular no commands,
 # custom tactics, attributes, auxiliary declarations or axiom introductions.
-if not re.fullmatch(r'(?:[ a-z0-9\n()+!&|=:^#.-])+', expr) or '--' in expr:
+if not re.fullmatch(r'(?:[ a-z0-9\n()+!&|=:^#.;-])+', expr) or '--' in expr:
     raise SystemExit('Unexpected circuit syntax')
 if set(re.findall(r'[a-z]+', expr)) - set('a b s let if then else msb true false'.split()):
     raise SystemExit('Unknown identifier in circuit')

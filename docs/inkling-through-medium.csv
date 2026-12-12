@@ -15,7 +15,7 @@ tlm-byte-enable,easy,Completed,Valid,0.03898458,92,129.305651,151,82.09,49,3,2,0
 fifo-sync,easy,Completed,Valid,0.018381405,61,92.407853,114,31.98,21,4,2,0,575235,511232,19709,1,22,22,22,
 scan-chain,easy,Completed,Valid,0.004398405,31,43.547162,65,23.5,8,2,2,0,112507,95872,5709,1,9,9,9,
 formal-gray,easy,Completed,Valid,0.011249256,31,76.117242,98,29.62,18,2,2,0,424606,373248,15370,1,19,19,19,
-lean-sat8,easy,Completed,Valid,0.00498093,,37.968059,59,24.56,6,1,0,0,90774,63232,6556,1,7,7,7,
+lean-sat8,easy,Completed,Valid,0.00498093,,37.968059,59,24.56,6,1,0,0,90774,63232,6556,1,7,7,7,Both submissions were regraded after accepting a semicolon in the permitted Lean let expression. No source was changed.
 tlm-calibration,medium,Completed,Valid,0.447091935,1056,2006.225492,2029,357.32,151,30,12,0,17161784,15681664,274067,1,152,153,153,"The first passing snapshot was observed at 1,056 s. That snapshot and the 11 that followed all passed."
 tlm-alu-codesign,medium,Completed,Valid,0.116480025,212,1038.399628,1060,108.39,64,11,9,1,4416463,3962880,76727,1,65,65,65,"After a pass at 212 s, an invalid signed Verilog literal broke compilation at 483 s. The next sample passed at 513 s."
 tlm-fifo-cosim,medium,Completed,Valid,0.0345354,242,744.058532,766,67.78,34,5,4,0,1117180,980480,31919,1,35,35,35,
