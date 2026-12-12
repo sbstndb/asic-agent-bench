@@ -118,3 +118,4 @@
   .res-score meter { display: none; }
   .res-score td span { display: block; font-size: .77rem; }
 }
+#results-status { font-size: .86rem; color: var(--quiet, #47606b); font-variant-numeric: tabular-nums; }

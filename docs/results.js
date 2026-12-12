@@ -58,7 +58,9 @@
     return [...conditions.values()].filter(group => by(group, modelKey).size === selection.size).flat();
   }
 
-  function build(campaigns) {
+  function build(campaigns, saved) {
+    ui("scope").replaceChildren();
+    ui("domain").length = ui("level").length = 1;
     const all = campaigns.flatMap((c,index) => c.runs.map((r,slot) => ({
       ...r, slot, campaign:index, info:catalogue.get(r.task) || {title:r.task,level:r.difficulty || "unknown",domain:"Other"}
     })));
@@ -206,10 +208,12 @@
       matrix.classList.toggle("res-multi",multi);
       matrix.style.setProperty("--models",String(keys.length));
       matrix.replaceChildren(header);
+      page = Math.min(page, Math.max(0, Math.ceil(cases.length/size)-1));
       if (!cases.length) matrix.append(el("p","No matching cases. Try a broader selection.","res-empty"));
       for (const group of cases.slice(page*size,(page+1)*size)) {
         const {task,info} = group[0];
         const item = el("div",null,"res-case");
+        item.dataset.case = task;
         const line = el("div",null,"res-row");
         const content = el("div",null,"res-detail"); content.hidden = true;
         content.id = "res-run-"+group[0].campaign+"-"+encodeURIComponent(task);
@@ -240,6 +244,8 @@
             url.searchParams.set("series",campaign.kind || campaign.name);
             url.searchParams.set("attempt",run.slot);
             permalink.href = url.href;
+            item.dataset.model = modelKey(run);
+            item.dataset.repeat = String(run.repeat);
             title.textContent = modelLabel(run)+" · "+harness(run);
             view.replaceChildren(window.renderRunCharts(run));
           };
@@ -259,6 +265,7 @@
           const attempts = grouped.get(key);
           const r = models.get(key)[0];
           const b = button(null,() => open(attempts,b),multi ? "res-cell" : "res-row res-single");
+          b.dataset.model = key;
           if (multi) b.append(el("small",modelLabel(r)+" · "+harness(r),"res-mobile"));
           if (!attempts) {
             b.disabled = true; b.append(el("span","—")); line.append(b); continue;
@@ -292,11 +299,11 @@
         nav.append(prev, el("span",(page*size+1)+"–"+Math.min(cases.length,(page+1)*size)+" of "+cases.length),next);
       }
     }
-    function reset() {
+    function reset(preferredPage = 0) {
       const rows = cohort.filter(r => (!ui("level").value || ui("level").value === r.info.level)
         && (!ui("domain").value || ui("domain").value === r.info.domain)
         && norm(r.info.title+" "+r.task).includes(norm(ui("query").value.trim())));
-      page = 0;
+      page = Number.isInteger(preferredPage) ? preferredPage : 0;
       drawModels(rows); drawCases(rows);
     }
     ui("scope").onchange = changeScope;
@@ -305,9 +312,40 @@
     const series = campaigns.findIndex(c => (c.kind || c.name) === requested.get("series"));
     const target = campaigns[series]?.runs[Number(requested.get("attempt"))];
     const linked = target && target.task === requested.get("case");
-    if (linked) ui("scope").value = String(series);
+    const seriesKey = c => c && (c.kind || c.name);
+    if (saved) {
+      const current = campaigns.findIndex(c => seriesKey(c) === saved.scope);
+      if (current >= 0) ui("scope").value = String(current);
+    } else if (linked) ui("scope").value = String(series);
     changeScope();
-    if (linked) {
+    if (saved) {
+      for (const [k,v] of Object.entries(saved.filters)) ui(k).value = v;
+      const keep = saved.chosen.filter(key => models.has(key));
+      if (keep.length && saved.modelCount > 1) {
+        selected.clear();
+        keep.forEach(key => selected.add(key));
+        ui("match").checked = saved.match;
+      }
+      order = saved.order;
+      descending = saved.descending;
+      reset(saved.page);
+      for (const item of document.querySelectorAll(".res-case")) {
+        const previous = saved.opened.get(item.dataset.case);
+        if (!previous) continue;
+        const b = [...item.querySelectorAll("button")].find(b => b.dataset.model === previous.model);
+        if (!b) continue;
+        b.click();
+        const pick = item.querySelector(".res-head select");
+        if (pick && pick.options[previous.index]) {
+          pick.selectedIndex = previous.index;
+          pick.onchange();
+        }
+        const detail = item.querySelector(".rc-records");
+        if (detail) detail.open = previous.raw;
+        [...item.querySelectorAll(".rc-axes button")].find(axis => axis.textContent === previous.axis)?.click();
+      }
+      window.scrollTo(saved.x,saved.y);
+    } else if (linked) {
       selected.clear();
       selected.add(modelKey(target));
       ui("query").value = target.task;
@@ -322,20 +360,55 @@
       }
       requestAnimationFrame(() => trigger?.scrollIntoView({block:"start"}));
     }
+    return () => {
+      const opened = new Map();
+      for (const item of document.querySelectorAll(".res-case")) {
+        if (item.querySelector(".res-detail").hidden) continue;
+        opened.set(item.dataset.case, {
+          model:item.dataset.model,
+          index:item.querySelector(".res-head select")?.selectedIndex,
+          axis:item.querySelector(".rc-axes [aria-pressed=true]")?.textContent,
+          raw:item.querySelector(".rc-records")?.open
+        });
+      }
+      const fields = ["level","domain","query","model","verdict","sort"];
+      return {
+        scope:seriesKey(campaigns[ui("scope").value]),
+        chosen:[...selected], modelCount:models.size, match:ui("match").checked,
+        filters:Object.fromEntries(fields.map(k => [k,ui(k).value])),
+        page,order,descending,opened,x:window.scrollX,y:window.scrollY
+      };
+    };
   }
 
   const status = document.getElementById("results-status");
-  fetch("results.json").then(response => {
-    if (!response.ok) throw new Error("Campaign request failed");
-    return response.json();
-  }).then(data => {
-    const campaigns = data.campaigns.filter(c => c.runs?.length);
-    if (!campaigns.length) {status.textContent = "No published results yet."; return;}
-    build(campaigns);
-    document.getElementById("campaigns").hidden = false;
-    status.hidden = true;
-  }).catch(error => {
-    console.error(error);
-    status.textContent = "Campaign data is temporarily unavailable.";
-  });
+  let previous, snapshot, busy = false;
+  async function refresh() {
+    if (busy || document.hidden) return;
+    busy = true;
+    try {
+      const response = await fetch("results.json?minute="+Math.floor(Date.now()/60000),{cache:"no-store"});
+      if (!response.ok) throw new Error("Campaign request failed");
+      const source = await response.text();
+      if (source !== previous) {
+        const data = JSON.parse(source);
+        const campaigns = data.campaigns.filter(c => c.runs?.length);
+        if (!campaigns.length) {status.textContent = "No published results yet."; return;}
+        snapshot = build(campaigns, snapshot?.());
+        document.getElementById("campaigns").hidden = false;
+        previous = source;
+        const progress = campaigns.filter(c => c.planned).map(c =>
+          c.name+" · "+c.runs.length+"/"+c.planned+" published");
+        status.dataset.progress = progress.join("   /   ");
+      }
+      const clock = new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+      status.textContent = [status.dataset.progress,"Checked "+clock+" · Auto-refresh every minute"].filter(Boolean).join("   /   ");
+    } catch (error) {
+      console.error(error);
+      status.textContent = previous ? "Showing the last available results. Retrying in one minute." : "Campaign data is temporarily unavailable.";
+    } finally { busy = false; }
+  }
+  refresh();
+  setInterval(refresh,60000);
+  document.addEventListener("visibilitychange",refresh);
 })();
