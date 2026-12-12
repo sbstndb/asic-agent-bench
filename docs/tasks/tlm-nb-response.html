@@ -8,36 +8,69 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
 </head>
-<body>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-nb-response">GitHub ↗</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap section task-page">
-    <div class="case-shell">
-    <aside class="case-rail">
-      <a class="case-back" href="../#catalogue">← All test cases</a>
-      <nav aria-label="On this page">
-        <a href="#overview">01 &nbsp; Overview</a>
-        <a href="#agent-brief">02 &nbsp; Specification</a>
-        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
-        <a href="#reference-heading">04 &nbsp; Reference</a>
-      </nav>
-      <dl><dt>Mission</dt><dd>Protocol design</dd><dt>Agent time limit</dt><dd>120 min</dd></dl>
-      <div class="related"><small>Related case</small><a href="tlm-phase-checker.html">Four-phase trace validation ↗</a></div>
-    </aside>
-    <div class="case-body" id="overview">
-    <p class="category">Hard · SystemC / TLM</p>
-    <h1>Non-blocking response engine</h1>
-    <p class="case-question">How many requests can advance while a previous response is waiting for acknowledgment?</p>
-    <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <a href="../assets/diagrams/tlm-nb-response.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-nb-response.svg" alt="Four phases · response exclusion"></a>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>SystemC / TLM<span>/</span>tlm-nb-response</div>
+          <h1>Non-blocking response engine</h1>
+          <p>Build a pipelined read target from a non-blocking socket skeleton.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Protocol design</dd></div>
+          <div><dt>Difficulty</dt><dd>Hard</dd></div>
+          <div><dt>Agent limit</dt><dd>120 min</dd></div>
+          <div><dt>Verification</dt><dd>Simulation</dd></div>
+        </dl>
       </div>
-      <figcaption>A request can overlap an earlier response. The response channel reopens at the effective end time.</figcaption>
-    </figure>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
+      </nav>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>How many requests can advance while a previous response is waiting for acknowledgment?</p>
+      </div>
+      <div class="exhibit">
+    <figure class="technical-figure data-figure">
+        <table>
+          <caption>Four phases · response exclusion</caption>
+          <thead><tr><td></td><th scope="col">Initiator → target</th><th scope="col">Target → initiator</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Request</th><td data-col="Initiator → target">BEGIN_REQ</td><td data-col="Target → initiator" class="highlight">END_REQ (return)</td></tr>
+            <tr><th scope="row">Ready after 5 ns</th><td data-col="Initiator → target">—</td><td data-col="Target → initiator">BEGIN_RESP</td></tr>
+            <tr><th scope="row">Held response</th><td data-col="Initiator → target" class="highlight">END_RESP + delay</td><td data-col="Target → initiator">—</td></tr>
+            <tr><th scope="row">Next response</th><td data-col="Initiator → target">—</td><td data-col="Target → initiator">After release</td></tr>
+          </tbody>
+        </table>
+        <figcaption>A request can overlap an earlier response. The response channel reopens at the effective end time.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/diagrams/tlm-nb-response.svg"><img src="../assets/diagrams/tlm-nb-response.svg" alt="Four phases · response exclusion" loading="lazy"></a>
+          </div>
+        </details>
+      </figure>
+      </div>
+    </section>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p data-topic="Scope">Build a pipelined read target from a non-blocking socket skeleton.</p>
@@ -46,8 +79,8 @@
       <p data-topic="Completion">On TLM_COMPLETED or TLM_UPDATED with END_RESP, release the response after the returned delay. On TLM_ACCEPTED, wait for a later END_RESP on the forward path, return TLM_COMPLETED and respect its annotated delay. Never block in transport callbacks. Support idle periods and repeated bursts. No reset, DMI, debug or other commands are required.</p>
       <p data-topic="Local build">Keep the public Device module and socket names in <code>model.hpp</code>. Deliver a self-contained header. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
     </article>
-    <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
       <p class="task-assumptions">The controller compiles the submitted header with an independent SystemC initiator. Simulation time is separate from agent wall time.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
@@ -60,18 +93,34 @@
         </table>
       </div>
     </section>
-    <section aria-labelledby="reference-heading">
+    <section aria-labelledby="reference-heading" id="reference">
       <h2 id="reference-heading">Reference result</h2>
-      <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
-          <a href="../assets/reference/tlm-nb-response.svg"><img src="../assets/reference/tlm-nb-response.svg" alt="Reference trace · burst of four reads" loading="lazy"></a>
-        </div>
+      <figure class="technical-figure data-figure">
+        <table>
+          <caption>Reference trace · burst of four reads</caption>
+          <thead><tr><td></td><th scope="col">Arrival</th><th scope="col">Ready</th><th scope="col">BEGIN_RESP</th><th scope="col">Release</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Read 0</th><td data-col="Arrival">0</td><td data-col="Ready">5</td><td data-col="BEGIN_RESP" class="highlight">5</td><td data-col="Release">9</td></tr>
+            <tr><th scope="row">Read 1</th><td data-col="Arrival">1</td><td data-col="Ready">6</td><td data-col="BEGIN_RESP" class="highlight">9</td><td data-col="Release">11</td></tr>
+            <tr><th scope="row">Read 2</th><td data-col="Arrival">2</td><td data-col="Ready">7</td><td data-col="BEGIN_RESP" class="highlight">11</td><td data-col="Release">12</td></tr>
+            <tr><th scope="row">Read 3</th><td data-col="Arrival">3</td><td data-col="Ready">8</td><td data-col="BEGIN_RESP" class="highlight">12</td><td data-col="Release">16</td></tr>
+          </tbody>
+        </table>
         <figcaption>Times in ns. Read 1 is ready at 6 ns but the previous response holds the channel until 9 ns.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/reference/tlm-nb-response.svg"><img src="../assets/reference/tlm-nb-response.svg" alt="Reference trace · burst of four reads" loading="lazy"></a>
+          </div>
+        </details>
       </figure>
     </section>
-    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-nb-response">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
-    </div>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-nb-response">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
     </div>
   </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="tlm-phase-checker.html">Four-phase trace validation ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
 </body>
 </html>

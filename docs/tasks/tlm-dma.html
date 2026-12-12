@@ -8,38 +8,71 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
 </head>
-<body>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-dma">GitHub ↗</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap section task-page">
-    <div class="case-shell">
-    <aside class="case-rail">
-      <a class="case-back" href="../#catalogue">← All test cases</a>
-      <nav aria-label="On this page">
-        <a href="#overview">01 &nbsp; Overview</a>
-        <a href="#agent-brief">02 &nbsp; Specification</a>
-        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
-        <a href="#reference-heading">04 &nbsp; Reference</a>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>SystemC / TLM<span>/</span>tlm-dma</div>
+          <h1>Strided DMA and banked scratchpad</h1>
+          <p>Co-design a two-entry DMA engine and a transaction model for contended 2D copies.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Co-design</dd></div>
+          <div><dt>Difficulty</dt><dd>Hard</dd></div>
+          <div><dt>Agent limit</dt><dd>90 min</dd></div>
+          <div><dt>Verification</dt><dd>Simulation + synthesis</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
       </nav>
-      <dl><dt>Mission</dt><dd>Co-design</dd><dt>Agent time limit</dt><dd>90 min</dd></dl>
-      <div class="related"><small>Related case</small><a href="tcm-banked.html">Four-bank TCM ↗</a></div>
-    </aside>
-    <div class="case-body" id="overview">
-    <p class="category">Hard · SystemC / TLM</p>
-    <h1>Strided DMA and banked scratchpad</h1>
-    <p class="case-question">Can a younger word reach a free bank while an older word waits for the consumer?</p>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Interactive trace</h2>
+        <p>Can a younger word reach a free bank while an older word waits for the consumer?</p>
+      </div>
+      <div class="exhibit">
     <div class="trace" data-case="tlm-dma" hidden></div>
     <script defer src="../trace.js"></script>
-    <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <a href="../assets/diagrams/tlm-dma.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-dma.svg" alt="Two-entry window · consumer blocks bank 0"></a>
+    <figure class="technical-figure data-figure">
+        <table>
+          <caption>Two-entry window · consumer blocks bank 0</caption>
+          <thead><tr><td></td><th scope="col">Cycle 0</th><th scope="col">Cycle 1</th><th scope="col">Cycle 2</th><th scope="col">Cycle 3</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Fetch</th><td data-col="Cycle 0">A → B0</td><td data-col="Cycle 1">B → B1</td><td data-col="Cycle 2">–</td><td data-col="Cycle 3">–</td></tr>
+            <tr><th scope="row">Reserved</th><td data-col="Cycle 0">–</td><td data-col="Cycle 1">B0</td><td data-col="Cycle 2">B0</td><td data-col="Cycle 3">–</td></tr>
+            <tr><th scope="row">Write</th><td data-col="Cycle 0">–</td><td data-col="Cycle 1">–</td><td data-col="Cycle 2" class="highlight">B → B1</td><td data-col="Cycle 3">A → B0</td></tr>
+            <tr><th scope="row">After edge</th><td data-col="Cycle 0">A</td><td data-col="Cycle 1">A, B</td><td data-col="Cycle 2">A</td><td data-col="Cycle 3">empty</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Bypassing A lets the free bank accept B. The last write drains the window.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/diagrams/tlm-dma.svg"><img src="../assets/diagrams/tlm-dma.svg" alt="Two-entry window · consumer blocks bank 0" loading="lazy"></a>
+          </div>
+        </details>
+      </figure>
       </div>
-      <figcaption>Bypassing A lets the free bank accept B. The last write drains the window.</figcaption>
-    </figure>
+    </section>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p data-topic="Scope">Co-design a two-entry DMA engine and a transaction model for contended 2D copies.</p>
@@ -50,8 +83,8 @@
       <p data-topic="Transaction model">Model::copy receives a TLM WRITE with base in word units and a packed 32-bit little-endian source buffer. masks[t] supplies blocked on cycle t starting at zero. Preserve the source and all unrelated memory, return OK and add the exact RTL cycle count in ns to delay without waiting.</p>
       <p data-topic="Local build">Keep the supplied interfaces. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>verilator --sc --exe --build -j 1 -Wno-fatal --top-module dma dma.v driver.cpp</code>.</p>
     </article>
-    <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
       <p class="task-assumptions">The controller compiles the design with an independent SystemC driver. Simulation time is separate from agent wall time.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
@@ -64,18 +97,33 @@
         </table>
       </div>
     </section>
-    <section aria-labelledby="reference-heading">
+    <section aria-labelledby="reference-heading" id="reference">
       <h2 id="reference-heading">Reference result</h2>
-      <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
-          <a href="../assets/reference/tlm-dma.svg"><img src="../assets/reference/tlm-dma.svg" alt="Reference replay · 256 descriptors" loading="lazy"></a>
-        </div>
+      <figure class="technical-figure data-figure">
+        <table>
+          <caption>Reference replay · 256 descriptors</caption>
+          <thead><tr><td></td><th scope="col">Words</th><th scope="col">Cycles</th><th scope="col">Bytes/cycle</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">All copies</th><td data-col="Words">6,028</td><td data-col="Cycles">6,546</td><td data-col="Bytes/cycle" class="highlight">3.683</td></tr>
+            <tr><th scope="row">Fill cycles</th><td data-col="Words">–</td><td data-col="Cycles">256</td><td data-col="Bytes/cycle">–</td></tr>
+            <tr><th scope="row">Pending idle</th><td data-col="Words">–</td><td data-col="Cycles">262</td><td data-col="Bytes/cycle">–</td></tr>
+          </tbody>
+        </table>
         <figcaption>DMA writes occupy 23.02% of all bank slots. The single write port caps this at 25%.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/reference/tlm-dma.svg"><img src="../assets/reference/tlm-dma.svg" alt="Reference replay · 256 descriptors" loading="lazy"></a>
+          </div>
+        </details>
       </figure>
     </section>
-    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-dma">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
-    </div>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-dma">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
     </div>
   </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="tcm-banked.html">Four-bank TCM ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
 </body>
 </html>

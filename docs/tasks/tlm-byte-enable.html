@@ -8,36 +8,69 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
 </head>
-<body>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-byte-enable">GitHub ↗</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap section task-page">
-    <div class="case-shell">
-    <aside class="case-rail">
-      <a class="case-back" href="../#catalogue">← All test cases</a>
-      <nav aria-label="On this page">
-        <a href="#overview">01 &nbsp; Overview</a>
-        <a href="#agent-brief">02 &nbsp; Specification</a>
-        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
-        <a href="#reference-heading">04 &nbsp; Reference</a>
-      </nav>
-      <dl><dt>Mission</dt><dd>Model extension</dd><dt>Agent time limit</dt><dd>30 min</dd></dl>
-      <div class="related"><small>Related case</small><a href="tlm-router.html">Two-window TLM router ↗</a></div>
-    </aside>
-    <div class="case-body" id="overview">
-    <p class="category">Easy · SystemC / TLM</p>
-    <h1>Repeating byte enables</h1>
-    <p class="case-question">Which bytes survive when a short enable mask repeats across a longer transfer?</p>
-    <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <a href="../assets/diagrams/tlm-byte-enable.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-byte-enable.svg" alt="Masked write · mask period two"></a>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>SystemC / TLM<span>/</span>tlm-byte-enable</div>
+          <h1>Repeating byte enables</h1>
+          <p>Extend a working memory target to support masked reads and writes.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Model extension</dd></div>
+          <div><dt>Difficulty</dt><dd>Easy</dd></div>
+          <div><dt>Agent limit</dt><dd>30 min</dd></div>
+          <div><dt>Verification</dt><dd>Simulation</dd></div>
+        </dl>
       </div>
-      <figcaption>The mask repeats from the first transfer byte, even when the start address is unaligned.</figcaption>
-    </figure>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
+      </nav>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>Which bytes survive when a short enable mask repeats across a longer transfer?</p>
+      </div>
+      <div class="exhibit">
+    <figure class="technical-figure data-figure">
+        <table>
+          <caption>Masked write · mask period two</caption>
+          <thead><tr><td></td><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Input</th><td data-col="0">A</td><td data-col="1">B</td><td data-col="2">C</td><td data-col="3">D</td><td data-col="4">E</td><td data-col="5">F</td></tr>
+            <tr><th scope="row">Enable</th><td data-col="0" class="highlight">FF</td><td data-col="1">00</td><td data-col="2" class="highlight">FF</td><td data-col="3">00</td><td data-col="4" class="highlight">FF</td><td data-col="5">00</td></tr>
+            <tr><th scope="row">Old memory</th><td data-col="0">u</td><td data-col="1">v</td><td data-col="2">w</td><td data-col="3">x</td><td data-col="4">y</td><td data-col="5">z</td></tr>
+            <tr><th scope="row">New memory</th><td data-col="0" class="highlight">A</td><td data-col="1">v</td><td data-col="2" class="highlight">C</td><td data-col="3">x</td><td data-col="4" class="highlight">E</td><td data-col="5">z</td></tr>
+          </tbody>
+        </table>
+        <figcaption>The mask repeats from the first transfer byte, even when the start address is unaligned.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/diagrams/tlm-byte-enable.svg"><img src="../assets/diagrams/tlm-byte-enable.svg" alt="Masked write · mask period two" loading="lazy"></a>
+          </div>
+        </details>
+      </figure>
+      </div>
+    </section>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p data-topic="Scope">Extend a working memory target to support masked reads and writes.</p>
@@ -46,8 +79,8 @@
       <p data-topic="Error handling">Check address bounds first. A non-null mask of length zero returns TLM_BYTE_ENABLE_ERROR_RESPONSE with no side effects.</p>
       <p data-topic="Local build">Keep the public Device module and socket names in <code>model.hpp</code>. Deliver a self-contained header. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
     </article>
-    <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
       <p class="task-assumptions">The controller compiles the submitted header with an independent SystemC initiator. Simulation time is separate from agent wall time.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
@@ -59,18 +92,34 @@
         </table>
       </div>
     </section>
-    <section aria-labelledby="reference-heading">
+    <section aria-labelledby="reference-heading" id="reference">
       <h2 id="reference-heading">Reference result</h2>
-      <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
-          <a href="../assets/reference/tlm-byte-enable.svg"><img src="../assets/reference/tlm-byte-enable.svg" alt="Reference readback · address 17" loading="lazy"></a>
-        </div>
+      <figure class="technical-figure data-figure">
+        <table>
+          <caption>Reference readback · address 17</caption>
+          <thead><tr><td></td><th scope="col">Byte 17</th><th scope="col">Byte 18</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Before write</th><td data-col="Byte 17">00</td><td data-col="Byte 18">00</td></tr>
+            <tr><th scope="row">Write data</th><td data-col="Byte 17">01</td><td data-col="Byte 18">04</td></tr>
+            <tr><th scope="row">Enable</th><td data-col="Byte 17" class="highlight">FF</td><td data-col="Byte 18">00</td></tr>
+            <tr><th scope="row">Readback</th><td data-col="Byte 17" class="highlight">01</td><td data-col="Byte 18">00</td></tr>
+          </tbody>
+        </table>
         <figcaption>The full readback after the masked write returns 01 00 in hexadecimal.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/reference/tlm-byte-enable.svg"><img src="../assets/reference/tlm-byte-enable.svg" alt="Reference readback · address 17" loading="lazy"></a>
+          </div>
+        </details>
       </figure>
     </section>
-    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-byte-enable">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
-    </div>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-byte-enable">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
     </div>
   </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="tlm-router.html">Two-window TLM router ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
 </body>
 </html>

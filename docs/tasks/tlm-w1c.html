@@ -8,36 +8,67 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
 </head>
-<body>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-w1c">GitHub ↗</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap section task-page">
-    <div class="case-shell">
-    <aside class="case-rail">
-      <a class="case-back" href="../#catalogue">← All test cases</a>
-      <nav aria-label="On this page">
-        <a href="#overview">01 &nbsp; Overview</a>
-        <a href="#agent-brief">02 &nbsp; Specification</a>
-        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
-        <a href="#reference-heading">04 &nbsp; Reference</a>
-      </nav>
-      <dl><dt>Mission</dt><dd>Historical repair</dd><dt>Agent time limit</dt><dd>30 min</dd></dl>
-      <div class="related"><small>Related case</small><a href="tlm-gpio.html">GPIO interrupt controller ↗</a></div>
-    </aside>
-    <div class="case-body" id="overview">
-    <p class="category">Easy · SystemC / TLM</p>
-    <h1>Write-one-to-clear registers</h1>
-    <p class="case-question">How can software clear one pending flag without disturbing neighboring fields?</p>
-    <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <a href="../assets/diagrams/tlm-w1c.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-w1c.svg" alt="Mixed register · write policy"></a>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>SystemC / TLM<span>/</span>tlm-w1c</div>
+          <h1>Write-one-to-clear registers</h1>
+          <p>Repair mixed-access register writes that silently lose pending flags.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Historical repair</dd></div>
+          <div><dt>Difficulty</dt><dd>Easy</dd></div>
+          <div><dt>Agent limit</dt><dd>30 min</dd></div>
+          <div><dt>Verification</dt><dd>Simulation</dd></div>
+        </dl>
       </div>
-      <figcaption>For W1C fields, a zero leaves a pending interrupt untouched.</figcaption>
-    </figure>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
+      </nav>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>How can software clear one pending flag without disturbing neighboring fields?</p>
+      </div>
+      <div class="exhibit">
+    <figure class="technical-figure data-figure">
+        <table>
+          <caption>Mixed register · write policy</caption>
+          <thead><tr><td></td><th scope="col">Read-only</th><th scope="col">W1C</th><th scope="col">Ordinary</th><th scope="col">Reserved</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Write 0</th><td data-col="Read-only">retain</td><td data-col="W1C" class="highlight">retain</td><td data-col="Ordinary">clear</td><td data-col="Reserved">retain</td></tr>
+            <tr><th scope="row">Write 1</th><td data-col="Read-only">retain</td><td data-col="W1C" class="highlight">clear</td><td data-col="Ordinary">set</td><td data-col="Reserved">retain</td></tr>
+          </tbody>
+        </table>
+        <figcaption>For W1C fields, a zero leaves a pending interrupt untouched.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/diagrams/tlm-w1c.svg"><img src="../assets/diagrams/tlm-w1c.svg" alt="Mixed register · write policy" loading="lazy"></a>
+          </div>
+        </details>
+      </figure>
+      </div>
+    </section>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p data-topic="Scope">Repair mixed-access register writes that silently lose pending flags.</p>
@@ -45,8 +76,8 @@
       <p data-topic="Register behavior">On read, return the previous value, then clear the clear-on-read mask. Keep the two registers independent. Masks for read-only, reserved, unimplemented and W1C fields are disjoint.</p>
       <p data-topic="Local build">Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
     </article>
-    <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
       <p class="task-assumptions">The controller compiles the submitted header with an independent SystemC driver. Simulation time is separate from agent wall time.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
@@ -58,23 +89,38 @@
         </table>
       </div>
     </section>
-    <section aria-labelledby="reference-heading">
+    <section aria-labelledby="reference-heading" id="reference">
       <h2 id="reference-heading">Reference result</h2>
-      <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
-          <a href="../assets/reference/tlm-w1c.svg"><img src="../assets/reference/tlm-w1c.svg" alt="Reference transition · low four flag bits" loading="lazy"></a>
-        </div>
+      <figure class="technical-figure data-figure">
+        <table>
+          <caption>Reference transition · low four flag bits</caption>
+          <thead><tr><td></td><th scope="col">Before</th><th scope="col">Clear mask</th><th scope="col">After</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">No acknowledge</th><td data-col="Before">1111</td><td data-col="Clear mask">0000</td><td data-col="After" class="highlight">1111</td></tr>
+            <tr><th scope="row">Two flags</th><td data-col="Before">1111</td><td data-col="Clear mask">0101</td><td data-col="After" class="highlight">1010</td></tr>
+            <tr><th scope="row">All flags</th><td data-col="Before">1111</td><td data-col="Clear mask">1111</td><td data-col="After" class="highlight">0000</td></tr>
+          </tbody>
+        </table>
         <figcaption>All 65,536 pairs of eight-bit flag values and clear masks passed.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/reference/tlm-w1c.svg"><img src="../assets/reference/tlm-w1c.svg" alt="Reference transition · low four flag bits" loading="lazy"></a>
+          </div>
+        </details>
       </figure>
     </section>
-    <section>
+    <section id="provenance">
       <h2>Historical source</h2>
       <p>Adapted from <a href="https://github.com/Xilinx/libsystemctlm-soc/blob/d43d7e67e17c91ae852daeacc9e3420cef2d1663/utils/regapi.h">libsystemctlm-soc at d43d7e67e1</a>. Reference change by Tong Ho in <a href="https://github.com/Xilinx/libsystemctlm-soc/commit/3408af8b87377ea45cc27d215724b22153bafb71">3408af8b87</a> · MIT.</p>
       <p>Extracted the regapi read/write policy with two registers. The adapter replaces bus decoding and debug output.</p>
     </section>
-    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-w1c">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
-    </div>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-w1c">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
     </div>
   </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="tlm-gpio.html">GPIO interrupt controller ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
 </body>
 </html>

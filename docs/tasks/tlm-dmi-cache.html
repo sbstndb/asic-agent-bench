@@ -8,36 +8,68 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
 </head>
-<body>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-dmi-cache">GitHub ↗</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap section task-page">
-    <div class="case-shell">
-    <aside class="case-rail">
-      <a class="case-back" href="../#catalogue">← All test cases</a>
-      <nav aria-label="On this page">
-        <a href="#overview">01 &nbsp; Overview</a>
-        <a href="#agent-brief">02 &nbsp; Specification</a>
-        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
-        <a href="#reference-heading">04 &nbsp; Reference</a>
-      </nav>
-      <dl><dt>Mission</dt><dd>Simulation optimization</dd><dt>Agent time limit</dt><dd>60 min</dd></dl>
-      <div class="related"><small>Related case</small><a href="tlm-quantum.html">Temporal decoupling ↗</a></div>
-    </aside>
-    <div class="case-body" id="overview">
-    <p class="category">Medium · SystemC / TLM</p>
-    <h1>Direct memory access cache</h1>
-    <p class="case-question">When is it safe to bypass a bus transaction and access memory directly?</p>
-    <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <a href="../assets/diagrams/tlm-dmi-cache.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-dmi-cache.svg" alt="DMI window · byte addressing"></a>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>SystemC / TLM<span>/</span>tlm-dmi-cache</div>
+          <h1>Direct memory access cache</h1>
+          <p>Accelerate a blocking initiator with TLM direct memory interface grants.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Simulation optimization</dd></div>
+          <div><dt>Difficulty</dt><dd>Medium</dd></div>
+          <div><dt>Agent limit</dt><dd>60 min</dd></div>
+          <div><dt>Verification</dt><dd>Simulation</dd></div>
+        </dl>
       </div>
-      <figcaption>A read-only window still needs a normal transport for writes.</figcaption>
-    </figure>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
+      </nav>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>When is it safe to bypass a bus transaction and access memory directly?</p>
+      </div>
+      <div class="exhibit">
+    <figure class="technical-figure data-figure">
+        <table>
+          <caption>DMI window · byte addressing</caption>
+          <thead><tr><td></td><th scope="col">0–31</th><th scope="col">32–63</th><th scope="col">64–95</th><th scope="col">96–127</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Grant</th><td data-col="0–31" class="highlight">Read/write</td><td data-col="32–63" class="highlight">Read only</td><td data-col="64–95">Denied</td><td data-col="96–127">No hint</td></tr>
+            <tr><th scope="row">Read hit</th><td data-col="0–31">Direct</td><td data-col="32–63">Direct</td><td data-col="64–95">Transport</td><td data-col="96–127">Transport</td></tr>
+            <tr><th scope="row">Write hit</th><td data-col="0–31">Direct</td><td data-col="32–63">Transport</td><td data-col="64–95">Transport</td><td data-col="96–127">Transport</td></tr>
+          </tbody>
+        </table>
+        <figcaption>A read-only window still needs a normal transport for writes.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/diagrams/tlm-dmi-cache.svg"><img src="../assets/diagrams/tlm-dmi-cache.svg" alt="DMI window · byte addressing" loading="lazy"></a>
+          </div>
+        </details>
+      </figure>
+      </div>
+    </section>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p data-topic="Scope">Accelerate a blocking initiator with TLM direct memory interface grants.</p>
@@ -45,8 +77,8 @@
       <p data-topic="Grant validity">Use inclusive ranges, offsets relative to the granted start, access permissions and the appropriate read or write latency. An invalidation must revoke any overlapping cached bytes before the next request. The backing buffer may change. Never wait or advance kernel time. Reduce calls to the target on repeated accesses.</p>
       <p data-topic="Local build">Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
     </article>
-    <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
       <p class="task-assumptions">The controller compiles the submitted header with an independent SystemC driver. Simulation time is separate from agent wall time.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
@@ -58,18 +90,33 @@
         </table>
       </div>
     </section>
-    <section aria-labelledby="reference-heading">
+    <section aria-labelledby="reference-heading" id="reference">
       <h2 id="reference-heading">Reference result</h2>
-      <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
-          <a href="../assets/reference/tlm-dmi-cache.svg"><img src="../assets/reference/tlm-dmi-cache.svg" alt="Reference workload · 1,560 requests" loading="lazy"></a>
-        </div>
+      <figure class="technical-figure data-figure">
+        <table>
+          <caption>Reference workload · 1,560 requests</caption>
+          <thead><tr><td></td><th scope="col">Initial</th><th scope="col">DMI model</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Bus calls</th><td data-col="Initial">1,560</td><td data-col="DMI model" class="highlight">60</td></tr>
+            <tr><th scope="row">Grant queries</th><td data-col="Initial">0</td><td data-col="DMI model">48</td></tr>
+            <tr><th scope="row">Local delay</th><td data-col="Initial">3,489 ns</td><td data-col="DMI model" class="highlight">3,489 ns</td></tr>
+          </tbody>
+        </table>
         <figcaption>The optimized initiator saved 1,500 transport calls at the same simulated delay.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/reference/tlm-dmi-cache.svg"><img src="../assets/reference/tlm-dmi-cache.svg" alt="Reference workload · 1,560 requests" loading="lazy"></a>
+          </div>
+        </details>
       </figure>
     </section>
-    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-dmi-cache">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
-    </div>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-dmi-cache">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
     </div>
   </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="tlm-quantum.html">Temporal decoupling ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
 </body>
 </html>

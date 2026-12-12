@@ -8,36 +8,67 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
 </head>
-<body>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-fifo-cosim">GitHub ↗</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap section task-page">
-    <div class="case-shell">
-    <aside class="case-rail">
-      <a class="case-back" href="../#catalogue">← All test cases</a>
-      <nav aria-label="On this page">
-        <a href="#overview">01 &nbsp; Overview</a>
-        <a href="#agent-brief">02 &nbsp; Specification</a>
-        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
-        <a href="#reference-heading">04 &nbsp; Reference</a>
-      </nav>
-      <dl><dt>Mission</dt><dd>RTL verification</dd><dt>Agent time limit</dt><dd>60 min</dd></dl>
-      <div class="related"><small>Related case</small><a href="fifo-sync.html">Synchronous FIFO ↗</a></div>
-    </aside>
-    <div class="case-body" id="overview">
-    <p class="category">Medium · SystemC / TLM</p>
-    <h1>FIFO RTL scoreboard</h1>
-    <p class="case-question">Can a checker detect a corrupted output while the receiver is stalled?</p>
-    <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <a href="../assets/diagrams/tlm-fifo-cosim.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-fifo-cosim.svg" alt="Simultaneous transfer at capacity"></a>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>SystemC / TLM<span>/</span>tlm-fifo-cosim</div>
+          <h1>FIFO RTL scoreboard</h1>
+          <p>Build an independent cycle checker for a Verilated synchronous FIFO.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>RTL verification</dd></div>
+          <div><dt>Difficulty</dt><dd>Medium</dd></div>
+          <div><dt>Agent limit</dt><dd>60 min</dd></div>
+          <div><dt>Verification</dt><dd>Simulation</dd></div>
+        </dl>
       </div>
-      <figcaption>When the consumer accepts A, the producer may deliver D on the same edge.</figcaption>
-    </figure>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
+      </nav>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>Can a checker detect a corrupted output while the receiver is stalled?</p>
+      </div>
+      <div class="exhibit">
+    <figure class="technical-figure data-figure">
+        <table>
+          <caption>Simultaneous transfer at capacity</caption>
+          <thead><tr><td></td><th scope="col">Before</th><th scope="col">Pop</th><th scope="col">Push D</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Queue</th><td data-col="Before">A B C</td><td data-col="Pop">B C</td><td data-col="Push D" class="highlight">B C D</td></tr>
+            <tr><th scope="row">Occupancy</th><td data-col="Before">3</td><td data-col="Pop">2</td><td data-col="Push D">3</td></tr>
+          </tbody>
+        </table>
+        <figcaption>When the consumer accepts A, the producer may deliver D on the same edge.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/diagrams/tlm-fifo-cosim.svg"><img src="../assets/diagrams/tlm-fifo-cosim.svg" alt="Simultaneous transfer at capacity" loading="lazy"></a>
+          </div>
+        </details>
+      </figure>
+      </div>
+    </section>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p data-topic="Scope">Build an independent cycle checker for a Verilated synchronous FIFO.</p>
@@ -45,8 +76,8 @@
       <p data-topic="Queue semantics">The FIFO holds three bytes without bypass. Output valid means nonempty. Check the head whenever valid, even during stalls. Input ready means space is available or a pop occurs on this edge. Check outputs first, then pop and push on their respective valid and ready handshakes.</p>
       <p data-topic="Local build">Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Build with <code>verilator --sc --exe --build -j 1 -Wno-fatal --top-module fifo fifo.v driver.cpp</code>.</p>
     </article>
-    <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
       <p class="task-assumptions">The controller compiles the submitted header with an independent SystemC driver. Simulation time is separate from agent wall time.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
@@ -58,19 +89,33 @@
         </table>
       </div>
     </section>
-    <section aria-labelledby="reference-heading">
+    <section aria-labelledby="reference-heading" id="reference">
       <h2 id="reference-heading">Reference result</h2>
-      <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
-          <a href="../assets/reference/tlm-fifo-cosim.svg"><img src="../assets/reference/tlm-fifo-cosim.svg" alt="Reference scoreboard" loading="lazy"></a>
-        </div>
+      <figure class="technical-figure data-figure">
+        <table>
+          <caption>Reference scoreboard</caption>
+          <thead><tr><td></td><th scope="col">Samples</th><th scope="col">Errors</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">RTL cycles</th><td data-col="Samples">768</td><td data-col="Errors">0 false alarms</td></tr>
+            <tr><th scope="row">Altered copies</th><td data-col="Samples">2,255</td><td data-col="Errors" class="highlight">0 missed</td></tr>
+          </tbody>
+        </table>
         <figcaption>Each altered observation is evaluated on an independent copy of the checker.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/reference/tlm-fifo-cosim.svg"><img src="../assets/reference/tlm-fifo-cosim.svg" alt="Reference scoreboard" loading="lazy"></a>
+          </div>
+        </details>
       </figure>
     </section>
     <p>RTL source · <a href="fifo-sync.html">fifo-sync reference</a> · <a href="https://github.com/verilator/verilator">Verilator</a></p>
-    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-fifo-cosim">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
-    </div>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-fifo-cosim">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
     </div>
   </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="fifo-sync.html">Synchronous FIFO ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
 </body>
 </html>

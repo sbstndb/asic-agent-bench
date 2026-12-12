@@ -8,44 +8,65 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
 </head>
-<body>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/rv32-mini">GitHub ↗</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap section task-page">
-    <div class="case-shell">
-    <aside class="case-rail">
-      <a class="case-back" href="../#catalogue">← All test cases</a>
-      <nav aria-label="On this page">
-        <a href="#overview">01 &nbsp; Overview</a>
-        <a href="#agent-brief">02 &nbsp; Specification</a>
-        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
-        <a href="#reference-heading">04 &nbsp; Reference</a>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>RTL<span>/</span>rv32-mini</div>
+          <h1>Mini RV32 processor</h1>
+          <p>Build a processor with a small instruction subset and verify its retirement trace against Sail.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Processor design</dd></div>
+          <div><dt>Difficulty</dt><dd>Medium</dd></div>
+          <div><dt>Agent limit</dt><dd>60 min</dd></div>
+          <div><dt>Verification</dt><dd>Simulation</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
       </nav>
-      <dl><dt>Mission</dt><dd>Processor design</dd><dt>Agent time limit</dt><dd>60 min</dd></dl>
-      <div class="related"><small>Related case</small><a href="rv32-mini-ppa.html">Mini RV32 area optimization ↗</a></div>
-    </aside>
-    <div class="case-body" id="overview">
-    <p class="category">Medium · RTL</p>
-    <h1>Mini RV32 processor</h1>
-    <p class="case-question">Can a processor with a different internal schedule retire the same architectural state changes?</p>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>Can a processor with a different internal schedule retire the same architectural state changes?</p>
+      </div>
+      <div class="exhibit">
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
         <a href="../assets/diagrams/rv32-mini.svg" title="Open full-size diagram"><img src="../assets/diagrams/rv32-mini.svg" alt="The core exchanges requests and responses with separate instruction and data memories, and sends retirement records to a scoreboard."></a>
       </div>
       <figcaption>Each memory port has its own request and response handshakes. The scoreboard compares retired instructions independently of their cycle numbers.</figcaption>
     </figure>
+      </div>
+    </section>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p data-topic="Core interface">Implement the synthesizable module <code>core</code> in <code>core.sv</code> using the supplied ports. Support RV32I encodings for ADD, SUB, ADDI, AND, OR, XOR, LW, SW, BEQ, BNE and JAL. Programs use only those instructions with aligned accesses. Synchronous active-high reset sets PC and architectural registers to zero and cancels outstanding requests on both sides. Register x0 always reads as zero.</p>
       <p data-topic="Bus protocol">All transfers occur on rising edges with valid and ready asserted. Keep each request and its payload stable until accepted. Allow at most one outstanding request per memory port. A response arrives no earlier than the cycle after its request and remains valid until accepted. The instruction response is the addressed word. Data requests carry an aligned byte address, a write flag and a write value. A write response acknowledges the store and carries no meaningful read data. Issue exactly one data request per LW or SW in program order. Instruction and data memories are separate.</p>
       <p data-topic="Retirement">Assert <code>retire_valid</code> for each instruction at its retirement edge in program order. Output its original PC and instruction word. Set <code>retire_reg_write</code> for writes to x1–x31 and drive <code>retire_rd</code> and <code>retire_value</code>. Set <code>retire_store</code> for SW and drive <code>retire_addr</code> and <code>retire_data</code>. Inactive payload fields are ignored. Retire a load or store on or after the edge accepting its data response. The testbench ends when a store to <code>0x200</code> retires. The implementation may choose any internal schedule, and must make progress under finite memory delays.</p>
     </article>
-    <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
           <thead><tr><th scope="col">Observable</th><th scope="col">Unit</th><th scope="col">Independent collection</th></tr></thead>
@@ -57,21 +78,25 @@
         </table>
       </div>
     </section>
-    <section aria-labelledby="reference-heading">
+    <section aria-labelledby="reference-heading" id="reference">
       <h2 id="reference-heading">Reference result</h2>
       <figure class="technical-figure">
         <div class="table-wrap" tabindex="0" role="region" aria-label="Measured reference cycle counts">
           <table class="protocol-table">
             <thead><tr><th scope="col">Program</th><th scope="col">Retired instructions</th><th scope="col">Fast memory (cycles)</th><th scope="col">Delayed memory (cycles)</th></tr></thead>
-            <tbody><tr><td>Three-word sum</td><td>19</td><td>65</td><td>122</td></tr></tbody>
+            <tbody><tr><td data-col="Program">Three-word sum</td><td data-col="Retired instructions">19</td><td data-col="Fast memory (cycles)">65</td><td data-col="Delayed memory (cycles)">122</td></tr></tbody>
           </table>
         </div>
         <figcaption>Icarus measurements for the multicycle reference. The program writes 27 to <code>0x200</code> in both profiles.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/examples/cpu">Public example and Sail trace generator</a></p>
-    </div>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/examples/cpu">Public example and Sail trace generator</a></p>
     </div>
   </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="rv32-mini-ppa.html">Mini RV32 area optimization ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
 </body>
 </html>

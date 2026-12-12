@@ -8,36 +8,68 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
 </head>
-<body>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-delay">GitHub ↗</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap section task-page">
-    <div class="case-shell">
-    <aside class="case-rail">
-      <a class="case-back" href="../#catalogue">← All test cases</a>
-      <nav aria-label="On this page">
-        <a href="#overview">01 &nbsp; Overview</a>
-        <a href="#agent-brief">02 &nbsp; Specification</a>
-        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
-        <a href="#reference-heading">04 &nbsp; Reference</a>
-      </nav>
-      <dl><dt>Mission</dt><dd>Timing repair</dd><dt>Agent time limit</dt><dd>15 min</dd></dl>
-      <div class="related"><small>Related case</small><a href="tlm-calibration.html">Calibrate a memory timing model ↗</a></div>
-    </aside>
-    <div class="case-body" id="overview">
-    <p class="category">Very easy · SystemC / TLM</p>
-    <h1>Accumulated transaction delay</h1>
-    <p class="case-question">What happens to the initiator’s accumulated delay when a target adds its own service time?</p>
-    <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <a href="../assets/diagrams/tlm-delay.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-delay.svg" alt="Blocking transport · local clock"></a>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>SystemC / TLM<span>/</span>tlm-delay</div>
+          <h1>Accumulated transaction delay</h1>
+          <p>Repair the time annotation in an existing blocking memory target.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Timing repair</dd></div>
+          <div><dt>Difficulty</dt><dd>Very easy</dd></div>
+          <div><dt>Agent limit</dt><dd>15 min</dd></div>
+          <div><dt>Verification</dt><dd>Simulation</dd></div>
+        </dl>
       </div>
-      <figcaption>The initiator owns the local clock. The target adds service time without advancing the kernel.</figcaption>
-    </figure>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
+      </nav>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>What happens to the initiator’s accumulated delay when a target adds its own service time?</p>
+      </div>
+      <div class="exhibit">
+    <figure class="technical-figure data-figure">
+        <table>
+          <caption>Blocking transport · local clock</caption>
+          <thead><tr><td></td><th scope="col">Entry</th><th scope="col">Service</th><th scope="col">Return</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Write</th><td data-col="Entry">d</td><td data-col="Service">+5 ns</td><td data-col="Return" class="highlight">d + 5 ns</td></tr>
+            <tr><th scope="row">Read</th><td data-col="Entry">d</td><td data-col="Service">+3 ns</td><td data-col="Return" class="highlight">d + 3 ns</td></tr>
+            <tr><th scope="row">Address error</th><td data-col="Entry">d</td><td data-col="Service">0 ns</td><td data-col="Return">d</td></tr>
+          </tbody>
+        </table>
+        <figcaption>The initiator owns the local clock. The target adds service time without advancing the kernel.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/diagrams/tlm-delay.svg"><img src="../assets/diagrams/tlm-delay.svg" alt="Blocking transport · local clock" loading="lazy"></a>
+          </div>
+        </details>
+      </figure>
+      </div>
+    </section>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p data-topic="Scope">Repair the time annotation in an existing blocking memory target.</p>
@@ -45,8 +77,8 @@
       <p data-topic="Time annotation">The initiator can reuse the same delay across calls or replace it with a fractional number of nanoseconds. Byte enables are absent. Preserve the existing read and write behaviour.</p>
       <p data-topic="Local build">Keep the public Device module and socket names in <code>model.hpp</code>. Deliver a self-contained header. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
     </article>
-    <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
       <p class="task-assumptions">The controller compiles the submitted header with an independent SystemC initiator. Simulation time is separate from agent wall time.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
@@ -58,18 +90,33 @@
         </table>
       </div>
     </section>
-    <section aria-labelledby="reference-heading">
+    <section aria-labelledby="reference-heading" id="reference">
       <h2 id="reference-heading">Reference result</h2>
-      <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
-          <a href="../assets/reference/tlm-delay.svg"><img src="../assets/reference/tlm-delay.svg" alt="Reference trace · first two requests" loading="lazy"></a>
-        </div>
+      <figure class="technical-figure data-figure">
+        <table>
+          <caption>Reference trace · first two requests</caption>
+          <thead><tr><td></td><th scope="col">Input delay</th><th scope="col">Service</th><th scope="col">Output delay</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Write 0x00</th><td data-col="Input delay">7 ns</td><td data-col="Service">5 ns</td><td data-col="Output delay" class="highlight">12 ns</td></tr>
+            <tr><th scope="row">Read 0x00</th><td data-col="Input delay">12 ns</td><td data-col="Service">3 ns</td><td data-col="Output delay" class="highlight">15 ns</td></tr>
+            <tr><th scope="row">Kernel time</th><td data-col="Input delay">0 ns</td><td data-col="Service">0 ns</td><td data-col="Output delay">0 ns</td></tr>
+          </tbody>
+        </table>
         <figcaption>The second call starts with the delay returned by the first. Both execute at kernel time zero.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/reference/tlm-delay.svg"><img src="../assets/reference/tlm-delay.svg" alt="Reference trace · first two requests" loading="lazy"></a>
+          </div>
+        </details>
       </figure>
     </section>
-    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-delay">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
-    </div>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-delay">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
     </div>
   </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="tlm-calibration.html">Calibrate a memory timing model ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
 </body>
 </html>

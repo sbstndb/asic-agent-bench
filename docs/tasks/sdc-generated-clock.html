@@ -8,43 +8,64 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
 </head>
-<body>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/sdc-generated-clock">GitHub ↗</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap section task-page">
-    <div class="case-shell">
-    <aside class="case-rail">
-      <a class="case-back" href="../#catalogue">← All test cases</a>
-      <nav aria-label="On this page">
-        <a href="#overview">01 &nbsp; Overview</a>
-        <a href="#agent-brief">02 &nbsp; Specification</a>
-        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
-        <a href="#reference-heading">04 &nbsp; Reference</a>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>Timing · SKY130<span>/</span>sdc-generated-clock</div>
+          <h1>SDC generated clock</h1>
+          <p>Restore timing analysis for a data path between a primary clock and its divided clock.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Timing constraints</dd></div>
+          <div><dt>Difficulty</dt><dd>Medium</dd></div>
+          <div><dt>Agent limit</dt><dd>120 min</dd></div>
+          <div><dt>Verification</dt><dd>Tool output</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
       </nav>
-      <dl><dt>Mission</dt><dd>Timing constraints</dd><dt>Agent time limit</dt><dd>120 min</dd></dl>
-      <div class="related"><small>Related case</small><a href="ppa-gcd.html">Budgeted GCD PPA optimization ↗</a></div>
-    </aside>
-    <div class="case-body" id="overview">
-    <p class="category">Medium · Timing · SKY130</p>
-    <h1>SDC generated clock</h1>
-    <p class="case-question">How should the timing analyzer relate a derived clock to its source?</p>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>How should the timing analyzer relate a derived clock to its source?</p>
+      </div>
+      <div class="exhibit">
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
         <a href="../assets/diagrams/sdc-generated-clock.svg" title="Open full-size diagram"><img src="../assets/diagrams/sdc-generated-clock.svg" alt="A primary clock and a divided clock drive the two flip-flops on a valid data path."></a>
       </div>
       <figcaption>The generated clock is tied to its source. The setup and hold reports must include the launch_ff/Q → capture_ff/D path.</figcaption>
     </figure>
+      </div>
+    </section>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p data-topic="Clock definition">Repair <code>constraints.sdc</code> for the supplied SKY130 netlist. Keep the primary <code>core</code> clock at 10 ns on <code>core_clk</code>. Declare <code>divided</code> as a generated divide-by-two clock at <code>divider/Q</code> with <code>core_clk</code> as its source. Preserve the 2 ns input delay on <code>data_in</code> relative to <code>core</code> and the 3 ns output delay on <code>data_out</code> relative to <code>divided</code>.</p>
       <p data-topic="Timing path">The real path from <code>launch_ff/Q</code> to <code>capture_ff/D</code> must have both setup and hold reports with nonnegative slack. Keep <code>netlist.v</code> unchanged. Run <code>./run-sta.sh</code> to analyze the netlist with OpenROAD and explain what was preventing timing analysis on the crossing.</p>
     </article>
-    <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
       <p class="task-assumptions">Fixed netlist and SKY130 library. The primary clock period is 10 ns and the divided clock period is 20 ns. Interface delays are preserved.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
@@ -56,24 +77,28 @@
         </table>
       </div>
     </section>
-    <section aria-labelledby="reference-heading">
+    <section aria-labelledby="reference-heading" id="reference">
       <h2 id="reference-heading">Reference result</h2>
       <figure class="technical-figure">
         <div class="table-wrap" tabindex="0" role="region" aria-label="Reference output, scroll horizontally if needed">
           <table class="protocol-table">
             <thead><tr><th scope="col">Analysis</th><th scope="col">Launch clock</th><th scope="col">Capture clock</th><th scope="col">Slack</th></tr></thead>
             <tbody>
-            <tr><td>Setup</td><td>core</td><td>divided</td><td>9.55 ns</td></tr>
-            <tr><td>Hold</td><td>core</td><td>divided</td><td>0.382 ns</td></tr>
+            <tr><td data-col="Analysis">Setup</td><td data-col="Launch clock">core</td><td data-col="Capture clock">divided</td><td data-col="Slack">9.55 ns</td></tr>
+            <tr><td data-col="Analysis">Hold</td><td data-col="Launch clock">core</td><td data-col="Capture clock">divided</td><td data-col="Slack">0.382 ns</td></tr>
             </tbody>
           </table>
         </div>
         <figcaption>OpenSTA reports for the SKY130 reference. The setup data path is <code>launch_ff/Q → data_buffer/A → data_buffer/X → capture_ff/D</code>.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/sdc-generated-clock">Task source</a></p>
-    </div>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/sdc-generated-clock">Task source</a></p>
     </div>
   </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="ppa-gcd.html">Budgeted GCD PPA optimization ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
 </body>
 </html>

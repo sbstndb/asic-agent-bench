@@ -8,30 +8,49 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
 </head>
-<body>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tensorcore-4x4x4">GitHub ↗</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap section task-page">
-    <div class="case-shell">
-    <aside class="case-rail">
-      <a class="case-back" href="../#catalogue">← All test cases</a>
-      <nav aria-label="On this page">
-        <a href="#overview">01 &nbsp; Overview</a>
-        <a href="#agent-brief">02 &nbsp; Specification</a>
-        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
-        <a href="#reference-heading">04 &nbsp; Reference</a>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>ASIC · ASAP7<span>/</span>tensorcore-4x4x4</div>
+          <h1>4×4×4 INT8 and FP8 tensor core</h1>
+          <p>Accumulate in INT32 or FP32, change mode per tile, and preserve results under backpressure.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Datapath optimization</dd></div>
+          <div><dt>Difficulty</dt><dd>Very hard</dd></div>
+          <div><dt>Agent limit</dt><dd>240 min</dd></div>
+          <div><dt>Verification</dt><dd>Simulation + Detailed routing</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
       </nav>
-      <dl><dt>Mission</dt><dd>Datapath optimization</dd><dt>Agent time limit</dt><dd>240 min</dd></dl>
-      <div class="related"><small>Related case</small><a href="tlm-tensor-codesign.html">Tensor core co-design · final saturation ↗</a></div>
-    </aside>
-    <div class="case-body" id="overview">
-    <p class="category">Very hard · ASIC · ASAP7</p>
-    <h1>4×4×4 INT8 and FP8 tensor core</h1>
-    <p class="case-question">Can the next tile start before the previous result leaves, even when the arithmetic mode changes?</p>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Interactive trace</h2>
+        <p>Can the next tile start before the previous result leaves, even when the arithmetic mode changes?</p>
+      </div>
+      <div class="exhibit">
     <div class="trace" data-case="tensorcore-4x4x4" hidden></div>
     <script defer src="../trace.js"></script>
     <figure class="technical-figure">
@@ -40,6 +59,8 @@
       </div>
       <figcaption>For each output entry, the terms are accumulated in k order. The transaction boundary captures the mode and allows accepting a tile while the previous output is stalled.</figcaption>
     </figure>
+      </div>
+    </section>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p data-topic="Tile interface">Implement module <code>mixed_tensor</code> in <code>mixed_tensor.sv</code>. Compute C + A×B for 4×4 matrices. Inputs are <code>clk</code>, <code>reset</code>, <code>in_valid</code>, <code>mode_fp8</code>, <code>a[127:0]</code>, <code>b[127:0]</code>, <code>c[511:0]</code>, and <code>out_ready</code>. Outputs are <code>in_ready</code>, <code>out_valid</code>, and <code>result[511:0]</code>. Flatten row-major with entry zero in the least significant bits. Capture the mode with the input handshake.</p>
@@ -50,8 +71,8 @@
       <p data-topic="Pipeline objective">Version 1.1 adds a throughput objective. Minimize the interval between consecutive outputs with a continuous source and an always-ready consumer. Maximize sustained tiles per cycle per unit of routed cell area while meeting the existing timing constraints.</p>
       <p data-topic="Optional timing model">Optionally submit a standalone C++17 transaction timing model in timing.hpp. Provide a default-constructible Timing with unsigned predict(bool fp8). Calls give tile modes in offer order. Predict each output handshake cycle relative to the first input handshake at cycle zero. Use no simulator or file access. This diagnostic leaves functional and physical qualification unchanged.</p>
     </article>
-    <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
       <p class="task-assumptions">Mode is set per tile. FP8 E4M3 uses an exact product and rounds to binary32 at each term, in increasing k order. INT8 accumulates modulo 2³².</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
@@ -67,9 +88,9 @@
         </table>
       </div>
     </section>
-    <p>Reference RTL in the unstalled replay completes 80 tiles in 5,280 cycles with two outstanding tiles at peak. Outputs are 66 cycles apart. The reference transaction model predicts all 80 completion cycles exactly.</p>
-    <section aria-labelledby="reference-heading">
+    <section aria-labelledby="reference-heading" id="reference">
       <h2 id="reference-heading">Reference layout</h2>
+    <p>Reference RTL in the unstalled replay completes 80 tiles in 5,280 cycles with two outstanding tiles at peak. Outputs are 66 cycles apart. The reference transaction model predicts all 80 completion cycles exactly.</p>
       <figure class="technical-figure">
         <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
           <a href="../assets/reference/tensorcore-4x4x4.png"><img src="../assets/reference/tensorcore-4x4x4.png" alt="Top view of the 4×4×4 tensor core's physical layout." loading="lazy"></a>
@@ -77,9 +98,13 @@
         <figcaption>ASAP7 layout of the mixed-precision reference. Cell area is 1,381.12 µm², setup slack is +16,901.2 ps, and OpenROAD detailed routing reports zero violations.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tensorcore-4x4x4">Task source</a> · <a href="https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1/">OCP E4M3 specification</a></p>
-    </div>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tensorcore-4x4x4">Task source</a> · <a href="https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1/">OCP E4M3 specification</a></p>
     </div>
   </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="tlm-tensor-codesign.html">Tensor core co-design · final saturation ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
 </body>
 </html>

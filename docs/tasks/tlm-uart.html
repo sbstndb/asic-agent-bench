@@ -8,36 +8,68 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
 </head>
-<body>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-uart">GitHub ↗</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap section task-page">
-    <div class="case-shell">
-    <aside class="case-rail">
-      <a class="case-back" href="../#catalogue">← All test cases</a>
-      <nav aria-label="On this page">
-        <a href="#overview">01 &nbsp; Overview</a>
-        <a href="#agent-brief">02 &nbsp; Specification</a>
-        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
-        <a href="#reference-heading">04 &nbsp; Reference</a>
-      </nav>
-      <dl><dt>Mission</dt><dd>Historical repair</dd><dt>Agent time limit</dt><dd>60 min</dd></dl>
-      <div class="related"><small>Related case</small><a href="tlm-gpio.html">GPIO interrupt controller ↗</a></div>
-    </aside>
-    <div class="case-body" id="overview">
-    <p class="category">Medium · SystemC / TLM</p>
-    <h1>UART configuration and receive IRQ</h1>
-    <p class="case-question">Which receive and framing decisions must change when software reconfigures the UART?</p>
-    <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <a href="../assets/diagrams/tlm-uart.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-uart.svg" alt="Line control register · LCR"></a>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>SystemC / TLM<span>/</span>tlm-uart</div>
+          <h1>UART configuration and receive IRQ</h1>
+          <p>Repair a UART model whose framing and interrupt state drift after configuration writes.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Historical repair</dd></div>
+          <div><dt>Difficulty</dt><dd>Medium</dd></div>
+          <div><dt>Agent limit</dt><dd>60 min</dd></div>
+          <div><dt>Verification</dt><dd>Simulation</dd></div>
+        </dl>
       </div>
-      <figcaption>Bit 2 changes the stop duration. Bit 5 changes the parity mode independently.</figcaption>
-    </figure>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
+      </nav>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>Which receive and framing decisions must change when software reconfigures the UART?</p>
+      </div>
+      <div class="exhibit">
+    <figure class="technical-figure data-figure">
+        <table>
+          <caption>Line control register · LCR</caption>
+          <thead><tr><td></td><th scope="col">5</th><th scope="col">4</th><th scope="col">3</th><th scope="col">2</th><th scope="col">1:0</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Role</th><td data-col="5">Stick</td><td data-col="4">Select</td><td data-col="3">Parity</td><td data-col="2">Stop</td><td data-col="1:0">Length</td></tr>
+            <tr><th scope="row">0x0F</th><td data-col="5">0</td><td data-col="4">0</td><td data-col="3">1</td><td data-col="2" class="highlight">1</td><td data-col="1:0">11</td></tr>
+            <tr><th scope="row">0x2B</th><td data-col="5" class="highlight">1</td><td data-col="4">0</td><td data-col="3">1</td><td data-col="2">0</td><td data-col="1:0">11</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Bit 2 changes the stop duration. Bit 5 changes the parity mode independently.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/diagrams/tlm-uart.svg"><img src="../assets/diagrams/tlm-uart.svg" alt="Line control register · LCR" loading="lazy"></a>
+          </div>
+        </details>
+      </figure>
+      </div>
+    </section>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p data-topic="Scope">Repair a UART model whose framing and interrupt state drift after configuration writes.</p>
@@ -45,8 +77,8 @@
       <p data-topic="Receive interrupt">FIFO control bits 7:6 select thresholds 1, 4, 8 and 14 in ascending order. Bit 1 clears pending bytes. Recompute the level IRQ immediately after every control write. It is asserted iff pending is at least the new threshold.</p>
       <p data-topic="Local build">Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
     </article>
-    <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
       <p class="task-assumptions">The controller compiles the submitted header with an independent SystemC driver. Simulation time is separate from agent wall time.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
@@ -58,23 +90,38 @@
         </table>
       </div>
     </section>
-    <section aria-labelledby="reference-heading">
+    <section aria-labelledby="reference-heading" id="reference">
       <h2 id="reference-heading">Reference result</h2>
-      <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
-          <a href="../assets/reference/tlm-uart.svg"><img src="../assets/reference/tlm-uart.svg" alt="Reference decode · eight data bits" loading="lazy"></a>
-        </div>
+      <figure class="technical-figure data-figure">
+        <table>
+          <caption>Reference decode · eight data bits</caption>
+          <thead><tr><td></td><th scope="col">Stop bits</th><th scope="col">Parity</th><th scope="col">FIFO level</th><th scope="col">IRQ at 4</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0x0F</th><td data-col="Stop bits">2</td><td data-col="Parity">Odd</td><td data-col="FIFO level">3</td><td data-col="IRQ at 4">Low</td></tr>
+            <tr><th scope="row">0x2B</th><td data-col="Stop bits">1</td><td data-col="Parity">Mark</td><td data-col="FIFO level">4</td><td data-col="IRQ at 4" class="highlight">High</td></tr>
+            <tr><th scope="row">0x3B</th><td data-col="Stop bits">1</td><td data-col="Parity">Space</td><td data-col="FIFO level">8</td><td data-col="IRQ at 4" class="highlight">High</td></tr>
+          </tbody>
+        </table>
         <figcaption>The reference passed all 256 LCR values and 68 occupancy and threshold combinations.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/reference/tlm-uart.svg"><img src="../assets/reference/tlm-uart.svg" alt="Reference decode · eight data bits" loading="lazy"></a>
+          </div>
+        </details>
       </figure>
     </section>
-    <section>
+    <section id="provenance">
       <h2>Historical source</h2>
       <p>Adapted from <a href="https://github.com/machineware-gmbh/vcml/blob/713014899314bd175df3fd253518af6449702c4f/src/vcml/models/serial/uart.cpp">vcml at 7130148993</a>. Reference change by Jan Henrik Weinstock in <a href="https://github.com/machineware-gmbh/vcml/commit/2189ccda630509bd9eae6d722c170b26e89293f4">2189ccda63</a> · Apache-2.0.</p>
       <p>Retained LCR decoding and reduced FIFO control to threshold and reset behaviour. Excluded host serial I/O and line-status writeback.</p>
     </section>
-    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-uart">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
-    </div>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-uart">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
     </div>
   </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="tlm-gpio.html">GPIO interrupt controller ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
 </body>
 </html>

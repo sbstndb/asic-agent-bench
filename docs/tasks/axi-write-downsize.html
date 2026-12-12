@@ -8,36 +8,57 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
 </head>
-<body>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/axi-write-downsize">GitHub ↗</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap section task-page">
-    <div class="case-shell">
-    <aside class="case-rail">
-      <a class="case-back" href="../#catalogue">← All test cases</a>
-      <nav aria-label="On this page">
-        <a href="#overview">01 &nbsp; Overview</a>
-        <a href="#agent-brief">02 &nbsp; Specification</a>
-        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
-        <a href="#reference-heading">04 &nbsp; Reference</a>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>Interconnect<span>/</span>axi-write-downsize</div>
+          <h1>64-to-32-bit AXI write bridge</h1>
+          <p>Convert a burst while preserving strobes, the final data beat, and the response under independent stalls.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Bridge design</dd></div>
+          <div><dt>Difficulty</dt><dd>Hard</dd></div>
+          <div><dt>Agent limit</dt><dd>120 min</dd></div>
+          <div><dt>Verification</dt><dd>Simulation</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
       </nav>
-      <dl><dt>Mission</dt><dd>Bridge design</dd><dt>Agent time limit</dt><dd>120 min</dd></dl>
-      <div class="related"><small>Related case</small><a href="axis-downsize.html">64-to-32-bit AXI-Stream downsizer ↗</a></div>
-    </aside>
-    <div class="case-body" id="overview">
-    <p class="category">Hard · Interconnect</p>
-    <h1>64-to-32-bit AXI write bridge</h1>
-    <p class="case-question">How do you split a write burst while preserving addresses, byte strobes and one response per transaction?</p>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>How do you split a write burst while preserving addresses, byte strobes and one response per transaction?</p>
+      </div>
+      <div class="exhibit">
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
         <a href="../assets/diagrams/axi-write-downsize.svg" title="Open full-size diagram"><img src="../assets/diagrams/axi-write-downsize.svg" alt="Per-channel conversion of two 64-bit burst beats into four 32-bit beats."></a>
       </div>
       <figcaption>AW and W handshake independently. A burst of two beats produces four beats, with WLAST asserted only on the final beat. The response carries the stored ID.</figcaption>
     </figure>
+      </div>
+    </section>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p data-topic="Module">Implement <code>axi_write_downsize</code> in <code>axi_write_downsize.sv</code>. This write-only interface has one outstanding burst. Reset is synchronous, active high and discards all pending state. Handshakes occur on rising edges with valid and ready asserted. Output valid and payload must remain stable under backpressure.</p>
@@ -47,8 +68,8 @@
       <p data-topic="Flow control">The destination can stall AW and W independently, including delaying AWREADY until it has accepted a W beat. After accepting source AW, the bridge must be able to receive and forward W even while destination AW is stalled. The source may present W before AW. It holds each payload until acceptance. Once the source AW is accepted, the one outstanding slot stays occupied until the source accepts B. Deliver exactly one source response per destination response, with the original source ID. The destination issues its response after accepting AW and the final W beat.</p>
       <p data-topic="Deliverables">Deliver synthesizable SystemVerilog and a simulation command demonstrating independent stalls on address, data and response.</p>
     </article>
-    <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
       <p class="task-assumptions">Aligned incrementing bursts. One burst in flight, with up to 128 source beats. AW, W, and B handshake independently.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
@@ -60,7 +81,7 @@
         </table>
       </div>
     </section>
-    <section aria-labelledby="reference-heading">
+    <section aria-labelledby="reference-heading" id="reference">
       <h2 id="reference-heading">Reference result</h2>
       <figure class="technical-figure">
         <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
@@ -69,9 +90,13 @@
         <figcaption>Icarus trace of the reference. <code>m_awlen=1</code> announces two 32-bit transfers. <code>m_wstrb</code> identifies the bytes written at each edge where <code>m_wvalid</code> and <code>m_wready</code> are asserted.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/axi-write-downsize">Task source</a></p>
-    </div>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/axi-write-downsize">Task source</a></p>
     </div>
   </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="axis-downsize.html">64-to-32-bit AXI-Stream downsizer ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
 </body>
 </html>

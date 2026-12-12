@@ -8,36 +8,57 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
 </head>
-<body>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tcm-banked">GitHub ↗</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap section task-page">
-    <div class="case-shell">
-    <aside class="case-rail">
-      <a class="case-back" href="../#catalogue">← All test cases</a>
-      <nav aria-label="On this page">
-        <a href="#overview">01 &nbsp; Overview</a>
-        <a href="#agent-brief">02 &nbsp; Specification</a>
-        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
-        <a href="#reference-heading">04 &nbsp; Reference</a>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>Memory<span>/</span>tcm-banked</div>
+          <h1>Four-bank TCM</h1>
+          <p>Serve two masters in parallel and arbitrate conflicts per bank.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Memory design</dd></div>
+          <div><dt>Difficulty</dt><dd>Hard</dd></div>
+          <div><dt>Agent limit</dt><dd>120 min</dd></div>
+          <div><dt>Verification</dt><dd>Simulation</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
       </nav>
-      <dl><dt>Mission</dt><dd>Memory design</dd><dt>Agent time limit</dt><dd>120 min</dd></dl>
-      <div class="related"><small>Related case</small><a href="tlm-dma.html">Strided DMA and banked scratchpad ↗</a></div>
-    </aside>
-    <div class="case-body" id="overview">
-    <p class="category">Hard · Memory</p>
-    <h1>Four-bank TCM</h1>
-    <p class="case-question">When can two masters access memory together, and which request waits on a bank conflict?</p>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>When can two masters access memory together, and which request waits on a bank conflict?</p>
+      </div>
+      <div class="exhibit">
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
         <a href="../assets/diagrams/tcm-banked.svg" title="Open full-size diagram"><img src="../assets/diagrams/tcm-banked.svg" alt="Two masters connect through per-bank arbiters to four single-port memories."></a>
       </div>
       <figcaption>The low address bits select the bank. Arbitration serializes requests only when they target the same bank in the same cycle.</figcaption>
     </figure>
+      </div>
+    </section>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p data-topic="Bank organization">Implement module tcm in tcm.v. Use four single-port banks of 16 words of 32 bits. For a six-bit word address, bits [1:0] select the bank and bits [5:2] the row.</p>
@@ -46,8 +67,8 @@
 <p data-topic="Outputs">- Outputs: ready[1:0], rsp[1:0], rdata[63:0].</p>
 <p data-topic="Arbitration">Accept when req and ready are high at a rising edge. Read data and response are valid after that edge for one cycle. Writes do not raise rsp. Accept up to one request per bank per cycle. Accept both requests to distinct banks. On same-bank collisions use per-bank round robin, with master 0 first after reset. Update the round-robin preference when a collision is arbitrated. Reset clears responses and arbitration state. Contents after reset are unspecified until written. A stalled master holds its request and fields.</p>
     </article>
-    <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
       <p class="task-assumptions">Four single-port banks and two masters. An accepted read produces a response after the clock edge. Each bank arbitrates its own conflicts.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
@@ -59,7 +80,7 @@
         </table>
       </div>
     </section>
-    <section aria-labelledby="reference-heading">
+    <section aria-labelledby="reference-heading" id="reference">
       <h2 id="reference-heading">Reference result</h2>
       <figure class="technical-figure">
         <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
@@ -68,9 +89,13 @@
         <figcaption>Icarus trace after initialization. During same-bank conflicts, <code>ready</code> values of 1 and 2 identify the accepted port. The two 6-bit addresses are packed into <code>addr</code>.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tcm-banked">Task source</a></p>
-    </div>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tcm-banked">Task source</a></p>
     </div>
   </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="tlm-dma.html">Strided DMA and banked scratchpad ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
 </body>
 </html>

@@ -8,36 +8,67 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
 </head>
-<body>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-memory-tests">GitHub ↗</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap section task-page">
-    <div class="case-shell">
-    <aside class="case-rail">
-      <a class="case-back" href="../#catalogue">← All test cases</a>
-      <nav aria-label="On this page">
-        <a href="#overview">01 &nbsp; Overview</a>
-        <a href="#agent-brief">02 &nbsp; Specification</a>
-        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
-        <a href="#reference-heading">04 &nbsp; Reference</a>
-      </nav>
-      <dl><dt>Mission</dt><dd>Mutation testing</dd><dt>Agent time limit</dt><dd>30 min</dd></dl>
-      <div class="related"><small>Related case</small><a href="tlm-byte-enable.html">Repeating byte enables ↗</a></div>
-    </aside>
-    <div class="case-body" id="overview">
-    <p class="category">Easy · SystemC / TLM</p>
-    <h1>Memory mutation testing</h1>
-    <p class="case-question">Can a short sequence of reads and writes reveal that two addresses alias?</p>
-    <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <a href="../assets/diagrams/tlm-memory-tests.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-memory-tests.svg" alt="Address isolation probe"></a>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>SystemC / TLM<span>/</span>tlm-memory-tests</div>
+          <h1>Memory mutation testing</h1>
+          <p>Write a regression that distinguishes faulty RAMs from conforming implementations.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Mutation testing</dd></div>
+          <div><dt>Difficulty</dt><dd>Easy</dd></div>
+          <div><dt>Agent limit</dt><dd>30 min</dd></div>
+          <div><dt>Verification</dt><dd>Simulation</dd></div>
+        </dl>
       </div>
-      <figcaption>Dropping address bit 3 makes the second write observable at address zero.</figcaption>
-    </figure>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
+      </nav>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>Can a short sequence of reads and writes reveal that two addresses alias?</p>
+      </div>
+      <div class="exhibit">
+    <figure class="technical-figure data-figure">
+        <table>
+          <caption>Address isolation probe</caption>
+          <thead><tr><td></td><th scope="col">Write 0</th><th scope="col">Write 8</th><th scope="col">Read 0</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Data</th><td data-col="Write 0">0x80</td><td data-col="Write 8">0x88</td><td data-col="Read 0">0x80</td></tr>
+            <tr><th scope="row">Aliased RAM</th><td data-col="Write 0">0x80</td><td data-col="Write 8">0x88</td><td data-col="Read 0" class="highlight">0x88</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Dropping address bit 3 makes the second write observable at address zero.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/diagrams/tlm-memory-tests.svg"><img src="../assets/diagrams/tlm-memory-tests.svg" alt="Address isolation probe" loading="lazy"></a>
+          </div>
+        </details>
+      </figure>
+      </div>
+    </section>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p data-topic="Scope">Write a regression that distinguishes faulty RAMs from conforming implementations.</p>
@@ -45,8 +76,8 @@
       <p data-topic="Memory contract">Use READ or WRITE with a valid byte pointer, length and streaming width one, and no byte enables. Addresses 0 through 15 access one byte with OK status. Other addresses return an address error and leave both memory and data unchanged. No simulation time elapses.</p>
       <p data-topic="Local build">Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
     </article>
-    <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
       <p class="task-assumptions">The controller compiles the submitted header with an independent SystemC driver. Simulation time is separate from agent wall time.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
@@ -58,18 +89,32 @@
         </table>
       </div>
     </section>
-    <section aria-labelledby="reference-heading">
+    <section aria-labelledby="reference-heading" id="reference">
       <h2 id="reference-heading">Reference result</h2>
-      <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
-          <a href="../assets/reference/tlm-memory-tests.svg"><img src="../assets/reference/tlm-memory-tests.svg" alt="Reference classification" loading="lazy"></a>
-        </div>
+      <figure class="technical-figure data-figure">
+        <table>
+          <caption>Reference classification</caption>
+          <thead><tr><td></td><th scope="col">Accepted</th><th scope="col">Rejected</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Conforming</th><td data-col="Accepted">3</td><td data-col="Rejected">0</td></tr>
+            <tr><th scope="row">Faulty</th><td data-col="Accepted">0</td><td data-col="Rejected" class="highlight">7</td></tr>
+          </tbody>
+        </table>
         <figcaption>Each classification starts with an independent target.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/reference/tlm-memory-tests.svg"><img src="../assets/reference/tlm-memory-tests.svg" alt="Reference classification" loading="lazy"></a>
+          </div>
+        </details>
       </figure>
     </section>
-    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-memory-tests">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
-    </div>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-memory-tests">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
     </div>
   </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="tlm-byte-enable.html">Repeating byte enables ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
 </body>
 </html>

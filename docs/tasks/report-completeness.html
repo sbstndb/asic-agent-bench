@@ -8,42 +8,63 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
 </head>
-<body>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/report-completeness">GitHub ↗</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap section task-page">
-    <div class="case-shell">
-    <aside class="case-rail">
-      <a class="case-back" href="../#catalogue">← All test cases</a>
-      <nav aria-label="On this page">
-        <a href="#overview">01 &nbsp; Overview</a>
-        <a href="#agent-brief">02 &nbsp; Specification</a>
-        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
-        <a href="#reference-heading">04 &nbsp; Reference</a>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>EDA<span>/</span>report-completeness</div>
+          <h1>Incomplete EDA report</h1>
+          <p>Reject interrupted runs and invalid metrics.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Tool repair</dd></div>
+          <div><dt>Difficulty</dt><dd>Very easy</dd></div>
+          <div><dt>Agent limit</dt><dd>15 min</dd></div>
+          <div><dt>Verification</dt><dd>Tool output</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
       </nav>
-      <dl><dt>Mission</dt><dd>Tool repair</dd><dt>Agent time limit</dt><dd>15 min</dd></dl>
-      <div class="related"><small>Related case</small><a href="report-units.html">OpenROAD report units ↗</a></div>
-    </aside>
-    <div class="case-body" id="overview">
-    <p class="category">Very easy · EDA</p>
-    <h1>Incomplete EDA report</h1>
-    <p class="case-question">Which artifacts prove that a run finished successfully?</p>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>Which artifacts prove that a run finished successfully?</p>
+      </div>
+      <div class="exhibit">
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
         <a href="../assets/diagrams/report-completeness.svg" title="Open full-size diagram"><img src="../assets/diagrams/report-completeness.svg" alt="Decision table for validating outputs from an EDA run."></a>
       </div>
       <figcaption>The script checks status and metrics together. Exit code zero requires a completed run and a complete report.</figcaption>
     </figure>
+      </div>
+    </section>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p>Fix check_run.py. It receives a run directory. Return success only if status.json gives state &quot;completed&quot;, and metadata.json contains positive finite numeric area_um2, finite numeric setup_slack_ps, and integer drc_errors equal to zero. Values must be JSON numbers with the exception of state. Files missing or invalid must cause failure. Use the Python standard library.</p>
     </article>
-    <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
       <p class="task-assumptions">A valid report describes a completed run with strictly positive area, finite slack, and zero DRC violations.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
@@ -55,24 +76,28 @@
       </div>
     </section>
 
-    <section aria-labelledby="reference-heading">
+    <section aria-labelledby="reference-heading" id="reference">
       <h2 id="reference-heading">Reference result</h2>
       <figure class="technical-figure">
         <div class="table-wrap" tabindex="0" role="region" aria-label="Reference output, scroll horizontally if needed">
           <table class="protocol-table">
             <thead><tr><th scope="col">Reported status</th><th scope="col">Area</th><th scope="col">Slack</th><th scope="col">Violations</th><th scope="col">Exit code</th></tr></thead>
             <tbody>
-            <tr><td>completed</td><td>1.5 µm²</td><td>−7 ps</td><td>0</td><td>0</td></tr>
-            <tr><td>running</td><td>1.5 µm²</td><td>−7 ps</td><td>0</td><td>1</td></tr>
+            <tr><td data-col="Reported status">completed</td><td data-col="Area">1.5 µm²</td><td data-col="Slack">−7 ps</td><td data-col="Violations">0</td><td data-col="Exit code">0</td></tr>
+            <tr><td data-col="Reported status">running</td><td data-col="Area">1.5 µm²</td><td data-col="Slack">−7 ps</td><td data-col="Violations">0</td><td data-col="Exit code">1</td></tr>
             </tbody>
           </table>
         </div>
         <figcaption>Reference script output for two test cases with identical metrics that differ only in run status.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/report-completeness">Task source</a></p>
-    </div>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/report-completeness">Task source</a></p>
     </div>
   </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="report-units.html">OpenROAD report units ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
 </body>
 </html>

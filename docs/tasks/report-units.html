@@ -8,42 +8,63 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
 </head>
-<body>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/report-units">GitHub ↗</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap section task-page">
-    <div class="case-shell">
-    <aside class="case-rail">
-      <a class="case-back" href="../#catalogue">← All test cases</a>
-      <nav aria-label="On this page">
-        <a href="#overview">01 &nbsp; Overview</a>
-        <a href="#agent-brief">02 &nbsp; Specification</a>
-        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
-        <a href="#reference-heading">04 &nbsp; Reference</a>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>EDA<span>/</span>report-units</div>
+          <h1>OpenROAD report units</h1>
+          <p>Normalize measurements from an OpenROAD report for comparison.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Tool repair</dd></div>
+          <div><dt>Difficulty</dt><dd>Very easy</dd></div>
+          <div><dt>Agent limit</dt><dd>15 min</dd></div>
+          <div><dt>Verification</dt><dd>Tool output</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
       </nav>
-      <dl><dt>Mission</dt><dd>Tool repair</dd><dt>Agent time limit</dt><dd>15 min</dd></dl>
-      <div class="related"><small>Related case</small><a href="report-completeness.html">Incomplete EDA report ↗</a></div>
-    </aside>
-    <div class="case-body" id="overview">
-    <p class="category">Very easy · EDA</p>
-    <h1>OpenROAD report units</h1>
-    <p class="case-question">Can two reports describe the same physical quantity in different units and still compare correctly?</p>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>Can two reports describe the same physical quantity in different units and still compare correctly?</p>
+      </div>
+      <div class="exhibit">
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
         <a href="../assets/diagrams/report-units.svg" title="Open full-size diagram"><img src="../assets/diagrams/report-units.svg" alt="Table of conversion factors with a negative-slack example."></a>
       </div>
       <figcaption>The area conversion factor is the square of the length conversion factor. Slack retains its sign after conversion.</figcaption>
     </figure>
+      </div>
+    </section>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p>Fix report.py. Running python3 report.py PATH must read a JSON object with numeric area_um2, slack_ps and wirelength_um and emit a JSON object with area_mm2, slack_ns and wirelength_mm. Reject missing, boolean or non-finite values with a nonzero exit status. Preserve negative slack and zero.</p>
     </article>
-    <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
       <p class="task-assumptions">Fields must be finite numbers. Convert area from µm² to mm², length from µm to mm, and slack from ps to ns.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
@@ -55,25 +76,29 @@
         </table>
       </div>
     </section>
-    <section aria-labelledby="reference-heading">
+    <section aria-labelledby="reference-heading" id="reference">
       <h2 id="reference-heading">Reference result</h2>
       <figure class="technical-figure">
         <div class="table-wrap" tabindex="0" role="region" aria-label="Reference output, scroll horizontally if needed">
           <table class="protocol-table">
             <thead><tr><th scope="col">Observable</th><th scope="col">Test input</th><th scope="col">Reference output</th></tr></thead>
             <tbody>
-            <tr><td>Area</td><td>1,100,000 µm²</td><td>1.1 mm²</td></tr>
-            <tr><td>Slack</td><td>−10 ps</td><td>−0.01 ns</td></tr>
-            <tr><td>Wire length</td><td>800 µm</td><td>0.8 mm</td></tr>
+            <tr><td data-col="Observable">Area</td><td data-col="Test input">1,100,000 µm²</td><td data-col="Reference output">1.1 mm²</td></tr>
+            <tr><td data-col="Observable">Slack</td><td data-col="Test input">−10 ps</td><td data-col="Reference output">−0.01 ns</td></tr>
+            <tr><td data-col="Observable">Wire length</td><td data-col="Test input">800 µm</td><td data-col="Reference output">0.8 mm</td></tr>
             </tbody>
           </table>
         </div>
         <figcaption>Conversion observed on a sample report. Slack retains its sign, and each column gives the actual unit used.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/report-units">Task source</a></p>
-    </div>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/report-units">Task source</a></p>
     </div>
   </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="report-completeness.html">Incomplete EDA report ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
 </body>
 </html>

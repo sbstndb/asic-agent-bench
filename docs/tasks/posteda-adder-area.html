@@ -8,36 +8,57 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
 </head>
-<body>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/posteda-adder-area">GitHub ↗</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap section task-page">
-    <div class="case-shell">
-    <aside class="case-rail">
-      <a class="case-back" href="../#catalogue">← All test cases</a>
-      <nav aria-label="On this page">
-        <a href="#overview">01 &nbsp; Overview</a>
-        <a href="#agent-brief">02 &nbsp; Specification</a>
-        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
-        <a href="#reference-heading">04 &nbsp; Reference</a>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>Optimization · ASAP7<span>/</span>posteda-adder-area</div>
+          <h1>Reduce the area of a 32-bit adder</h1>
+          <p>Close timing and reduce area for a 32-bit adder with SAT-proven functional equivalence.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Physical optimization</dd></div>
+          <div><dt>Difficulty</dt><dd>Hard</dd></div>
+          <div><dt>Agent limit</dt><dd>240 min</dd></div>
+          <div><dt>Verification</dt><dd>Formal proof + Detailed routing</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
       </nav>
-      <dl><dt>Mission</dt><dd>Physical optimization</dd><dt>Agent time limit</dt><dd>240 min</dd></dl>
-      <div class="related"><small>Related case</small><a href="ppa-gcd.html">Budgeted GCD PPA optimization ↗</a></div>
-    </aside>
-    <div class="case-body" id="overview">
-    <p class="category">Hard · Optimization · ASAP7</p>
-    <h1>Reduce the area of a 32-bit adder</h1>
-    <p class="case-question">How much routed area can be saved while keeping every sum correct?</p>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>How much routed area can be saved while keeping every sum correct?</p>
+      </div>
+      <div class="exhibit">
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
         <a href="../assets/diagrams/posteda-adder-area.svg" title="Open full-size diagram"><img src="../assets/diagrams/posteda-adder-area.svg" alt="Two independent grading checks: SAT proof of the adder output, then synthesis and routing with a fixed SDC."></a>
       </div>
       <figcaption>The miter compares the adder to a 33-bit sum. Physical evaluation measures the candidate under the same conditions as the starting design.</figcaption>
     </figure>
+      </div>
+    </section>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p data-topic="Objective">Reduce the post-route standard-cell area of the provided PostEDA-Bench adder. Keep module <code>adder32</code> and its combinational interface: unsigned 32-bit inputs A and B, 32-bit output S and carry C32. For every input pair the concatenation <code>{C32,S}</code> is the unsigned 33-bit sum. The grader runs a SAT equivalence proof over the actual submitted RTL.</p>
@@ -45,8 +66,8 @@
       <p data-topic="Local flow">For a local physical run with the starter flow config, set ABC_AREA to the value declared in candidate.json:</p>
       <pre><code>make -C "$ORFS_FLOW" DESIGN_CONFIG="$PWD/config.mk" BENCH_RTL="$PWD/adder32.v" BENCH_SDC="$PWD/config.sdc" WORK_HOME="$PWD/build" SYNTH_USE_SYN=0 ABC_AREA=0 NUM_CORES=2 finish metadata-generate</code></pre>
     </article>
-    <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
       <p class="task-assumptions">Both inputs are unconstrained and unsigned. The technology, SDC, reference floorplan, and flow are fixed. The RTL architecture and ABC mapping mode can change.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
@@ -59,7 +80,7 @@
         </table>
       </div>
     </section>
-    <section aria-labelledby="reference-heading">
+    <section aria-labelledby="reference-heading" id="reference">
       <h2 id="reference-heading">Reference layout</h2>
       <figure class="technical-figure">
         <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
@@ -68,9 +89,13 @@
         <figcaption>ASAP7 layout of the reference solution. Cell area is 47.81 µm², setup slack is +8.74 ps, and OpenROAD detailed routing reports zero violations.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/pengjas/posteda-bench/tree/ddebd1fe7e1910e9312161a7ca39a1079f24218f/benchmark/ppa_bench/ppa_mono/area/L1/q1">PostEDA-Bench task source</a></p>
-    </div>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/pengjas/posteda-bench/tree/ddebd1fe7e1910e9312161a7ca39a1079f24218f/benchmark/ppa_bench/ppa_mono/area/L1/q1">PostEDA-Bench task source</a></p>
     </div>
   </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="ppa-gcd.html">Budgeted GCD PPA optimization ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
 </body>
 </html>

@@ -8,36 +8,57 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
 </head>
-<body>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/axis-downsize">GitHub ↗</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap section task-page">
-    <div class="case-shell">
-    <aside class="case-rail">
-      <a class="case-back" href="../#catalogue">← All test cases</a>
-      <nav aria-label="On this page">
-        <a href="#overview">01 &nbsp; Overview</a>
-        <a href="#agent-brief">02 &nbsp; Specification</a>
-        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
-        <a href="#reference-heading">04 &nbsp; Reference</a>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>RTL<span>/</span>axis-downsize</div>
+          <h1>64-to-32-bit AXI-Stream downsizer</h1>
+          <p>Preserve valid bytes and packet boundaries under backpressure.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Bridge design</dd></div>
+          <div><dt>Difficulty</dt><dd>Medium</dd></div>
+          <div><dt>Agent limit</dt><dd>120 min</dd></div>
+          <div><dt>Verification</dt><dd>Simulation</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
       </nav>
-      <dl><dt>Mission</dt><dd>Bridge design</dd><dt>Agent time limit</dt><dd>120 min</dd></dl>
-      <div class="related"><small>Related case</small><a href="axi-write-downsize.html">64-to-32-bit AXI write bridge ↗</a></div>
-    </aside>
-    <div class="case-body" id="overview">
-    <p class="category">Medium · RTL</p>
-    <h1>64-to-32-bit AXI-Stream downsizer</h1>
-    <p class="case-question">Which output beat carries the packet boundary when the final input word is only partly valid?</p>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>Which output beat carries the packet boundary when the final input word is only partly valid?</p>
+      </div>
+      <div class="exhibit">
     <figure class="technical-figure">
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
         <a href="../assets/diagrams/axis-downsize.svg" title="Open full-size diagram"><img src="../assets/diagrams/axis-downsize.svg" alt="Mapping of the eight bytes and mask 0x93 to the two output beats."></a>
       </div>
       <figcaption>The lower half-word goes first. Byte positions are preserved within each half-word. If the upper half-word is emitted, it carries TLAST.</figcaption>
     </figure>
+      </div>
+    </section>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p data-topic="Module">Implement the Verilog module <code>axis_downsize</code> in <code>axis_downsize.v</code>. An input transfer occurs on a rising edge when <code>s_tvalid</code> and <code>s_tready</code> are both high. An output transfer uses <code>m_tvalid</code> and <code>m_tready</code> in the same way.</p>
@@ -45,8 +66,8 @@
 <p data-topic="Stall behavior">Keep <code>m_tvalid</code>, <code>m_tdata</code>, <code>m_tkeep</code> and <code>m_tlast</code> stable while an output beat waits for readiness. Allow the source to present a new beat on the cycle after each acceptance. Preserve order under arbitrary backpressure. With output ready and no further input, any buffered output must drain within eight cycles. No minimum sustained throughput is required.</p>
 <p data-topic="Reset">Reset is synchronous and active high. It discards all pending data and clears output valid before the next cycle. Preserve the provided port names, directions and widths. Deliver synthesizable RTL and run a simulation that exercises packet endings and backpressure.</p>
     </article>
-    <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
       <p class="task-assumptions">64-to-32-bit interface. Bytes retain their positions within each half. An empty half emits no beat, except for the empty-packet marker defined in the contract.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
@@ -59,7 +80,7 @@
         </table>
       </div>
     </section>
-    <section aria-labelledby="reference-heading">
+    <section aria-labelledby="reference-heading" id="reference">
       <h2 id="reference-heading">Reference result</h2>
       <figure class="technical-figure">
         <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
@@ -68,9 +89,13 @@
         <figcaption>Icarus trace of the reference. The 32-bit outputs are labeled in hexadecimal. A transfer occurs on the rising edge when <code>m_tvalid</code> and <code>m_tready</code> are asserted. <code>m_tkeep</code> identifies the valid bytes.</figcaption>
       </figure>
     </section>
-    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/axis-downsize">Task source</a></p>
-    </div>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/axis-downsize">Task source</a></p>
     </div>
   </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="axi-write-downsize.html">64-to-32-bit AXI write bridge ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
 </body>
 </html>

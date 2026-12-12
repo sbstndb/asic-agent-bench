@@ -8,44 +8,75 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
 </head>
-<body>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-axi-id">GitHub ↗</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap section task-page">
-    <div class="case-shell">
-    <aside class="case-rail">
-      <a class="case-back" href="../#catalogue">← All test cases</a>
-      <nav aria-label="On this page">
-        <a href="#overview">01 &nbsp; Overview</a>
-        <a href="#agent-brief">02 &nbsp; Specification</a>
-        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
-        <a href="#reference-heading">04 &nbsp; Reference</a>
-      </nav>
-      <dl><dt>Mission</dt><dd>Historical repair</dd><dt>Agent time limit</dt><dd>15 min</dd></dl>
-      <div class="related"><small>Related case</small><a href="tlm-phase-checker.html">Four-phase trace validation ↗</a></div>
-    </aside>
-    <div class="case-body" id="overview">
-    <p class="category">Very easy · SystemC / TLM</p>
-    <h1>AXI transaction identity</h1>
-    <p class="case-question">What distinguishes two outstanding transfers that look identical except for their IDs?</p>
-    <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <a href="../assets/diagrams/tlm-axi-id.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-axi-id.svg" alt="Checker input · two outstanding reads"></a>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>SystemC / TLM<span>/</span>tlm-axi-id</div>
+          <h1>AXI transaction identity</h1>
+          <p>Repair a checker that confuses concurrent transactions with distinct IDs.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Historical repair</dd></div>
+          <div><dt>Difficulty</dt><dd>Very easy</dd></div>
+          <div><dt>Agent limit</dt><dd>15 min</dd></div>
+          <div><dt>Verification</dt><dd>Simulation</dd></div>
+        </dl>
       </div>
-      <figcaption>Both keys end in 01. Matching on the low byte alone would alias two different transactions.</figcaption>
-    </figure>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
+      </nav>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>What distinguishes two outstanding transfers that look identical except for their IDs?</p>
+      </div>
+      <div class="exhibit">
+    <figure class="technical-figure data-figure">
+        <table>
+          <caption>Checker input · two outstanding reads</caption>
+          <thead><tr><td></td><th scope="col">ID [31:8]</th><th scope="col">ID [7:0]</th><th scope="col">Expected key</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Request A</th><td data-col="ID [31:8]">000012</td><td data-col="ID [7:0]" class="highlight">01</td><td data-col="Expected key">00001201</td></tr>
+            <tr><th scope="row">Request B</th><td data-col="ID [31:8]">000034</td><td data-col="ID [7:0]" class="highlight">01</td><td data-col="Expected key">00003401</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Both keys end in 01. Matching on the low byte alone would alias two different transactions.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/diagrams/tlm-axi-id.svg"><img src="../assets/diagrams/tlm-axi-id.svg" alt="Checker input · two outstanding reads" loading="lazy"></a>
+          </div>
+        </details>
+      </figure>
+      </div>
+    </section>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p data-topic="Scope">Repair a checker that confuses concurrent transactions with distinct IDs.</p>
       <p data-topic="Transaction identity">The read and write records are extracted from an AXI checker. Preserve every bit of an unsigned 32-bit ID passed to either constructor. GetID() must reproduce the input exactly, even when two transactions share the same low byte. Preserve argument order, other field semantics and the public class names.</p>
       <p data-topic="Local build">Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
     </article>
-    <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
       <p class="task-assumptions">The controller compiles the submitted header with an independent SystemC driver. Simulation time is separate from agent wall time.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
@@ -57,23 +88,38 @@
         </table>
       </div>
     </section>
-    <section aria-labelledby="reference-heading">
+    <section aria-labelledby="reference-heading" id="reference">
       <h2 id="reference-heading">Reference result</h2>
-      <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
-          <a href="../assets/reference/tlm-axi-id.svg"><img src="../assets/reference/tlm-axi-id.svg" alt="Reference log · hexadecimal IDs" loading="lazy"></a>
-        </div>
+      <figure class="technical-figure data-figure">
+        <table>
+          <caption>Reference log · hexadecimal IDs</caption>
+          <thead><tr><td></td><th scope="col">Input</th><th scope="col">Read ID</th><th scope="col">Write ID</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Boundary</th><td data-col="Input">000000FF</td><td data-col="Read ID" class="highlight">000000FF</td><td data-col="Write ID" class="highlight">000000FF</td></tr>
+            <tr><th scope="row">Carry</th><td data-col="Input">00000100</td><td data-col="Read ID" class="highlight">00000100</td><td data-col="Write ID" class="highlight">00000100</td></tr>
+            <tr><th scope="row">Upper bit</th><td data-col="Input">80000001</td><td data-col="Read ID" class="highlight">80000001</td><td data-col="Write ID" class="highlight">80000001</td></tr>
+          </tbody>
+        </table>
         <figcaption>The test round-trips seven 32-bit values through both record types.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/reference/tlm-axi-id.svg"><img src="../assets/reference/tlm-axi-id.svg" alt="Reference log · hexadecimal IDs" loading="lazy"></a>
+          </div>
+        </details>
       </figure>
     </section>
-    <section>
+    <section id="provenance">
       <h2>Historical source</h2>
       <p>Adapted from <a href="https://github.com/Xilinx/libsystemctlm-soc/blob/f8105b710cce5b019c11fcbc232bc32e071eaa09/checkers/checker-axi.h">libsystemctlm-soc at f8105b710c</a>. Reference change by Noah Moroze in <a href="https://github.com/Xilinx/libsystemctlm-soc/commit/c25b19a0c881fa5828136a908b2ffa64a8bf8d76">c25b19a0c8</a> · MIT.</p>
       <p>Extracted both transaction constructors and ID accessors. Flattened checker classes and omitted unrelated channel diagnostics.</p>
     </section>
-    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-axi-id">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
-    </div>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-axi-id">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
     </div>
   </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="tlm-phase-checker.html">Four-phase trace validation ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
 </body>
 </html>

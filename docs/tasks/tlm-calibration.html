@@ -8,38 +8,71 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
 </head>
-<body>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-calibration">GitHub ↗</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap section task-page">
-    <div class="case-shell">
-    <aside class="case-rail">
-      <a class="case-back" href="../#catalogue">← All test cases</a>
-      <nav aria-label="On this page">
-        <a href="#overview">01 &nbsp; Overview</a>
-        <a href="#agent-brief">02 &nbsp; Specification</a>
-        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
-        <a href="#reference-heading">04 &nbsp; Reference</a>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>SystemC / TLM<span>/</span>tlm-calibration</div>
+          <h1>Calibrate a memory timing model</h1>
+          <p>Infer state-dependent read latency from a four-bank RTL target and repair the TLM timing model.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Timing calibration</dd></div>
+          <div><dt>Difficulty</dt><dd>Medium</dd></div>
+          <div><dt>Agent limit</dt><dd>90 min</dd></div>
+          <div><dt>Verification</dt><dd>Simulation</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
       </nav>
-      <dl><dt>Mission</dt><dd>Timing calibration</dd><dt>Agent time limit</dt><dd>90 min</dd></dl>
-      <div class="related"><small>Related case</small><a href="tlm-quantum.html">Temporal decoupling ↗</a></div>
-    </aside>
-    <div class="case-body" id="overview">
-    <p class="category">Medium · SystemC / TLM</p>
-    <h1>Calibrate a memory timing model</h1>
-    <p class="case-question">Why can two reads of the same memory take different numbers of cycles?</p>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Interactive trace</h2>
+        <p>Why can two reads of the same memory take different numbers of cycles?</p>
+      </div>
+      <div class="exhibit">
     <div class="trace" data-case="tlm-calibration" hidden></div>
     <script defer src="../trace.js"></script>
-    <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <a href="../assets/diagrams/tlm-calibration.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-calibration.svg" alt="Request latency · inclusive edge count"></a>
+    <figure class="technical-figure data-figure">
+        <table>
+          <caption>Request latency · inclusive edge count</caption>
+          <thead><tr><td></td><th scope="col">Edge 0</th><th scope="col">Edge 1</th><th scope="col">Edge 2</th><th scope="col">Edge 3</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Address</th><td data-col="Edge 0">A</td><td data-col="Edge 1">B</td><td data-col="Edge 2">B</td><td data-col="Edge 3">B</td></tr>
+            <tr><th scope="row">Ready</th><td data-col="Edge 0">1</td><td data-col="Edge 1">0</td><td data-col="Edge 2">0</td><td data-col="Edge 3">1</td></tr>
+            <tr><th scope="row">Accepted</th><td data-col="Edge 0">A</td><td data-col="Edge 1">–</td><td data-col="Edge 2">–</td><td data-col="Edge 3" class="highlight">B</td></tr>
+            <tr><th scope="row">Cost</th><td data-col="Edge 0">1 ns</td><td data-col="Edge 1">–</td><td data-col="Edge 2">–</td><td data-col="Edge 3">3 ns</td></tr>
+          </tbody>
+        </table>
+        <figcaption>An illustrative schedule. The blocked edges belong to B, which completes at edge 3.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/diagrams/tlm-calibration.svg"><img src="../assets/diagrams/tlm-calibration.svg" alt="Request latency · inclusive edge count" loading="lazy"></a>
+          </div>
+        </details>
+      </figure>
       </div>
-      <figcaption>An illustrative schedule. The blocked edges belong to B, which completes at edge 3.</figcaption>
-    </figure>
+    </section>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p data-topic="Scope">Infer state-dependent read latency from a four-bank RTL target and repair the TLM timing model.</p>
@@ -48,8 +81,8 @@
       <p data-topic="Characterization">Build a standalone predictor from address history. Do not invoke the RTL during prediction. Characterize sequential traffic, repeated words, concentrated bank traffic and mixed addresses. Minimize latency error and throughput error on unseen sequences.</p>
       <p data-topic="Local build">Keep the supplied interfaces. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>verilator --sc --exe --build -j 1 -Wno-fatal --top-module ram ram.v driver.cpp</code>.</p>
     </article>
-    <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
       <p class="task-assumptions">The controller compiles the design with an independent SystemC driver. Simulation time is separate from agent wall time.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
@@ -62,18 +95,34 @@
         </table>
       </div>
     </section>
-    <section aria-labelledby="reference-heading">
+    <section aria-labelledby="reference-heading" id="reference">
       <h2 id="reference-heading">Reference result</h2>
-      <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
-          <a href="../assets/reference/tlm-calibration.svg"><img src="../assets/reference/tlm-calibration.svg" alt="Reference calibration · 4,096 reads per profile" loading="lazy"></a>
-        </div>
+      <figure class="technical-figure data-figure">
+        <table>
+          <caption>Reference calibration · 4,096 reads per profile</caption>
+          <thead><tr><td></td><th scope="col">RTL cycles</th><th scope="col">MAE (ns)</th><th scope="col">P95 (ns)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Sequential</th><td data-col="RTL cycles">6,142</td><td data-col="MAE (ns)">0</td><td data-col="P95 (ns)">0</td></tr>
+            <tr><th scope="row">Single bank</th><td data-col="RTL cycles">24,307</td><td data-col="MAE (ns)">0</td><td data-col="P95 (ns)">0</td></tr>
+            <tr><th scope="row">Repeated</th><td data-col="RTL cycles">8,807</td><td data-col="MAE (ns)">0</td><td data-col="P95 (ns)">0</td></tr>
+            <tr><th scope="row">Mixed</th><td data-col="RTL cycles">12,307</td><td data-col="MAE (ns)">0</td><td data-col="P95 (ns)">0</td></tr>
+          </tbody>
+        </table>
         <figcaption>Each profile begins with a cold reset. Recorded errors are absolute per-read differences.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/reference/tlm-calibration.svg"><img src="../assets/reference/tlm-calibration.svg" alt="Reference calibration · 4,096 reads per profile" loading="lazy"></a>
+          </div>
+        </details>
       </figure>
     </section>
-    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-calibration">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
-    </div>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-calibration">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
     </div>
   </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="tlm-quantum.html">Temporal decoupling ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
 </body>
 </html>

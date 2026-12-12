@@ -8,36 +8,68 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
 </head>
-<body>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-quantum">GitHub ↗</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap section task-page">
-    <div class="case-shell">
-    <aside class="case-rail">
-      <a class="case-back" href="../#catalogue">← All test cases</a>
-      <nav aria-label="On this page">
-        <a href="#overview">01 &nbsp; Overview</a>
-        <a href="#agent-brief">02 &nbsp; Specification</a>
-        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
-        <a href="#reference-heading">04 &nbsp; Reference</a>
-      </nav>
-      <dl><dt>Mission</dt><dd>Simulation optimization</dd><dt>Agent time limit</dt><dd>60 min</dd></dl>
-      <div class="related"><small>Related case</small><a href="tlm-delay.html">Accumulated transaction delay ↗</a></div>
-    </aside>
-    <div class="case-body" id="overview">
-    <p class="category">Hard · SystemC / TLM</p>
-    <h1>Temporal decoupling</h1>
-    <p class="case-question">How often must local time catch up with the simulation kernel to preserve observable timing?</p>
-    <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <a href="../assets/diagrams/tlm-quantum.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-quantum.svg" alt="Global quantum · crossing a 32 ns boundary"></a>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>SystemC / TLM<span>/</span>tlm-quantum</div>
+          <h1>Temporal decoupling</h1>
+          <p>Reduce kernel synchronizations in an initiator that waits after every transfer.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Simulation optimization</dd></div>
+          <div><dt>Difficulty</dt><dd>Hard</dd></div>
+          <div><dt>Agent limit</dt><dd>60 min</dd></div>
+          <div><dt>Verification</dt><dd>Simulation</dd></div>
+        </dl>
       </div>
-      <figcaption>Request B crosses the boundary by 3 ns. The next local offset starts at zero.</figcaption>
-    </figure>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
+      </nav>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>How often must local time catch up with the simulation kernel to preserve observable timing?</p>
+      </div>
+      <div class="exhibit">
+    <figure class="technical-figure data-figure">
+        <table>
+          <caption>Global quantum · crossing a 32 ns boundary</caption>
+          <thead><tr><td></td><th scope="col">Start</th><th scope="col">Service</th><th scope="col">Effective</th><th scope="col">Kernel after</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A</th><td data-col="Start">28 ns</td><td data-col="Service">3 ns</td><td data-col="Effective">31 ns</td><td data-col="Kernel after">0 ns</td></tr>
+            <tr><th scope="row">B</th><td data-col="Start">31 ns</td><td data-col="Service">4 ns</td><td data-col="Effective" class="highlight">35 ns</td><td data-col="Kernel after" class="highlight">35 ns</td></tr>
+            <tr><th scope="row">C</th><td data-col="Start">35 ns</td><td data-col="Service">2 ns</td><td data-col="Effective">37 ns</td><td data-col="Kernel after">35 ns</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Request B crosses the boundary by 3 ns. The next local offset starts at zero.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/diagrams/tlm-quantum.svg"><img src="../assets/diagrams/tlm-quantum.svg" alt="Global quantum · crossing a 32 ns boundary" loading="lazy"></a>
+          </div>
+        </details>
+      </figure>
+      </div>
+    </section>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p data-topic="Scope">Reduce kernel synchronizations in an initiator that waits after every transfer.</p>
@@ -45,8 +77,8 @@
       <p data-topic="Synchronization">Synchronize at a global quantum boundary or after crossing it. Do not lose the overshoot. Device::flush must drain any residual delay. Preserve response data and status. Minimize kernel time advances and delta cycles without changing observable transaction times.</p>
       <p data-topic="Local build">Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
     </article>
-    <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
       <p class="task-assumptions">The controller compiles the submitted header with an independent SystemC driver. Simulation time is separate from agent wall time.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
@@ -58,18 +90,33 @@
         </table>
       </div>
     </section>
-    <section aria-labelledby="reference-heading">
+    <section aria-labelledby="reference-heading" id="reference">
       <h2 id="reference-heading">Reference result</h2>
-      <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
-          <a href="../assets/reference/tlm-quantum.svg"><img src="../assets/reference/tlm-quantum.svg" alt="Reference trace · 512 reads" loading="lazy"></a>
-        </div>
+      <figure class="technical-figure data-figure">
+        <table>
+          <caption>Reference trace · 512 reads</caption>
+          <thead><tr><td></td><th scope="col">Initial</th><th scope="col">Decoupled</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Time advances</th><td data-col="Initial">512</td><td data-col="Decoupled" class="highlight">70</td></tr>
+            <tr><th scope="row">Delta cycles</th><td data-col="Initial">512</td><td data-col="Decoupled" class="highlight">70</td></tr>
+            <tr><th scope="row">Final time</th><td data-col="Initial">2,045 ns</td><td data-col="Decoupled" class="highlight">2,045 ns</td></tr>
+          </tbody>
+        </table>
         <figcaption>Both implementations visited the target 512 times in the same order.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/reference/tlm-quantum.svg"><img src="../assets/reference/tlm-quantum.svg" alt="Reference trace · 512 reads" loading="lazy"></a>
+          </div>
+        </details>
       </figure>
     </section>
-    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-quantum">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
-    </div>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-quantum">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
     </div>
   </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="tlm-delay.html">Accumulated transaction delay ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
 </body>
 </html>

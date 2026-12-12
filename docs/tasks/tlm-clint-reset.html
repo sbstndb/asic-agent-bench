@@ -8,36 +8,68 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
 </head>
-<body>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Main navigation"><a href="../#catalogue">Test cases</a><a href="../#resultats">Results</a></nav>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-clint-reset">GitHub ↗</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap section task-page">
-    <div class="case-shell">
-    <aside class="case-rail">
-      <a class="case-back" href="../#catalogue">← All test cases</a>
-      <nav aria-label="On this page">
-        <a href="#overview">01 &nbsp; Overview</a>
-        <a href="#agent-brief">02 &nbsp; Specification</a>
-        <a href="#measurement-heading">03 &nbsp; Evaluation</a>
-        <a href="#reference-heading">04 &nbsp; Reference</a>
-      </nav>
-      <dl><dt>Mission</dt><dd>Historical repair</dd><dt>Agent time limit</dt><dd>30 min</dd></dl>
-      <div class="related"><small>Related case</small><a href="tlm-watchdog.html">Two-stage watchdog ↗</a></div>
-    </aside>
-    <div class="case-body" id="overview">
-    <p class="category">Easy · SystemC / TLM</p>
-    <h1>RISC-V local interrupt reset</h1>
-    <p class="case-question">Can a timer event scheduled before reset raise an interrupt after reset?</p>
-    <figure class="technical-figure">
-      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
-        <a href="../assets/diagrams/tlm-clint-reset.svg" title="Open full-size diagram"><img src="../assets/diagrams/tlm-clint-reset.svg" alt="Reset race · scheduled timer"></a>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>SystemC / TLM<span>/</span>tlm-clint-reset</div>
+          <h1>RISC-V local interrupt reset</h1>
+          <p>Repair stale interrupts after resetting an event-driven CLINT model.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Historical repair</dd></div>
+          <div><dt>Difficulty</dt><dd>Easy</dd></div>
+          <div><dt>Agent limit</dt><dd>30 min</dd></div>
+          <div><dt>Verification</dt><dd>Simulation</dd></div>
+        </dl>
       </div>
-      <figcaption>The deadline from the previous epoch must never reassert the interrupt.</figcaption>
-    </figure>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
+      </nav>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>Can a timer event scheduled before reset raise an interrupt after reset?</p>
+      </div>
+      <div class="exhibit">
+    <figure class="technical-figure data-figure">
+        <table>
+          <caption>Reset race · scheduled timer</caption>
+          <thead><tr><td></td><th scope="col">0 ns</th><th scope="col">2 ns</th><th scope="col">7 ns</th><th scope="col">10 ns</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Action</th><td data-col="0 ns">Arm</td><td data-col="2 ns" class="highlight">Reset</td><td data-col="7 ns">Old deadline</td><td data-col="10 ns">Re-arm</td></tr>
+            <tr><th scope="row">Old event</th><td data-col="0 ns">Queued</td><td data-col="2 ns" class="highlight">Cancel</td><td data-col="7 ns">No callback</td><td data-col="10 ns">—</td></tr>
+            <tr><th scope="row">IRQ</th><td data-col="0 ns">Asserted</td><td data-col="2 ns">Low after δ</td><td data-col="7 ns">Low</td><td data-col="10 ns">Low</td></tr>
+          </tbody>
+        </table>
+        <figcaption>The deadline from the previous epoch must never reassert the interrupt.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/diagrams/tlm-clint-reset.svg"><img src="../assets/diagrams/tlm-clint-reset.svg" alt="Reset race · scheduled timer" loading="lazy"></a>
+          </div>
+        </details>
+      </figure>
+      </div>
+    </section>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
       <p data-topic="Scope">Repair stale interrupts after resetting an event-driven CLINT model.</p>
@@ -45,8 +77,8 @@
       <p data-topic="Timing">Do not advance time during reset. A newly scheduled event after reset must still invoke update_timer. Preserve the callback counter and all existing bindings.</p>
       <p data-topic="Local build">Submit a self-contained <code>model.hpp</code> with the supplied public API. Use SystemC 2.3.4 and C++17. Compile your own driver with <code>g++ -std=c++17 driver.cpp -lsystemc -pthread -o sim</code>.</p>
     </article>
-    <section aria-labelledby="measurement-heading">
-      <h2 id="measurement-heading">Constraints and measurement protocol</h2>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
       <p class="task-assumptions">The controller compiles the submitted header with an independent SystemC driver. Simulation time is separate from agent wall time.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Metrics and collection">
         <table class="protocol-table">
@@ -58,23 +90,37 @@
         </table>
       </div>
     </section>
-    <section aria-labelledby="reference-heading">
+    <section aria-labelledby="reference-heading" id="reference">
       <h2 id="reference-heading">Reference result</h2>
-      <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Reference figure, scroll horizontally if needed">
-          <a href="../assets/reference/tlm-clint-reset.svg"><img src="../assets/reference/tlm-clint-reset.svg" alt="Reference log · four reset epochs" loading="lazy"></a>
-        </div>
+      <figure class="technical-figure data-figure">
+        <table>
+          <caption>Reference log · four reset epochs</caption>
+          <thead><tr><td></td><th scope="col">First</th><th scope="col">Second</th><th scope="col">Third</th><th scope="col">Fourth</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Reset time</th><td data-col="First">2 ns</td><td data-col="Second">12 ns</td><td data-col="Third">22 ns</td><td data-col="Fourth">32 ns</td></tr>
+            <tr><th scope="row">Callback count</th><td data-col="First" class="highlight">1</td><td data-col="Second" class="highlight">2</td><td data-col="Third" class="highlight">3</td><td data-col="Fourth" class="highlight">4</td></tr>
+          </tbody>
+        </table>
         <figcaption>Each epoch delivered its fresh event exactly once. No cancelled deadline fired.</figcaption>
+        <details><summary>Original figure</summary>
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Original figure">
+            <a href="../assets/reference/tlm-clint-reset.svg"><img src="../assets/reference/tlm-clint-reset.svg" alt="Reference log · four reset epochs" loading="lazy"></a>
+          </div>
+        </details>
       </figure>
     </section>
-    <section>
+    <section id="provenance">
       <h2>Historical source</h2>
       <p>Adapted from <a href="https://github.com/machineware-gmbh/vcml/blob/feb913eb4fa48a391c26aaa8530607628dc2421e/src/vcml/models/riscv/clint.cpp">vcml at feb913eb4f</a>. Reference change by Jan Henrik Weinstock in <a href="https://github.com/machineware-gmbh/vcml/commit/2216deffde8dee16ed9d801b0d6f1b50f6660b88">2216deffde</a> · Apache-2.0.</p>
       <p>Kept the reset routine and pending SystemC event. Replaced VCML peripherals with sparse signal maps and a callback counter.</p>
     </section>
-    <p><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-clint-reset">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
-    </div>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/tlm-clint-reset">Task source</a> · <a href="https://github.com/accellera-official/systemc">Accellera SystemC</a></p>
     </div>
   </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="tlm-watchdog.html">Two-stage watchdog ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
 </body>
 </html>
