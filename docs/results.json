@@ -1,6 +1,78 @@
 {
   "campaigns": [
     {
+      "name": "Qwen4 35B · hard",
+      "runs": [
+        {
+          "task": "tlm-dma",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/qwen/qwen4-35b-a3b",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Grader failed",
+          "execution": "Completed",
+          "wall_seconds": 110.91869,
+          "grader_wall_seconds": 6.889798365067691,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 28.51,
+          "cost_usd": null,
+          "input_tokens": 28138,
+          "cached_tokens": 17984,
+          "output_tokens": 17287,
+          "first_qualified_wall_seconds": null,
+          "first_qualified_cpu_seconds": null,
+          "turns": 2,
+          "model_requests": 2,
+          "tool_calls": 2,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 11.765559,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.000626016
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 5400,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "5d0bbe34ceaba26bcc80dfb922235c0d6e7112204f1b0b7fed0721318fe6f2db"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 134,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 0,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 3,
+          "cost_coverage": 2,
+          "tool_mentions": {},
+          "nonzero_shell_results": 0,
+          "difficulty": "hard"
+        }
+      ],
+      "kind": "qwen4-hard-v1",
+      "planned": 16,
+      "finding": "One attempt per hard task with the same budgets and corrected nonblocking TLM grader as the published Inkling hard results."
+    },
+    {
       "name": "Qwen4 35B · through medium",
       "runs": [
         {

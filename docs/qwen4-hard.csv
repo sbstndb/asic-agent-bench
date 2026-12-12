@@ -1,0 +1,2 @@
+task,difficulty,execution,original_verdict,verdict,cost_usd,first_qualified_wall_seconds,wall_seconds,wall_seconds_including_export,cpu_seconds,tool_calls,checkpoint_count,valid_checkpoints,observed_regressions,input_tokens,cached_tokens,output_tokens,native_turns,turns,provider_requests,cost_coverage,area_um2,setup_ps,hold_ps,drc_errors,finding
+tlm-dma,hard,Completed,,Grader failed,,,110.91869,134,28.51,2,1,0,0,28138,17984,17287,1,2,3,2,,,,,
