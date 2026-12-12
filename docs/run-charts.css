@@ -1,0 +1,113 @@
+.rc-detail {
+  --rc-green: #006755;
+  --rc-blue: #2a5a97;
+  --rc-rule: #d3dddf;
+  --rc-text: #183240;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--rc-text);
+  background: #fff;
+  text-align: left;
+  white-space: normal;
+  font: .9375rem/1.5 Inter, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+.rc-detail > * + * { margin-top: 1rem; }
+.rc-detail .rc-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  background: var(--rc-rule);
+  border: 1px solid var(--rc-rule);
+}
+.rc-detail .rc-stats + .rc-stats { border-top: 0; }
+.rc-stats > div { background: #f5f8f8; padding: .8rem 1rem; min-width: 0; }
+.rc-detail .rc-stats dt { font-size: .79rem; font-weight: 500; color: #48606e; }
+.rc-detail .rc-stats dd {
+  text-align: left;
+  font-weight: 650;
+  font-size: 1.075rem;
+  margin: .17rem 0 0;
+  overflow-wrap: anywhere;
+}
+.rc-detail .rc-finding {
+  margin: .9rem 0;
+  padding-left: .85rem;
+  border-left: 3px solid var(--rc-green);
+  max-width: 86ch;
+}
+.rc-detail .rc-note { color: #47606f; font-size: .84rem; margin: .8rem 0; max-width: 96ch; }
+.rc-detail .rc-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .6rem;
+  padding: .3rem 0 .85rem;
+  border-bottom: 1px solid var(--rc-rule);
+}
+.rc-detail .rc-axes { display: flex; flex-wrap: wrap; gap: .25rem; }
+.rc-detail button {
+  appearance: none;
+  border-radius: .24rem;
+  border: 1px solid var(--rc-rule);
+  background: white;
+  padding: .5rem .85rem;
+  color: var(--rc-text);
+  font: 600 .85rem/1.4 Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+.rc-detail button:hover { border-color: var(--rc-text); }
+.rc-detail button[aria-pressed=true] {
+  background: var(--rc-text);
+  border-color: var(--rc-text);
+  color: #fff;
+}
+.rc-detail button:disabled { opacity: .4; cursor: default; }
+.rc-detail :focus-visible { outline: 2px solid var(--rc-blue); outline-offset: 2px; }
+.rc-chart { margin: 1rem 0; min-width: 0; }
+.rc-chart svg { display: block; overflow: visible; cursor: crosshair; }
+.rc-chart text { font: 12px system-ui, sans-serif; fill: #40586b; }
+.rc-chart text.rc-title { font-size: 13px; font-weight: 650; fill: var(--rc-text); }
+.rc-chart .rc-grid { stroke: #dce5e7; stroke-width: 1; }
+.rc-chart .rc-ref { stroke: #5b6276; stroke-width: 2; stroke-dasharray: 2 4; }
+.rc-chart path { stroke-width: 2.4; fill: none; stroke-linejoin: round; }
+.rc-chart circle { fill: white; stroke-width: 2; }
+.rc-chart .rc-best { stroke: #869834; stroke-width: 2; stroke-dasharray: 6 5; }
+.rc-chart .rc-observed { stroke: var(--rc-green); }
+.rc-chart .rc-usage { stroke: var(--rc-blue); }
+.rc-chart .rc-highlight { stroke: var(--rc-text); }
+.rc-chart .rc-highlight line { stroke-dasharray: 3 3; }
+.rc-chart .rc-highlight circle { fill: none; }
+.rc-detail .rc-cursor {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr auto;
+  background: #eef4f3;
+  gap: .5rem;
+  padding: .5rem;
+}
+.rc-detail .rc-cursor button { padding: .3rem .6rem; font-size: 1.1rem; }
+.rc-detail .rc-reading { text-align: center; font-size: .84rem; font-weight: 550; }
+.rc-detail .rc-records { padding: .75rem 0; border-top: 1px solid var(--rc-rule); }
+.rc-detail .rc-records summary {
+  display: list-item;
+  cursor: pointer;
+  font-size: .88rem;
+  color: var(--rc-green);
+  font-weight: 600;
+}
+.rc-detail .rc-records[open] summary { margin-bottom: .8rem; }
+.rc-detail .rc-records dd { font-size: .92rem; }
+.rc-detail .rc-scroll { margin-top: .75rem; overflow: auto; max-height: 23rem; }
+.rc-detail .rc-scroll table { width: 100%; margin: 0; font-size: .82rem; }
+.rc-detail .rc-scroll :is(th,td) { text-align: right; white-space: nowrap; padding: .5rem .58rem; }
+.rc-detail .rc-scroll th { position: sticky; top: 0; background: #f1f5f6; }
+@container (max-width: 680px) {
+  .rc-detail .rc-stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .rc-detail .rc-stats > div { padding: .6rem .65rem; }
+  .rc-detail .rc-stats dd { font-size: .95rem; }
+  .rc-detail button { padding: .45rem .7rem; }
+}

@@ -1,445 +1,341 @@
 "use strict";
 
-const columns = [
-  ["task", "Test case"],
-  ["harness", "Harness"],
-  ["model", "Model"],
-  ["execution", "Execution"],
-  ["verdict", "Grader verdict"],
-  ["wall_seconds", "Agent (s)"],
-  ["grader_wall_seconds", "Grader (s)"],
-  ["cpu_seconds", "CPU (s)"],
-  ["cost_usd", "Reported cost (USD)"],
-  ["turns", "Agent steps"],
-];
-
-function create(tag, text) {
-  const element = document.createElement(tag);
-  if (text !== undefined) element.textContent = text;
-  return element;
-}
-
-const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 6 });
-
-function display(value) {
-  if (typeof value === "number") return number.format(value);
-  return value ?? "—";
-}
-
-function checkpointTable(run) {
-  const wrapper = create("div");
-  wrapper.className = "table-wrap";
-  wrapper.tabIndex = 0;
-  wrapper.setAttribute("role", "region");
-  wrapper.setAttribute("aria-label", "Evaluated checkpoints");
-  const table = create("table");
-  const head = table.createTHead().insertRow();
-  const extra = [];
-  if (run.proof_progress) extra.push(["proved", "Proved"], ["best_proved", "Best observed"],
-    ["obligations", "Total"], ["verification_seconds", "Check time (s)"], ["peak_rss_kib", "Peak RSS (KiB)"]);
-  if (run.trajectory.some(p => Number.isFinite(p.logged_requests))) {
-    extra.push(["logged_requests", "Logged requests"], ["logged_cost_usd", "Logged cost (USD)"]);
-  }
-  for (const label of ["Wall time (s)", "Cumulative CPU time (s)", "Qualification", run.metric_label || "Score", ...extra.map(column => column[1])]) {
-    const cell = create("th", label);
-    cell.scope = "col";
-    head.append(cell);
-  }
-  const body = table.createTBody();
-  for (const point of run.trajectory) {
-    const row = body.insertRow();
-    const verdict = point.qualified ? "Valid" : "Invalid";
-    for (const value of [point.wall_seconds, point.cpu_seconds, verdict, point.qualified ? point.quality : null, ...extra.map(([key]) => point[key])]) {
-      row.append(create("td", display(value)));
-    }
-  }
-  wrapper.append(table);
-  return wrapper;
-}
-
-function renderTrajectory(run) {
-  const proof = run.proof_progress;
-  const valid = run.trajectory.filter(point => proof ? Number.isFinite(point.proved)
-    : point.qualified && Number.isFinite(point.quality));
-  const details = create("details");
-  details.className = "run-trajectory";
-  details.append(create("summary", `${run.task} · ${run.harness} · ${run.model}`));
-  const checkpoints = checkpointTable(run);
-  if (proof) details.append(create("p", "Final verified prefix " + display(proof.final.proved) +
-    " / " + display(proof.final.obligations) + " · " + proof.regressions + " observed drops."));
-  if (!valid.length) {
-    details.append(checkpoints);
-    return details;
-  }
-  const options = create("label", "Horizontal axis ");
-  const axis = create("select");
-  for (const [value, title] of [["wall_seconds", "Wall time (s)"], ["cpu_seconds", "Cumulative CPU time (s)"]]) {
-    const option = create("option", title);
-    option.value = value;
-    axis.append(option);
-  }
-  if (valid.length && valid.every(p => Number.isFinite(p.logged_cost_usd))) {
-    const cost = create("option", "Logged inference cost (USD)");
-    cost.value = "logged_cost_usd";
-    axis.append(cost);
-  }
-  options.append(axis);
-  details.append(options);
-  const caption = create("figcaption",
-    proof ? "Verified prefix at each measured checkpoint and best count so far. Partial proofs do not pass." :
-    `${valid.length} of ${run.trajectory.length} checkpoints passed. Validated points and best result so far.`);
-  const figure = create("figure");
-  const actual = create("canvas");
-  const best = create("canvas");
-  actual.className = best.className = "task-plot";
-  figure.append(actual, best, caption);
-  details.append(figure, checkpoints);
-  const axisTitle = proof ? "Verified obligations" : run.metric_label || "Score";
-  const refresh = () => {
-    const key = axis.value;
-    const points = valid.filter((point) => Number.isFinite(point[key]))
-      .map((point) => [point[key], proof ? point.proved : point.quality]);
-    const compare = run.metric_direction === "min" ? Math.min : Math.max;
-    let extremum = points[0]?.[1];
-    const record = points.map(([t, quality]) => [t, extremum = compare(extremum, quality)]);
-    for (const [plot, rows, label] of [[actual, points, axisTitle], [best, record, `Best so far · ${axisTitle}`]]) {
-      plot.dataset.points = rows.map((row) => row.join(",")).join(";");
-      plot.dataset.x = axis.selectedOptions[0].textContent;
-      plot.dataset.y = label;
-      plot.dataset.step = String(Boolean(proof) || plot === best);
-      plot.textContent = "";
-      plot.removeAttribute("aria-label");
-      plot.removeAttribute("aria-description");
-      attachTaskPlot(plot);
-    }
+(() => {
+  const ui = id => document.getElementById("res-" + id);
+  const el = (tag, text, cls) => {
+    const node = document.createElement(tag);
+    if (text != null) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
   };
-  axis.addEventListener("change", refresh);
-  refresh();
-  return details;
-}
-
-function runTelemetry(run) {
-  const values = [
-    ["Provider", run.provider],
-    ["Input tokens", run.input_tokens],
-    ["Cached tokens", run.cached_tokens],
-    ["Output tokens", run.output_tokens],
-    ["Model requests", run.model_requests],
-    ["Tool calls", run.tool_calls],
-    ["First validated checkpoint (wall s)", run.first_qualified_wall_seconds],
-    ["First validated checkpoint (CPU s)", run.first_qualified_cpu_seconds],
-  ].filter(([, value]) => value != null);
-  if (!values.length) return null;
-  const details = create("details");
-  details.className = "run-trajectory";
-  details.append(create("summary", `Telemetry · ${run.task} · ${run.harness} · ${run.model} #${run.repeat}`));
-  const measurements = create("dl");
-  for (const [label, value] of values) {
-    measurements.append(create("dt", label), create("dd", display(value)));
+  const button = (text, action, cls) => {
+    const b = el("button", text, cls);
+    b.type = "button";
+    b.onclick = action;
+    return b;
+  };
+  const levels = ["very-easy", "easy", "medium", "hard", "very-hard"];
+  const label = s => s[0].toUpperCase() + s.slice(1).replaceAll("-", " ");
+  const norm = s => s.toLowerCase().replaceAll("×", "x");
+  const seconds = t => !Number.isFinite(t) ? "—" : t < 60 ? t.toFixed(1) + " s"
+    : Math.floor(t/60) + "m " + Math.floor(t%60) + "s";
+  const price = n => !Number.isFinite(n) ? "—" : "$" + n.toFixed(n >= 1 ? 3 : 5);
+  const passed = r => r.verdict === "Valid";
+  const verdict = r => passed(r) ? "pass" : r.verdict === "Grader failed" ? "fail" : "other";
+  const names = {pass:"Pass", fail:"Fail", other:"Unscored"};
+  const modelKey = r => JSON.stringify([r.model, r.harness, r.harness_version]);
+  const modelLabel = r => r.model === "openrouter/thinkingmachines/inkling-2-mini" ?
+    "Inkling 2 Mini" : r.model === "openrouter/qwen/qwen4-35b-a3b" ? "Qwen4 35B" : r.model.replace(/^openrouter\//, "");
+  const harness = r => [r.harness, r.harness_version].filter(Boolean).join(" ");
+  const by = (items, key) => {
+    const groups = new Map();
+    for (const item of items) {
+      const k = key(item);
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(item);
+    }
+    return groups;
+  };
+  const catalogue = new Map();
+  for (const entry of document.querySelectorAll(".task-entry")) {
+    const link = entry.querySelector("h4 a");
+    const id = link.getAttribute("href").split("/").pop().replace(/\.html$/, "");
+    catalogue.set(id, {title:link.textContent, href:link.href, level:entry.dataset.difficulty,
+      domain:entry.closest(".task-group").querySelector("h3").textContent});
   }
-  details.append(measurements);
-  return details;
-}
-
-const comparisonColors = ["#075853", "#9d4418", "#304ca3", "#8c416c", "#405a19", "#6a4934"];
-
-function renderComparison(runs) {
-  const block = create("details");
-  block.className = "run-trajectory trajectory-comparison";
-  const first = runs[0];
-  const { vm, budget, eda_threads: threads } = first.comparison;
-  block.append(create("summary", first.task + " · Compare " + runs.length + " trajectories"));
-  const conditions = [
-    vm.vcpus + " vCPUs", vm.ram_mib + " MiB RAM", threads + " EDA threads",
-    vm.acceleration + "/" + vm.cpu_model, "agent limit " + display(budget.agent_seconds) + " s",
-    "CPU limit " + (budget.cpu_seconds == null ? "none" : display(budget.cpu_seconds) + " s"),
-    "checkpoint interval " + display(budget.checkpoint_seconds) + " s",
-  ];
-  block.append(create("p", conditions.join(" · ")));
-
-  const options = create("label", "Horizontal axis ");
-  const axis = create("select");
-  for (const [key, title] of [["wall_seconds", "Wall time (s)"], ["cpu_seconds", "Cumulative CPU time (s)"]]) {
-    const option = create("option", title);
-    option.value = key;
-    axis.append(option);
+  function metrics(rows) {
+    const times = rows.map(r => r.wall_seconds).filter(Number.isFinite).sort((a,b) => a-b);
+    const mid = Math.floor(times.length / 2);
+    return {
+      pass:rows.filter(passed).length,
+      time:times.length % 2 ? times[mid] : (times[mid-1] + times[mid])/2,
+      cost:rows.length && rows.every(r => Number.isFinite(r.cost_usd))
+        ? rows.reduce((v,r) => v+r.cost_usd, 0) : null,
+    };
   }
-  if (Number.isFinite(budget.cpu_seconds)) axis.value = "cpu_seconds";
-  options.append(axis);
-  block.append(options);
+  function matching(rows, selection) {
+    const conditions = by(rows.filter(r => r.comparison?.id), r => JSON.stringify([r.task,r.comparison.id]));
+    return [...conditions.values()].filter(group => by(group, modelKey).size === selection.size).flat();
+  }
 
-  const figure = create("figure");
-  const legend = create("ul");
-  legend.className = "comparison-legend";
-  const canvas = create("canvas");
-  canvas.className = "task-plot";
-  canvas.dataset.step = "true";
-  canvas.dataset.y = "Best validated · " + (first.metric_label || "Score");
-  canvas.setAttribute("role", "img");
-  const caption = create("figcaption");
-  caption.setAttribute("role", "status");
-  figure.append(legend, canvas, caption);
-  block.append(figure);
+  function build(campaigns) {
+    const all = campaigns.flatMap((c,index) => c.runs.map((r,slot) => ({
+      ...r, slot, campaign:index, info:catalogue.get(r.task) || {title:r.task,level:r.difficulty || "unknown",domain:"Other"}
+    })));
+    ui("scope").add(new Option("Main campaigns", "main"));
+    campaigns.forEach((c,i) => ui("scope").add(new Option(c.name,String(i))));
+    if (campaigns.every(c => c.kind === "inkling-pilot-v1")) ui("scope").value = "0";
+    for (const key of levels) ui("level").add(new Option(label(key),key));
+    for (const key of [...new Set(all.map(r => r.info.domain))].sort()) ui("domain").add(new Option(key,key));
+    const selected = new Set();
+    let page = 0, cohort = [], models = new Map(), order = "pass", descending = true;
+    const size = 12;
+    function changeScope() {
+      const scope = ui("scope").value;
+      cohort = all.filter(r => scope === "main" ? campaigns[r.campaign].kind !== "inkling-pilot-v1" : String(r.campaign) === scope);
+      models = by(cohort,modelKey);
+      selected.clear();
+      [...models.keys()].slice(0,3).forEach(key => selected.add(key));
+      ui("match").checked = selected.size > 1 && matching(
+        cohort.filter(r => selected.has(modelKey(r))), selected).length > 0;
+      ui("model").value = ui("verdict").value = ui("level").value = ui("domain").value = ui("query").value = "";
+      const files = [["results.json","All runs · JSON"]];
+      const notes = new Set();
+      for (const i of new Set(cohort.map(r => r.campaign))) {
+        const c = campaigns[i];
+        if (c.finding) notes.add(c.finding);
+        if (c.kind === "inkling-through-medium-v1") files.push(["inkling-through-medium.csv","Inkling through medium · CSV"]);
+        if (c.kind === "qwen4-through-medium-v1") files.push(["qwen4-through-medium.csv","Qwen4 through medium · CSV"]);
+        if (c.kind === "inkling-hard-v1") files.push(["inkling-hard.csv","Inkling hard · CSV"]);
+      }
+      ui("notes").replaceChildren(...Array.from(notes, s => el("p",s)));
+      ui("downloads").replaceChildren(...files.map(([path,text]) => {
+        const a = el("a",text); a.href = path; a.download = path; return a;
+      }));
+      reset();
+    }
 
-  const refresh = () => {
-    legend.replaceChildren();
-    const key = axis.value;
-    const sampled = runs.map((run) => run.trajectory
-      .filter((point) => Number.isFinite(point[key]) && point[key] >= 0)
-      .sort((a, b) => a[key] - b[key]));
-    const shared = Math.min(...sampled.map((points) => points.at(-1)?.[key] ?? 0));
-    const series = [];
-    const reference = runs.every((run) => run.metric_reference === first.metric_reference)
-      ? first.metric_reference : null;
-    runs.forEach((run, index) => {
-      const compare = run.metric_direction === "min" ? Math.min : Math.max;
-      const withinBudget = sampled[index].filter((point) => point[key] <= shared);
-      let best;
-      const points = [];
-      let invalid = 0;
-      for (const point of withinBudget) {
-        if (!point.qualified) invalid++;
-        if (point.qualified && Number.isFinite(point.quality)) {
-          best = best === undefined ? point.quality : compare(best, point.quality);
-          points.push([point[key], best]);
+    function drawModels(rows) {
+      const m = ui("models");
+      const multiple = models.size > 1;
+      ui("model").hidden = !multiple;
+      const table = el("table",null,"res-score");
+      const head = table.createTHead().insertRow();
+      const columns = [["model","Model / harness"],["pass","Final passes"],["time","Median time"],["cost","Total cost"]];
+      for (const [k,text] of columns) {
+        const h = el("th"); h.scope = "col";
+        if (multiple) {
+          if (order === k) h.setAttribute("aria-sort",descending ? "descending" : "ascending");
+          h.append(button(text + (order === k ? (descending ? " ↓" : " ↑") : ""), () => {
+            descending = k === order ? !descending : k === "pass";
+            order = k; drawModels(rows);
+          }));
+        } else h.textContent = text;
+        head.append(h);
+      }
+      const common = selected.size > 1 && ui("match").checked;
+      const groups = by(common ? matching(rows.filter(r => selected.has(modelKey(r))), selected) : rows,modelKey);
+      const scores = [];
+      for (const [key,model] of models) {
+        const r = model[0], subset = groups.get(key) || [];
+        if (!norm(modelLabel(r)+" "+harness(r)).includes(norm(ui("model").value.trim()))) continue;
+        const stats = metrics(subset);
+        scores.push({r,key,stats,n:subset.length,model:modelLabel(r),pass:stats.pass/subset.length,time:stats.time,cost:stats.cost});
+      }
+      scores.sort((a,b) => {
+        if (order === "model") return a.model.localeCompare(b.model)*(descending ? -1 : 1);
+        const x = a[order], y = b[order];
+        if (!Number.isFinite(x) || !Number.isFinite(y)) return Number.isFinite(y) - Number.isFinite(x);
+        return (x-y)*(descending ? -1 : 1);
+      });
+      const body = table.createTBody();
+      for (const {key,r,stats,n,model,pass} of scores) {
+        const tr = body.insertRow();
+        const first = el("th"); first.scope = "row";
+        const box = el("label");
+        if (multiple) {
+          const check = el("input"); check.type = "checkbox"; check.checked = selected.has(key);
+          check.disabled = check.checked ? selected.size === 1 : selected.size >= 4;
+          check.onchange = () => {
+            if (check.checked) selected.add(key); else selected.delete(key);
+            reset();
+            const next = [...m.querySelectorAll("input")].find(input => input.value === key);
+            next?.focus({preventScroll:true});
+          };
+          check.value = key;
+          box.append(check);
         }
+        const identity = el("span",model);
+        identity.append(el("small",harness(r)));
+        box.append(identity); first.append(box); tr.append(first);
+        const rate = tr.insertCell();
+        rate.append(el("strong",n ? stats.pass + " / " + n : "—"));
+        if (n) {
+          const bar = el("meter"); bar.max = n; bar.value = stats.pass;
+          bar.setAttribute("aria-label","Pass rate");
+          rate.append(bar, el("span",(pass*100).toFixed(1)+"%"));
+        }
+        tr.insertCell().textContent = seconds(stats.time);
+        tr.insertCell().textContent = price(stats.cost);
       }
-      const color = comparisonColors[index % comparisonColors.length];
-      const dash = index < comparisonColors.length ? [] : [2 + 2 * Math.floor(index / comparisonColors.length), 4];
-      const model = [run.model, [run.harness, run.harness_version].filter(Boolean).join(" "), "run " + run.repeat];
-      const detail = points.length ? "best " + display(best) : "no validated score";
-      const item = create("li", [...model, detail, invalid + " invalid"].join(" · "));
-      if (points.length) {
-        item.style.setProperty("--series-color", color);
-        if (dash.length) item.className = "dashed-series";
-        series.push({ points, color, dash, extend: true });
+      const wrap = el("div",null,"res-scroll");
+      wrap.append(table);
+      m.replaceChildren(wrap);
+      if (!scores.length) m.append(el("p","No model matches your search."));
+      if (multiple) {
+        const note = common
+          ? "Scores use only selected models and cases with matching conditions. Unselected models show a dash."
+          : "Select up to four model and harness combinations. Scores use all recorded attempts in the filters above. Coverage may differ.";
+        m.append(el("p",note,"res-note"));
       }
-      legend.append(item);
-    });
-
-    canvas.hidden = shared <= 0 || !series.length;
-    const referenceLabel = Number.isFinite(reference) ? " Dashed reference: " + display(reference) + "." : "";
-    caption.textContent = shared > 0
-      ? "Common observed budget: " + display(shared) + " s." + referenceLabel + " Full checkpoint tables are available below."
-      : "No shared checkpoint interval on this axis.";
-    if (!canvas.hidden) {
-      canvas.dataset.x = axis.selectedOptions[0].textContent;
-      canvas.setAttribute("aria-label", canvas.dataset.y + " versus " + canvas.dataset.x + ", through " + display(shared) + " seconds");
-      observePlot(canvas, series, { budget: shared, reference });
     }
-  };
-  axis.addEventListener("change", refresh);
-  refresh();
-  return block;
-}
 
-function appendComparisons(section, runs) {
-  const groups = new Map();
-  for (const run of runs) {
-    if (!run.comparison?.id || !run.trajectory?.length) continue;
-    const key = JSON.stringify([run.task, run.comparison.id, run.metric_key, run.metric_label, run.metric_direction]);
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(run);
-  }
-  for (const group of groups.values()) {
-    if (group.length > 1) section.append(renderComparison(group));
-  }
-}
-
-function coverageTable(runs) {
-  const box = create("div");
-  box.className = "table-wrap";
-  box.tabIndex = 0;
-  const table = create("table");
-  const head = table.createTHead().insertRow();
-  for (const title of ["Difficulty", "Passed", "Median agent time", "Tool calls", "Inference cost"]) {
-    const cell = create("th", title);
-    cell.scope = "col";
-    head.append(cell);
-  }
-  const body = table.createTBody();
-  for (const level of ["very-easy", "easy", "medium"]) {
-    const group = runs.filter(r => r.difficulty === level);
-    if (!group.length) continue;
-    const durations = group.map(r => r.wall_seconds).filter(Number.isFinite).sort((a,b) => a-b);
-    const mid = Math.floor(durations.length / 2);
-    const median = durations.length % 2 ? durations[mid] : (durations[mid-1]+durations[mid])/2;
-    const row = body.insertRow();
-    const label = create("th", level[0].toUpperCase()+level.slice(1).replace("-", " "));
-    label.scope = "row";
-    row.append(label);
-    const cost = group.every(r => r.cost_source && r.cost_coverage === r.provider_requests)
-      ? "$" + group.reduce((v,r) => v+r.cost_usd, 0).toFixed(5) : "Partial";
-    for (const value of [group.filter(r => r.verdict === "Valid").length + " / " + group.length,
-      Number.isFinite(median) ? median.toFixed(1) + " s" : "—",
-      display(group.reduce((v,r) => v+r.tool_calls, 0)), cost]) row.append(create("td", value));
-  }
-  box.append(table);
-  return box;
-}
-
-function renderPilot(section, {runs, finding, kind}) {
-  const full = kind === "inkling-through-medium-v1";
-  const total = key => runs.reduce((n, r) => n + r[key], 0);
-  const passed = runs.filter(r => r.verdict === "Valid").length;
-  const complete = runs.every(r => r.cost_source && r.cost_coverage === r.provider_requests);
-  section.append(create("p", full
-    ? "One attempt on each of 32 cases · Codex 0.177.1 · 2 vCPUs and 4 GiB per guest · 30 s sampling plus explicit submissions. Eight cases use private grading variants. The other 24 use the repository graders. All grading runs outside the agent VM. The earlier pilot is separate."
-    : "One attempt per case · very easy through medium · private grading variants · 2 vCPUs and 4 GiB per guest. This pilot measures individual attempts. It cannot establish repeatability or rank models."));
-  const metrics = create("dl");
-  metrics.className = "pilot-stats";
-  for (const [label, value] of [
-    ["Final passes", passed + " / " + runs.length],
-    ["Agent time", (total("wall_seconds") / 60).toFixed(1) + " min"],
-    ["Tool calls", total("tool_calls")],
-    ["Inference cost", complete ? "$" + total("cost_usd").toFixed(5) : "Partial"]
-  ]) {
-    const pair = create("div");
-    pair.append(create("dt", label), create("dd", value));
-    metrics.append(pair);
-  }
-  section.append(metrics);
-  if (full) section.append(coverageTable(runs));
-  section.append(create("p", "Each square represents one graded snapshot in capture order. Green squares passed and striped squares failed. Spacing shows order only. Open a row for timestamps and usage."));
-  for (const run of runs) {
-    const details = create("details");
-    details.className = "pilot-case";
-    const summary = create("summary");
-    const path = "tasks/" + encodeURIComponent(run.task) + ".html";
-    const entry = document.querySelector('a[href="' + path + '"]');
-    const title = create("strong", entry?.textContent || run.task);
-    title.append(create("small", entry?.closest("article")?.dataset.difficulty?.replace("-", " ")));
-    const strip = create("span");
-    strip.className = "pilot-strip";
-    strip.setAttribute("aria-label", run.valid_checkpoints + " of " + run.checkpoint_count + " snapshots passed");
-    strip.setAttribute("role", "img");
-    for (const point of run.trajectory) {
-      const square = create("i");
-      square.title = point.wall_seconds + " s · " + (point.qualified ? "Pass" : "Fail");
-      if (point.qualified) square.className = "passed";
-      strip.append(square);
+    function drawCases(rows) {
+      const keys = [...selected];
+      const multi = keys.length > 1;
+      ui("match-wrap").hidden = !multi;
+      const subset = rows.filter(r => selected.has(modelKey(r)));
+      const comparable = multi ? matching(subset,selected) : subset;
+      const matched = new Set(comparable);
+      const tasks = by(multi && ui("match").checked ? comparable : subset,r => r.task);
+      const filter = ui("verdict").value;
+      const mode = ui("sort").value;
+      const cases = [...tasks.values()].filter(group => !filter || (filter === "different"
+        ? new Set(group.map(verdict)).size > 1 : group.some(r => verdict(r) === filter)));
+      const max = (group,k) => Math.max(-1,...group.map(r => r[k] ?? -1));
+      cases.sort((a,b) => {
+        const x = a[0].info, y = b[0].info;
+        if (mode === "name") return x.title.localeCompare(y.title);
+        if (mode === "level") return levels.indexOf(x.level)-levels.indexOf(y.level) || x.title.localeCompare(y.title);
+        const k = mode === "cost" ? "cost_usd" : "wall_seconds";
+        return max(b,k)-max(a,k);
+      });
+      ui("count").textContent = cases.length + (cases.length === 1 ? " case" : " cases");
+      ui("guide").textContent = multi
+        ? "Select a verdict to inspect its evolution. A dash means no run. Unmatched cases differ in coverage or measurement conditions."
+        : "Select a case to see its progress over time, CPU use and cost.";
+      const matrix = ui("matrix");
+      const header = el("div",null,"res-row res-labels");
+      header.append(el("span","Test case"));
+      if (multi) for (const key of keys) {
+        const r = models.get(key)[0];
+        const h = el("strong",modelLabel(r)); h.append(el("small",harness(r))); header.append(h);
+      } else {
+        for (const text of ["Agent time","Cost","Final verdict"]) header.append(el("span",text));
+      }
+      matrix.classList.toggle("res-multi",multi);
+      matrix.style.setProperty("--models",String(keys.length));
+      matrix.replaceChildren(header);
+      if (!cases.length) matrix.append(el("p","No matching cases. Try a broader selection.","res-empty"));
+      for (const group of cases.slice(page*size,(page+1)*size)) {
+        const {task,info} = group[0];
+        const item = el("div",null,"res-case");
+        const line = el("div",null,"res-row");
+        const content = el("div",null,"res-detail"); content.hidden = true;
+        content.id = "res-run-"+group[0].campaign+"-"+encodeURIComponent(task);
+        const name = el("span",info.title,"res-name");
+        const unpaired = multi && group.some(r => !matched.has(r));
+        name.append(el("small",label(info.level)+" · "+info.domain+(unpaired ? " · Unmatched" : "")));
+        const grouped = by(group,modelKey);
+        const controls = [];
+        function open(which, trigger) {
+          const visible = trigger.getAttribute("aria-expanded") !== "true";
+          for (const b of controls) b.setAttribute("aria-expanded",String(visible && b === trigger));
+          content.hidden = !visible;
+          content.replaceChildren();
+          if (!visible) return;
+          const head = el("div",null,"res-head");
+          const link = el("a","View specification ↗"); link.href = info.href || "../#catalogue";
+          const title = el("strong");
+          const view = el("div");
+          const permalink = el("a","Link to run");
+          const actions = el("div",null,"res-options");
+          actions.append(permalink,link);
+          const show = run => {
+            const url = new URL(location.href);
+            url.search = "";
+            url.hash = "resultats";
+            url.searchParams.set("case",run.task);
+            const campaign = campaigns[run.campaign];
+            url.searchParams.set("series",campaign.kind || campaign.name);
+            url.searchParams.set("attempt",run.slot);
+            permalink.href = url.href;
+            title.textContent = modelLabel(run)+" · "+harness(run);
+            view.replaceChildren(window.renderRunCharts(run));
+          };
+          head.append(title);
+          if (which.length > 1) {
+            const pick = el("select"); pick.setAttribute("aria-label","Select attempt");
+            which.forEach((r,i) => pick.add(new Option(campaigns[r.campaign].name+" · #"+r.repeat+" · "+names[verdict(r)],String(i))));
+            pick.onchange = () => show(which[Number(pick.value)]);
+            head.append(pick);
+          }
+          head.append(actions);
+          content.append(head,view); show(which[0]);
+          if (item.getBoundingClientRect().top > innerHeight * 0.24) item.scrollIntoView({block:"start"});
+        }
+        if (multi) line.append(name);
+        for (const key of keys) {
+          const attempts = grouped.get(key);
+          const r = models.get(key)[0];
+          const b = button(null,() => open(attempts,b),multi ? "res-cell" : "res-row res-single");
+          if (multi) b.append(el("small",modelLabel(r)+" · "+harness(r),"res-mobile"));
+          if (!attempts) {
+            b.disabled = true; b.append(el("span","—")); line.append(b); continue;
+          }
+          const stats = metrics(attempts);
+          const state = attempts.length === 1 ? verdict(attempts[0]) : "mixed";
+          const result = names[state] || stats.pass+" / "+attempts.length+" passed";
+          const badge = el("span",result,"res-verdict res-"+state);
+          if (!multi) {
+            b.append(name,el("span",seconds(stats.time),"res-duration"),el("span",price(stats.cost),"res-price"));
+          }
+          b.append(badge);
+          b.setAttribute("aria-label",[info.title,modelLabel(r),harness(r),result].join(", "));
+          b.setAttribute("aria-controls",content.id);
+          b.setAttribute("aria-expanded","false");
+          controls.push(b); line.append(b);
+        }
+        item.append(multi ? line : line.firstChild,content); matrix.append(item);
+      }
+      const nav = ui("pager");
+      nav.replaceChildren();
+      if (cases.length > size) {
+        const move = n => {
+          page += n; drawCases(rows);
+          ui("count").focus({preventScroll:true});
+          ui("count").scrollIntoView({block:"start"});
+        };
+        const prev = button("← Previous",()=>move(-1)), next = button("Next →",()=>move(1));
+        prev.disabled = page === 0;
+        next.disabled = (page+1)*size >= cases.length;
+        nav.append(prev, el("span",(page*size+1)+"–"+Math.min(cases.length,(page+1)*size)+" of "+cases.length),next);
+      }
     }
-    if (!run.trajectory.length) strip.textContent = "No sample";
-    summary.append(title, strip, create("span", Number.isFinite(run.wall_seconds) ? run.wall_seconds.toFixed(1) + " s" : "—"),
-      create("span", run.cost_source ? "$" + run.cost_usd.toFixed(5) : "—"),
-      create("b", run.verdict === "Valid" ? "Pass" : run.verdict === "Grader failed" ? "Fail" : run.verdict));
-    const link = create("a", "Read the case ↗");
-    link.href = path;
-    details.append(summary, link);
-    if (run.finding) details.append(create("p", run.finding));
-    details.append(
-      create("p", [run.execution, run.native_turns + " Codex turn(s)", run.turns + " agent steps",
-        run.tool_calls + " tool calls", run.cost_coverage + "/" + run.provider_requests + " generation receipts",
-        display(run.input_tokens) + " input tokens (" + display(run.cached_tokens) + " cached)",
-        display(run.output_tokens) + " output tokens", display(run.cpu_seconds) + " QEMU CPU s",
-        display(run.wall_seconds_including_export) + " s including setup and export",
-        display(run.grader_wall_seconds) + " s final grading",
-        run.valid_checkpoints + "/" + run.checkpoint_count + " snapshots passed",
-        run.observed_regressions + " observed regressions"].join(" · ")));
-    if (run.trajectory.length) {
-      if (run.proof_progress || run.metric_key) details.append(renderTrajectory(run));
-      else details.append(checkpointTable(run));
+    function reset() {
+      const rows = cohort.filter(r => (!ui("level").value || ui("level").value === r.info.level)
+        && (!ui("domain").value || ui("domain").value === r.info.domain)
+        && norm(r.info.title+" "+r.task).includes(norm(ui("query").value.trim())));
+      page = 0;
+      drawModels(rows); drawCases(rows);
     }
-    section.append(details);
-  }
-  section.append(create("p", "Agent seconds measure Codex execution. Snapshot clocks start before Harbor setup and record elapsed time and guest CPU usage. Explicit submissions and periodic captures can coincide. A first pass marks detection, not the exact edit time. Costs cover recorded OpenRouter generations only."));
-  if (finding) section.append(create("p", finding));
-  const data = create("a", "Download measurements (JSON) ↓");
-  data.href = "results.json";
-  data.download = "results.json";
-  section.append(data);
-  if (full) {
-    const csv = create("a", "Download 32 runs (CSV) ↓");
-    csv.href = "inkling-through-medium.csv";
-    csv.download = "inkling-through-medium.csv";
-    section.append(" · ", csv);
-  }
-  return section;
-}
-
-function renderCampaign(campaign) {
-  const section = create("section");
-  section.className = "campaign";
-  section.append(create("h3", campaign.name));
-  if (["inkling-pilot-v1", "inkling-through-medium-v1"].includes(campaign.kind)) return renderPilot(section, campaign);
-
-  const tableWrapper = create("div");
-  tableWrapper.className = "table-wrap";
-  tableWrapper.tabIndex = 0;
-  tableWrapper.setAttribute("role", "region");
-  tableWrapper.setAttribute("aria-label", campaign.name);
-
-  const table = create("table");
-  const header = create("tr");
-  for (const [, title] of columns) {
-    const cell = create("th", title);
-    cell.scope = "col";
-    header.append(cell);
-  }
-  const head = create("thead");
-  head.append(header);
-  table.append(head);
-
-  const body = create("tbody");
-  for (const run of campaign.runs) {
-    const row = create("tr");
-    for (const [key] of columns) {
-      const value = key === "harness" && run.harness_version
-        ? `${run.harness} ${run.harness_version}`
-        : run[key];
-      row.append(create("td", display(value)));
-    }
-    body.append(row);
-  }
-  table.append(body);
-  tableWrapper.append(table);
-  section.append(tableWrapper);
-  appendComparisons(section, campaign.runs);
-  for (const run of campaign.runs) {
-    const details = runTelemetry(run);
-    if (details) section.append(details);
-  }
-  for (const run of campaign.runs) {
-    if (Number.isFinite(run.helper_route_attempts)) {
-      const completedTime = run.helper_route_wall_seconds;
-      const duration = Number.isFinite(completedTime) ? ` · ${display(completedTime)} s recorded` : "";
-      section.append(create("p", `${run.task} · ${run.harness} · ${run.model} #${run.repeat} · ${run.helper_route_attempts} routing attempts via the supplied helper · ${run.helper_route_attempts_without_end} without an end event${duration}`));
+    ui("scope").onchange = changeScope;
+    for (const field of ["level","domain","query","model","match","verdict","sort"]) ui(field).oninput = reset;
+    const requested = new URLSearchParams(location.search);
+    const series = campaigns.findIndex(c => (c.kind || c.name) === requested.get("series"));
+    const target = campaigns[series]?.runs[Number(requested.get("attempt"))];
+    const linked = target && target.task === requested.get("case");
+    if (linked) ui("scope").value = String(series);
+    changeScope();
+    if (linked) {
+      selected.clear();
+      selected.add(modelKey(target));
+      ui("query").value = target.task;
+      reset();
+      const trigger = document.getElementById("res-run-"+series+"-"+encodeURIComponent(target.task))?.previousElementSibling;
+      trigger?.click();
+      const pick = trigger?.nextElementSibling.querySelector(".res-head select");
+      if (pick) {
+        pick.selectedIndex = cohort.filter(r => modelKey(r) === modelKey(target) && r.task === target.task)
+          .findIndex(r => r.repeat === target.repeat);
+        pick.onchange();
+      }
+      requestAnimationFrame(() => trigger?.scrollIntoView({block:"start"}));
     }
   }
-  for (const run of campaign.runs) {
-    if (!Array.isArray(run.trajectory) || !run.trajectory.length) continue;
-    section.append(renderTrajectory(run));
-  }
 
-  if (campaign.source) {
-    const source = new URL(campaign.source, window.location.href);
-    if (source.protocol === "https:" || source.origin === window.location.origin) {
-      const link = create("a", "Campaign data ↗");
-      link.href = source.href;
-      section.append(link);
-    }
-  }
-  return section;
-}
-
-async function loadResults() {
   const status = document.getElementById("results-status");
-  const campaignsContainer = document.getElementById("campaigns");
-  try {
-    const response = await fetch("results.json");
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const { campaigns } = await response.json();
-    if (!Array.isArray(campaigns)) throw new Error("Invalid campaign catalogue");
-    const published = campaigns
-      .filter((campaign) => Array.isArray(campaign.runs) && campaign.runs.length > 0)
-      .map(renderCampaign);
-    if (published.length) {
-      campaignsContainer.replaceChildren(...published);
-      status.hidden = true;
-    }
-  } catch {
+  fetch("results.json").then(response => {
+    if (!response.ok) throw new Error("Campaign request failed");
+    return response.json();
+  }).then(data => {
+    const campaigns = data.campaigns.filter(c => c.runs?.length);
+    if (!campaigns.length) {status.textContent = "No published results yet."; return;}
+    build(campaigns);
+    document.getElementById("campaigns").hidden = false;
+    status.hidden = true;
+  }).catch(error => {
+    console.error(error);
     status.textContent = "Campaign data is temporarily unavailable.";
-  }
-}
-
-loadResults();
+  });
+})();
