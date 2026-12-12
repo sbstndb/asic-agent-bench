@@ -436,8 +436,8 @@
           "tool_mentions": {
             "verilator": 4,
             "g++": 4,
-            "iverilog": 3,
-            "vvp": 3
+            "vvp": 3,
+            "iverilog": 3
           },
           "nonzero_shell_results": 4,
           "difficulty": "hard"
@@ -1165,8 +1165,8 @@
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
             "verilator": 4,
-            "iverilog": 56,
             "yosys": 24,
+            "iverilog": 56,
             "vvp": 50
           },
           "nonzero_shell_results": 3,
@@ -1467,9 +1467,9 @@
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
             "verilator": 3,
-            "iverilog": 33,
+            "vvp": 37,
             "yosys": 4,
-            "vvp": 37
+            "iverilog": 33
           },
           "nonzero_shell_results": 6,
           "difficulty": "hard"
@@ -1545,8 +1545,8 @@
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
             "verilator": 3,
-            "iverilog": 8,
-            "vvp": 8
+            "vvp": 8,
+            "iverilog": 8
           },
           "nonzero_shell_results": 1,
           "difficulty": "hard"
@@ -1662,8 +1662,8 @@
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
             "verilator": 7,
-            "iverilog": 4,
-            "vvp": 3
+            "vvp": 3,
+            "iverilog": 4
           },
           "nonzero_shell_results": 2,
           "difficulty": "hard",
@@ -2275,6 +2275,91 @@
             "area_um2": 1016.21,
             "setup_ps": 2709.83,
             "hold_ps": 45.2883,
+            "drc_errors": 0.0
+          }
+        },
+        {
+          "task": "tcm-macro",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 527.582774,
+          "grader_wall_seconds": 104.18605510308407,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 236.99,
+          "cost_usd": 0.059347824,
+          "input_tokens": 2398260,
+          "cached_tokens": 2047232,
+          "output_tokens": 57164,
+          "first_qualified_wall_seconds": 360,
+          "first_qualified_cpu_seconds": 175.78463,
+          "turns": 46,
+          "model_requests": 46,
+          "tool_calls": 45,
+          "trajectory": [
+            {
+              "wall_seconds": 180,
+              "cpu_seconds": 17.989768,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 14,
+              "logged_cost_usd": 0.012717924
+            },
+            {
+              "wall_seconds": 360,
+              "cpu_seconds": 175.78463,
+              "qualified": true,
+              "quality": 152.419,
+              "logged_requests": 29,
+              "logged_cost_usd": 0.029234172
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "10240",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 14400,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 180
+            },
+            "eda_threads": 2,
+            "id": "e8746010ac075318d94a3d14697a78a3804fa80a65d7503e9bf3e7985c8fdcbf"
+          },
+          "metric_key": "finish__design__instance__area__stdcell",
+          "metric_reference": 150.043,
+          "metric_label": "Standard-cell area (µm²)",
+          "metric_direction": "min",
+          "wall_seconds_including_export": 554,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 46,
+          "cost_coverage": 46,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "make": 1,
+            "yosys": 1,
+            "verilator": 1,
+            "iverilog": 3,
+            "vvp": 3
+          },
+          "nonzero_shell_results": 1,
+          "difficulty": "hard",
+          "physical_result": {
+            "area_um2": 152.419,
+            "setup_ps": 3348.48,
+            "hold_ps": 50.9946,
             "drc_errors": 0.0
           }
         }
