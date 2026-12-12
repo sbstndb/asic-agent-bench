@@ -231,10 +231,72 @@ function appendComparisons(section, runs) {
   }
 }
 
+function renderPilot(section, {runs, finding}) {
+  const total = key => runs.reduce((n, r) => n + r[key], 0);
+  const passed = runs.filter(r => r.verdict === "Valid").length;
+  const complete = runs.every(r => r.cost_source && r.cost_coverage === r.provider_requests);
+  section.append(create("p", "One attempt per case · very easy through medium · private grading variants · 2 vCPUs and 4 GiB per guest. This pilot measures individual attempts. It cannot establish repeatability or rank models."));
+  const metrics = create("dl");
+  metrics.className = "pilot-stats";
+  for (const [label, value] of [
+    ["Final passes", passed + " / " + runs.length],
+    ["Agent time", (total("wall_seconds") / 60).toFixed(1) + " min"],
+    ["Tool calls", total("tool_calls")],
+    ["Inference cost", complete ? "$" + total("cost_usd").toFixed(5) : "Partial"]
+  ]) {
+    const pair = create("div");
+    pair.append(create("dt", label), create("dd", value));
+    metrics.append(pair);
+  }
+  section.append(metrics, create("p", "Each square represents one graded snapshot in capture order. Green squares passed and striped squares failed. Spacing shows order only. Open a row for timestamps and usage."));
+  for (const run of runs) {
+    const details = create("details");
+    details.className = "pilot-case";
+    const summary = create("summary");
+    const path = "tasks/" + encodeURIComponent(run.task) + ".html";
+    const entry = document.querySelector('a[href="' + path + '"]');
+    const title = create("strong", entry?.textContent || run.task);
+    title.append(create("small", entry?.closest("article")?.dataset.difficulty?.replace("-", " ")));
+    const strip = create("span");
+    strip.className = "pilot-strip";
+    strip.setAttribute("aria-label", run.valid_checkpoints + " of " + run.checkpoint_count + " snapshots passed");
+    strip.setAttribute("role", "img");
+    for (const point of run.trajectory) {
+      const square = create("i");
+      square.title = point.wall_seconds + " s · " + (point.qualified ? "Pass" : "Fail");
+      if (point.qualified) square.className = "passed";
+      strip.append(square);
+    }
+    summary.append(title, strip, create("span", run.wall_seconds.toFixed(1) + " s"),
+      create("span", run.cost_source ? "$" + run.cost_usd.toFixed(5) : "—"),
+      create("b", run.verdict === "Valid" ? "Pass" : run.verdict === "Grader failed" ? "Fail" : run.verdict));
+    const link = create("a", "Read the case ↗");
+    link.href = path;
+    details.append(summary, link,
+      create("p", [run.execution, run.native_turns + " Codex turn(s)", run.turns + " agent steps",
+        run.tool_calls + " tool calls", run.cost_coverage + "/" + run.provider_requests + " generation receipts",
+        display(run.input_tokens) + " input tokens (" + display(run.cached_tokens) + " cached)",
+        display(run.output_tokens) + " output tokens", display(run.cpu_seconds) + " QEMU CPU s",
+        display(run.wall_seconds_including_export) + " s including setup and export",
+        display(run.grader_wall_seconds) + " s final grading",
+        run.valid_checkpoints + "/" + run.checkpoint_count + " snapshots passed",
+        run.observed_regressions + " observed regressions"].join(" · ")), checkpointTable(run));
+    section.append(details);
+  }
+  section.append(create("p", "Agent seconds measure Codex execution. Snapshot clocks start before Harbor setup and record elapsed time and guest CPU usage. Explicit submissions and periodic captures can coincide. A first pass marks detection, not the exact edit time. Costs cover recorded OpenRouter generations only."));
+  if (finding) section.append(create("p", finding));
+  const data = create("a", "Download measurements (JSON) ↓");
+  data.href = "results.json";
+  data.download = "results.json";
+  section.append(data);
+  return section;
+}
+
 function renderCampaign(campaign) {
   const section = create("section");
   section.className = "campaign";
   section.append(create("h3", campaign.name));
+  if (campaign.kind === "inkling-pilot-v1") return renderPilot(section, campaign);
 
   const tableWrapper = create("div");
   tableWrapper.className = "table-wrap";

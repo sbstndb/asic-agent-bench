@@ -1,0 +1,16 @@
+[campaign]
+tasks = ["signed-add", "yosys-top", "tlm-delay", "fifo-sync", "tlm-byte-enable", "axis-downsize", "tlm-calibration", "rv32-mini"]
+repeats = 1
+ram_mib = 4096
+vcpus = 2
+eda_threads = 2
+checkpoint_seconds = 10
+replay_checkpoints = true
+grader_root = "private-tests"
+
+[[profile]]
+name = "inkling"
+harness = "codex"
+model = "openrouter/thinkingmachines/inkling-2-mini"
+version = "0.177.1"
+credentials_file = "codex.env"

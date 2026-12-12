@@ -1,0 +1,370 @@
+{
+  "tasks": 47,
+  "controls_passed": {
+    "reference": 47,
+    "starter": 47,
+    "mutant": 47
+  },
+  "rows": [
+    {
+      "task": "arbiter-formal",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "axi-write-downsize",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "axis-downsize",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "axis-last",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "fifo-async",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "fifo-sync",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "formal-credit",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "formal-fifo",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "formal-gray",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "lean-sat8",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "modulo-seven",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "posteda-adder-area",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass",
+      "physical": {
+        "standard_cell_area_um2": 47.8078,
+        "setup_slack_ps": 8.74317,
+        "hold_slack_ps": 232.941,
+        "drc_errors": 0
+      },
+      "previous": {
+        "standard_cell_area_um2": 47.8078,
+        "setup_slack_ps": 8.74317,
+        "hold_slack_ps": 232.941,
+        "drc_errors": 0
+      },
+      "metrics_match": true
+    },
+    {
+      "task": "ppa-gcd",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass",
+      "physical": {
+        "standard_cell_area_um2": 51.0592,
+        "setup_slack_ps": -53.2135,
+        "hold_slack_ps": 46.777,
+        "drc_errors": 0
+      },
+      "previous": {
+        "standard_cell_area_um2": 51.0592,
+        "setup_slack_ps": -53.2135,
+        "hold_slack_ps": 46.777,
+        "drc_errors": 0
+      },
+      "metrics_match": true
+    },
+    {
+      "task": "report-completeness",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "report-units",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "rv32-mini",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "rv32-mini-ppa",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass",
+      "physical": {
+        "standard_cell_area_um2": 911.002,
+        "setup_slack_ps": 2813.71,
+        "hold_slack_ps": 46.2313,
+        "drc_errors": 0
+      },
+      "previous": {
+        "standard_cell_area_um2": 911.002,
+        "setup_slack_ps": 2813.71,
+        "hold_slack_ps": 46.2313,
+        "drc_errors": 0
+      },
+      "metrics_match": true
+    },
+    {
+      "task": "scan-chain",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "sdc-generated-clock",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "signed-add",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "sram-ecc",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "stall-register",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "tcm-banked",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "tcm-macro",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass",
+      "physical": {
+        "standard_cell_area_um2": 150.043,
+        "setup_slack_ps": 3344.06,
+        "hold_slack_ps": 44.3792,
+        "drc_errors": 0
+      },
+      "previous": {
+        "standard_cell_area_um2": 150.043,
+        "setup_slack_ps": 3344.06,
+        "hold_slack_ps": 44.3792,
+        "drc_errors": 0
+      },
+      "metrics_match": true
+    },
+    {
+      "task": "tensorcore-2x2x2",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass",
+      "physical": {
+        "standard_cell_area_um2": 586.247,
+        "setup_slack_ps": 1055.41,
+        "hold_slack_ps": 44.9969,
+        "drc_errors": 0
+      },
+      "previous": {
+        "standard_cell_area_um2": 586.247,
+        "setup_slack_ps": 1055.41,
+        "hold_slack_ps": 44.9969,
+        "drc_errors": 0
+      },
+      "metrics_match": true
+    },
+    {
+      "task": "tensorcore-4x4x4",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass",
+      "physical": {
+        "standard_cell_area_um2": 1381.12,
+        "setup_slack_ps": 16901.2,
+        "hold_slack_ps": 35.3987,
+        "drc_errors": 0
+      },
+      "previous": {
+        "standard_cell_area_um2": 1381.12,
+        "setup_slack_ps": 16901.2,
+        "hold_slack_ps": 35.3987,
+        "drc_errors": 0
+      },
+      "metrics_match": true
+    },
+    {
+      "task": "tlm-alu-codesign",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "tlm-axi-id",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "tlm-byte-enable",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "tlm-calibration",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "tlm-clint-reset",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "tlm-delay",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "tlm-dma",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "tlm-dmi-cache",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "tlm-fifo-cosim",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "tlm-gpio",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "tlm-memory-tests",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "tlm-nb-response",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "tlm-phase-checker",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "tlm-quantum",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "tlm-router",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "tlm-tensor-codesign",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "tlm-tensor-cosim",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "tlm-uart",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "tlm-w1c",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "tlm-watchdog",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    },
+    {
+      "task": "yosys-top",
+      "reference": "pass",
+      "starter": "pass",
+      "mutant": "pass"
+    }
+  ]
+}

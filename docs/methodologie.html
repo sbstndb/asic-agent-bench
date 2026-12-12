@@ -51,6 +51,13 @@
       <p>Public oracles and graders verify the infrastructure and document the benchmark. A blind campaign supplies its private grader to the controller and publishes only the measurements intended for the catalogue.</p>
       <p>Trajectory tracking draws on the protocol of Qingyao Yang et al. <a href="https://arxiv.org/abs/2612.04375">IC-Atlas</a></p>
     </section>
+    <section>
+      <h2>Qualification before the Inkling pilot</h2>
+      <p>We ran the 47 public graders serially in local containers. Every reference passed. Every starter and one targeted negative control per case failed. In the <a href="qualification.json">qualification record</a>, “pass” means that the control produced its expected outcome. One fault per case provides limited coverage.</p>
+      <p>Six routed references reproduced the archived standard-cell area, worst setup and hold slack and detailed-route DRC counts at reported precision. Matching a baseline can include negative slack. This check covers the same tool setup and does not establish timing closure or cross-platform reproducibility.</p>
+      <p>Each of the eight pilot cases also passed a reference and negative-control check against a private grader variant. The agent received the public contract and starter in a fresh VM. Private checks stayed outside it. Public solutions exist, so the pilot cannot rule out prior exposure. One attempt per case gives no estimate of run-to-run variance.</p>
+      <p>Checkpoint replay happens after the run. Capture time includes harness setup. Guest CPU is sampled from the VM root cgroup, while overall CPU comes from the QEMU process on the host. A regression means a pass followed by a failure among observed checkpoints and the final grade. Unsampled edits are unknown.</p>
+    </section>
   </main>
 </body>
 </html>

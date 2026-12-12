@@ -77,6 +77,7 @@ if (( prepare )); then
     disk="$output/base.qcow2"
     if (( prepare >= 3 )); then
         qemu-img create -f qcow2 -F qcow2 -b "$base" "$disk"
+        if (( prepare == 5 )); then qemu-img resize "$disk" +12G; fi
     elif (( prepare == 1 )); then
         qemu-img convert -f qcow2 -O qcow2 "$base" "$disk"
         qemu-img resize "$disk" "${BENCH_DISK_SIZE:-30G}"

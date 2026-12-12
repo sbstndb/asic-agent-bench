@@ -181,7 +181,9 @@ make smoke-lean
 scripts/vm-run.sh --add-lean PREINSTALLED.qcow2 lean-guest
 ```
 
-The last command extends a prepared VM with cached RTL harnesses. Use
+The last command extends a prepared VM with cached RTL harnesses. It adds
+12 GiB of virtual capacity to the new sparse overlay. Keep the parent image
+in place and allow space for the actual Docker layers on the host. Use
 `lean-guest/base.qcow2` for Lean runs. Set `LEAN_ARCHIVE` to an existing
 release archive to avoid another download. The proof checker restricts
 the term language and tactics and records the actual axiom dependencies.
@@ -294,6 +296,32 @@ subdirectory per task, each with a `test.sh`.
 JSON for review before publication on Pages. It selects publishable metrics
 and omits oracle runs by default. Raw traces stay in the local campaign
 directory.
+
+For offline qualification, build the required images first, including Lean.
+Use a fresh output directory and run one control at a time.
+
+```bash
+for control in reference starter mutant; do
+  python3 scripts/qualify-suite.py results/qualification --control "$control" || exit 1
+done
+python3 scripts/qualification-report.py results/qualification
+```
+
+Add `--prior PREVIOUS_ROOT` to compare routed metrics. The
+[Inkling pilot configuration](configs/inkling-pilot.example.toml) expects
+local private tests and credentials. Review the evidence before export.
+For optional OpenRouter receipts set `OPENROUTER_API_KEY` in the environment.
+Keep the receipt cache private. The lookup makes no inference requests.
+
+```bash
+python3 scripts/review-campaign.py results/pilot --tools results/tools.jsonl
+python3 scripts/pilot-analysis.py results/pilot --name "Inkling 2 Mini · Codex pilot" \
+  --inkling-pilot --receipts results/receipts.json --fetch-costs > results/analysis.json
+```
+
+The published pilot uses the `inkling-pilot-v1` campaign kind for its
+single-attempt display. Verify the cohort and settings before using that view.
+See the [measurement protocol](docs/methodologie.html) for limitations.
 
 `make smoke-physical` checks the physical tasks with a previously built
 image. It runs each grader on the initial state and then on the reference
