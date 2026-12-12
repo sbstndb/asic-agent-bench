@@ -1,3 +1,4 @@
 task,difficulty,execution,original_verdict,verdict,cost_usd,first_qualified_wall_seconds,wall_seconds,wall_seconds_including_export,cpu_seconds,tool_calls,checkpoint_count,valid_checkpoints,observed_regressions,input_tokens,cached_tokens,output_tokens,native_turns,turns,provider_requests,cost_coverage,area_um2,setup_ps,hold_ps,drc_errors,finding
 tlm-dma,hard,Completed,,Grader failed,0.006886512,,110.91869,134,28.51,2,1,0,0,28138,17984,17287,1,2,3,3,,,,,
 tlm-tensor-codesign,hard,Completed,,Valid,0.027993114,152,357.712644,381,83.47,39,7,6,0,2026080,1987648,56355,1,40,40,40,,,,,
+tlm-tensor-cosim,hard,Completed,,Valid,0.0231452,61,311.750379,334,69.75,42,6,5,0,1553018,1452160,40507,1,43,43,43,,,,,
