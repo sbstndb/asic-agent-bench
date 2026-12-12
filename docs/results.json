@@ -11773,6 +11773,61 @@
           "first_qualified_wall_seconds": 91,
           "observed_regressions": 0,
           "comparison": null
+        },
+        {
+          "task": "tlm-tensor-codesign",
+          "difficulty": "hard",
+          "model": "gpt-6-luna",
+          "harness": "Codex + VM tool",
+          "harness_version": "0.177.1",
+          "provider": "ChatGPT",
+          "repeat": 1,
+          "execution": "Completed",
+          "verdict": "Valid",
+          "wall_seconds": 177.949,
+          "grader_wall_seconds": 7.240306091029197,
+          "tool_calls": 9,
+          "cost_usd": null,
+          "input_tokens": 192842,
+          "cached_tokens": 156416,
+          "output_tokens": 6757,
+          "reasoning_output_tokens": 2632,
+          "checkpoint_count": 5,
+          "valid_checkpoints": 4,
+          "trajectory": [
+            {
+              "wall_seconds": 0,
+              "cpu_seconds": 0.161,
+              "qualified": false
+            },
+            {
+              "wall_seconds": 61,
+              "cpu_seconds": 1.715651,
+              "qualified": true,
+              "quality": 1
+            },
+            {
+              "wall_seconds": 92,
+              "cpu_seconds": 3.154459,
+              "qualified": true,
+              "quality": 1
+            },
+            {
+              "wall_seconds": 122,
+              "cpu_seconds": 10.575308,
+              "qualified": true,
+              "quality": 1
+            },
+            {
+              "wall_seconds": 152,
+              "cpu_seconds": 15.111362,
+              "qualified": true,
+              "quality": 1
+            }
+          ],
+          "first_qualified_wall_seconds": 61,
+          "observed_regressions": 0,
+          "comparison": null
         }
       ]
     }
