@@ -149,9 +149,9 @@
           "cost_coverage": 8,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "verilator": 1,
             "vvp": 2,
-            "iverilog": 2
+            "iverilog": 2,
+            "verilator": 1
           },
           "nonzero_shell_results": 0,
           "difficulty": "very-easy"
@@ -1597,8 +1597,8 @@
           "cost_coverage": 55,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "g++": 3,
             "verilator": 18,
+            "g++": 3,
             "make": 12
           },
           "nonzero_shell_results": 6,
@@ -1783,8 +1783,8 @@
           "cost_coverage": 48,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "g++": 9,
-            "verilator": 17
+            "verilator": 17,
+            "g++": 9
           },
           "nonzero_shell_results": 4,
           "difficulty": "medium"
@@ -2135,6 +2135,98 @@
             "g++": 16
           },
           "nonzero_shell_results": 2,
+          "difficulty": "medium",
+          "finding": "The 8250 decoder swaps mark and space when stick parity is enabled. For example, line control 0x28 should select mark but returns space."
+        },
+        {
+          "task": "tlm-router",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/qwen/qwen4-35b-a3b",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 73.237055,
+          "grader_wall_seconds": 1.4617154761217535,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 28.61,
+          "cost_usd": 0.009525636,
+          "input_tokens": 213171,
+          "cached_tokens": 133632,
+          "output_tokens": 12090,
+          "first_qualified_wall_seconds": 61,
+          "first_qualified_cpu_seconds": 12.884479,
+          "turns": 13,
+          "model_requests": 13,
+          "tool_calls": 12,
+          "trajectory": [
+            {
+              "wall_seconds": 30,
+              "cpu_seconds": 11.158205,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 3,
+              "logged_cost_usd": 0.002023512
+            },
+            {
+              "wall_seconds": 61,
+              "cpu_seconds": 12.884479,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 8,
+              "logged_cost_usd": 0.006261672
+            },
+            {
+              "wall_seconds": 91,
+              "cpu_seconds": 18.773774,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 13,
+              "logged_cost_usd": 0.009525636
+            },
+            {
+              "wall_seconds": 91,
+              "cpu_seconds": 18.867756,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 13,
+              "logged_cost_usd": 0.009525636
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 3600,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "473cb38888e73f0c138a8887ec62478aaae4b169c572b29bacc4aa1840de24cf"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 95,
+          "checkpoint_count": 4,
+          "valid_checkpoints": 3,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 13,
+          "cost_coverage": 13,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 6
+          },
+          "nonzero_shell_results": 3,
           "difficulty": "medium"
         }
       ],
