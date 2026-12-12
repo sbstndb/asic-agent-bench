@@ -8353,7 +8353,13 @@
           },
           "nonzero_shell_results": 2,
           "difficulty": "medium",
-          "finding": "The independent ASAP7 flow reported 703.718 µm² of standard cells, +1,089.36 ps setup slack, +46.08 ps hold slack and zero detailed-route DRC errors. The cell area is 20.0% above the 586.247 µm² reference. Area is descriptive and does not determine the pass."
+          "finding": "The independent ASAP7 flow reported 703.718 µm² of standard cells, +1,089.36 ps setup slack, +46.08 ps hold slack and zero detailed-route DRC errors. The cell area is 20.0% above the 586.247 µm² reference. Area is descriptive and does not determine the pass.",
+          "physical_result": {
+            "area_um2": 703.718,
+            "setup_ps": 1089.36,
+            "hold_ps": 46.0821,
+            "drc_errors": 0.0
+          }
         }
       ],
       "kind": "inkling-through-medium-v1"
