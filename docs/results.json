@@ -11954,6 +11954,43 @@
           "first_qualified_wall_seconds": null,
           "observed_regressions": 0,
           "comparison": null
+        },
+        {
+          "task": "tlm-nb-response",
+          "difficulty": "hard",
+          "model": "gpt-6-luna",
+          "harness": "Codex + VM tool",
+          "harness_version": "0.177.1",
+          "provider": "ChatGPT",
+          "repeat": 1,
+          "execution": "Completed",
+          "verdict": "Valid",
+          "wall_seconds": 100.733,
+          "grader_wall_seconds": 1.3410183391533792,
+          "tool_calls": 5,
+          "cost_usd": null,
+          "input_tokens": 90810,
+          "cached_tokens": 52352,
+          "output_tokens": 3936,
+          "reasoning_output_tokens": 2171,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 1,
+          "trajectory": [
+            {
+              "wall_seconds": 1,
+              "cpu_seconds": 0.115977,
+              "qualified": false
+            },
+            {
+              "wall_seconds": 91,
+              "cpu_seconds": 4.762758,
+              "qualified": true,
+              "quality": 1
+            }
+          ],
+          "first_qualified_wall_seconds": 91,
+          "observed_regressions": 0,
+          "comparison": null
         }
       ]
     }
