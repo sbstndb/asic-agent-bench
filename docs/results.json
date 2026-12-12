@@ -11671,6 +11671,65 @@
           "first_qualified_wall_seconds": 31,
           "observed_regressions": 0,
           "comparison": null
+        },
+        {
+          "task": "tensorcore-2x2x2",
+          "difficulty": "medium",
+          "model": "gpt-6-luna",
+          "harness": "Codex + VM tool",
+          "harness_version": "0.177.1",
+          "provider": "ChatGPT",
+          "repeat": 1,
+          "execution": "Completed",
+          "verdict": "Valid",
+          "wall_seconds": 463.46,
+          "grader_wall_seconds": 151.8279639070388,
+          "tool_calls": 19,
+          "cost_usd": null,
+          "input_tokens": 738407,
+          "cached_tokens": 657280,
+          "output_tokens": 9491,
+          "reasoning_output_tokens": 2993,
+          "checkpoint_count": 4,
+          "valid_checkpoints": 3,
+          "trajectory": [
+            {
+              "wall_seconds": 0,
+              "cpu_seconds": 0.117854,
+              "qualified": false
+            },
+            {
+              "wall_seconds": 121,
+              "cpu_seconds": 48.088351,
+              "qualified": true,
+              "quality": 504.453
+            },
+            {
+              "wall_seconds": 152,
+              "cpu_seconds": 75.137159,
+              "qualified": true,
+              "quality": 504.453
+            },
+            {
+              "wall_seconds": 454,
+              "cpu_seconds": 586.739208,
+              "qualified": true,
+              "quality": 504.453
+            }
+          ],
+          "first_qualified_wall_seconds": 121,
+          "observed_regressions": 0,
+          "comparison": null,
+          "metric_key": "finish__design__instance__area__stdcell",
+          "metric_label": "Standard-cell area (µm²)",
+          "metric_reference": 586.247,
+          "metric_direction": "min",
+          "physical_result": {
+            "area_um2": 504.453,
+            "setup_ps": 970.649,
+            "hold_ps": 44.3598,
+            "drc_errors": 0.0
+          }
         }
       ]
     }
