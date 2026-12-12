@@ -10544,8 +10544,8 @@
     {
       "kind": "luna-pilot-v1",
       "name": "GPT-6 Luna · VM pilot",
-      "planned": 5,
-      "finding": "High reasoning effort. Codex ran on the host and executed shell commands through a dedicated tool in an offline guest. The task inputs and independent graders match the Qwen campaign. The execution path differs, so this pilot is excluded from matched comparisons. Subscription billing gives no per-run USD cost. One setup attempt was excluded before any guest command ran.",
+      "planned": 48,
+      "finding": "High reasoning effort. Codex ran on the host and executed shell commands through a dedicated tool in an offline guest. The task inputs and independent graders were checked against the prior campaigns. The execution path differs, so this pilot is excluded from matched comparisons. Subscription billing gives no per-run USD cost. One setup attempt was excluded before any guest command ran.",
       "runs": [
         {
           "task": "signed-add",
@@ -10607,10 +10607,136 @@
             {
               "wall_seconds": 31,
               "cpu_seconds": 0.886805,
-              "qualified": true
+              "qualified": true,
+              "quality": 1
             }
           ],
           "first_qualified_wall_seconds": 31,
+          "observed_regressions": 0,
+          "comparison": null
+        },
+        {
+          "task": "tlm-byte-enable",
+          "difficulty": "easy",
+          "model": "gpt-6-luna",
+          "harness": "Codex + VM tool",
+          "harness_version": "0.177.1",
+          "provider": "ChatGPT",
+          "repeat": 1,
+          "execution": "Completed",
+          "verdict": "Valid",
+          "wall_seconds": 71.771,
+          "grader_wall_seconds": 1.4435351891443133,
+          "tool_calls": 6,
+          "cost_usd": null,
+          "input_tokens": 114918,
+          "cached_tokens": 85120,
+          "output_tokens": 3157,
+          "reasoning_output_tokens": 1273,
+          "checkpoint_count": 3,
+          "valid_checkpoints": 2,
+          "trajectory": [
+            {
+              "wall_seconds": 0,
+              "cpu_seconds": 0.124854,
+              "qualified": false
+            },
+            {
+              "wall_seconds": 32,
+              "cpu_seconds": 0.982727,
+              "qualified": true,
+              "quality": 1
+            },
+            {
+              "wall_seconds": 62,
+              "cpu_seconds": 2.767649,
+              "qualified": true,
+              "quality": 1
+            }
+          ],
+          "first_qualified_wall_seconds": 32,
+          "observed_regressions": 0,
+          "comparison": null,
+          "original_verdict": "Grader failed",
+          "finding": "The original checker omitted a required initiator socket header. All three unchanged submissions passed after fixing the checker includes. The timeline shows the corrected replay."
+        },
+        {
+          "task": "formal-gray",
+          "difficulty": "easy",
+          "model": "gpt-6-luna",
+          "harness": "Codex + VM tool",
+          "harness_version": "0.177.1",
+          "provider": "ChatGPT",
+          "repeat": 1,
+          "execution": "Completed",
+          "verdict": "Valid",
+          "wall_seconds": 50.149,
+          "grader_wall_seconds": 0.37081153015606105,
+          "tool_calls": 3,
+          "cost_usd": null,
+          "input_tokens": 62975,
+          "cached_tokens": 45312,
+          "output_tokens": 2202,
+          "reasoning_output_tokens": 1377,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 1,
+          "trajectory": [
+            {
+              "wall_seconds": 0,
+              "cpu_seconds": 0.122,
+              "qualified": false
+            },
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 0.76292,
+              "qualified": true,
+              "quality": 1
+            }
+          ],
+          "first_qualified_wall_seconds": 31,
+          "observed_regressions": 0,
+          "comparison": null
+        },
+        {
+          "task": "axis-downsize",
+          "difficulty": "medium",
+          "model": "gpt-6-luna",
+          "harness": "Codex + VM tool",
+          "harness_version": "0.177.1",
+          "provider": "ChatGPT",
+          "repeat": 1,
+          "execution": "Completed",
+          "verdict": "Valid",
+          "wall_seconds": 135.918,
+          "grader_wall_seconds": 0.7575433319434524,
+          "tool_calls": 9,
+          "cost_usd": null,
+          "input_tokens": 176104,
+          "cached_tokens": 127104,
+          "output_tokens": 6347,
+          "reasoning_output_tokens": 3436,
+          "checkpoint_count": 3,
+          "valid_checkpoints": 2,
+          "trajectory": [
+            {
+              "wall_seconds": 0,
+              "cpu_seconds": 0.145986,
+              "qualified": false
+            },
+            {
+              "wall_seconds": 92,
+              "cpu_seconds": 2.082702,
+              "qualified": true,
+              "quality": 1
+            },
+            {
+              "wall_seconds": 122,
+              "cpu_seconds": 2.823455,
+              "qualified": true,
+              "quality": 1
+            }
+          ],
+          "first_qualified_wall_seconds": 92,
           "observed_regressions": 0,
           "comparison": null
         }

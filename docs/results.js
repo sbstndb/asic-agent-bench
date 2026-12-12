@@ -64,7 +64,8 @@
     const all = campaigns.flatMap((c,index) => c.runs.map((r,slot) => ({
       ...r, slot, campaign:index, info:catalogue.get(r.task) || {title:r.task,level:r.difficulty || "unknown",domain:"Other"}
     })));
-    ui("scope").add(new Option("Main campaigns", "main"));
+    ui("scope").add(new Option("All current runs", "main"));
+    ui("scope").add(new Option("Standard harness only", "standard"));
     campaigns.forEach((c,i) => ui("scope").add(new Option(c.name,String(i))));
     if (campaigns.every(c => c.kind?.includes("-pilot-"))) ui("scope").value = "0";
     for (const key of levels) ui("level").add(new Option(label(key),key));
@@ -74,7 +75,8 @@
     const size = 12;
     function changeScope() {
       const scope = ui("scope").value;
-      cohort = all.filter(r => scope === "main" ? !campaigns[r.campaign].kind?.includes("-pilot-") : String(r.campaign) === scope);
+      cohort = all.filter(r => scope === "main" ? campaigns[r.campaign].kind !== "inkling-pilot-v1"
+        : scope === "standard" ? !campaigns[r.campaign].kind?.includes("-pilot-") : String(r.campaign) === scope);
       models = by(cohort,modelKey);
       selected.clear();
       [...models.keys()].slice(0,3).forEach(key => selected.add(key));
@@ -149,6 +151,7 @@
         }
         const identity = el("span",model);
         identity.append(el("small",harness(r)));
+        if (r.model === "gpt-6-luna") identity.append(el("small","Subscription · offline VM"));
         box.append(identity); first.append(box); tr.append(first);
         const rate = tr.insertCell();
         rate.append(el("strong",n ? stats.pass + " / " + n : "—"));
@@ -168,7 +171,8 @@
         const note = common
           ? "Scores use only selected models and cases with matching conditions. Unselected models show a dash."
           : "Select up to four model and harness combinations. Scores use all recorded attempts in the filters above. Coverage may differ.";
-        m.append(el("p",note,"res-note"));
+        const pilot = scores.some(s => s.r.model === "gpt-6-luna");
+        m.append(el("p",pilot ? "Luna uses a separate VM tool. Select Standard harness only for matched Qwen and Inkling scores. " + note : note,"res-note"));
       }
     }
 
@@ -315,7 +319,8 @@
     const seriesKey = c => c && (c.kind || c.name);
     if (saved) {
       const current = campaigns.findIndex(c => seriesKey(c) === saved.scope);
-      if (current >= 0) ui("scope").value = String(current);
+      if (saved.scope === "standard") ui("scope").value = "standard";
+      else if (current >= 0) ui("scope").value = String(current);
     } else if (linked) ui("scope").value = String(series);
     changeScope();
     if (saved) {
@@ -373,7 +378,7 @@
       }
       const fields = ["level","domain","query","model","verdict","sort"];
       return {
-        scope:seriesKey(campaigns[ui("scope").value]),
+        scope:ui("scope").value === "standard" ? "standard" : seriesKey(campaigns[ui("scope").value]),
         chosen:[...selected], modelCount:models.size, match:ui("match").checked,
         filters:Object.fromEntries(fields.map(k => [k,ui(k).value])),
         page,order,descending,opened,x:window.scrollX,y:window.scrollY

@@ -1,4 +1,6 @@
 #include "model.hpp"
+#include <array>
+#include <tlm_utils/simple_initiator_socket.h>
 #include <cassert>
 #include <iostream>
 
