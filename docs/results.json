@@ -1164,9 +1164,9 @@
           "cost_coverage": 156,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
+            "yosys": 24,
             "verilator": 4,
             "iverilog": 56,
-            "yosys": 24,
             "vvp": 50
           },
           "nonzero_shell_results": 3,
@@ -1466,10 +1466,10 @@
           "cost_coverage": 102,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
+            "yosys": 4,
             "vvp": 37,
             "verilator": 3,
-            "iverilog": 33,
-            "yosys": 4
+            "iverilog": 33
           },
           "nonzero_shell_results": 6,
           "difficulty": "hard"
@@ -1544,8 +1544,8 @@
           "cost_coverage": 16,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "vvp": 8,
             "verilator": 3,
+            "vvp": 8,
             "iverilog": 8
           },
           "nonzero_shell_results": 1,
@@ -1661,8 +1661,8 @@
           "cost_coverage": 26,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "vvp": 3,
             "verilator": 7,
+            "vvp": 3,
             "iverilog": 4
           },
           "nonzero_shell_results": 2,
@@ -1961,8 +1961,8 @@
           "cost_coverage": 103,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "make": 13,
             "openroad": 1,
+            "make": 13,
             "iverilog": 23,
             "vvp": 24
           },
@@ -2125,6 +2125,146 @@
             "area_um2": 50.753,
             "setup_ps": -47.3684,
             "hold_ps": 46.8721,
+            "drc_errors": 0.0
+          }
+        },
+        {
+          "task": "rv32-mini-ppa",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/thinkingmachines/inkling-2-mini",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 5400.250386,
+          "grader_wall_seconds": 565.7439823490568,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 6976.37,
+          "cost_usd": null,
+          "input_tokens": 46740575,
+          "cached_tokens": 42078848,
+          "output_tokens": 255222,
+          "first_qualified_wall_seconds": 1261,
+          "first_qualified_cpu_seconds": 1186.596508,
+          "turns": 323,
+          "model_requests": 323,
+          "tool_calls": 325,
+          "trajectory": [
+            {
+              "wall_seconds": 180,
+              "cpu_seconds": 158.096669,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 18,
+              "logged_cost_usd": 0.012870345
+            },
+            {
+              "wall_seconds": 1261,
+              "cpu_seconds": 1186.596508,
+              "qualified": true,
+              "quality": 1061.29,
+              "logged_requests": 224
+            },
+            {
+              "wall_seconds": 2343,
+              "cpu_seconds": 2578.758811,
+              "qualified": true,
+              "quality": 1061.29,
+              "logged_requests": 254
+            },
+            {
+              "wall_seconds": 2344,
+              "cpu_seconds": 2579.011795,
+              "qualified": true,
+              "quality": 1016.21,
+              "logged_requests": 254
+            },
+            {
+              "wall_seconds": 2885,
+              "cpu_seconds": 3327.257655,
+              "qualified": true,
+              "quality": 1016.21,
+              "logged_requests": 267
+            },
+            {
+              "wall_seconds": 3065,
+              "cpu_seconds": 3617.638506,
+              "qualified": true,
+              "quality": 1040.3,
+              "logged_requests": 272
+            },
+            {
+              "wall_seconds": 3606,
+              "cpu_seconds": 4368.128613,
+              "qualified": true,
+              "quality": 1016.21,
+              "logged_requests": 282
+            },
+            {
+              "wall_seconds": 4326,
+              "cpu_seconds": 5076.132818,
+              "qualified": true,
+              "quality": 1050.21,
+              "logged_requests": 308
+            },
+            {
+              "wall_seconds": 4867,
+              "cpu_seconds": 5923.579667,
+              "qualified": true,
+              "quality": 1016.21,
+              "logged_requests": 315
+            },
+            {
+              "wall_seconds": 5408,
+              "cpu_seconds": 6724.637466,
+              "qualified": true,
+              "quality": 1016.21,
+              "logged_requests": 323
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "10240",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 14400,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 180
+            },
+            "eda_threads": 2,
+            "id": "793fa1dbf6bbba4994f666abbca96d632fa9f279d5b6b6d1e6715e3474ee57c8"
+          },
+          "metric_key": "finish__design__instance__area__stdcell",
+          "metric_reference": 911.002,
+          "metric_label": "Standard-cell area (µm²)",
+          "metric_direction": "min",
+          "wall_seconds_including_export": 5446,
+          "checkpoint_count": 10,
+          "valid_checkpoints": 9,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 324,
+          "cost_coverage": 51,
+          "tool_mentions": {
+            "yosys": 36,
+            "verilator": 1,
+            "iverilog": 8,
+            "vvp": 4,
+            "make": 1
+          },
+          "nonzero_shell_results": 6,
+          "difficulty": "hard",
+          "finding": "The final design reduced cell area from 1,148.86 to 1,016.21 µm². Both programs met their cycle budgets with fast and delayed responses.",
+          "physical_result": {
+            "area_um2": 1016.21,
+            "setup_ps": 2709.83,
+            "hold_ps": 45.2883,
             "drc_errors": 0.0
           }
         }
