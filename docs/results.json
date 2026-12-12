@@ -18,7 +18,7 @@
           "helper_route_attempts_without_end": null,
           "helper_route_wall_seconds": null,
           "cpu_seconds": 28.51,
-          "cost_usd": null,
+          "cost_usd": 0.006886512,
           "input_tokens": 28138,
           "cached_tokens": 17984,
           "output_tokens": 17287,
@@ -62,8 +62,125 @@
           "observed_regressions": 0,
           "native_turns": 1,
           "provider_requests": 3,
-          "cost_coverage": 2,
+          "cost_coverage": 3,
+          "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {},
+          "nonzero_shell_results": 0,
+          "difficulty": "hard"
+        },
+        {
+          "task": "tlm-tensor-codesign",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/qwen/qwen4-35b-a3b",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 357.712644,
+          "grader_wall_seconds": 7.471603189129382,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 83.47,
+          "cost_usd": 0.027993114,
+          "input_tokens": 2026080,
+          "cached_tokens": 1987648,
+          "output_tokens": 56355,
+          "first_qualified_wall_seconds": 152,
+          "first_qualified_cpu_seconds": 14.20117,
+          "turns": 40,
+          "model_requests": 40,
+          "tool_calls": 39,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 11.592941,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.000613734
+            },
+            {
+              "wall_seconds": 152,
+              "cpu_seconds": 14.20117,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 5,
+              "logged_cost_usd": 0.00431015
+            },
+            {
+              "wall_seconds": 182,
+              "cpu_seconds": 16.347322,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 8,
+              "logged_cost_usd": 0.007709032
+            },
+            {
+              "wall_seconds": 273,
+              "cpu_seconds": 21.434255,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 20,
+              "logged_cost_usd": 0.017998098
+            },
+            {
+              "wall_seconds": 303,
+              "cpu_seconds": 30.603144,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 27,
+              "logged_cost_usd": 0.021448238
+            },
+            {
+              "wall_seconds": 333,
+              "cpu_seconds": 37.901537,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 32,
+              "logged_cost_usd": 0.024563668
+            },
+            {
+              "wall_seconds": 363,
+              "cpu_seconds": 53.07605,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 38,
+              "logged_cost_usd": 0.02721364
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 5400,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "b0cb117eaf977d629527806f98ad6eb5a5a68b7e3bdb849e718a2e5a3abcd0cf"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 381,
+          "checkpoint_count": 7,
+          "valid_checkpoints": 6,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 40,
+          "cost_coverage": 40,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "verilator": 15,
+            "g++": 1
+          },
           "nonzero_shell_results": 0,
           "difficulty": "hard"
         }
