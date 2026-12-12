@@ -25,4 +25,6 @@ tlm-dmi-cache,medium,Completed,,Valid,0.044550744,212,281.44439,303,51.98,49,4,3
 tlm-uart,medium,Completed,,Grader failed,0.011801988,,181.03313,203,111.32,32,4,0,0,677403,600576,14974,1,33,33,33,,,,,"The 8250 decoder swaps mark and space when stick parity is enabled. For example, line control 0x28 should select mark but returns space."
 tlm-router,medium,Completed,,Valid,0.009525636,61,73.237055,95,28.61,12,4,3,0,213171,133632,12090,1,13,13,13,,,,,
 axis-downsize,medium,Completed,,Valid,0.040810244,152,264.122315,286,40.65,37,6,5,0,2031147,1628928,48908,1,35,35,35,,,,,
-rv32-mini,medium,Completed,,Valid,,423,431.932017,454,47.34,60,6,1,0,3998790,3881984,58640,1,61,61,49,,,,,
+rv32-mini,medium,Completed,,Valid,0.039764712,423,431.932017,454,47.34,60,6,1,0,3998790,3881984,58640,1,61,61,61,,,,,
+sdc-generated-clock,medium,Completed,,Valid,0.007590168,31,57.639,81,31.14,12,2,2,0,186344,100096,5875,1,13,13,13,,,,,
+arbiter-formal,medium,Completed,,Valid,,423,683.508009,706,73.91,83,5,2,0,6523949,6375680,89887,1,80,80,40,,,,,
