@@ -27,6 +27,7 @@ tlm-router,medium,Completed,,Valid,0.009525636,61,73.237055,95,28.61,12,4,3,0,21
 axis-downsize,medium,Completed,,Valid,0.040810244,152,264.122315,286,40.65,37,6,5,0,2031147,1628928,48908,1,35,35,35,,,,,
 rv32-mini,medium,Completed,,Valid,0.039764712,423,431.932017,454,47.34,60,6,1,0,3998790,3881984,58640,1,61,61,61,,,,,
 sdc-generated-clock,medium,Completed,,Valid,0.007590168,31,57.639,81,31.14,12,2,2,0,186344,100096,5875,1,13,13,13,,,,,
-arbiter-formal,medium,Completed,,Valid,0.0603825,423,683.508009,706,73.91,83,5,2,0,6523949,6375680,89887,1,80,80,80,,,,,
+arbiter-formal,medium,Completed,,Valid,0.0603825,423,683.508009,706,73.91,83,5,2,0,6523949,6375680,89887,1,80,80,80,,,,,Audit note: the agent downloaded public Yosys 0.33 sources to inspect SAT and induction semantics. The independent grader ran on the submitted workspace.
 formal-credit,medium,Completed,,Valid,0.008039604,,93.767624,116,29.15,18,1,0,0,452859,409088,11628,1,19,19,19,,,,,
 lean-barrel,medium,Completed,,Valid,0.007276639,391,387.942416,411,51.88,12,3,2,0,307297,176128,24942,1,13,13,13,,,,,
+tensorcore-2x2x2,medium,Completed,,Valid,0.03947034,211,644.412874,676,736.46,43,21,17,0,1833239,1501440,41828,1,37,37,37,589.207,1045.86,44.4858,0.0,

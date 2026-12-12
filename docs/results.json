@@ -149,9 +149,9 @@
           "cost_coverage": 8,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "verilator": 1,
+            "vvp": 2,
             "iverilog": 2,
-            "vvp": 2
+            "verilator": 1
           },
           "nonzero_shell_results": 0,
           "difficulty": "very-easy"
@@ -226,9 +226,9 @@
           "cost_coverage": 10,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "verilator": 2,
+            "vvp": 3,
             "iverilog": 3,
-            "vvp": 3
+            "verilator": 2
           },
           "nonzero_shell_results": 0,
           "difficulty": "very-easy"
@@ -469,9 +469,9 @@
           "cost_coverage": 10,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "verilator": 2,
+            "vvp": 4,
             "iverilog": 4,
-            "vvp": 4
+            "verilator": 2
           },
           "nonzero_shell_results": 0,
           "difficulty": "very-easy"
@@ -1148,9 +1148,9 @@
           "cost_coverage": 22,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "verilator": 2,
+            "vvp": 7,
             "iverilog": 9,
-            "vvp": 7
+            "verilator": 2
           },
           "nonzero_shell_results": 2,
           "difficulty": "easy"
@@ -2331,9 +2331,9 @@
           "cost_coverage": 35,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "verilator": 5,
+            "vvp": 12,
             "iverilog": 11,
-            "vvp": 12
+            "verilator": 5
           },
           "nonzero_shell_results": 3,
           "difficulty": "medium"
@@ -2613,11 +2613,12 @@
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
             "yosys": 22,
-            "iverilog": 8,
-            "vvp": 1
+            "vvp": 1,
+            "iverilog": 8
           },
           "nonzero_shell_results": 1,
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "finding": "Audit note: the agent downloaded public Yosys 0.33 sources to inspect SAT and induction semantics. The independent grader ran on the submitted workspace."
         },
         {
           "task": "formal-credit",
@@ -2800,6 +2801,244 @@
           },
           "nonzero_shell_results": 0,
           "difficulty": "medium"
+        },
+        {
+          "task": "tensorcore-2x2x2",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/qwen/qwen4-35b-a3b",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 644.412874,
+          "grader_wall_seconds": 174.51781975012273,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 736.46,
+          "cost_usd": 0.03947034,
+          "input_tokens": 1833239,
+          "cached_tokens": 1501440,
+          "output_tokens": 41828,
+          "first_qualified_wall_seconds": 211,
+          "first_qualified_cpu_seconds": 37.824404,
+          "turns": 37,
+          "model_requests": 37,
+          "tool_calls": 43,
+          "trajectory": [
+            {
+              "wall_seconds": 30,
+              "cpu_seconds": 12.494763,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 0,
+              "logged_cost_usd": 0.0
+            },
+            {
+              "wall_seconds": 121,
+              "cpu_seconds": 15.117486,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 12,
+              "logged_cost_usd": 0.007253772
+            },
+            {
+              "wall_seconds": 151,
+              "cpu_seconds": 15.487306,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 13,
+              "logged_cost_usd": 0.009601632
+            },
+            {
+              "wall_seconds": 181,
+              "cpu_seconds": 17.278166,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 16,
+              "logged_cost_usd": 0.015099444
+            },
+            {
+              "wall_seconds": 211,
+              "cpu_seconds": 37.824404,
+              "qualified": true,
+              "quality": 589.207,
+              "logged_requests": 19,
+              "logged_cost_usd": 0.016991652
+            },
+            {
+              "wall_seconds": 242,
+              "cpu_seconds": 72.426075,
+              "qualified": true,
+              "quality": 589.207,
+              "logged_requests": 21,
+              "logged_cost_usd": 0.0209667
+            },
+            {
+              "wall_seconds": 272,
+              "cpu_seconds": 108.766793,
+              "qualified": true,
+              "quality": 589.207,
+              "logged_requests": 21,
+              "logged_cost_usd": 0.0209667
+            },
+            {
+              "wall_seconds": 302,
+              "cpu_seconds": 163.343433,
+              "qualified": true,
+              "quality": 589.207,
+              "logged_requests": 21,
+              "logged_cost_usd": 0.0209667
+            },
+            {
+              "wall_seconds": 332,
+              "cpu_seconds": 216.517539,
+              "qualified": true,
+              "quality": 589.207,
+              "logged_requests": 21,
+              "logged_cost_usd": 0.0209667
+            },
+            {
+              "wall_seconds": 362,
+              "cpu_seconds": 271.850179,
+              "qualified": true,
+              "quality": 589.207,
+              "logged_requests": 23,
+              "logged_cost_usd": 0.021653868
+            },
+            {
+              "wall_seconds": 393,
+              "cpu_seconds": 326.964488,
+              "qualified": true,
+              "quality": 589.207,
+              "logged_requests": 23,
+              "logged_cost_usd": 0.021653868
+            },
+            {
+              "wall_seconds": 423,
+              "cpu_seconds": 375.898369,
+              "qualified": true,
+              "quality": 589.207,
+              "logged_requests": 23,
+              "logged_cost_usd": 0.021653868
+            },
+            {
+              "wall_seconds": 453,
+              "cpu_seconds": 385.766544,
+              "qualified": true,
+              "quality": 589.207,
+              "logged_requests": 28,
+              "logged_cost_usd": 0.027403716
+            },
+            {
+              "wall_seconds": 483,
+              "cpu_seconds": 403.878455,
+              "qualified": true,
+              "quality": 589.207,
+              "logged_requests": 31,
+              "logged_cost_usd": 0.029172708
+            },
+            {
+              "wall_seconds": 513,
+              "cpu_seconds": 446.391094,
+              "qualified": true,
+              "quality": 589.207,
+              "logged_requests": 33,
+              "logged_cost_usd": 0.033684324
+            },
+            {
+              "wall_seconds": 543,
+              "cpu_seconds": 503.40337,
+              "qualified": true,
+              "quality": 589.207,
+              "logged_requests": 33,
+              "logged_cost_usd": 0.033684324
+            },
+            {
+              "wall_seconds": 574,
+              "cpu_seconds": 561.735655,
+              "qualified": true,
+              "quality": 589.207,
+              "logged_requests": 33,
+              "logged_cost_usd": 0.033684324
+            },
+            {
+              "wall_seconds": 604,
+              "cpu_seconds": 617.867683,
+              "qualified": true,
+              "quality": 589.207,
+              "logged_requests": 33,
+              "logged_cost_usd": 0.033684324
+            },
+            {
+              "wall_seconds": 634,
+              "cpu_seconds": 667.024001,
+              "qualified": true,
+              "quality": 589.207,
+              "logged_requests": 33,
+              "logged_cost_usd": 0.033684324
+            },
+            {
+              "wall_seconds": 665,
+              "cpu_seconds": 675.417158,
+              "qualified": true,
+              "quality": 589.207,
+              "logged_requests": 37,
+              "logged_cost_usd": 0.03947034
+            },
+            {
+              "wall_seconds": 665,
+              "cpu_seconds": 675.512158,
+              "qualified": true,
+              "quality": 589.207,
+              "logged_requests": 37,
+              "logged_cost_usd": 0.03947034
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 14400,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "7e2ef8a37f9a001128ba397e72fc4f5b34ba7be7b74cdb3b175e4b3bcc08729f"
+          },
+          "metric_key": "finish__design__instance__area__stdcell",
+          "metric_reference": 586.247,
+          "metric_label": "Standard-cell area (µm²)",
+          "metric_direction": "min",
+          "wall_seconds_including_export": 676,
+          "checkpoint_count": 21,
+          "valid_checkpoints": 17,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 37,
+          "cost_coverage": 37,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "yosys": 3,
+            "iverilog": 3,
+            "openroad": 2,
+            "verilator": 1,
+            "vvp": 1,
+            "make": 1
+          },
+          "nonzero_shell_results": 3,
+          "difficulty": "medium",
+          "physical_result": {
+            "area_um2": 589.207,
+            "setup_ps": 1045.86,
+            "hold_ps": 44.4858,
+            "drc_errors": 0.0
+          }
         }
       ],
       "kind": "qwen4-through-medium-v1",
