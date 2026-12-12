@@ -150,8 +150,8 @@
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
             "iverilog": 2,
-            "vvp": 2,
-            "verilator": 1
+            "verilator": 1,
+            "vvp": 2
           },
           "nonzero_shell_results": 0,
           "difficulty": "very-easy"
@@ -227,8 +227,8 @@
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
             "iverilog": 3,
-            "vvp": 3,
-            "verilator": 2
+            "verilator": 2,
+            "vvp": 3
           },
           "nonzero_shell_results": 0,
           "difficulty": "very-easy"
@@ -470,8 +470,8 @@
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
             "iverilog": 4,
-            "vvp": 4,
-            "verilator": 2
+            "verilator": 2,
+            "vvp": 4
           },
           "nonzero_shell_results": 0,
           "difficulty": "very-easy"
@@ -1149,8 +1149,8 @@
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
             "iverilog": 9,
-            "vvp": 7,
-            "verilator": 2
+            "verilator": 2,
+            "vvp": 7
           },
           "nonzero_shell_results": 2,
           "difficulty": "easy"
@@ -1616,7 +1616,7 @@
           "helper_route_attempts_without_end": null,
           "helper_route_wall_seconds": null,
           "cpu_seconds": 241.85,
-          "cost_usd": null,
+          "cost_usd": 0.074111964,
           "input_tokens": 3463405,
           "cached_tokens": 2746368,
           "output_tokens": 63474,
@@ -1655,14 +1655,16 @@
               "cpu_seconds": 211.297617,
               "qualified": true,
               "quality": 1,
-              "logged_requests": 67
+              "logged_requests": 67,
+              "logged_cost_usd": 0.074111964
             },
             {
               "wall_seconds": 513,
               "cpu_seconds": 211.410617,
               "qualified": true,
               "quality": 1,
-              "logged_requests": 67
+              "logged_requests": 67,
+              "logged_cost_usd": 0.074111964
             }
           ],
           "comparison": {
@@ -1690,7 +1692,8 @@
           "observed_regressions": 0,
           "native_turns": 1,
           "provider_requests": 67,
-          "cost_coverage": 44,
+          "cost_coverage": 67,
+          "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
             "verilator": 19,
             "g++": 6
