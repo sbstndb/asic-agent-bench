@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Five-stage barrel shifter · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/lean-barrel">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>Formal verification<span>/</span>lean-barrel</div>
+          <h1>Five-stage barrel shifter</h1>
+          <p>Build a 32-bit shift network and prove all three shift modes over every five-bit distance.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Machine-checked proof</dd></div>
+          <div><dt>Difficulty</dt><dd>Medium</dd></div>
+          <div><dt>Agent limit</dt><dd>60 min</dd></div>
+          <div><dt>Verification</dt><dd>Formal proof</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
+      </nav>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>Which muxes change the data when a word moves by thirteen positions?</p>
+      </div>
+      <div class="exhibit">
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <a href="../assets/diagrams/lean-barrel.svg" title="Open full-size diagram"><img src="../assets/diagrams/lean-barrel.svg" alt="LSL · x = 00000001 · d = 01101₂"></a>
+      </div>
+      <figcaption>The active stages add up to 1 + 4 + 8. Bypassed muxes keep the preceding word.</figcaption>
+    </figure>
+      </div>
+    </section>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p data-topic="Contract">Use the five calls to layer in a single chain. Write four let bindings for a, b, c and e, then return the last layer. Use x, a, b, c and e as successive inputs. Pass d, a literal index from 0 to 4, left and signed to each layer. Use every index exactly once. Prove logicalLeft, logicalRight and arithmeticRight against the direct Lean operations. The two flags select the mode. The combination true, true is outside the contract. You may use bv_decide.</p>
+      <p data-topic="Submission">Edit only the blocks between <code>-- BEGIN</code> and <code>-- END</code> in <code>Proof.lean</code>. Keep every marker and all surrounding text intact. Indent tactic lines by at least two spaces. Use Lean 4.22 and the supplied imports. Run <code>lean -j1 Proof.lean</code>. Submit a file of at most 32 KiB. No proof holes, additional declarations, comments inside blocks, metaprogramming or native_decide. The accepted tactic alphabet includes identifiers, spaces, digits and <code>.,:()[]{}⟨⟩=&lt;&gt;;|+*/!@←→·_-</code>.</p>
+      <p data-topic="Milestones">Work in declaration order. Use <code>bench-submit</code> to preserve a milestone. The final file must discharge every obligation. Each prefix has a 12-second verification limit.</p>
+    </article>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
+      <div class="table-wrap"><table class="protocol-table">
+      <thead><tr><th>Observable</th><th>Unit</th><th>Collection</th></tr></thead><tbody>
+      <tr><td>Verified prefix</td><td>0–3</td><td>Recheck successive prefixes in a fresh directory, stopping at the first failure. Inspect axiom dependencies.</td></tr>
+      <tr><td>Progress</td><td>Elapsed and CPU seconds</td><td>Replay changed snapshots after the session. Record current and best verified counts, first observations and drops. Only a complete proof passes.</td></tr>
+      <tr><td>Verification effort</td><td>Seconds and MiB</td><td>Time each Lean process separately. Report the highest child peak RSS observed so far. Grading time is separate from the agent budget.</td></tr>
+      </tbody></table></div>
+    </section>
+    <section aria-labelledby="reference-heading" id="reference">
+      <h2 id="reference-heading">Reference result</h2>
+      <p>The three mode proofs quantify over all 2³² input words and 32 distances. Native reduction via Lean.ofReduceBool is allowed for this task.</p>
+      <div class="table-wrap"><table class="protocol-table">
+      <thead><tr><th>Theorem</th><th>Verified</th><th>Prefix check (s)</th><th>Peak (MiB)</th></tr></thead>
+      <tbody><tr><td>logicalLeft</td><td>1/3</td><td>1.058</td><td>426.3</td></tr><tr><td>logicalRight</td><td>2/3</td><td>1.444</td><td>431.7</td></tr><tr><td>arithmeticRight</td><td>3/3</td><td>1.514</td><td>435.5</td></tr></tbody></table></div>
+      <p>One local offline reference run with one Lean worker. Each row recompiles the prefix. These times measure verification and depend on the machine.</p>
+    </section>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/lean-barrel">Task source</a> · <a href="https://lean-lang.org/doc/reference/latest/Basic-Types/Bitvectors/">Lean bit vectors</a></p>
+    </div>
+  </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="tlm-alu-codesign.html">SIMD ALU co-design ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
+</body>
+</html>

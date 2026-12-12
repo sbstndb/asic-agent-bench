@@ -1,0 +1,15 @@
+# Copy beside your local codex.env. A separate grader pack is optional.
+[campaign]
+tasks = ["lean-barrel", "lean-booth", "lean-rv32"]
+repeats = 1
+ram_mib = 4096
+vcpus = 2
+checkpoint_seconds = 30
+replay_checkpoints = true
+
+[[profile]]
+name = "inkling"
+harness = "codex"
+model = "openrouter/thinkingmachines/inkling-2-mini"
+version = "0.177.1"
+credentials_file = "codex.env"

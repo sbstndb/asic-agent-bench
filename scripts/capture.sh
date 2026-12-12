@@ -3,6 +3,7 @@
 set -euo pipefail
 interval=${1:-30}
 mkdir -p checkpoints
+date +%s%N > checkpoints/started_ns
 started=$SECONDS
 cpu_start=$(awk '/^usage_usec/ {print $2}' /sys/fs/cgroup/cpu.stat)
 previous=

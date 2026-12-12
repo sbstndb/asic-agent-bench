@@ -9,6 +9,8 @@ import sys
 import tarfile
 import tempfile
 
+from proof_progress import proof_metrics
+
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("task")
 parser.add_argument("captures", type=Path)
@@ -56,6 +58,7 @@ with (args.results / "checkpoints.jsonl").open("x") as output:
             reward = report / "reward.txt"
             qualified = result.returncode == 0 and reward.is_file() and reward.read_text().strip() == "1"
             verdict = {"qualified": qualified, "grader_directory": report.name}
+            verdict.update(proof_metrics(report))
             if qualified:
                 verdict["quality"] = (
                     json.loads((report / "physical.json").read_text())[args.physical_metric]

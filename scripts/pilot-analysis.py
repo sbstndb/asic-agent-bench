@@ -1,6 +1,7 @@
 """Enrich an audited Codex campaign export with observed coverage and usage."""
 import argparse
 import collections
+from datetime import datetime
 from decimal import Decimal
 import json
 import os
@@ -91,6 +92,7 @@ for row, run in zip(records, campaign["runs"], strict=True):
         continue
     agent = agents[0]
     generations = {}
+    logged = {}
     for path in agent.glob("sessions/**/*.jsonl"):
         for line in path.read_text().splitlines():
             item = json.loads(line)
@@ -100,11 +102,22 @@ for row, run in zip(records, campaign["runs"], strict=True):
             ident = payload.get("response_id")
             if ident and re.fullmatch(r"gen-[0-9]+-[A-Za-z0-9]+", ident):
                 generations[ident] = payload
+                if item.get("timestamp"):
+                    logged[ident] = datetime.fromisoformat(item["timestamp"]).timestamp()
     if generations:
         run["native_turns"] = len({v["turn_id"] for v in generations.values() if v.get("turn_id")})
         run["provider_requests"] = len(generations)
         receipts = [receipt(g, run["model"]) for g in generations]
         run["cost_coverage"] = sum(c is not None for c in receipts)
+        clock = directory / "checkpoints/started_ns"
+        if clock.exists() and len(logged) == len(generations):
+            origin = int(clock.read_text()) / 1e9
+            for point in run["trajectory"]:
+                cutoff = origin + point["wall_seconds"]
+                seen = [c for g, c in zip(generations, receipts) if logged[g] <= cutoff]
+                point["logged_requests"] = len(seen)
+                if all(c is not None for c in seen):
+                    point["logged_cost_usd"] = float(sum(seen))
         if all(c is not None for c in receipts):
             run["cost_usd"] = float(sum(receipts))
             run["cost_source"] = "OpenRouter generation receipts"

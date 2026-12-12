@@ -34,7 +34,13 @@ function checkpointTable(run) {
   wrapper.setAttribute("aria-label", "Evaluated checkpoints");
   const table = create("table");
   const head = table.createTHead().insertRow();
-  for (const label of ["Wall time (s)", "Cumulative CPU time (s)", "Qualification", run.metric_label || "Score"]) {
+  const extra = [];
+  if (run.proof_progress) extra.push(["proved", "Proved"], ["best_proved", "Best observed"],
+    ["obligations", "Total"], ["verification_seconds", "Check time (s)"], ["peak_rss_kib", "Peak RSS (KiB)"]);
+  if (run.trajectory.some(p => Number.isFinite(p.logged_requests))) {
+    extra.push(["logged_requests", "Logged requests"], ["logged_cost_usd", "Logged cost (USD)"]);
+  }
+  for (const label of ["Wall time (s)", "Cumulative CPU time (s)", "Qualification", run.metric_label || "Score", ...extra.map(column => column[1])]) {
     const cell = create("th", label);
     cell.scope = "col";
     head.append(cell);
@@ -43,7 +49,7 @@ function checkpointTable(run) {
   for (const point of run.trajectory) {
     const row = body.insertRow();
     const verdict = point.qualified ? "Valid" : "Invalid";
-    for (const value of [point.wall_seconds, point.cpu_seconds, verdict, point.qualified ? point.quality : null]) {
+    for (const value of [point.wall_seconds, point.cpu_seconds, verdict, point.qualified ? point.quality : null, ...extra.map(([key]) => point[key])]) {
       row.append(create("td", display(value)));
     }
   }
@@ -52,12 +58,15 @@ function checkpointTable(run) {
 }
 
 function renderTrajectory(run) {
-  const valid = run.trajectory.filter((point) =>
-    point.qualified && Number.isFinite(point.quality));
+  const proof = run.proof_progress;
+  const valid = run.trajectory.filter(point => proof ? Number.isFinite(point.proved)
+    : point.qualified && Number.isFinite(point.quality));
   const details = create("details");
   details.className = "run-trajectory";
   details.append(create("summary", `${run.task} · ${run.harness} · ${run.model}`));
   const checkpoints = checkpointTable(run);
+  if (proof) details.append(create("p", "Final verified prefix " + display(proof.final.proved) +
+    " / " + display(proof.final.obligations) + " · " + proof.regressions + " observed drops."));
   if (!valid.length) {
     details.append(checkpoints);
     return details;
@@ -69,9 +78,15 @@ function renderTrajectory(run) {
     option.value = value;
     axis.append(option);
   }
+  if (valid.length && valid.every(p => Number.isFinite(p.logged_cost_usd))) {
+    const cost = create("option", "Logged inference cost (USD)");
+    cost.value = "logged_cost_usd";
+    axis.append(cost);
+  }
   options.append(axis);
   details.append(options);
   const caption = create("figcaption",
+    proof ? "Verified prefix at each measured checkpoint and best count so far. Partial proofs do not pass." :
     `${valid.length} of ${run.trajectory.length} checkpoints passed. Validated points and best result so far.`);
   const figure = create("figure");
   const actual = create("canvas");
@@ -79,11 +94,11 @@ function renderTrajectory(run) {
   actual.className = best.className = "task-plot";
   figure.append(actual, best, caption);
   details.append(figure, checkpoints);
-  const axisTitle = run.metric_label || "Score";
+  const axisTitle = proof ? "Verified obligations" : run.metric_label || "Score";
   const refresh = () => {
     const key = axis.value;
     const points = valid.filter((point) => Number.isFinite(point[key]))
-      .map((point) => [point[key], point.quality]);
+      .map((point) => [point[key], proof ? point.proved : point.quality]);
     const compare = run.metric_direction === "min" ? Math.min : Math.max;
     let extremum = points[0]?.[1];
     const record = points.map(([t, quality]) => [t, extremum = compare(extremum, quality)]);
@@ -91,7 +106,7 @@ function renderTrajectory(run) {
       plot.dataset.points = rows.map((row) => row.join(",")).join(";");
       plot.dataset.x = axis.selectedOptions[0].textContent;
       plot.dataset.y = label;
-      plot.dataset.step = String(plot === best);
+      plot.dataset.step = String(Boolean(proof) || plot === best);
       plot.textContent = "";
       plot.removeAttribute("aria-label");
       plot.removeAttribute("aria-description");

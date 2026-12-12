@@ -58,6 +58,12 @@
       <p>Each of the eight pilot cases also passed a reference and negative-control check against a private grader variant. The agent received the public contract and starter in a fresh VM. Private checks stayed outside it. Public solutions exist, so the pilot cannot rule out prior exposure. One attempt per case gives no estimate of run-to-run variance.</p>
       <p>Checkpoint replay happens after the run. Capture time includes harness setup. Guest CPU is sampled from the VM root cgroup, while overall CPU comes from the QEMU process on the host. A regression means a pass followed by a failure among observed checkpoints and the final grade. Unsampled edits are unknown.</p>
     </section>
+    <section>
+      <h2>Lean proof progress</h2>
+      <p>The barrel shifter, Booth multiplier and RV32 cases have ordered obligations. At each observed version the controller checks successive theorem prefixes. A score of 2/3 means the first two obligations passed. Later obligations receive no credit after a failure. The final file is graded separately.</p>
+      <p>The chart preserves decreases and the best observed prefix. Sampling can miss intermediate edits. Invalid file structure scores zero. Missing reports remain unknown. Repeated content reuses its original verification measurements. The verifier records cumulative prefix-check time and peak child RSS separately from guest CPU usage.</p>
+      <p>For timestamped Codex sessions, receipts are accumulated by generation log time up to each sampled guest second. Costs exclude unfinished requests and are approximate at second boundaries. Missing receipts leave the cost unknown. Historical runs without a capture origin have no per-snapshot spend.</p>
+    </section>
   </main>
 </body>
 </html>

@@ -6,6 +6,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+from proof_progress import proof_metrics, summarize
+
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("campaign", type=Path)
 parser.add_argument("--name", required=True)
@@ -89,6 +91,8 @@ with (args.campaign / "runs.jsonl").open() as records:
                         "cpu_seconds": point["cpu_seconds"],
                         "qualified": point["qualified"],
                         "quality": point.get("quality"),
+                        **{k: point[k] for k in ("proved", "obligations", "verification_seconds",
+                                                  "peak_rss_kib") if k in point},
                     })
         metric = run.get("physical_metric") or {}
         rows.append({
@@ -116,6 +120,7 @@ with (args.campaign / "runs.jsonl").open() as records:
             "model_requests": data.get("model_requests"),
             "tool_calls": data.get("tool_calls"),
             "trajectory": trajectory,
+            **summarize(trajectory, proof_metrics(path / "grade")),
             "comparison": comparison_conditions(path, replays),
             "metric_key": metric.get("key"),
             "metric_reference": metric.get("reference"),

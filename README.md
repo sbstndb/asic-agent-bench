@@ -60,6 +60,9 @@ test runs the reference solution and grader without calling a model.
 | [formal-gray](docs/tasks/formal-gray.html) | Formal | Prove Gray encoding, decoding and adjacency |
 | [formal-credit](docs/tasks/formal-credit.html) | Formal | Find a shortest counterexample |
 | [formal-fifo](docs/tasks/formal-fifo.html) | Formal | Construct an inductive FIFO refinement relation |
+| [lean-barrel](docs/tasks/lean-barrel.html) | Lean 4 | Build a mux chain and prove three shift modes |
+| [lean-booth](docs/tasks/lean-booth.html) | Lean 4 | Prove signed multiplication by induction |
+| [lean-rv32](docs/tasks/lean-rv32.html) | Lean 4 | Repair a pipeline refinement proof |
 | [lean-sat8](docs/tasks/lean-sat8.html) | Lean 4 | Prove equivalence of a saturating byte adder |
 | `arbiter-formal` | Formal | Prove a round-robin arbiter and detect faulty variants |
 | `tcm-macro` | Memory/ASAP7 | Place and route a 4 KiB TCM backed by four SRAM abstracts |
@@ -191,7 +194,17 @@ disk in place. The upgrade adds 12 GiB of sparse virtual capacity.
 Set `LEAN_ARCHIVE` to an existing
 release archive to avoid another download. The proof checker restricts
 the term language and tactics and records the actual axiom dependencies.
-The trust base includes native reduction via `Lean.ofReduceBool`.
+The two bit-vector missions allow native reduction via `Lean.ofReduceBool`.
+The induction missions exclude it.
+
+[Timed proof campaigns](configs/lean-progress.example.toml) sample changed
+workspaces every 30 seconds and collect explicit submissions. Use the unified
+disk and select a fresh output directory. Set `grader_root` for private packs.
+After replay, `scripts/export-campaign.py` exports verified prefixes and
+regressions. For Codex, `scripts/pilot-analysis.py` also joins timestamped
+usage with OpenRouter receipts when supplied. Omit `--inkling-pilot` for this
+cohort. The [measurement protocol](docs/methodologie.html) defines the clocks.
+Budget replay separately. Each distinct snapshot can recompile five prefixes.
 
 ### SystemC environment
 

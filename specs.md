@@ -63,7 +63,7 @@ time, cost, and turn count on simple fixes.
 | Verification microtasks | Signed overflow, final AXI-Stream byte, mid-transaction reset, FIFO assertion |
 | Tooling microtasks | Yosys top module, source ordering, JSON OpenROAD reports, incomplete CI reports |
 | Design for test | Scan-chain insertion, shift and capture, detection of injected stuck-at mutations |
-| Formal verification | Combinational equivalence, shortest counterexamples, inductive FIFO refinement, arbiter mutation checks and a Lean 4 bit-vector arithmetic theorem. Distinguish bounded evidence from an unbounded proof. |
+| Formal verification | Combinational equivalence, shortest counterexamples, inductive FIFO refinement, arbiter mutation checks and Lean 4 proofs of saturation, barrel shifting, Booth recoding and pipeline refinement. Distinguish bounded evidence from an unbounded proof. |
 | Transport components | Synchronous and asynchronous FIFOs, AXI-Stream converter with TKEEP and TLAST, AXI bridge with bursts and outstanding transactions |
 | Memory components | Multibank TCM or scratchpad with conflicts and arbitration, SRAM with ECC and scrubbing, physical integration of four 256×32 SRAM abstracts |
 | ASIC flow | Synthesis diagnosis, SDC repair, metric collection, and run comparison |
@@ -162,6 +162,11 @@ sessions.
 - Use wall time and, where applicable, **cumulative CPU time** as plot axes.
   Replay more checkpoints for small cases and use a common replay cadence for
   expensive flows.
+- For staged Lean missions, replay every observed source change and explicit
+  submission. Report the verified theorem prefix, best observed prefix,
+  regressions, elapsed time, guest CPU and available inference spend.
+  Keep verifier time and peak resident memory separate. Require the complete
+  proof for a pass. Never infer a pass from a partial milestone.
 - For PPA sweeps, compare at a common budget and record the number and duration
   of full routing runs. Let agents allocate their budget across diagnostics,
   exploration, and full builds.

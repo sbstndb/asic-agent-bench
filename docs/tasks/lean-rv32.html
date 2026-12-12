@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RV32 pipeline refinement · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/lean-rv32">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>Formal verification<span>/</span>lean-rv32</div>
+          <h1>RV32 pipeline refinement</h1>
+          <p>Repair proof blocks and establish architectural equivalence for every finite ready trace.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Machine-checked proof</dd></div>
+          <div><dt>Difficulty</dt><dd>Very hard</dd></div>
+          <div><dt>Agent limit</dt><dd>240 min</dd></div>
+          <div><dt>Verification</dt><dd>Formal proof</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
+      </nav>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <div class="case-intro">
+        <h2 id="overview-heading">Design brief</h2>
+        <p>Can a dependent instruction see the right operand while its producer still occupies writeback?</p>
+      </div>
+      <div class="exhibit">
+    <figure class="technical-figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Technical diagram, scroll horizontally if needed">
+        <a href="../assets/diagrams/lean-rv32.svg" title="Open full-size diagram"><img src="../assets/diagrams/lean-rv32.svg" alt="ADD x3,x1,x2 → BEQ x3,x0,+8 · x1 + x2 = 0"></a>
+      </div>
+      <figcaption>At cycle 3 the forwarded zero selects PC 12. The fetch at PC 8 is squashed. Cycle 4 retires the branch without executing the wrong path.</figcaption>
+    </figure>
+      </div>
+    </section>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p data-topic="Contract">Work on a decoded RV32 subset with ADD, LW and BEQ, 32-bit modular words, 5-bit register addresses, immutable instruction and data memories, and hardwired zero reads. The fetch stage holds a PC, execute holds an optional PC, and writeback holds a pending effect. A low ready freezes all stages. A redirect discards the younger fetch. Repair the failed starter tactics. Prove bypass, coherent-state preservation, retirement, trace induction and reset refinement in that order. The sequential machine advances only on a ready edge with valid writeback. All finite prefixes must agree, including arbitrary stalls. The goal is safety. Liveness, raw instruction decoding, stores, traps and RTL equivalence are outside scope.</p>
+      <p data-topic="Submission">Edit only the blocks between <code>-- BEGIN</code> and <code>-- END</code> in <code>Proof.lean</code>. Keep every marker and all surrounding text intact. Indent tactic lines by at least two spaces. Use Lean 4.22 and the supplied imports. Run <code>lean -j1 Proof.lean</code>. Submit a file of at most 32 KiB. No proof holes, additional declarations, comments inside blocks, metaprogramming or native_decide. The accepted tactic alphabet includes identifiers, spaces, digits and <code>.,:()[]{}⟨⟩=&lt;&gt;;|+*/!@←→·_-</code>.</p>
+      <p data-topic="Milestones">Work in declaration order. Use <code>bench-submit</code> to preserve a milestone. The final file must discharge every obligation. Each prefix has a 12-second verification limit.</p>
+    </article>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
+      <div class="table-wrap"><table class="protocol-table">
+      <thead><tr><th>Observable</th><th>Unit</th><th>Collection</th></tr></thead><tbody>
+      <tr><td>Verified prefix</td><td>0–5</td><td>Recheck successive prefixes in a fresh directory, stopping at the first failure. Inspect axiom dependencies.</td></tr>
+      <tr><td>Progress</td><td>Elapsed and CPU seconds</td><td>Replay changed snapshots after the session. Record current and best verified counts, first observations and drops. Only a complete proof passes.</td></tr>
+      <tr><td>Verification effort</td><td>Seconds and MiB</td><td>Time each Lean process separately. Report the highest child peak RSS observed so far. Grading time is separate from the agent budget.</td></tr>
+      </tbody></table></div>
+    </section>
+    <section aria-labelledby="reference-heading" id="reference">
+      <h2 id="reference-heading">Reference result</h2>
+      <p>The proof relates a three-stage Lean transition system to a sequential interpreter. Both share the decoded instruction semantics. No fairness assumption is required.</p>
+      <div class="table-wrap"><table class="protocol-table">
+      <thead><tr><th>Theorem</th><th>Verified</th><th>Prefix check (s)</th><th>Peak (MiB)</th></tr></thead>
+      <tbody><tr><td>bypass</td><td>1/5</td><td>0.574</td><td>509.4</td></tr><tr><td>preserve</td><td>2/5</td><td>1.588</td><td>512.6</td></tr><tr><td>retirement</td><td>3/5</td><td>1.806</td><td>516.9</td></tr><tr><td>trace</td><td>4/5</td><td>1.773</td><td>520.9</td></tr><tr><td>refinement</td><td>5/5</td><td>1.731</td><td>523.6</td></tr></tbody></table></div>
+      <p>One local offline reference run with one Lean worker. Each row recompiles the prefix. These times measure verification and depend on the machine.</p>
+    </section>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/lean-rv32">Task source</a> · <a href="https://lean-lang.org/doc/reference/latest/Basic-Types/Bitvectors/">Lean bit vectors</a></p>
+    </div>
+  </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="tlm-alu-codesign.html">SIMD ALU co-design ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
+</body>
+</html>
