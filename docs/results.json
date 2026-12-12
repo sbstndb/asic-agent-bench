@@ -1,6 +1,90 @@
 {
   "campaigns": [
     {
+      "name": "Qwen4 35B · through medium",
+      "runs": [
+        {
+          "task": "signed-add",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/qwen/qwen4-35b-a3b",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 20.944448,
+          "grader_wall_seconds": 0.5843596090562642,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 23.58,
+          "cost_usd": 0.001541508,
+          "input_tokens": 80095,
+          "cached_tokens": 69056,
+          "output_tokens": 1920,
+          "first_qualified_wall_seconds": 32,
+          "first_qualified_cpu_seconds": 12.269881,
+          "turns": 8,
+          "model_requests": 8,
+          "tool_calls": 7,
+          "trajectory": [
+            {
+              "wall_seconds": 32,
+              "cpu_seconds": 12.269881,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 8,
+              "logged_cost_usd": 0.001541508
+            },
+            {
+              "wall_seconds": 32,
+              "cpu_seconds": 12.359881,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 8,
+              "logged_cost_usd": 0.001541508
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "30f8e910d8803e86adec5d4155ff256dccf250a502eaab0e8f9820989e13cc14"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 45,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 2,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 8,
+          "cost_coverage": 8,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "iverilog": 2,
+            "vvp": 1
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "very-easy"
+        }
+      ],
+      "kind": "qwen4-through-medium-v1",
+      "planned": 32,
+      "finding": "Qwen4 35B uses the same sealed task inputs, graders and budgets as the through-medium Inkling campaign. Results appear after each completed and audited attempt. Costs can arrive later."
+    },
+    {
       "name": "Inkling 2 Mini · hard",
       "runs": [
         {
