@@ -111,3 +111,12 @@
   .rc-detail .rc-stats dd { font-size: .95rem; }
   .rc-detail button { padding: .45rem .7rem; }
 }
+.rc-detail .rc-outcome {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  padding: .65rem 0;
+  font-size: .88rem;
+}
+.rc-chart .rc-missing { stroke: #846020; }

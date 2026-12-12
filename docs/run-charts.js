@@ -7,7 +7,7 @@
     ? n.toLocaleString("en-US", {maximumFractionDigits: digits}) : "—";
   const units = (n, unit, digits) => finite(n) ? format(n, digits) + " " + unit : "—";
   const money = n => finite(n) ? "$" + format(n, 6) : "—";
-  const verdict = p => p.qualified === true ? "Pass" : p.qualified === false ? "Fail" : "Unknown";
+  const verdict = (p, run) => run.missing_at_all_checkpoints ? "Missing " + run.missing_at_all_checkpoints : p.qualified === true ? "Pass" : p.qualified === false ? "Fail" : "Unknown";
 
   function html(tag, cls, text) {
     const node = document.createElement(tag);
@@ -78,7 +78,7 @@
       const row = body.insertRow();
       row.insertCell().textContent = i + 1;
       for (const [key] of fields) row.insertCell().textContent = key === "qualified"
-        ? verdict(point) : format(point[key], key === "logged_cost_usd" ? 9 : 6);
+        ? verdict(point, run) : format(point[key], key === "logged_cost_usd" ? 9 : 6);
     });
     box.append(table);
     details.append(box);
@@ -91,12 +91,14 @@
     ["logged_cost_usd", "Cost", "Logged inference cost (USD)"]
   ];
 
-  function timeline(run, points) {
+  function timeline(run, points, final) {
     const box = html("div", "timeline");
     const available = axes.filter(([key]) => points.some(p => finite(p[key])));
     if (!available.length) return html("p","note","No checkpoint coordinates were recorded.");
     const proof = run.proof_progress || points.some(p => finite(p.proved));
-    const bands = [{label:"Checkpoint verdict", values:points.map(p =>
+    const missing = run.missing_at_all_checkpoints;
+    const bands = [{label:missing ? missing + " at capture" : "Intermediate verdict",
+      labels:missing ? ["Missing","Present"] : ["Fail","Pass"], values:points.map(p =>
       typeof p.qualified === "boolean" ? Number(p.qualified) : null), ticks:[0,1], binary:true}];
     if (proof) {
       const count = Math.max(1, ...points.map(p => p.obligations || p.proved || 0));
@@ -136,13 +138,18 @@
     next.setAttribute("aria-label","Next checkpoint");
     const status = html("output","reading");
     cursor.append(back,status,next);
-    box.append(header,chart,cursor);
-    const note = ["Steps retain the last observation until the next sample. Edits between samples are unknown."];
+    const summary = html("div","outcome");
+    const count = points.filter(p => p.qualified === true).length;
+    summary.append(html("span","",missing ? points.length + " incomplete snapshots" :
+      count + " of " + points.length + " snapshots passed"),
+      html("strong","", "Final submission · " + (final || "Unknown")));
+    box.append(header,summary,chart,cursor);
+    const note = ["The chart ends at the last snapshot. The final submission is graded separately and can include later edits."];
     if (bands.length > 1) note.push("Dashed lines track the best observed value.");
     if (run.metric_key) note.push("Only passing snapshots receive a score.");
     const ref = bands.find(b => finite(b.ref));
     if (ref) note.push("The dotted line marks the reference at " + format(ref.ref) + ".");
-    note.push("Elapsed time includes setup. Final grading is separate.");
+    note.push("Elapsed time includes setup.");
     box.append(html("p","note",note.join(" ")));
     let mark;
     function select(i) {
@@ -150,7 +157,7 @@
       back.disabled = i === 0;
       next.disabled = i === points.length-1;
       const p = points[i];
-      const info = ["Sample " + (i+1) + " / " + points.length,verdict(p),
+      const info = ["Sample " + (i+1) + " / " + points.length,verdict(p, run),
         units(p.wall_seconds,"s elapsed"), units(p.cpu_seconds,"s CPU")];
       if (finite(p.logged_cost_usd)) info.push(money(p.logged_cost_usd));
       if (finite(p.proved)) info.push(p.proved + " / " + p.obligations + " proved");
@@ -199,7 +206,7 @@
         for (const t of b.ticks) {
           svg(plot,"line",{x1:left,x2:right,y1:y(t),y2:y(t),class:"rc-grid"});
           svg(plot,"text",{x:left-9,y:y(t)+4,"text-anchor":"end"},
-            b.binary ? ["Fail","Pass"][t] : label(t));
+            b.binary ? b.labels[t] : label(t));
         }
         if (finite(b.ref)) svg(plot,"line",{x1:left,x2:right,y1:y(b.ref),y2:y(b.ref),class:"rc-ref"});
         let line = "", bestLine = "", best, gap = true;
@@ -216,7 +223,7 @@
           } else gap = true;
           if (finite(best)) bestLine += bestLine ? `H${px}V${y(best)}` : `M${px} ${y(best)}`;
         });
-        const cls = b.usage ? "rc-usage" : "rc-observed";
+        const cls = b.binary && missing ? "rc-missing" : b.usage ? "rc-usage" : "rc-observed";
         svg(plot,"path",{d:line,class:cls});
         if (bestLine) svg(plot,"path",{d:bestLine,class:"rc-best"});
         for (const [i,cx,cy] of dots) {
@@ -267,7 +274,7 @@
     const proof = run.proof_progress?.final;
     if (finite(proof?.proved)) root.append(html("p","note",
       `Final proof verified ${proof.proved} of ${proof.obligations} obligations.`));
-    if (points.length) root.append(timeline(run,points));
+    if (points.length) root.append(timeline(run,points,final));
     else root.append(html("p","note","No intermediate snapshots were recorded for this run."));
     root.append(dataTable(run,points));
     return root;

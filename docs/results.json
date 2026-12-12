@@ -5165,7 +5165,8 @@
           "tool_mentions": {},
           "nonzero_shell_results": 1,
           "difficulty": "hard",
-          "finding": "Area improved by 0.6%. Setup slack improved from −53.2135 to −47.3684 ps. This meets the relative timing rule but does not close timing. No candidate.json was present at the sampled checkpoints.",
+          "missing_at_all_checkpoints": "candidate.json",
+          "finding": "Area improved by 0.6%. Setup slack improved from −53.2135 to −47.3684 ps. This meets the relative timing rule but does not close timing. All 11 snapshots lacked candidate.json. The last two contained the winning settings as cand-u66m5.json. The agent copied that file to candidate.json about 50 seconds after the last snapshot. The final submission passed.",
           "physical_result": {
             "area_um2": 50.753,
             "setup_ps": -47.3684,
