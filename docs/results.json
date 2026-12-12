@@ -656,7 +656,7 @@
           "helper_route_attempts_without_end": null,
           "helper_route_wall_seconds": null,
           "cpu_seconds": 273.77,
-          "cost_usd": null,
+          "cost_usd": 0.052069188,
           "input_tokens": 3416011,
           "cached_tokens": 3102976,
           "output_tokens": 66606,
@@ -743,35 +743,40 @@
               "cpu_seconds": 227.97454,
               "qualified": true,
               "quality": 1,
-              "logged_requests": 45
+              "logged_requests": 45,
+              "logged_cost_usd": 0.039822816
             },
             {
               "wall_seconds": 453,
               "cpu_seconds": 238.660452,
               "qualified": true,
               "quality": 1,
-              "logged_requests": 47
+              "logged_requests": 47,
+              "logged_cost_usd": 0.045526128
             },
             {
               "wall_seconds": 483,
               "cpu_seconds": 244.804029,
               "qualified": true,
               "quality": 1,
-              "logged_requests": 54
+              "logged_requests": 54,
+              "logged_cost_usd": 0.048989196
             },
             {
               "wall_seconds": 514,
               "cpu_seconds": 247.278822,
               "qualified": true,
               "quality": 1,
-              "logged_requests": 60
+              "logged_requests": 60,
+              "logged_cost_usd": 0.052069188
             },
             {
               "wall_seconds": 514,
               "cpu_seconds": 247.352822,
               "qualified": true,
               "quality": 1,
-              "logged_requests": 60
+              "logged_requests": 60,
+              "logged_cost_usd": 0.052069188
             }
           ],
           "comparison": {
@@ -799,7 +804,8 @@
           "observed_regressions": 0,
           "native_turns": 1,
           "provider_requests": 60,
-          "cost_coverage": 44,
+          "cost_coverage": 60,
+          "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
             "verilator": 10,
             "iverilog": 33,

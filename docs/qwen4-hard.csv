@@ -6,4 +6,4 @@ tlm-watchdog,hard,Completed,,Grader failed,0.007364922,,120.392349,143,30.61,2,1
 tlm-quantum,hard,Completed,,Grader failed,0.019454808,,280.483346,302,42.67,26,5,0,0,924014,861696,36474,1,27,27,27,,,,,
 tlm-nb-response,hard,Completed,,Grader failed,0.024892536,,313.021964,335,47.72,38,7,0,0,1411196,1297152,39329,1,39,39,39,,,,,
 fifo-async,hard,Completed,,Grader failed,0.013821472,,169.592422,191,35.69,3,1,0,0,45943,26944,36002,1,3,4,4,,,,,
-axi-write-downsize,hard,Completed,,Valid,,423,494.615977,517,273.77,59,14,5,0,3416011,3102976,66606,1,60,60,44,,,,,
+axi-write-downsize,hard,Completed,,Valid,0.052069188,423,494.615977,517,273.77,59,14,5,0,3416011,3102976,66606,1,60,60,60,,,,,
