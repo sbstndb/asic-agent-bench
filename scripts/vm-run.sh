@@ -77,10 +77,10 @@ if (( prepare )); then
     disk="$output/base.qcow2"
     if (( prepare >= 3 )); then
         qemu-img create -f qcow2 -F qcow2 -b "$base" "$disk"
-        if (( prepare == 5 )); then qemu-img resize "$disk" +12G; fi
+        if (( prepare == 3 || prepare == 5 )); then qemu-img resize "$disk" +12G; fi
     elif (( prepare == 1 )); then
         qemu-img convert -f qcow2 -O qcow2 "$base" "$disk"
-        qemu-img resize "$disk" "${BENCH_DISK_SIZE:-30G}"
+        qemu-img resize "$disk" "${BENCH_DISK_SIZE:-42G}"
     else
         test -f "$disk" && test -w "$disk"
     fi
@@ -169,7 +169,7 @@ set -eu
 if (( $1 < 3 )); then
     sudo fstrim -av
     sudo apt-get update
-    sudo apt-get install -y docker.io docker-compose-v2 docker-buildx ca-certificates curl git make
+    sudo apt-get install -y docker.io docker-compose-v2 docker-buildx ca-certificates curl git make zstd
     sudo usermod -aG docker bench
     sudo systemctl enable --now docker
     curl -fsSL https://astral.sh/uv/install.sh | sh
@@ -178,8 +178,6 @@ if (( $1 < 3 )); then
     sudo env UV_TOOL_DIR=/opt/bench-tools UV_TOOL_BIN_DIR=/usr/local/bin UV_PYTHON_INSTALL_DIR=/opt/bench-python make tools UV_TOOL_ARGS=--reinstall
     sudo make image
     sudo make physical-image
-    sudo python3 environment-manifest.py asic-agent-bench-rtl:local
-    sudo python3 environment-manifest.py asic-agent-bench-physical:local
     sudo apt-get clean
 fi
 if [[ $1 == 5 ]]; then
@@ -189,8 +187,20 @@ else
     if [[ $1 == 4 ]]; then
         sudo bash images/preinstall.sh systemc
     else
+        if ! command -v zstd >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y zstd
+        fi
+        sudo make lean-image
         sudo bash images/preinstall.sh
+        sudo bash images/preinstall.sh lean
     fi
+fi
+# Catch incomplete upgrades before sealing a shared campaign base.
+if [[ $1 != 4 ]]; then
+    for family in rtl physical systemc lean; do
+        sudo python3 environment-manifest.py "asic-agent-bench-$family:local"
+    done
 fi
 sudo fstrim -av
 sudo cloud-init clean --logs

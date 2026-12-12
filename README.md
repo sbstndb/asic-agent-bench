@@ -135,7 +135,9 @@ of capture.
 To create the base disk from an Ubuntu 24.04 Cloud amd64 image, run
 `scripts/vm-run.sh --prepare UBUNTU-CLOUD.qcow2 OUTPUT`. The expected output
 is `OUTPUT/base.qcow2`. Preparation installs Harbor and prebuilds the images
-in the VM. The host needs x86-64 QEMU, qemu-img, xorriso, SSH, and access to
+in the VM. Use this same read-only disk for RTL, physical design, SystemC/TLM
+and Lean 4. Each trial starts a clean overlay and selects its own container.
+The default virtual capacity is 42 GiB. The host needs x86-64 QEMU, qemu-img, xorriso, SSH, and access to
 KVM. Set `BENCH_ACCEL=tcg` to use emulation. The guest uses host CPU
 features with KVM and QEMU's `max` CPU model with TCG. Override the CPU model
 with `BENCH_CPU_MODEL` when needed.
@@ -171,20 +173,22 @@ the network. Keep campaign inputs separate and review transcripts.
 ### Formal verification
 
 The three RTL proof missions and the arbiter monitor use Yosys SAT in the RTL image.
-For the optional [Lean 4.22.0](https://github.com/leanprover/lean4/releases/tag/v4.22.0)
-case, install zstd and curl on the x86-64 host. Build the RTL image first. The
+For the [Lean 4.22.0](https://github.com/leanprover/lean4/releases/tag/v4.22.0)
+controller grader, install zstd and curl on the x86-64 host. Build the RTL image first. The
 Lean extension verifies the release SHA-256 and uses the bundled CaDiCaL solver.
 
 ```sh
 make lean-image
 make smoke-lean
-scripts/vm-run.sh --add-lean PREINSTALLED.qcow2 lean-guest
 ```
 
-The last command extends a prepared VM with cached RTL harnesses. It adds
-12 GiB of virtual capacity to the new sparse overlay. Keep the parent image
-in place and allow space for the actual Docker layers on the host. Use
-`lean-guest/base.qcow2` for Lean runs. Set `LEAN_ARCHIVE` to an existing
+New VM builds include Lean automatically. To upgrade an older base that
+already includes RTL, physical design, SystemC and the four harnesses, run
+`scripts/vm-run.sh --add-lean PREINSTALLED.qcow2 .vm/unified` once.
+Use `.vm/unified/base.qcow2` for **all** subsequent campaigns. Keep its parent
+disk in place. The upgrade adds 12 GiB of sparse virtual capacity.
+
+Set `LEAN_ARCHIVE` to an existing
 release archive to avoid another download. The proof checker restricts
 the term language and tactics and records the actual axiom dependencies.
 The trust base includes native reduction via `Lean.ofReduceBool`.
@@ -201,7 +205,7 @@ The grader compiles the submitted header against the Ubuntu package of
 
 ### Preinstalled harnesses
 
-Preparation builds separate RTL and physical images for each CLI in
+Preparation caches all four task environments for each CLI in
 [preinstall.sh](images/preinstall.sh). The images share Node.js 22.24.0 and
 ripgrep. The build checks each CLI in a disposable container with networking
 disabled. Provider credentials are supplied at trial time.

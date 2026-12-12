@@ -18,6 +18,8 @@ where they meet the contract, without recruiting additional human baselines.
 - Run each session in an **x86-64 Linux VM**. The harness and agent have the
   privileges they need in the guest, including terminal access and the
   ability to install tools.
+- Use one read-only base disk for all task families, including SystemC/TLM
+  and Lean 4 with CaDiCaL. Task-specific containers share that VM base.
 - Preinstall RTL simulators, **Yosys, OpenROAD, and ASAP7** in a reproducible
   base image. ASAP7 is the first physical design target. Also support
   **SKY130** for suitable tasks and baselines.
