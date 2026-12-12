@@ -9,3 +9,4 @@ yosys-top,very-easy,Completed,,Valid,0.001547316,31,23.412042,48,23.51,4,2,2,0,4
 report-units,very-easy,Completed,,Valid,0.001210916,31,18.053936,40,21.92,3,1,1,0,37396,27392,1510,1,4,4,4,,,,,
 report-completeness,very-easy,Completed,,Valid,0.00668934,62,55.375598,78,24.34,7,2,1,0,96379,27200,6825,1,8,8,8,,,,,
 tlm-memory-tests,easy,Completed,,Grader failed,0.016262218,,202.326161,226,47.96,33,5,0,0,944603,918016,34037,1,30,30,30,,,,,The regression detected six of seven faulty memories with no false positives. A diagnostic replay identified the missed fault as clearing the high bit on writes.
+tlm-clint-reset,easy,Completed,,Valid,0.008734506,61,106.659236,131,45.73,35,5,4,0,755173,728832,14193,1,36,36,36,,,,,

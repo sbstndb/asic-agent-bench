@@ -149,9 +149,9 @@
           "cost_coverage": 8,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "vvp": 2,
             "iverilog": 2,
-            "verilator": 1
+            "verilator": 1,
+            "vvp": 2
           },
           "nonzero_shell_results": 0,
           "difficulty": "very-easy"
@@ -226,9 +226,9 @@
           "cost_coverage": 10,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "vvp": 3,
             "iverilog": 3,
-            "verilator": 2
+            "verilator": 2,
+            "vvp": 3
           },
           "nonzero_shell_results": 0,
           "difficulty": "very-easy"
@@ -469,9 +469,9 @@
           "cost_coverage": 10,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "vvp": 4,
             "iverilog": 4,
-            "verilator": 2
+            "verilator": 2,
+            "vvp": 4
           },
           "nonzero_shell_results": 0,
           "difficulty": "very-easy"
@@ -788,6 +788,105 @@
           "nonzero_shell_results": 4,
           "difficulty": "easy",
           "finding": "The regression detected six of seven faulty memories with no false positives. A diagnostic replay identified the missed fault as clearing the high bit on writes."
+        },
+        {
+          "task": "tlm-clint-reset",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/qwen/qwen4-35b-a3b",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 106.659236,
+          "grader_wall_seconds": 1.217616258887574,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 45.73,
+          "cost_usd": 0.008734506,
+          "input_tokens": 755173,
+          "cached_tokens": 728832,
+          "output_tokens": 14193,
+          "first_qualified_wall_seconds": 61,
+          "first_qualified_cpu_seconds": 18.776393,
+          "turns": 36,
+          "model_requests": 36,
+          "tool_calls": 35,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 13.254254,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 4,
+              "logged_cost_usd": 0.001465148
+            },
+            {
+              "wall_seconds": 61,
+              "cpu_seconds": 18.776393,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 14,
+              "logged_cost_usd": 0.00368661
+            },
+            {
+              "wall_seconds": 91,
+              "cpu_seconds": 24.891781,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 27,
+              "logged_cost_usd": 0.006475546
+            },
+            {
+              "wall_seconds": 121,
+              "cpu_seconds": 32.553423,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 36,
+              "logged_cost_usd": 0.008734506
+            },
+            {
+              "wall_seconds": 121,
+              "cpu_seconds": 32.662525,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 36,
+              "logged_cost_usd": 0.008734506
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 1800,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "a7fee5f246fb543dd865082e057bc79a1b423a80c148c91cb4aba4510d137f6f"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 131,
+          "checkpoint_count": 5,
+          "valid_checkpoints": 4,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 36,
+          "cost_coverage": 36,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 17
+          },
+          "nonzero_shell_results": 8,
+          "difficulty": "easy"
         }
       ],
       "kind": "qwen4-through-medium-v1",
