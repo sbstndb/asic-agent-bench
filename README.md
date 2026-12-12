@@ -343,6 +343,15 @@ graders, populate each `graders/TASK` with the corresponding `tasks/TASK/tests`
 directory contents. The published cohort reused eight private variants.
 See the [case measurements](docs/inkling-through-medium.csv).
 
+The [Qwen4 configuration](configs/qwen4-through-medium.example.toml) uses
+the same through-medium task order and budgets. The [hard Inkling
+configuration](configs/inkling-hard.example.toml) uses 4 GiB guests and a
+30-second capture interval by default. Per-case `[task_resources.TASK_ID]`
+tables override `ram_mib` and `checkpoint_seconds` with positive integers.
+The four physical cases use 10 GiB and 180 seconds between snapshots.
+The published non-blocking TLM result was regraded after adding the
+testbench's own socket and array includes. The candidate was unchanged.
+
 The published pilot uses the `inkling-pilot-v1` campaign kind for its
 single-attempt display. Verify the cohort and settings before using that view.
 See the [measurement protocol](docs/methodologie.html) for limitations.

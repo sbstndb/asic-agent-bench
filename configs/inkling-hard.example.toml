@@ -1,0 +1,56 @@
+[campaign]
+tasks = ["tlm-dma", "tlm-tensor-codesign", "tlm-tensor-cosim", "tlm-watchdog", "tlm-quantum", "tlm-nb-response", "fifo-async", "axi-write-downsize", "tcm-banked", "sram-ecc", "formal-fifo", "lean-booth", "posteda-adder-area", "ppa-gcd", "rv32-mini-ppa", "tcm-macro"]
+repeats = 1
+ram_mib = 4096
+vcpus = 2
+eda_threads = 2
+checkpoint_seconds = 30
+replay_checkpoints = true
+grader_root = "graders"
+
+[[profile]]
+name = "inkling"
+harness = "codex"
+model = "openrouter/thinkingmachines/inkling-2-mini"
+version = "0.177.1"
+credentials_file = "codex.env"
+
+[task_resources.posteda-adder-area]
+ram_mib = 10240
+checkpoint_seconds = 180
+
+[physical_metrics.posteda-adder-area]
+key = "finish__design__instance__area__stdcell"
+direction = "min"
+label = "Standard-cell area (µm²)"
+reference = 47.8078
+
+[task_resources.ppa-gcd]
+ram_mib = 10240
+checkpoint_seconds = 180
+
+[physical_metrics.ppa-gcd]
+key = "finish__design__instance__area__stdcell"
+direction = "min"
+label = "Standard-cell area (µm²)"
+reference = 51.0592
+
+[task_resources.rv32-mini-ppa]
+ram_mib = 10240
+checkpoint_seconds = 180
+
+[physical_metrics.rv32-mini-ppa]
+key = "finish__design__instance__area__stdcell"
+direction = "min"
+label = "Standard-cell area (µm²)"
+reference = 911.002
+
+[task_resources.tcm-macro]
+ram_mib = 10240
+checkpoint_seconds = 180
+
+[physical_metrics.tcm-macro]
+key = "finish__design__instance__area__stdcell"
+direction = "min"
+label = "Standard-cell area (µm²)"
+reference = 150.043

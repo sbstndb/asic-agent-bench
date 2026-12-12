@@ -56,6 +56,14 @@ for p in profiles:
         parser.error("each model profile must pin its harness version")
 if not profiles:
     parser.error("at least one profile is required")
+resources = config.get("task_resources", {})
+if not isinstance(resources, dict):
+    parser.error("task_resources must be a table")
+for task, spec in resources.items():
+    if task not in tasks or not isinstance(spec, dict) or set(spec) - {"ram_mib", "checkpoint_seconds"}:
+        parser.error("task_resources must select a campaign task and supported resource fields")
+    if any(type(n) is not int or n <= 0 for n in spec.values()):
+        parser.error("task_resources values must be positive integers")
 metrics = config.get("physical_metrics", {})
 for task, spec in metrics.items():
     if task not in tasks or not spec.get("key") or spec.get("direction") not in {"min", "max"}:
@@ -184,6 +192,7 @@ with ledger.open("a") as log:
         env["BENCH_INSTALL_ONLY"] = "1" if args.install_only else "0"
         if "eda_threads" in config["campaign"]:
             env["BENCH_EDA_THREADS"] = str(eda_threads)
+        settings = config["campaign"] | resources.get(run["task"], {})
         for key, var in (
             ("ram_mib", "BENCH_RAM_MIB"),
             ("vcpus", "BENCH_VCPUS"),
@@ -191,8 +200,8 @@ with ledger.open("a") as log:
             ("cpu_seconds", "BENCH_CPU_SECONDS"),
             ("agent_seconds", "BENCH_AGENT_SECONDS"),
         ):
-            if key in config["campaign"]:
-                env[var] = str(config["campaign"][key])
+            if key in settings:
+                env[var] = str(settings[key])
         if "version" in p:
             env["BENCH_HARNESS_VERSION"] = p["version"]
         if args.install_only:
