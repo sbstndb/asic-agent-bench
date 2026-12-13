@@ -7,3 +7,4 @@ tlm-delay,very-easy,Completed,,Grader failed,0.224104212,,176.190404,198,57.17,5
 axis-last,very-easy,Completed,,Valid,0.013011744,32,25.51141,48,23.01,8,1,1,0,86447,68608,3846,1,8,8,8,,,,,
 yosys-top,very-easy,Completed,,Valid,0.0076805,30,19.590173,42,22.5,7,1,1,0,69490,35632,770,1,7,7,7,,,,,
 report-units,very-easy,Completed,,Valid,0.007819008,31,17.883501,41,22.56,5,1,1,0,57483,46096,1638,1,6,6,6,,,,,
+report-completeness,very-easy,Completed,,Valid,0.023695575,30,56.577279,79,25.9,8,1,1,0,100315,46112,6069,1,9,9,9,,,,,
