@@ -1,6 +1,81 @@
 {
   "campaigns": [
     {
+      "name": "Qwen3.8 27B",
+      "runs": [
+        {
+          "task": "signed-add",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/qwen/qwen3.8-27b",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 25.589141,
+          "grader_wall_seconds": 0.3008039470296353,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 21.93,
+          "cost_usd": null,
+          "input_tokens": 79140,
+          "cached_tokens": 69706,
+          "output_tokens": 1856,
+          "first_qualified_wall_seconds": 31,
+          "first_qualified_cpu_seconds": 11.364602,
+          "turns": 8,
+          "model_requests": 8,
+          "tool_calls": 7,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 11.364602,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 5,
+              "logged_cost_usd": 0.006934792
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "30f8e910d8803e86adec5d4155ff256dccf250a502eaab0e8f9820989e13cc14"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 46,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 8,
+          "cost_coverage": 7,
+          "tool_mentions": {
+            "iverilog": 3,
+            "vvp": 2
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "very-easy"
+        }
+      ],
+      "kind": "qwen38-27b-v1",
+      "planned": 48,
+      "finding": "One attempt per task with Codex in the guest and OpenRouter routing. Costs use generation receipts."
+    },
+    {
       "name": "Qwen4 35B · hard",
       "runs": [
         {
