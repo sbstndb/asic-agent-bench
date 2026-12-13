@@ -12194,6 +12194,95 @@
           "first_qualified_wall_seconds": 31,
           "observed_regressions": 0,
           "comparison": null
+        },
+        {
+          "task": "lean-booth",
+          "difficulty": "hard",
+          "model": "gpt-6-luna",
+          "harness": "Codex + VM tool",
+          "harness_version": "0.177.1",
+          "provider": "ChatGPT",
+          "repeat": 1,
+          "execution": "Completed",
+          "verdict": "Valid",
+          "wall_seconds": 229.67,
+          "grader_wall_seconds": 2.4230027990415692,
+          "tool_calls": 16,
+          "cost_usd": null,
+          "input_tokens": 315486,
+          "cached_tokens": 243968,
+          "output_tokens": 10957,
+          "reasoning_output_tokens": 6013,
+          "checkpoint_count": 9,
+          "valid_checkpoints": 0,
+          "trajectory": [
+            {
+              "wall_seconds": 0,
+              "cpu_seconds": 0.141984,
+              "qualified": false,
+              "proved": 0,
+              "obligations": 3
+            },
+            {
+              "wall_seconds": 32,
+              "cpu_seconds": 1.332731,
+              "qualified": false,
+              "proved": 0,
+              "obligations": 3
+            },
+            {
+              "wall_seconds": 62,
+              "cpu_seconds": 3.224526,
+              "qualified": false,
+              "proved": 0,
+              "obligations": 3
+            },
+            {
+              "wall_seconds": 92,
+              "cpu_seconds": 4.285389,
+              "qualified": false,
+              "proved": 0,
+              "obligations": 3
+            },
+            {
+              "wall_seconds": 122,
+              "cpu_seconds": 7.090219,
+              "qualified": false,
+              "proved": 0,
+              "obligations": 3
+            },
+            {
+              "wall_seconds": 152,
+              "cpu_seconds": 8.482122,
+              "qualified": false,
+              "proved": 0,
+              "obligations": 3
+            },
+            {
+              "wall_seconds": 182,
+              "cpu_seconds": 9.19601,
+              "qualified": false,
+              "proved": 0,
+              "obligations": 3
+            },
+            {
+              "wall_seconds": 213,
+              "cpu_seconds": 11.136668,
+              "qualified": false,
+              "proved": 0,
+              "obligations": 3
+            },
+            {
+              "wall_seconds": 213,
+              "cpu_seconds": 11.216658,
+              "qualified": false,
+              "proved": 0,
+              "obligations": 3
+            }
+          ],
+          "first_qualified_wall_seconds": null,
+          "observed_regressions": 0,
+          "comparison": null
         }
       ]
     }
