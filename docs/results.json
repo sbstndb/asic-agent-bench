@@ -12515,7 +12515,9 @@
           ],
           "first_qualified_wall_seconds": 542,
           "observed_regressions": 0,
-          "comparison": null,
+          "comparison": {
+            "id": "a7a08387b1044fa723e0074a66f7ae3cb4babb9ad8983d1efcbad214a922a104"
+          },
           "metric_key": "finish__design__instance__area__stdcell",
           "metric_label": "Standard-cell area (µm²)",
           "metric_reference": 911.002,
@@ -14337,6 +14339,56 @@
             "area_um2": 51.0008,
             "setup_ps": -40.2296,
             "hold_ps": 46.9071,
+            "drc_errors": 0.0
+          }
+        },
+        {
+          "task": "rv32-mini-ppa",
+          "difficulty": "hard",
+          "model": "gpt-6.3-astra",
+          "reasoning_effort": "low",
+          "harness": "Codex + VM tool",
+          "harness_version": "0.177.1",
+          "provider": "ChatGPT",
+          "repeat": 1,
+          "execution": "Completed",
+          "verdict": "Valid",
+          "wall_seconds": 401.156,
+          "grader_wall_seconds": 216.82475330890156,
+          "tool_calls": 29,
+          "cost_usd": null,
+          "input_tokens": 674278,
+          "cached_tokens": 655488,
+          "output_tokens": 4080,
+          "reasoning_output_tokens": 469,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 1,
+          "trajectory": [
+            {
+              "wall_seconds": 0,
+              "cpu_seconds": 0.143993,
+              "qualified": false
+            },
+            {
+              "wall_seconds": 181,
+              "cpu_seconds": 235.233739,
+              "qualified": true,
+              "quality": 523.203
+            }
+          ],
+          "first_qualified_wall_seconds": 181,
+          "observed_regressions": 0,
+          "comparison": {
+            "id": "a7a08387b1044fa723e0074a66f7ae3cb4babb9ad8983d1efcbad214a922a104"
+          },
+          "metric_key": "finish__design__instance__area__stdcell",
+          "metric_label": "Standard-cell area (µm²)",
+          "metric_reference": 911.002,
+          "metric_direction": "min",
+          "physical_result": {
+            "area_um2": 523.203,
+            "setup_ps": 2761.47,
+            "hold_ps": 40.84,
             "drc_errors": 0.0
           }
         }
