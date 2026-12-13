@@ -22,3 +22,4 @@ tlm-fifo-cosim,medium,Completed,,Valid,0.1972025,121,343.000172,367,102.99,51,10
 tlm-gpio,medium,Completed,,Grader failed,0.145751865,,181.26861,204,39.11,29,5,0,0,961049,852704,32948,1,30,30,30,,,,,
 tlm-phase-checker,medium,Completed,,Grader failed,0.088933821,,104.418255,127,36.01,32,4,0,0,688635,611040,17877,1,32,32,32,,,,,
 tlm-dmi-cache,medium,Completed,,Grader failed,0.891550557,,491.744782,517,453.92,136,14,0,0,7948263,7639072,60675,1,134,134,134,,,,,
+tlm-uart,medium,Completed,,Grader failed,,,173.178611,196,81.33,40,6,0,0,1259333,1111664,41433,1,41,41,37,,,,,

@@ -1330,8 +1330,8 @@
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
             "yosys": 35,
-            "iverilog": 8,
             "vvp": 12,
+            "iverilog": 8,
             "verilator": 3
           },
           "nonzero_shell_results": 15,
@@ -2076,6 +2076,108 @@
             "g++": 63
           },
           "nonzero_shell_results": 8,
+          "difficulty": "medium"
+        },
+        {
+          "task": "tlm-uart",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/qwen/qwen3.6-35b-a3b",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Grader failed",
+          "execution": "Completed",
+          "wall_seconds": 173.178611,
+          "grader_wall_seconds": 1.0364338750950992,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 81.33,
+          "cost_usd": null,
+          "input_tokens": 1259333,
+          "cached_tokens": 1111664,
+          "output_tokens": 41433,
+          "first_qualified_wall_seconds": null,
+          "first_qualified_cpu_seconds": null,
+          "turns": 41,
+          "model_requests": 41,
+          "tool_calls": 40,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 11.708606,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 3,
+              "logged_cost_usd": 0.00494214
+            },
+            {
+              "wall_seconds": 61,
+              "cpu_seconds": 14.473463,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 12,
+              "logged_cost_usd": 0.029967228
+            },
+            {
+              "wall_seconds": 91,
+              "cpu_seconds": 17.614289,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 20
+            },
+            {
+              "wall_seconds": 122,
+              "cpu_seconds": 21.894936,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 27
+            },
+            {
+              "wall_seconds": 152,
+              "cpu_seconds": 25.654701,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 34
+            },
+            {
+              "wall_seconds": 182,
+              "cpu_seconds": 62.20471,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 40
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 3600,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "19f1d3d688f22606407ec82ec441f2292d7748e1c6466edd7e00c7f90df19345"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 196,
+          "checkpoint_count": 6,
+          "valid_checkpoints": 0,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 41,
+          "cost_coverage": 37,
+          "tool_mentions": {
+            "g++": 17
+          },
+          "nonzero_shell_results": 3,
           "difficulty": "medium"
         }
       ],
