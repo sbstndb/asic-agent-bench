@@ -10576,7 +10576,9 @@
           ],
           "first_qualified_wall_seconds": null,
           "observed_regressions": 0,
-          "comparison": null
+          "comparison": {
+            "id": "67bca6a31992fbb750a8ca21bab0023a772ef33b2b05539c5b74c204279da0d6"
+          }
         },
         {
           "task": "fifo-sync",
@@ -12520,7 +12522,9 @@
           ],
           "first_qualified_wall_seconds": null,
           "observed_regressions": 0,
-          "comparison": null
+          "comparison": {
+            "id": "67bca6a31992fbb750a8ca21bab0023a772ef33b2b05539c5b74c204279da0d6"
+          }
         }
       ]
     }

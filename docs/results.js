@@ -24,7 +24,8 @@
   const verdict = r => passed(r) ? "pass" : r.verdict === "Grader failed" ? "fail" : "other";
   const names = {pass:"Pass", fail:"Fail", other:"Unscored"};
   const modelKey = r => JSON.stringify([r.model, r.harness, r.harness_version]);
-  const modelLabel = r => r.model === "gpt-6-luna" ? "GPT-6 Luna" : r.model === "openrouter/thinkingmachines/inkling-2-mini" ?
+  const modelLabel = r => r.model === "gpt-6.3-astra" ? "GPT-6.3 Astra · Low" :
+    r.model === "gpt-6-luna" ? "GPT-6 Luna · High" : r.model === "openrouter/thinkingmachines/inkling-2-mini" ?
     "Inkling 2 Mini" : r.model === "openrouter/qwen/qwen4-35b-a3b" ? "Qwen4 35B" : r.model.replace(/^openrouter\//, "");
   const harness = r => [r.harness, r.harness_version].filter(Boolean).join(" ");
   const by = (items, key) => {
@@ -64,7 +65,11 @@
     const all = campaigns.flatMap((c,index) => c.runs.map((r,slot) => ({
       ...r, slot, campaign:index, info:catalogue.get(r.task) || {title:r.task,level:r.difficulty || "unknown",domain:"Other"}
     })));
+    const vmPair = ["luna-pilot-v1", "astra63-low-pilot-v1"];
+    const paired = all.filter(r => vmPair.includes(campaigns[r.campaign].kind));
     ui("scope").add(new Option("All current runs", "main"));
+    if (new Set(paired.map(modelKey)).size === 2)
+      ui("scope").add(new Option("Astra vs Luna · VM", "vm"));
     ui("scope").add(new Option("Standard harness only", "standard"));
     campaigns.forEach((c,i) => ui("scope").add(new Option(c.name,String(i))));
     if (campaigns.every(c => c.kind?.includes("-pilot-"))) ui("scope").value = "0";
@@ -75,11 +80,12 @@
     const size = 12;
     function changeScope() {
       const scope = ui("scope").value;
-      cohort = all.filter(r => scope === "main" ? campaigns[r.campaign].kind !== "inkling-pilot-v1"
+      cohort = all.filter(r => scope === "vm" ? vmPair.includes(campaigns[r.campaign].kind)
+        : scope === "main" ? campaigns[r.campaign].kind !== "inkling-pilot-v1"
         : scope === "standard" ? !campaigns[r.campaign].kind?.includes("-pilot-") : String(r.campaign) === scope);
       models = by(cohort,modelKey);
       selected.clear();
-      [...models.keys()].slice(0,3).forEach(key => selected.add(key));
+      [...models.keys()].slice(0,4).forEach(key => selected.add(key));
       ui("match").checked = selected.size > 1 && matching(
         cohort.filter(r => selected.has(modelKey(r))), selected).length > 0;
       ui("model").value = ui("verdict").value = ui("level").value = ui("domain").value = ui("query").value = "";
@@ -151,7 +157,7 @@
         }
         const identity = el("span",model);
         identity.append(el("small",harness(r)));
-        if (r.model === "gpt-6-luna") identity.append(el("small","Subscription · offline VM"));
+        if (r.provider === "ChatGPT") identity.append(el("small","Subscription · offline VM"));
         box.append(identity); first.append(box); tr.append(first);
         const rate = tr.insertCell();
         rate.append(el("strong",n ? stats.pass + " / " + n : "—"));
@@ -171,8 +177,8 @@
         const note = common
           ? "Scores use only selected models and cases with matching conditions. Unselected models show a dash."
           : "Select up to four model and harness combinations. Scores use all recorded attempts in the filters above. Coverage may differ.";
-        const pilot = scores.some(s => s.r.model === "gpt-6-luna");
-        m.append(el("p",pilot ? "Luna uses a separate VM tool. Select Standard harness only for matched Qwen and Inkling scores. " + note : note,"res-note"));
+        const pilot = scores.some(s => s.r.provider === "ChatGPT");
+        m.append(el("p",pilot ? "Astra and Luna use the same offline VM tool. Choose Astra vs Luna for their shared cases. " + note : note,"res-note"));
       }
     }
 
@@ -319,9 +325,10 @@
     const seriesKey = c => c && (c.kind || c.name);
     if (saved) {
       const current = campaigns.findIndex(c => seriesKey(c) === saved.scope);
-      if (saved.scope === "standard") ui("scope").value = "standard";
+      if (["standard","vm"].includes(saved.scope)) ui("scope").value = saved.scope;
       else if (current >= 0) ui("scope").value = String(current);
     } else if (linked) ui("scope").value = String(series);
+    else if (requested.get("scope") === "vm" && ui("scope").querySelector('[value="vm"]')) ui("scope").value = "vm";
     changeScope();
     if (saved) {
       for (const [k,v] of Object.entries(saved.filters)) ui(k).value = v;
@@ -378,7 +385,7 @@
       }
       const fields = ["level","domain","query","model","verdict","sort"];
       return {
-        scope:ui("scope").value === "standard" ? "standard" : seriesKey(campaigns[ui("scope").value]),
+        scope:["standard","vm"].includes(ui("scope").value) ? ui("scope").value : seriesKey(campaigns[ui("scope").value]),
         chosen:[...selected], modelCount:models.size, match:ui("match").checked,
         filters:Object.fromEntries(fields.map(k => [k,ui(k).value])),
         page,order,descending,opened,x:window.scrollX,y:window.scrollY
