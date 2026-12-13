@@ -12483,6 +12483,46 @@
           }
         }
       ]
+    },
+    {
+      "kind": "astra63-low-pilot-v1",
+      "name": "GPT-6.3 Astra · Low",
+      "planned": 48,
+      "finding": "Low reasoning effort. Codex ran on the host and executed shell commands through a dedicated tool in an offline guest. The task inputs and independent graders were checked against the prior campaigns. The execution path differs, so this pilot is excluded from matched comparisons. Subscription billing gives no per-run USD cost.",
+      "runs": [
+        {
+          "task": "signed-add",
+          "difficulty": "very-easy",
+          "model": "gpt-6.3-astra",
+          "reasoning_effort": "low",
+          "harness": "Codex + VM tool",
+          "harness_version": "0.177.1",
+          "provider": "ChatGPT",
+          "repeat": 1,
+          "execution": "Completed",
+          "verdict": "Valid",
+          "wall_seconds": 23.029,
+          "grader_wall_seconds": 0.28844928788021207,
+          "tool_calls": 2,
+          "cost_usd": null,
+          "input_tokens": 43830,
+          "cached_tokens": 37888,
+          "output_tokens": 374,
+          "reasoning_output_tokens": 0,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 0,
+          "trajectory": [
+            {
+              "wall_seconds": 0,
+              "cpu_seconds": 0.152975,
+              "qualified": false
+            }
+          ],
+          "first_qualified_wall_seconds": null,
+          "observed_regressions": 0,
+          "comparison": null
+        }
+      ]
     }
   ]
 }
