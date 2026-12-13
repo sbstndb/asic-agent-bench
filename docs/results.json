@@ -165,8 +165,8 @@
           "provider_requests": 9,
           "cost_coverage": 0,
           "tool_mentions": {
-            "iverilog": 3,
             "verilator": 1,
+            "iverilog": 3,
             "vvp": 2
           },
           "nonzero_shell_results": 1,
@@ -247,11 +247,111 @@
           "provider_requests": 19,
           "cost_coverage": 0,
           "tool_mentions": {
-            "iverilog": 3,
             "verilator": 1,
+            "iverilog": 3,
             "vvp": 1
           },
           "nonzero_shell_results": 2,
+          "difficulty": "very-easy"
+        },
+        {
+          "task": "tlm-axi-id",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/recursive/flint-v1.1:free",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 675.137516,
+          "grader_wall_seconds": 1.2206336460076272,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 62.2,
+          "cost_usd": null,
+          "input_tokens": 293149,
+          "cached_tokens": 259456,
+          "output_tokens": 6349,
+          "first_qualified_wall_seconds": 151,
+          "first_qualified_cpu_seconds": 14.212575,
+          "turns": 20,
+          "model_requests": 20,
+          "tool_calls": 19,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 11.255476,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2
+            },
+            {
+              "wall_seconds": 151,
+              "cpu_seconds": 14.212575,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 5
+            },
+            {
+              "wall_seconds": 182,
+              "cpu_seconds": 15.187456,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 7
+            },
+            {
+              "wall_seconds": 212,
+              "cpu_seconds": 16.288271,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 7
+            },
+            {
+              "wall_seconds": 302,
+              "cpu_seconds": 18.020774,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 8
+            },
+            {
+              "wall_seconds": 604,
+              "cpu_seconds": 22.873659,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 18
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "3e113683d3c27204029f318a67321f2a5690b20963026af4ad365db395b534ff"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 697,
+          "checkpoint_count": 6,
+          "valid_checkpoints": 5,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 20,
+          "cost_coverage": 0,
+          "tool_mentions": {
+            "g++": 6
+          },
+          "nonzero_shell_results": 4,
           "difficulty": "very-easy"
         }
       ],
