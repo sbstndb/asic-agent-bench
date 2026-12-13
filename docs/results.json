@@ -241,9 +241,9 @@
           "cost_coverage": 21,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
+            "verilator": 1,
             "vvp": 14,
-            "iverilog": 16,
-            "verilator": 1
+            "iverilog": 16
           },
           "nonzero_shell_results": 5,
           "difficulty": "very-easy"
@@ -476,9 +476,9 @@
           "cost_coverage": 13,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
+            "verilator": 2,
             "vvp": 5,
             "iverilog": 5,
-            "verilator": 2,
             "make": 1
           },
           "nonzero_shell_results": 0,
@@ -1335,8 +1335,8 @@
           "cost_coverage": 10,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "iverilog": 3,
             "verilator": 2,
+            "iverilog": 3,
             "vvp": 2
           },
           "nonzero_shell_results": 0,
@@ -1421,8 +1421,8 @@
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
             "yosys": 24,
-            "iverilog": 2,
             "verilator": 2,
+            "iverilog": 2,
             "vvp": 1
           },
           "nonzero_shell_results": 2,
@@ -1502,6 +1502,90 @@
           },
           "nonzero_shell_results": 0,
           "difficulty": "easy"
+        },
+        {
+          "task": "tlm-calibration",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/qwen/qwen3.8-27b",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 1127.466972,
+          "grader_wall_seconds": 5.966199459973723,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 568.6,
+          "cost_usd": 0.4814903,
+          "input_tokens": 6578079,
+          "cached_tokens": 6368000,
+          "output_tokens": 118503,
+          "first_qualified_wall_seconds": 151,
+          "first_qualified_cpu_seconds": 13.543239,
+          "turns": 82,
+          "model_requests": 82,
+          "tool_calls": 81,
+          "trajectory": [
+            {
+              "wall_seconds": 30,
+              "cpu_seconds": 10.647276,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.001221
+            },
+            {
+              "wall_seconds": 151,
+              "cpu_seconds": 13.543239,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 5,
+              "logged_cost_usd": 0.043046
+            },
+            {
+              "wall_seconds": 1145,
+              "cpu_seconds": 515.026571,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 82,
+              "logged_cost_usd": 0.4814903
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 5400,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "f112b3d9bdb19fd6b8f7c4b8b2ad133de480a297c6c65a6f3aae87ca205f39ae"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 1149,
+          "checkpoint_count": 3,
+          "valid_checkpoints": 2,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 82,
+          "cost_coverage": 82,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "verilator": 29,
+            "make": 10
+          },
+          "nonzero_shell_results": 3,
+          "difficulty": "medium"
         }
       ],
       "kind": "qwen38-27b-v1",
