@@ -9,3 +9,4 @@ yosys-top,very-easy,Completed,,Valid,0.0076805,30,19.590173,42,22.5,7,1,1,0,6949
 report-units,very-easy,Completed,,Valid,0.007819008,31,17.883501,41,22.56,5,1,1,0,57483,46096,1638,1,6,6,6,,,,,
 report-completeness,very-easy,Completed,,Valid,0.023695575,30,56.577279,79,25.9,8,1,1,0,100315,46112,6069,1,9,9,9,,,,,
 tlm-memory-tests,easy,Completed,,Grader failed,0.07759598,,345.039778,367,53.08,47,8,0,0,1219159,1116288,25747,1,46,46,46,,,,,
+tlm-clint-reset,easy,Completed,,Valid,0.06498042,31,84.934251,107,46.34,28,3,3,0,464914,391280,15429,1,26,26,26,,,,,
