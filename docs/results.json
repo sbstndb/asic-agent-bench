@@ -1,6 +1,95 @@
 {
   "campaigns": [
     {
+      "name": "Flint 1.1 (free)",
+      "runs": [
+        {
+          "task": "signed-add",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/recursive/flint-v1.1:free",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 272.637117,
+          "grader_wall_seconds": 0.4079703218303621,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 37.53,
+          "cost_usd": null,
+          "input_tokens": 95247,
+          "cached_tokens": 86016,
+          "output_tokens": 3066,
+          "first_qualified_wall_seconds": 91,
+          "first_qualified_cpu_seconds": 12.39112,
+          "turns": 10,
+          "model_requests": 10,
+          "tool_calls": 9,
+          "trajectory": [
+            {
+              "wall_seconds": 30,
+              "cpu_seconds": 11.191489,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 0,
+              "logged_cost_usd": 0.0
+            },
+            {
+              "wall_seconds": 91,
+              "cpu_seconds": 12.39112,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 3
+            },
+            {
+              "wall_seconds": 151,
+              "cpu_seconds": 13.284734,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 7
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "30f8e910d8803e86adec5d4155ff256dccf250a502eaab0e8f9820989e13cc14"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 295,
+          "checkpoint_count": 3,
+          "valid_checkpoints": 2,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 10,
+          "cost_coverage": 0,
+          "tool_mentions": {
+            "iverilog": 4,
+            "vvp": 3
+          },
+          "nonzero_shell_results": 1,
+          "difficulty": "very-easy"
+        }
+      ],
+      "kind": "flint11-v1",
+      "planned": 48,
+      "finding": "One attempt per task with Codex in the guest and OpenRouter routing. Costs use generation receipts."
+    },
+    {
       "name": "Qwen3.8 27B",
       "runs": [
         {
