@@ -1329,10 +1329,10 @@
           "cost_coverage": 82,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "iverilog": 8,
-            "verilator": 3,
             "vvp": 12,
-            "yosys": 35
+            "yosys": 35,
+            "iverilog": 8,
+            "verilator": 3
           },
           "nonzero_shell_results": 15,
           "difficulty": "easy"
@@ -1571,8 +1571,8 @@
           "cost_coverage": 27,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "g++": 1,
-            "verilator": 9
+            "verilator": 9,
+            "g++": 1
           },
           "nonzero_shell_results": 3,
           "difficulty": "medium"
@@ -1715,6 +1715,105 @@
             "g++": 2
           },
           "nonzero_shell_results": 5,
+          "difficulty": "medium"
+        },
+        {
+          "task": "tlm-gpio",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/qwen/qwen3.6-35b-a3b",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Grader failed",
+          "execution": "Completed",
+          "wall_seconds": 181.26861,
+          "grader_wall_seconds": 0.9438454960472882,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 39.11,
+          "cost_usd": 0.145751865,
+          "input_tokens": 961049,
+          "cached_tokens": 852704,
+          "output_tokens": 32948,
+          "first_qualified_wall_seconds": null,
+          "first_qualified_cpu_seconds": null,
+          "turns": 30,
+          "model_requests": 30,
+          "tool_calls": 29,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 11.670745,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 0,
+              "logged_cost_usd": 0.0
+            },
+            {
+              "wall_seconds": 92,
+              "cpu_seconds": 13.540498,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 6,
+              "logged_cost_usd": 0.027514275
+            },
+            {
+              "wall_seconds": 122,
+              "cpu_seconds": 15.485715,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 10,
+              "logged_cost_usd": 0.044493366
+            },
+            {
+              "wall_seconds": 152,
+              "cpu_seconds": 17.793291,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 17,
+              "logged_cost_usd": 0.077957334
+            },
+            {
+              "wall_seconds": 182,
+              "cpu_seconds": 21.286959,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 26,
+              "logged_cost_usd": 0.124575366
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 3600,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "e9bce55da9bafbd6e1dc9eb2196b9f26a9c1aa0c541a2989d202a945425ac310"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 204,
+          "checkpoint_count": 5,
+          "valid_checkpoints": 0,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 30,
+          "cost_coverage": 30,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 19
+          },
+          "nonzero_shell_results": 6,
           "difficulty": "medium"
         }
       ],
