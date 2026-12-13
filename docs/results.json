@@ -241,9 +241,9 @@
           "cost_coverage": 21,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
+            "verilator": 1,
             "vvp": 14,
-            "iverilog": 16,
-            "verilator": 1
+            "iverilog": 16
           },
           "nonzero_shell_results": 5,
           "difficulty": "very-easy"
@@ -476,9 +476,9 @@
           "cost_coverage": 13,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
+            "verilator": 2,
             "vvp": 5,
             "iverilog": 5,
-            "verilator": 2,
             "make": 1
           },
           "nonzero_shell_results": 0,
@@ -1335,8 +1335,8 @@
           "cost_coverage": 10,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "iverilog": 3,
             "verilator": 2,
+            "iverilog": 3,
             "vvp": 2
           },
           "nonzero_shell_results": 0,
@@ -1421,8 +1421,8 @@
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
             "yosys": 24,
-            "iverilog": 2,
             "verilator": 2,
+            "iverilog": 2,
             "vvp": 1
           },
           "nonzero_shell_results": 2,
@@ -2164,6 +2164,89 @@
             "g++": 22
           },
           "nonzero_shell_results": 1,
+          "difficulty": "medium"
+        },
+        {
+          "task": "tlm-uart",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/qwen/qwen3.8-27b",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 725.561476,
+          "grader_wall_seconds": 0.9228078660089523,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 54.12,
+          "cost_usd": 0.0393606,
+          "input_tokens": 271833,
+          "cached_tokens": 220800,
+          "output_tokens": 13548,
+          "first_qualified_wall_seconds": 724,
+          "first_qualified_cpu_seconds": 22.008683,
+          "turns": 15,
+          "model_requests": 15,
+          "tool_calls": 14,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 11.996244,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.0037479
+            },
+            {
+              "wall_seconds": 694,
+              "cpu_seconds": 19.483084,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 8,
+              "logged_cost_usd": 0.0224381
+            },
+            {
+              "wall_seconds": 724,
+              "cpu_seconds": 22.008683,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 11,
+              "logged_cost_usd": 0.0328254
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 3600,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "19f1d3d688f22606407ec82ec441f2292d7748e1c6466edd7e00c7f90df19345"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 747,
+          "checkpoint_count": 3,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 15,
+          "cost_coverage": 15,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 5
+          },
+          "nonzero_shell_results": 2,
           "difficulty": "medium"
         }
       ],
