@@ -1092,6 +1092,166 @@
           },
           "nonzero_shell_results": 8,
           "difficulty": "easy"
+        },
+        {
+          "task": "fifo-sync",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/qwen/qwen3.8-27b",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 591.586837,
+          "grader_wall_seconds": 0.2340610569808632,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 139.65,
+          "cost_usd": null,
+          "input_tokens": 2504348,
+          "cached_tokens": 2485228,
+          "output_tokens": 95880,
+          "first_qualified_wall_seconds": 573,
+          "first_qualified_cpu_seconds": 88.727088,
+          "turns": 41,
+          "model_requests": 41,
+          "tool_calls": 40,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 10.962341,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.00195635
+            },
+            {
+              "wall_seconds": 151,
+              "cpu_seconds": 15.801747,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 6,
+              "logged_cost_usd": 0.06137293
+            },
+            {
+              "wall_seconds": 181,
+              "cpu_seconds": 17.093731,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 11,
+              "logged_cost_usd": 0.0834569
+            },
+            {
+              "wall_seconds": 272,
+              "cpu_seconds": 73.289616,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 22,
+              "logged_cost_usd": 0.14446465
+            },
+            {
+              "wall_seconds": 302,
+              "cpu_seconds": 74.497476,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 23,
+              "logged_cost_usd": 0.1557576
+            },
+            {
+              "wall_seconds": 332,
+              "cpu_seconds": 75.523354,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 24,
+              "logged_cost_usd": 0.16676404
+            },
+            {
+              "wall_seconds": 362,
+              "cpu_seconds": 76.535326,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 26,
+              "logged_cost_usd": 0.19752874
+            },
+            {
+              "wall_seconds": 392,
+              "cpu_seconds": 77.290293,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 27,
+              "logged_cost_usd": 0.20759953
+            },
+            {
+              "wall_seconds": 452,
+              "cpu_seconds": 79.298176,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 28,
+              "logged_cost_usd": 0.22987539
+            },
+            {
+              "wall_seconds": 483,
+              "cpu_seconds": 80.700752,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 32,
+              "logged_cost_usd": 0.27549069
+            },
+            {
+              "wall_seconds": 573,
+              "cpu_seconds": 88.727088,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 36
+            },
+            {
+              "wall_seconds": 603,
+              "cpu_seconds": 99.485469,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 41
+            },
+            {
+              "wall_seconds": 603,
+              "cpu_seconds": 99.582462,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 41
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "28510a410a99430c992d404c09c98945c4ab8a107102852b2a2d7638b0d68d66"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 614,
+          "checkpoint_count": 13,
+          "valid_checkpoints": 3,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 41,
+          "cost_coverage": 33,
+          "tool_mentions": {
+            "iverilog": 26,
+            "vvp": 27
+          },
+          "nonzero_shell_results": 4,
+          "difficulty": "easy"
         }
       ],
       "kind": "qwen38-27b-v1",
