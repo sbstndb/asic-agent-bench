@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="catalogue.css">
   <link rel="stylesheet" href="results.css?v=compare6">
   <link rel="stylesheet" href="run-charts.css">
+  <link rel="stylesheet" href="identity.css">
   <script src="run-charts.js" defer></script>
   <script src="results.js?v=compare6" defer></script>
   <script src="catalogue.js" defer></script>
@@ -32,11 +33,20 @@
   <main>
     <section class="catalogue-intro" aria-labelledby="publication-title">
       <div class="wrap publication">
-        <h1 id="publication-title">ASIC Agent Bench</h1>
-        <p>Evaluate chip design agents on reproducible tasks in SystemC and TLM, RTL, verification, EDA tooling, and physical optimization.</p>
-        <div class="bench-actions"><a href="#resultats">Compare models ↓</a>
-        <a href="#catalogue">Explore test cases</a>
-        <a href="https://github.com/sbstndb/asic-agent-bench/blob/main/specs.md">Read the specification <span aria-hidden="true">↗</span></a></div>
+        <div class="bench-copy">
+          <div class="bench-kicker">Chip design <span>/</span> Agent evaluation</div>
+          <h1 id="publication-title">ASIC Agent Bench</h1>
+          <p>How well can an AI agent design a chip? Compare working designs, time, cost and silicon area across RTL, SystemC, formal verification and physical design tasks.</p>
+          <div class="bench-actions">
+            <a href="#resultats">Compare models <span aria-hidden="true">↓</span></a>
+            <a href="#catalogue">Explore cases</a>
+          </div>
+        </div>
+        <a class="bench-plate" href="tasks/tensorcore-2x2x2.html">
+          <span class="plate-die"><img src="assets/reference/tensorcore-2x2x2.png" alt="Detailed routing of the reference tensor core on ASAP7"></span>
+          <span class="plate-label"><span>ASAP7 · Reference</span><strong>2×2×2 tensor core ↗</strong></span>
+          <span class="plate-data"><span>Cell area <b>586.25 µm²</b></span><span>DRC violations <b>0</b></span></span>
+        </a>
       </div>
       <dl class="wrap bench-stack">
         <div><dt>Orchestration</dt><dd>Harbor</dd></div>
@@ -728,6 +738,7 @@
 
   <footer class="wrap footer">
     <a href="#publication-title">Back to top ↑</a>
+    <a href="https://github.com/sbstndb/asic-agent-bench/blob/main/specs.md">Benchmark specification ↗</a>
     <a href="https://arxiv.org/abs/2612.04375">IC-Atlas · reference protocol ↗</a>
   </footer>
 </body>

@@ -227,7 +227,7 @@
 .case-body #overview { border: 0; }
 .case-body > :is(section,article) > * { grid-column: 2; min-width: 0; margin-block: 0; }
 .case-body > :is(section,article) > :is(.case-intro,h2) { grid-column: 1; grid-row: 1; }
-.case-body h2 { font: 500 clamp(1.65rem,2.4vw,2.15rem)/1.12 Georgia,serif; margin: 0; scroll-margin-top: 5rem; }
+.case-body h2 { font: 710 clamp(1.5rem,2.2vw,2rem)/1.14 system-ui,sans-serif; margin: 0; scroll-margin-top: 5rem; }
 .case-body h2::before {
   content: counter(chapter, decimal-leading-zero) '  ━━━';
   color: var(--accent);
@@ -334,4 +334,37 @@
     color: var(--muted);
     text-align: left;
   }
+}
+
+/* Shared publication masthead and case pages */
+body {
+  --navy: #081637;
+  --blue: #0056a6;
+  --signal: #ffb31a;
+  --technical: ui-monospace, "Liberation Mono", monospace;
+}
+body .top .brand {color:var(--navy);letter-spacing:-.035em;font-weight:760;font-size:1.1rem}
+body .top nav a {color:#273e61;font-size:.88rem;text-decoration:none;font-weight:600}
+body .top nav a:hover {color:var(--blue);text-decoration:underline;text-underline-offset:.4em}
+body .top {border-bottom:1px solid #d5deeb;background:white}
+body.case-reader {--ink:#112444;--link:var(--blue);--line:#d3ddea;--accent:var(--blue);background:#fff}
+.case-reader .case-mast, .task-page > h1 {
+  background-color:var(--navy);
+  background-image:linear-gradient(100deg,#081637 32%,#0d2b5155),radial-gradient(#94caff44 .8px,transparent 1px);
+  background-size:auto,16px 16px;
+  color:white;
+}
+.case-mast .kicker {color:#87d3ff;letter-spacing:.04em}
+.case-mast .kicker span {color:var(--signal)}
+.case-mast .wrap h1 {font-weight:710;letter-spacing:-.05em}
+.case-mast .wrap dt {color:#97d7ff;flex:none;letter-spacing:.03em}
+.case-mast .wrap dl {background:#0b2045e6;border-top:2px solid var(--signal);padding:.75rem 1rem;margin:0}
+.case-reader .case-tabs a[aria-current] {border-color:#0877c7;color:var(--blue)}
+.case-reader .case-body [data-topic]::before {color:var(--blue)}
+.task-page > h1 {padding:clamp(1.35rem,4vw,2.4rem);border-left:5px solid var(--signal);letter-spacing:-.045em}
+.task-page {--ink:#112444;--link:var(--blue);color:var(--ink)}
+@media(max-width:740px) {
+  body .top .bar {align-items:flex-start;flex-direction:column;gap:.45rem;padding-block:.65rem}
+  body .top nav {gap:.4rem 1rem}
+  body .top nav a {font-size:.82rem;padding:.15rem 0}
 }
