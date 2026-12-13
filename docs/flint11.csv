@@ -3,3 +3,4 @@ signed-add,very-easy,Completed,,Valid,,91,272.637117,295,37.53,9,3,2,0,95247,860
 modulo-seven,very-easy,Completed,,Valid,,121,290.586411,312,37.59,8,4,2,0,88295,79104,4019,1,9,9,0,,,,,
 stall-register,very-easy,Completed,,Valid,,212,767.039069,790,63.81,18,3,2,0,241204,220288,7598,1,19,19,0,,,,,
 tlm-axi-id,very-easy,Completed,,Valid,,151,675.137516,697,62.2,19,6,5,0,293149,259456,6349,1,20,20,0,,,,,
+tlm-delay,very-easy,Trial failed,,Valid,,664,900.363189,923,71.04,39,3,2,0,778522,752000,8692,1,39,39,0,,,,,

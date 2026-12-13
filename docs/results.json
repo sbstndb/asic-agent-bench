@@ -353,10 +353,90 @@
           },
           "nonzero_shell_results": 4,
           "difficulty": "very-easy"
+        },
+        {
+          "task": "tlm-delay",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/recursive/flint-v1.1:free",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Trial failed",
+          "wall_seconds": 900.363189,
+          "grader_wall_seconds": 1.452988008968532,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 71.04,
+          "cost_usd": null,
+          "input_tokens": 778522,
+          "cached_tokens": 752000,
+          "output_tokens": 8692,
+          "first_qualified_wall_seconds": 664,
+          "first_qualified_cpu_seconds": 20.986678,
+          "turns": 39,
+          "model_requests": 39,
+          "tool_calls": 39,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 10.992926,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 0,
+              "logged_cost_usd": 0.0
+            },
+            {
+              "wall_seconds": 664,
+              "cpu_seconds": 20.986678,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 29
+            },
+            {
+              "wall_seconds": 845,
+              "cpu_seconds": 24.162573,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 37
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "b185a28ce07d4a7f3dc8a928e1680aa046a1f70863c00d6f6af4c50320910c66"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 923,
+          "checkpoint_count": 3,
+          "valid_checkpoints": 2,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 39,
+          "cost_coverage": 0,
+          "tool_mentions": {
+            "g++": 1
+          },
+          "nonzero_shell_results": 2,
+          "difficulty": "very-easy"
         }
       ],
       "kind": "flint11-v1",
-      "planned": 48,
+      "planned": 17,
       "finding": "One attempt per task with Codex in the guest and OpenRouter routing. Costs use generation receipts."
     },
     {
