@@ -10658,7 +10658,9 @@
           ],
           "first_qualified_wall_seconds": 32,
           "observed_regressions": 0,
-          "comparison": null,
+          "comparison": {
+            "id": "257d1183457eb1574696397ec8e80d921aaa3cdad4dbae63ef9e8a2d7d9d5650"
+          },
           "original_verdict": "Grader failed",
           "finding": "The original checker omitted a required initiator socket header. All three unchanged submissions passed after fixing the checker includes. The timeline shows the corrected replay."
         },
@@ -12944,6 +12946,46 @@
           "observed_regressions": 0,
           "comparison": {
             "id": "584e9963d33a942ed4077548983272e33b348aca75952de5199af5040d796b2e"
+          }
+        },
+        {
+          "task": "tlm-byte-enable",
+          "difficulty": "easy",
+          "model": "gpt-6.3-astra",
+          "reasoning_effort": "low",
+          "harness": "Codex + VM tool",
+          "harness_version": "0.177.1",
+          "provider": "ChatGPT",
+          "repeat": 1,
+          "execution": "Completed",
+          "verdict": "Valid",
+          "wall_seconds": 38.943,
+          "grader_wall_seconds": 1.2746809769887477,
+          "tool_calls": 3,
+          "cost_usd": null,
+          "input_tokens": 58805,
+          "cached_tokens": 52096,
+          "output_tokens": 1240,
+          "reasoning_output_tokens": 0,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 1,
+          "trajectory": [
+            {
+              "wall_seconds": 0,
+              "cpu_seconds": 0.122956,
+              "qualified": false
+            },
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 0.936942,
+              "qualified": true,
+              "quality": 1
+            }
+          ],
+          "first_qualified_wall_seconds": 31,
+          "observed_regressions": 0,
+          "comparison": {
+            "id": "257d1183457eb1574696397ec8e80d921aaa3cdad4dbae63ef9e8a2d7d9d5650"
           }
         }
       ]
