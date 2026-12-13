@@ -12283,6 +12283,47 @@
           "first_qualified_wall_seconds": null,
           "observed_regressions": 0,
           "comparison": null
+        },
+        {
+          "task": "posteda-adder-area",
+          "difficulty": "hard",
+          "model": "gpt-6-luna",
+          "harness": "Codex + VM tool",
+          "harness_version": "0.177.1",
+          "provider": "ChatGPT",
+          "repeat": 1,
+          "execution": "Completed",
+          "verdict": "Valid",
+          "wall_seconds": 139.059,
+          "grader_wall_seconds": 35.95688819605857,
+          "tool_calls": 9,
+          "cost_usd": null,
+          "input_tokens": 276731,
+          "cached_tokens": 220928,
+          "output_tokens": 2711,
+          "reasoning_output_tokens": 1270,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 0,
+          "trajectory": [
+            {
+              "wall_seconds": 0,
+              "cpu_seconds": 0.121,
+              "qualified": false
+            }
+          ],
+          "first_qualified_wall_seconds": null,
+          "observed_regressions": 0,
+          "comparison": null,
+          "metric_key": "finish__design__instance__area__stdcell",
+          "metric_label": "Standard-cell area (µm²)",
+          "metric_reference": 47.8078,
+          "metric_direction": "min",
+          "physical_result": {
+            "area_um2": 37.1644,
+            "setup_ps": 23.1538,
+            "hold_ps": 233.289,
+            "drc_errors": 0.0
+          }
         }
       ]
     }
