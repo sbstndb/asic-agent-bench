@@ -7,6 +7,7 @@ Codex, Pi, and OpenCode. OpenRouter provides a common model endpoint for
 comparisons between Pi and OpenCode.
 
 The [project specification](specs.md) defines the requirements and task catalogue. [Online catalogue](https://sbstndb.github.io/asic-agent-bench/docs/).
+See the [expansion proposals](roadmap.md) for future experiments and scoring ideas.
 
 ## Local validation
 
