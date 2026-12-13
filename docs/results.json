@@ -12401,7 +12401,9 @@
           ],
           "first_qualified_wall_seconds": null,
           "observed_regressions": 0,
-          "comparison": null,
+          "comparison": {
+            "id": "c0a0ec67068b18ebf19c2b67b04cbb14152152e509c11fa6f8782ad194405818"
+          },
           "metric_key": "finish__design__instance__area__stdcell",
           "metric_label": "Standard-cell area (µm²)",
           "metric_reference": 47.8078,
@@ -14230,6 +14232,50 @@
           "observed_regressions": 0,
           "comparison": {
             "id": "080a6e87b8f4a633f1c71a45279812d10ab37b0ce62112485bcaa35715d6c33f"
+          }
+        },
+        {
+          "task": "posteda-adder-area",
+          "difficulty": "hard",
+          "model": "gpt-6.3-astra",
+          "reasoning_effort": "low",
+          "harness": "Codex + VM tool",
+          "harness_version": "0.177.1",
+          "provider": "ChatGPT",
+          "repeat": 1,
+          "execution": "Completed",
+          "verdict": "Valid",
+          "wall_seconds": 158.519,
+          "grader_wall_seconds": 34.699789087986574,
+          "tool_calls": 23,
+          "cost_usd": null,
+          "input_tokens": 476796,
+          "cached_tokens": 452352,
+          "output_tokens": 2876,
+          "reasoning_output_tokens": 318,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 0,
+          "trajectory": [
+            {
+              "wall_seconds": 0,
+              "cpu_seconds": 0.125,
+              "qualified": false
+            }
+          ],
+          "first_qualified_wall_seconds": null,
+          "observed_regressions": 0,
+          "comparison": {
+            "id": "c0a0ec67068b18ebf19c2b67b04cbb14152152e509c11fa6f8782ad194405818"
+          },
+          "metric_key": "finish__design__instance__area__stdcell",
+          "metric_label": "Standard-cell area (µm²)",
+          "metric_reference": 47.8078,
+          "metric_direction": "min",
+          "physical_result": {
+            "area_um2": 27.0167,
+            "setup_ps": 23.0915,
+            "hold_ps": 232.697,
+            "drc_errors": 0.0
           }
         }
       ]
