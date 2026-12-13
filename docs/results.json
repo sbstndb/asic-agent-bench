@@ -10615,7 +10615,9 @@
           ],
           "first_qualified_wall_seconds": 31,
           "observed_regressions": 0,
-          "comparison": null
+          "comparison": {
+            "id": "c844dbf6fd472bafe1cc1f47b7ed4dd3f00500223fb75640f3f07dafb7a5979f"
+          }
         },
         {
           "task": "tlm-byte-enable",
@@ -12986,6 +12988,46 @@
           "observed_regressions": 0,
           "comparison": {
             "id": "257d1183457eb1574696397ec8e80d921aaa3cdad4dbae63ef9e8a2d7d9d5650"
+          }
+        },
+        {
+          "task": "fifo-sync",
+          "difficulty": "easy",
+          "model": "gpt-6.3-astra",
+          "reasoning_effort": "low",
+          "harness": "Codex + VM tool",
+          "harness_version": "0.177.1",
+          "provider": "ChatGPT",
+          "repeat": 1,
+          "execution": "Completed",
+          "verdict": "Valid",
+          "wall_seconds": 46.477,
+          "grader_wall_seconds": 0.23766686487942934,
+          "tool_calls": 4,
+          "cost_usd": null,
+          "input_tokens": 70356,
+          "cached_tokens": 58368,
+          "output_tokens": 1337,
+          "reasoning_output_tokens": 0,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 1,
+          "trajectory": [
+            {
+              "wall_seconds": 1,
+              "cpu_seconds": 0.129984,
+              "qualified": false
+            },
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 0.749941,
+              "qualified": true,
+              "quality": 1
+            }
+          ],
+          "first_qualified_wall_seconds": 31,
+          "observed_regressions": 0,
+          "comparison": {
+            "id": "c844dbf6fd472bafe1cc1f47b7ed4dd3f00500223fb75640f3f07dafb7a5979f"
           }
         }
       ]
