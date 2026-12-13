@@ -18,6 +18,13 @@
   <main class="wrap section task-page">
     <h1>Measurement protocol</h1>
     <section>
+      <h2>Reading the comparison</h2>
+      <p>The catalogue includes exercises outside the current 48-case campaign. Each score uses published attempts only. Missing runs do not count as failures. A model with fewer completed tasks may have faced an easier mix.</p>
+      <p>For a direct comparison, select models that share a harness setup and enable <strong>Matched conditions only</strong>. This keeps tasks with the same comparison identifier across every selected model. The offline Astra and Luna runs form a separate pair.</p>
+      <p>Median time measures the agent session. Total cost adds reported inference charges. A dash means that the cost is unavailable or incomplete, including for subscription runs. A measured zero is displayed as zero.</p>
+      <p>The final verdict comes from the submitted files. Checkpoint curves show periodic replays and can miss the final edit. A pass on a relative timing target can still have negative slack. See the task specification for the exact acceptance rule.</p>
+    </section>
+    <section>
       <h2>Agent session and evaluation</h2>
       <ol>
         <li>The controller creates a fresh VM overlay and sends the task brief, starting files, and required tools. Campaign verification and test stimuli stay on the controller.</li>

@@ -123,3 +123,53 @@
   .res-score td span { display: block; font-size: .77rem; }
 }
 #results-status { font-size: .86rem; color: var(--quiet, #47606b); font-variant-numeric: tabular-nums; }
+
+/* Comparison navigation and post-route data */
+.catalogue-page .publication h1 { font-size:clamp(2.6rem,6vw,5rem); letter-spacing:-.05em; }
+.bench-actions {display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-top:1.2rem}
+.bench-actions a,.bench-actions button {color:#16455a;background:white;border:1px solid #b5c8ca;border-radius:.35rem;padding:.65rem .85rem;font:600 .88rem/1.35 system-ui;text-decoration:none}
+.bench-actions a:first-child,.bench-actions button:hover,.bench-actions a:hover {background:#123d4c;color:white;border-color:#123d4c}
+#res-actions {margin:.75rem 0}
+#res-actions button {font-size:.87rem;font-weight:600}
+#res-models .res-scroll {max-height:none;overflow:visible}
+.res-score {width:100%}
+.res-score thead th {z-index:2}
+.res-score input[type=checkbox],#res-match {width:1.12rem;height:1.12rem;vertical-align:middle}
+.res-score label {cursor:pointer}
+.res-score tr:has(input:not(:checked)) > * {background:#eef1f0}
+.res-score td:last-child {white-space:nowrap}
+#res-silicon {margin:1.6rem 0;padding:1.25rem;background:white;border:1px solid var(--border);border-radius:.5rem;scroll-margin-top:1rem}
+#res-design {font-size:.94rem}
+.chip-row {display:grid;grid-template-columns:1.3fr 2fr 1fr 1fr .6fr;align-items:center;gap:1rem;padding:1rem 0;border-top:1px solid #dfe7e7;font-size:.88rem}
+.chip-area {font-weight:650;display:grid;gap:.4rem}
+.chip-area:after {content:"";height:.55rem;border-radius:2px;background:linear-gradient(to right,#087468 var(--width),#e6eeee var(--width))}
+.chip-warning {color:#a23320;font-weight:700}
+#res-cases-head {scroll-margin-top:1rem}
+#res-bars a {text-underline-offset:.2rem;font-weight:600}
+@media(max-width:900px){
+  .chip-row {grid-template-columns:auto auto auto;gap:.6rem;font-size:.81rem}
+  .chip-area,.chip-row a {grid-column:1/-1;font-size:.95rem}
+  #res-silicon {padding:.9rem}
+  .res-case .res-cell .res-verdict {flex:none;white-space:nowrap}
+  #res-models .res-score thead {z-index:2}
+  #res-models .res-score {table-layout:fixed}
+}
+@media(max-width:660px){
+  .catalogue-page .wrap {width:calc(100% - 2rem)}
+  #res-models .res-score thead tr {display:grid;grid-template-columns:repeat(3,1fr)}
+  .res-score thead th {padding:.55rem .4rem}
+  .res-score tbody th {padding:.85rem .55rem .4rem}
+  .res-score tbody td {padding:.4rem .55rem .8rem;vertical-align:top}
+  .res-score tbody th small {display:block;margin-left:0}
+  .res-score td span {color:var(--quiet)}
+  .res-score label {display:flex;gap:.4rem;align-items:center}
+  #res-actions button {padding:.55rem .6rem;font-size:.8rem}
+  #campaigns input[type=search],#campaigns select {font-size:1rem}
+  .res-controls {gap:.6rem}
+  #res-model {width:100%}
+  .chip-row span:not(.chip-area) {display:block;font-size:.74rem;line-height:1.5}
+}
+.campaign-progress {color:var(--quiet);font-size:.87rem}
+.campaign-progress summary {cursor:pointer;font-weight:600;padding:.5rem 0}
+#res-progress > div {display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;border-top:1px solid var(--border);padding:.55rem 0}
+.res-detail {scroll-margin-top:1rem}

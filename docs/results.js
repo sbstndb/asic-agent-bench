@@ -24,7 +24,8 @@
   const verdict = r => passed(r) ? "pass" : r.verdict === "Grader failed" ? "fail" : "other";
   const names = {pass:"Pass", fail:"Fail", other:"Unscored"};
   const modelKey = r => JSON.stringify([r.model, r.harness, r.harness_version]);
-  const modelLabel = r => r.model === "gpt-6.3-astra" ? "GPT-6.3 Astra · Low" :
+  const modelLabel = r => r.model === "openrouter/recursive/flint-v1.1:free" ? "Flint 1.1" :
+    r.model === "openrouter/qwen/qwen3.6-35b-a3b" ? "Qwen3.6 35B" : r.model === "gpt-6.3-astra" ? "GPT-6.3 Astra · Low" :
     r.model === "openrouter/qwen/qwen3.8-27b" ? "Qwen3.8 27B" :
     r.model === "gpt-6-luna" ? "GPT-6 Luna · High" : r.model === "openrouter/thinkingmachines/inkling-2-mini" ?
     "Inkling 2 Mini" : r.model === "openrouter/qwen/qwen4-35b-a3b" ? "Qwen4 35B" : r.model.replace(/^openrouter\//, "");
@@ -96,6 +97,8 @@
         const c = campaigns[i];
         if (c.finding) notes.add(c.finding);
         if (c.kind === "inkling-through-medium-v1") files.push(["inkling-through-medium.csv","Inkling through medium · CSV"]);
+        if (c.kind === "flint11-v1") files.push(["flint11.csv","Flint 1.1 · CSV"]);
+        if (c.kind === "qwen36-35b-v1") files.push(["qwen36-35b.csv","Qwen3.6 35B · CSV"]);
         if (c.kind === "qwen38-27b-v1") files.push(["qwen38-27b.csv","Qwen3.8 27B · CSV"]);
         if (c.kind === "qwen4-through-medium-v1") files.push(["qwen4-through-medium.csv","Qwen4 through medium · CSV"]);
         if (c.kind === "inkling-hard-v1") files.push(["inkling-hard.csv","Inkling hard · CSV"]);
@@ -178,10 +181,40 @@
       if (multiple) {
         const note = common
           ? "Scores use only selected models and cases with matching conditions. Unselected models show a dash."
-          : "Scores use all recorded attempts in the filters above. Coverage may differ.";
+          : "Scores include all filtered attempts. Coverage varies. Check models to compare their runs below.";
         const pilot = scores.some(s => s.r.provider === "ChatGPT");
-        m.append(el("p",pilot ? "Astra and Luna use the same offline VM tool. Choose Astra vs Luna for their shared cases. " + note : note,"res-note"));
+        m.append(el("p",pilot ? "Astra and Luna use the same offline VM tool. Use the Astra vs Luna campaign to compare them directly. " + note : note,"res-note"));
       }
+    }
+
+    function drawPhysical(rows) {
+      const designs = by(rows.filter(r => Number.isFinite(r.physical_result?.area_um2)),r => r.task);
+      const pick = ui("design"), previousDesign = pick.value;
+      ui("silicon").hidden = ui("chip").hidden = !designs.size;
+      pick.replaceChildren(...Array.from(designs, ([task, runs]) => new Option(runs[0].info.title,task)));
+      if (!designs.size) return;
+      if (designs.has(previousDesign)) pick.value = previousDesign;
+      pick.onchange = () => {
+        const runs = designs.get(pick.value).slice().sort((a,b) => a.physical_result.area_um2-b.physical_result.area_um2);
+        const max = runs.at(-1).physical_result.area_um2 || 1;
+        const fmt = n => Number.isFinite(n) ? n.toFixed(2) : "—";
+        ui("bars").replaceChildren(...runs.map(r => {
+          const row = el("div",null,"chip-row"), v = r.physical_result;
+          const link = el("a",modelLabel(r));
+          link.href = "?" + new URLSearchParams({series:campaigns[r.campaign].kind,case:r.task,attempt:r.slot}) + "#resultats";
+          const bar = el("span",fmt(v.area_um2)+" µm²","chip-area");
+          bar.style.setProperty("--width",100*v.area_um2/max+"%");
+          row.append(link,bar);
+          for (const [label,value] of [["Setup",v.setup_ps],["Hold",v.hold_ps],["DRC",v.drc_errors]]) {
+            const drc = label === "DRC";
+            const stat = el("span",label+" "+(drc ? value ?? "—" : fmt(value)+" ps"));
+            if (drc ? value > 0 : value < 0) stat.className = "chip-warning";
+            row.append(stat);
+          }
+          return row;
+        }));
+      };
+      pick.onchange();
     }
 
     function drawCases(rows) {
@@ -191,6 +224,7 @@
       const subset = rows.filter(r => selected.has(modelKey(r)));
       const comparable = multi ? matching(subset,selected) : subset;
       const matched = new Set(comparable);
+      drawPhysical(multi && ui("match").checked ? comparable : subset);
       const tasks = by(multi && ui("match").checked ? comparable : subset,r => r.task);
       const filter = ui("verdict").value;
       const mode = ui("sort").value;
@@ -205,8 +239,8 @@
         return max(b,k)-max(a,k);
       });
       ui("count").textContent = cases.length + (cases.length === 1 ? " case" : " cases");
-      ui("guide").textContent = multi
-        ? "Select a verdict to inspect its evolution. A dash means no run. Unmatched cases differ in coverage or measurement conditions."
+      ui("guide").textContent = multi && ui("match").checked && !comparable.length ? "No shared conditions. Select fewer models or turn off matched conditions." : multi
+        ? "Select a verdict to see the run history. A dash means no run. Unmatched means the models lack a shared evaluation setup or a run is missing."
         : "Select a case to see its progress over time, CPU use and cost.";
       const matrix = ui("matrix");
       const header = el("div",null,"res-row res-labels");
@@ -271,7 +305,8 @@
           }
           head.append(actions);
           content.append(head,view); show(which[0]);
-          if (item.getBoundingClientRect().top > innerHeight * 0.24) item.scrollIntoView({block:"start"});
+          if (multi && content.getBoundingClientRect().top > innerHeight * 0.65) content.scrollIntoView({block:"start"});
+          else if (item.getBoundingClientRect().top > innerHeight * 0.24) item.scrollIntoView({block:"start"});
         }
         if (multi) line.append(name);
         for (const key of keys) {
@@ -315,10 +350,21 @@
     function reset(preferredPage = 0) {
       const rows = cohort.filter(r => (!ui("level").value || ui("level").value === r.info.level)
         && (!ui("domain").value || ui("domain").value === r.info.domain)
-        && norm(r.info.title+" "+r.task).includes(norm(ui("query").value.trim())));
+        && (catalogue.has(ui("query").value.trim()) ? r.task === ui("query").value.trim() : norm(r.info.title+" "+r.task).includes(norm(ui("query").value.trim()))));
       page = Number.isInteger(preferredPage) ? preferredPage : 0;
       drawModels(rows); drawCases(rows);
     }
+    ui("clear").onclick = () => {
+      ui("scope").value = "main";
+      ui("sort").selectedIndex = 0;
+      order = "pass"; descending = true;
+      changeScope();
+      const url = new URL(location.href);
+      for (const key of ["task","series","attempt","case","scope"]) url.searchParams.delete(key);
+      history.replaceState(null,"",url);
+    };
+    ui("jump").onclick = () => ui("cases-head").scrollIntoView();
+    ui("chip").onclick = () => ui("silicon").scrollIntoView();
     ui("scope").onchange = changeScope;
     for (const field of ["level","domain","query","model","match","verdict","sort"]) ui(field).oninput = reset;
     const requested = new URLSearchParams(location.search);
@@ -335,12 +381,13 @@
     changeScope();
     if (saved) {
       for (const [k,v] of Object.entries(saved.filters)) ui(k).value = v;
-      const keep = saved.chosen.filter(key => models.has(key));
+      const keep = saved.allSelected ? [...models.keys()] : saved.chosen.filter(key => models.has(key));
       if (keep.length && saved.modelCount > 1) {
         selected.clear();
         keep.forEach(key => selected.add(key));
         ui("match").checked = saved.match;
       }
+      if ([...ui("design").options].some(o => o.value === saved.design)) ui("design").value = saved.design;
       order = saved.order;
       descending = saved.descending;
       reset(saved.page);
@@ -360,6 +407,10 @@
         [...item.querySelectorAll(".rc-axes button")].find(axis => axis.textContent === previous.axis)?.click();
       }
       window.scrollTo(saved.x,saved.y);
+    } else if (!linked && catalogue.has(requested.get("task"))) {
+      ui("query").value = requested.get("task");
+      ui("match").checked = false;
+      reset();
     } else if (linked) {
       selected.clear();
       selected.add(modelKey(target));
@@ -389,9 +440,9 @@
       const fields = ["level","domain","query","model","verdict","sort"];
       return {
         scope:["standard","vm"].includes(ui("scope").value) ? ui("scope").value : seriesKey(campaigns[ui("scope").value]),
-        chosen:[...selected], modelCount:models.size, match:ui("match").checked,
+        allSelected:selected.size === models.size, chosen:[...selected], modelCount:models.size, match:ui("match").checked,
         filters:Object.fromEntries(fields.map(k => [k,ui(k).value])),
-        page,order,descending,opened,x:window.scrollX,y:window.scrollY
+        design:ui("design").value,page,order,descending,opened,x:window.scrollX,y:window.scrollY
       };
     };
   }
@@ -412,12 +463,17 @@
         snapshot = build(campaigns, snapshot?.());
         document.getElementById("campaigns").hidden = false;
         previous = source;
-        const progress = campaigns.filter(c => c.planned).map(c =>
-          c.name+" · "+c.runs.length+"/"+c.planned+" published");
-        status.dataset.progress = progress.join("   /   ");
+        const series = campaigns.filter(c => c.kind !== "inkling-pilot-v1");
+        const current = series.flatMap(c => c.runs);
+        ui("progress").replaceChildren(...series.map(c => {
+          const line = el("div",c.name);
+          line.append(el("strong",c.runs.length + (c.planned ? " / "+c.planned : "") + " published"));
+          return line;
+        }));
+        status.dataset.progress = by(current,modelKey).size+" model configurations · "+by(current,r=>r.task).size+" cases · "+current.length+" runs";
       }
       const clock = new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
-      status.textContent = [status.dataset.progress,"Checked "+clock+" · Auto-refresh every minute"].filter(Boolean).join("   /   ");
+      status.textContent = [status.dataset.progress,"Checked "+clock+" · Refreshes every minute"].filter(Boolean).join(" · ");
     } catch (error) {
       console.error(error);
       status.textContent = previous ? "Showing the last available results. Retrying in one minute." : "Campaign data is temporarily unavailable.";

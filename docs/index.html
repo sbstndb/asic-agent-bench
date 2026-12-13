@@ -9,10 +9,10 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="task.css">
   <link rel="stylesheet" href="catalogue.css">
-  <link rel="stylesheet" href="results.css?v=multi5">
+  <link rel="stylesheet" href="results.css?v=compare6">
   <link rel="stylesheet" href="run-charts.css">
   <script src="run-charts.js" defer></script>
-  <script src="results.js?v=multi5" defer></script>
+  <script src="results.js?v=compare6" defer></script>
   <script src="catalogue.js" defer></script>
 </head>
 <body class="catalogue-page">
@@ -34,7 +34,9 @@
       <div class="wrap publication">
         <h1 id="publication-title">ASIC Agent Bench</h1>
         <p>Evaluate chip design agents on reproducible tasks in SystemC and TLM, RTL, verification, EDA tooling, and physical optimization.</p>
-        <a href="https://github.com/sbstndb/asic-agent-bench/blob/main/specs.md">Read the specification <span aria-hidden="true">↗</span></a>
+        <div class="bench-actions"><a href="#resultats">Compare models ↓</a>
+        <a href="#catalogue">Explore test cases</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/blob/main/specs.md">Read the specification <span aria-hidden="true">↗</span></a></div>
       </div>
       <dl class="wrap bench-stack">
         <div><dt>Orchestration</dt><dd>Harbor</dd></div>
@@ -670,6 +672,12 @@
         </div>
         <p id="results-status" role="status">Loading campaign measurements…</p>
         <div id="campaigns" hidden>
+          <details class="campaign-progress"><summary>Publication progress by campaign</summary><div id="res-progress"></div></details>
+          <div class="bench-actions" id="res-actions">
+            <button type="button" id="res-clear">Reset comparison</button>
+            <button type="button" id="res-jump">Case results ↓</button>
+            <button type="button" id="res-chip" hidden>Physical results ↓</button>
+          </div>
           <div class="res-controls">
             <label>Campaign<select id="res-scope"></select></label>
             <label>Difficulty<select id="res-level"><option value="">All levels</option></select></label>
@@ -681,6 +689,13 @@
             <input id="res-model" aria-label="Filter models and harnesses" type="search" placeholder="Model or harness">
           </div>
           <div id="res-models"></div>
+          <section id="res-silicon" hidden aria-labelledby="silicon-title">
+            <div class="res-head"><h3 id="silicon-title">Post-route measurements</h3>
+            <select id="res-design" aria-label="Physical design"></select></div>
+            <p class="res-note">Standard-cell area in µm² excludes SRAM macros. Bars start at zero. Negative slack means a timing violation, even when the task passes. Compare area alongside throughput and latency.</p>
+            <div id="res-bars"></div>
+            <p class="res-note">Only selected runs with published area measurements appear here. Select a model name to inspect its run.</p>
+          </section>
           <div class="res-head" id="res-cases-head">
             <h3 tabindex="-1" id="res-count" aria-live="polite"></h3>
             <div class="res-options">
@@ -712,7 +727,7 @@
   </main>
 
   <footer class="wrap footer">
-    <span>ASIC Agent Bench</span>
+    <a href="#publication-title">Back to top ↑</a>
     <a href="https://arxiv.org/abs/2612.04375">IC-Atlas · reference protocol ↗</a>
   </footer>
 </body>

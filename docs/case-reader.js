@@ -1,3 +1,9 @@
+const resultsLink = document.querySelector('nav a[href="../#resultats"]');
+if (resultsLink) {
+  const task = location.pathname.split("/").pop().replace(/\.html$/, "");
+  resultsLink.href = "../?task=" + encodeURIComponent(task) + "#resultats";
+  resultsLink.textContent = "Case results";
+}
 // Keep the section index in sync when a reader scrolls or follows a deep link.
 (() => {
   const links = [...document.querySelectorAll('.case-tabs a')];
