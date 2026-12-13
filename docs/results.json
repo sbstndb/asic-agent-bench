@@ -12324,6 +12324,57 @@
             "hold_ps": 233.289,
             "drc_errors": 0.0
           }
+        },
+        {
+          "task": "ppa-gcd",
+          "difficulty": "hard",
+          "model": "gpt-6-luna",
+          "harness": "Codex + VM tool",
+          "harness_version": "0.177.1",
+          "provider": "ChatGPT",
+          "repeat": 1,
+          "execution": "Completed",
+          "verdict": "Valid",
+          "wall_seconds": 528.394,
+          "grader_wall_seconds": 54.336586490040645,
+          "tool_calls": 20,
+          "cost_usd": null,
+          "input_tokens": 1107983,
+          "cached_tokens": 1053184,
+          "output_tokens": 8077,
+          "reasoning_output_tokens": 4050,
+          "checkpoint_count": 3,
+          "valid_checkpoints": 0,
+          "trajectory": [
+            {
+              "wall_seconds": 0,
+              "cpu_seconds": 0.136,
+              "qualified": false
+            },
+            {
+              "wall_seconds": 181,
+              "cpu_seconds": 125.490848,
+              "qualified": false
+            },
+            {
+              "wall_seconds": 361,
+              "cpu_seconds": 267.874743,
+              "qualified": false
+            }
+          ],
+          "first_qualified_wall_seconds": null,
+          "observed_regressions": 0,
+          "comparison": null,
+          "metric_key": "finish__design__instance__area__stdcell",
+          "metric_label": "Standard-cell area (µm²)",
+          "metric_reference": 51.0592,
+          "metric_direction": "min",
+          "physical_result": {
+            "area_um2": 51.0592,
+            "setup_ps": -53.2135,
+            "hold_ps": 46.777,
+            "drc_errors": 0.0
+          }
         }
       ]
     }
