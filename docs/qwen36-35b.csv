@@ -24,3 +24,4 @@ tlm-phase-checker,medium,Completed,,Grader failed,0.088933821,,104.418255,127,36
 tlm-dmi-cache,medium,Completed,,Grader failed,0.891550557,,491.744782,517,453.92,136,14,0,0,7948263,7639072,60675,1,134,134,134,,,,,
 tlm-uart,medium,Completed,,Grader failed,0.145033524,,173.178611,196,81.33,40,6,0,0,1259333,1111664,41433,1,41,41,41,,,,,
 tlm-router,medium,Completed,,Valid,0.16468405,272,534.102377,556,68.15,41,10,5,0,1191496,689584,47931,1,33,33,33,,,,,
+axis-downsize,medium,Completed,,Grader failed,0.212361928,,491.609772,514,413.26,31,8,0,0,1468071,1322464,58332,1,31,31,31,,,,,
