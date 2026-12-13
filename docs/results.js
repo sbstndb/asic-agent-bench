@@ -86,7 +86,7 @@
         : scope === "standard" ? !campaigns[r.campaign].kind?.includes("-pilot-") : String(r.campaign) === scope);
       models = by(cohort,modelKey);
       selected.clear();
-      [...models.keys()].slice(0,4).forEach(key => selected.add(key));
+      [...models.keys()].forEach(key => selected.add(key));
       ui("match").checked = selected.size > 1 && matching(
         cohort.filter(r => selected.has(modelKey(r))), selected).length > 0;
       ui("model").value = ui("verdict").value = ui("level").value = ui("domain").value = ui("query").value = "";
@@ -147,7 +147,7 @@
         const box = el("label");
         if (multiple) {
           const check = el("input"); check.type = "checkbox"; check.checked = selected.has(key);
-          check.disabled = check.checked ? selected.size === 1 : selected.size >= 4;
+          check.disabled = check.checked && selected.size === 1;
           check.onchange = () => {
             if (check.checked) selected.add(key); else selected.delete(key);
             reset();
@@ -178,7 +178,7 @@
       if (multiple) {
         const note = common
           ? "Scores use only selected models and cases with matching conditions. Unselected models show a dash."
-          : "Select up to four model and harness combinations. Scores use all recorded attempts in the filters above. Coverage may differ.";
+          : "Scores use all recorded attempts in the filters above. Coverage may differ.";
         const pilot = scores.some(s => s.r.provider === "ChatGPT");
         m.append(el("p",pilot ? "Astra and Luna use the same offline VM tool. Choose Astra vs Luna for their shared cases. " + note : note,"res-note"));
       }
@@ -218,6 +218,7 @@
         for (const text of ["Agent time","Cost","Final verdict"]) header.append(el("span",text));
       }
       matrix.classList.toggle("res-multi",multi);
+      matrix.classList.toggle("res-stacked",keys.length > 5);
       matrix.style.setProperty("--models",String(keys.length));
       matrix.replaceChildren(header);
       page = Math.min(page, Math.max(0, Math.ceil(cases.length/size)-1));
