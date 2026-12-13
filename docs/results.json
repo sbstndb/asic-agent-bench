@@ -241,9 +241,9 @@
           "cost_coverage": 21,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "verilator": 1,
             "iverilog": 16,
-            "vvp": 14
+            "vvp": 14,
+            "verilator": 1
           },
           "nonzero_shell_results": 5,
           "difficulty": "very-easy"
@@ -476,8 +476,8 @@
           "cost_coverage": 13,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "verilator": 2,
             "iverilog": 5,
+            "verilator": 2,
             "vvp": 5,
             "make": 1
           },
@@ -1335,8 +1335,8 @@
           "cost_coverage": 10,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "verilator": 2,
             "iverilog": 3,
+            "verilator": 2,
             "vvp": 2
           },
           "nonzero_shell_results": 0,
@@ -1421,8 +1421,8 @@
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
             "yosys": 24,
-            "verilator": 2,
             "iverilog": 2,
+            "verilator": 2,
             "vvp": 1
           },
           "nonzero_shell_results": 2,
@@ -2363,7 +2363,7 @@
           "helper_route_attempts_without_end": null,
           "helper_route_wall_seconds": null,
           "cpu_seconds": 154.92,
-          "cost_usd": null,
+          "cost_usd": 0.2902036,
           "input_tokens": 3149468,
           "cached_tokens": 3075776,
           "output_tokens": 98148,
@@ -2386,49 +2386,56 @@
               "cpu_seconds": 13.500825,
               "qualified": false,
               "quality": null,
-              "logged_requests": 4
+              "logged_requests": 4,
+              "logged_cost_usd": 0.0693641
             },
             {
               "wall_seconds": 212,
               "cpu_seconds": 14.285751,
               "qualified": false,
               "quality": null,
-              "logged_requests": 9
+              "logged_requests": 9,
+              "logged_cost_usd": 0.08683182
             },
             {
               "wall_seconds": 273,
               "cpu_seconds": 17.019287,
               "qualified": false,
               "quality": null,
-              "logged_requests": 11
+              "logged_requests": 11,
+              "logged_cost_usd": 0.10999082
             },
             {
               "wall_seconds": 423,
               "cpu_seconds": 21.889064,
               "qualified": true,
               "quality": 1,
-              "logged_requests": 22
+              "logged_requests": 22,
+              "logged_cost_usd": 0.19069926
             },
             {
               "wall_seconds": 454,
               "cpu_seconds": 22.566821,
               "qualified": true,
               "quality": 1,
-              "logged_requests": 26
+              "logged_requests": 26,
+              "logged_cost_usd": 0.20652132
             },
             {
               "wall_seconds": 574,
               "cpu_seconds": 26.039016,
               "qualified": true,
               "quality": 1,
-              "logged_requests": 37
+              "logged_requests": 37,
+              "logged_cost_usd": 0.27440718
             },
             {
               "wall_seconds": 604,
               "cpu_seconds": 55.60518,
               "qualified": true,
               "quality": 1,
-              "logged_requests": 38
+              "logged_requests": 38,
+              "logged_cost_usd": 0.2784967
             }
           ],
           "comparison": {
@@ -2456,12 +2463,323 @@
           "observed_regressions": 0,
           "native_turns": 1,
           "provider_requests": 41,
-          "cost_coverage": 40,
+          "cost_coverage": 41,
+          "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
             "iverilog": 27,
             "vvp": 29
           },
           "nonzero_shell_results": 3,
+          "difficulty": "medium"
+        },
+        {
+          "task": "rv32-mini",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/qwen/qwen3.8-27b",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 1668.260874,
+          "grader_wall_seconds": 0.4073436551261693,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 123.63,
+          "cost_usd": null,
+          "input_tokens": 11001847,
+          "cached_tokens": 10869248,
+          "output_tokens": 207472,
+          "first_qualified_wall_seconds": 694,
+          "first_qualified_cpu_seconds": 22.343502,
+          "turns": 90,
+          "model_requests": 90,
+          "tool_calls": 93,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 10.751723,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.0014163
+            },
+            {
+              "wall_seconds": 242,
+              "cpu_seconds": 14.559584,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 4,
+              "logged_cost_usd": 0.07052556
+            },
+            {
+              "wall_seconds": 303,
+              "cpu_seconds": 15.725223,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 5,
+              "logged_cost_usd": 0.09488034
+            },
+            {
+              "wall_seconds": 333,
+              "cpu_seconds": 16.193831,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 6,
+              "logged_cost_usd": 0.09768028
+            },
+            {
+              "wall_seconds": 363,
+              "cpu_seconds": 16.545524,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 7,
+              "logged_cost_usd": 0.11222296
+            },
+            {
+              "wall_seconds": 423,
+              "cpu_seconds": 17.502912,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 9,
+              "logged_cost_usd": 0.13896792
+            },
+            {
+              "wall_seconds": 453,
+              "cpu_seconds": 18.011632,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 10,
+              "logged_cost_usd": 0.14574352
+            },
+            {
+              "wall_seconds": 483,
+              "cpu_seconds": 18.499288,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 13,
+              "logged_cost_usd": 0.16491042
+            },
+            {
+              "wall_seconds": 513,
+              "cpu_seconds": 19.061486,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 17,
+              "logged_cost_usd": 0.17755444
+            },
+            {
+              "wall_seconds": 544,
+              "cpu_seconds": 19.794115,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 22,
+              "logged_cost_usd": 0.19283934
+            },
+            {
+              "wall_seconds": 574,
+              "cpu_seconds": 20.382985,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 24,
+              "logged_cost_usd": 0.2045835
+            },
+            {
+              "wall_seconds": 694,
+              "cpu_seconds": 22.343502,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 26,
+              "logged_cost_usd": 0.24677604
+            },
+            {
+              "wall_seconds": 724,
+              "cpu_seconds": 23.45122,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 31
+            },
+            {
+              "wall_seconds": 755,
+              "cpu_seconds": 24.3201,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 34
+            },
+            {
+              "wall_seconds": 785,
+              "cpu_seconds": 26.823153,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 37
+            },
+            {
+              "wall_seconds": 815,
+              "cpu_seconds": 28.364629,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 42
+            },
+            {
+              "wall_seconds": 845,
+              "cpu_seconds": 29.143436,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 48
+            },
+            {
+              "wall_seconds": 935,
+              "cpu_seconds": 30.525974,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 49
+            },
+            {
+              "wall_seconds": 965,
+              "cpu_seconds": 31.055866,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 50
+            },
+            {
+              "wall_seconds": 1026,
+              "cpu_seconds": 31.991497,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 51
+            },
+            {
+              "wall_seconds": 1056,
+              "cpu_seconds": 32.553156,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 54
+            },
+            {
+              "wall_seconds": 1086,
+              "cpu_seconds": 33.002941,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 56
+            },
+            {
+              "wall_seconds": 1116,
+              "cpu_seconds": 33.549789,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 58
+            },
+            {
+              "wall_seconds": 1146,
+              "cpu_seconds": 34.367452,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 60
+            },
+            {
+              "wall_seconds": 1267,
+              "cpu_seconds": 36.134973,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 62
+            },
+            {
+              "wall_seconds": 1418,
+              "cpu_seconds": 38.810522,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 67
+            },
+            {
+              "wall_seconds": 1448,
+              "cpu_seconds": 41.494345,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 70
+            },
+            {
+              "wall_seconds": 1478,
+              "cpu_seconds": 41.933127,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 71
+            },
+            {
+              "wall_seconds": 1508,
+              "cpu_seconds": 43.165056,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 75
+            },
+            {
+              "wall_seconds": 1538,
+              "cpu_seconds": 44.154855,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 76
+            },
+            {
+              "wall_seconds": 1568,
+              "cpu_seconds": 45.55871,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 77
+            },
+            {
+              "wall_seconds": 1659,
+              "cpu_seconds": 48.035065,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 86
+            },
+            {
+              "wall_seconds": 1689,
+              "cpu_seconds": 50.657715,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 91
+            },
+            {
+              "wall_seconds": 1689,
+              "cpu_seconds": 50.753715,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 91
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 3600,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "703666d8aaf2d116953a1d05086630be25ffb032aebfecfb75ff665eaef42474"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 1691,
+          "checkpoint_count": 34,
+          "valid_checkpoints": 23,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 91,
+          "cost_coverage": 90,
+          "tool_mentions": {
+            "iverilog": 40,
+            "verilator": 8,
+            "g++": 3
+          },
+          "nonzero_shell_results": 17,
           "difficulty": "medium"
         }
       ],
