@@ -70,6 +70,79 @@
           },
           "nonzero_shell_results": 1,
           "difficulty": "very-easy"
+        },
+        {
+          "task": "modulo-seven",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/qwen/qwen3.6-35b-a3b",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 15.29489,
+          "grader_wall_seconds": 0.23001446714624763,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 22.3,
+          "cost_usd": 0.007076376,
+          "input_tokens": 55689,
+          "cached_tokens": 38592,
+          "output_tokens": 952,
+          "first_qualified_wall_seconds": 32,
+          "first_qualified_cpu_seconds": 13.056145,
+          "turns": 6,
+          "model_requests": 6,
+          "tool_calls": 6,
+          "trajectory": [
+            {
+              "wall_seconds": 32,
+              "cpu_seconds": 13.056145,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 6,
+              "logged_cost_usd": 0.007076376
+            },
+            {
+              "wall_seconds": 32,
+              "cpu_seconds": 13.146137,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 6,
+              "logged_cost_usd": 0.007076376
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "740457e710245c82da1f9f7ce9d3a6e3fe4fba10fdda8cd29a820d741d098963"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 38,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 2,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 6,
+          "cost_coverage": 6,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {},
+          "nonzero_shell_results": 0,
+          "difficulty": "very-easy"
         }
       ],
       "kind": "qwen36-35b-v1",

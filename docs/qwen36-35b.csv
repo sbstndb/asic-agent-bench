@@ -1,2 +1,3 @@
 task,difficulty,execution,original_verdict,verdict,cost_usd,first_qualified_wall_seconds,wall_seconds,wall_seconds_including_export,cpu_seconds,tool_calls,checkpoint_count,valid_checkpoints,observed_regressions,input_tokens,cached_tokens,output_tokens,native_turns,turns,provider_requests,cost_coverage,area_um2,setup_ps,hold_ps,drc_errors,finding
 signed-add,very-easy,Completed,,Valid,0.010037892,30,19.048944,41,22.34,6,1,1,0,71085,50384,2347,1,7,7,7,,,,,
+modulo-seven,very-easy,Completed,,Valid,0.007076376,32,15.29489,38,22.3,6,2,2,0,55689,38592,952,1,6,6,6,,,,,
