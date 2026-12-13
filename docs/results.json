@@ -866,6 +866,89 @@
           },
           "nonzero_shell_results": 6,
           "difficulty": "easy"
+        },
+        {
+          "task": "tlm-w1c",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/qwen/qwen3.6-35b-a3b",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 78.033308,
+          "grader_wall_seconds": 0.9396632451098412,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 29.78,
+          "cost_usd": 0.064620232,
+          "input_tokens": 404464,
+          "cached_tokens": 343040,
+          "output_tokens": 23818,
+          "first_qualified_wall_seconds": 61,
+          "first_qualified_cpu_seconds": 14.012824,
+          "turns": 19,
+          "model_requests": 19,
+          "tool_calls": 20,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 11.43328,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 5,
+              "logged_cost_usd": 0.009402648
+            },
+            {
+              "wall_seconds": 61,
+              "cpu_seconds": 14.012824,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 12,
+              "logged_cost_usd": 0.032475017
+            },
+            {
+              "wall_seconds": 91,
+              "cpu_seconds": 18.780515,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 19,
+              "logged_cost_usd": 0.064620232
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 1800,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "cb22dac7b9070261cc285db0764762553cfca47b4f2e704b96d8d77b04a87a4d"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 100,
+          "checkpoint_count": 3,
+          "valid_checkpoints": 2,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 19,
+          "cost_coverage": 19,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 6
+          },
+          "nonzero_shell_results": 5,
+          "difficulty": "easy"
         }
       ],
       "kind": "qwen36-35b-v1",
