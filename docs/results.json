@@ -12368,7 +12368,9 @@
           ],
           "first_qualified_wall_seconds": null,
           "observed_regressions": 0,
-          "comparison": null
+          "comparison": {
+            "id": "080a6e87b8f4a633f1c71a45279812d10ab37b0ce62112485bcaa35715d6c33f"
+          }
         },
         {
           "task": "posteda-adder-area",
@@ -14192,6 +14194,42 @@
           "observed_regressions": 0,
           "comparison": {
             "id": "d13f26dc3cf92ae3906339924c177e6be6de70f0d60ebd64b63756021036fbed"
+          }
+        },
+        {
+          "task": "lean-booth",
+          "difficulty": "hard",
+          "model": "gpt-6.3-astra",
+          "reasoning_effort": "low",
+          "harness": "Codex + VM tool",
+          "harness_version": "0.177.1",
+          "provider": "ChatGPT",
+          "repeat": 1,
+          "execution": "Completed",
+          "verdict": "Valid",
+          "wall_seconds": 27.747,
+          "grader_wall_seconds": 1.6500918010715395,
+          "tool_calls": 5,
+          "cost_usd": null,
+          "input_tokens": 81379,
+          "cached_tokens": 74240,
+          "output_tokens": 465,
+          "reasoning_output_tokens": 0,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 0,
+          "trajectory": [
+            {
+              "wall_seconds": 0,
+              "cpu_seconds": 0.127,
+              "qualified": false,
+              "proved": 0,
+              "obligations": 3
+            }
+          ],
+          "first_qualified_wall_seconds": null,
+          "observed_regressions": 0,
+          "comparison": {
+            "id": "080a6e87b8f4a633f1c71a45279812d10ab37b0ce62112485bcaa35715d6c33f"
           }
         }
       ]
