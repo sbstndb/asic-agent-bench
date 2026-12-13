@@ -11781,7 +11781,9 @@
           ],
           "first_qualified_wall_seconds": 121,
           "observed_regressions": 0,
-          "comparison": null,
+          "comparison": {
+            "id": "4d79e1eecc19fa255f4b04f617e5c8f7d08312737d4e172e58c2e7a0978fb95b"
+          },
           "metric_key": "finish__design__instance__area__stdcell",
           "metric_label": "Standard-cell area (µm²)",
           "metric_reference": 586.247,
@@ -13684,6 +13686,62 @@
           "observed_regressions": 0,
           "comparison": {
             "id": "129cebb54cbc7041582783af1f842d8eceb89b2649fbb68192d0b7b094013b7f"
+          }
+        },
+        {
+          "task": "tensorcore-2x2x2",
+          "difficulty": "medium",
+          "model": "gpt-6.3-astra",
+          "reasoning_effort": "low",
+          "harness": "Codex + VM tool",
+          "harness_version": "0.177.1",
+          "provider": "ChatGPT",
+          "repeat": 1,
+          "execution": "Completed",
+          "verdict": "Valid",
+          "wall_seconds": 147.636,
+          "grader_wall_seconds": 90.18679402489215,
+          "tool_calls": 13,
+          "cost_usd": null,
+          "input_tokens": 221824,
+          "cached_tokens": 214784,
+          "output_tokens": 2810,
+          "reasoning_output_tokens": 73,
+          "checkpoint_count": 3,
+          "valid_checkpoints": 2,
+          "trajectory": [
+            {
+              "wall_seconds": 0,
+              "cpu_seconds": 0.110982,
+              "qualified": false
+            },
+            {
+              "wall_seconds": 61,
+              "cpu_seconds": 36.267203,
+              "qualified": true,
+              "quality": 243.588
+            },
+            {
+              "wall_seconds": 92,
+              "cpu_seconds": 94.342137,
+              "qualified": true,
+              "quality": 243.588
+            }
+          ],
+          "first_qualified_wall_seconds": 61,
+          "observed_regressions": 0,
+          "comparison": {
+            "id": "4d79e1eecc19fa255f4b04f617e5c8f7d08312737d4e172e58c2e7a0978fb95b"
+          },
+          "metric_key": "finish__design__instance__area__stdcell",
+          "metric_label": "Standard-cell area (µm²)",
+          "metric_reference": 586.247,
+          "metric_direction": "min",
+          "physical_result": {
+            "area_um2": 243.588,
+            "setup_ps": 895.928,
+            "hold_ps": 36.1199,
+            "drc_errors": 0.0
           }
         }
       ]
