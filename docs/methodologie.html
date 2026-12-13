@@ -21,8 +21,15 @@
       <h2>Reading the comparison</h2>
       <p>The catalogue includes exercises outside the current 48-case campaign. Each score uses published attempts only. Missing runs do not count as failures. A model with fewer completed tasks may have faced an easier mix.</p>
       <p>For a direct comparison, select models that share a harness setup and enable <strong>Matched conditions only</strong>. This keeps tasks with the same comparison identifier across every selected model. The offline Astra and Luna runs form a separate pair.</p>
-      <p>Median time measures the agent session. Total cost adds reported inference charges. A dash means that the cost is unavailable or incomplete, including for subscription runs. A measured zero is displayed as zero.</p>
+      <p>Median time measures the agent session. Total cost uses reported inference charges or a labelled API estimate. A dash means that the cost is unavailable or incomplete. A measured zero is displayed as zero.</p>
       <p>The final verdict comes from the submitted files. Checkpoint curves show periodic replays and can miss the final edit. A pass on a relative timing target can still have negative slack. See the task specification for the exact acceptance rule.</p>
+    </section>
+    <section id="pricing">
+      <h2>Cost and token accounting</h2>
+      <p>Each task includes the spend of all its attempts, including failures. Mean and median use those task totals. Spend per passed task divides all spend by the number of distinct tasks with at least one pass. A missing cost leaves aggregate costs unavailable. The input cache hit rate divides total cached input tokens by total input tokens.</p>
+      <p>For subscription runs, we estimate equivalent API spending using the standard short-context text rates on 14 December 2026. Per million uncached input, cached input and output tokens respectively, <a href="https://developers.openai.com/api/docs/models/gpt-6-luna">GPT-6 Luna</a> costs $0.10, $0.01 and $0.50. <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">GPT-6.3 Astra</a> costs $8, $0.40 and $40.</p>
+      <p>We subtract cached tokens from total input before pricing ordinary input. Output includes reasoning where reported. The 96 GPT runs recorded zero cache writes. Task totals combine multiple requests and cannot identify individual requests above 272,000 input tokens. We exclude long-context premiums, service tier adjustments, subscription fees and VM costs. Estimated totals do not create synthetic checkpoint receipts.</p>
+      <p>The shared-task filter in Cost &amp; tokens intersects task IDs across selected models. Use matched conditions for stricter comparisons of evaluation setups. The verdict filter below this panel applies to the case list only.</p>
     </section>
     <section>
       <h2>Agent session and evaluation</h2>

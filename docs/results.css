@@ -173,3 +173,25 @@
 .campaign-progress summary {cursor:pointer;font-weight:600;padding:.5rem 0}
 #res-progress > div {display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;border-top:1px solid var(--border);padding:.55rem 0}
 .res-detail {scroll-margin-top:1rem}
+
+#usage-panel {background:white;border:1px solid var(--border);border-top:3px solid #1369ba;border-radius:.5rem;padding:clamp(.85rem,2vw,1.5rem);margin-block:1.6rem;scroll-margin-top:1rem}
+.usage-controls,.usage-mark {display:flex;align-items:center;gap:1rem}
+.usage-controls {flex-wrap:wrap;font-size:.88rem;margin-bottom:1rem}
+.usage-controls label {display:flex;align-items:center;gap:.45rem}
+.usage-row {display:grid;grid-template-columns: minmax(12rem,26%) 1fr;gap:.75rem 1rem;padding:1rem 0;border-top:1px solid var(--border)}
+.usage-name {font-weight:690}
+.usage-name small {display:block;font-weight:450;color:var(--quiet)}
+.usage-bar {flex:1;height:.68rem;border-radius:2px;background:linear-gradient(to right,#1369ba var(--fill),#e2ecf6 var(--fill))}
+.usage-mark strong {min-width:7rem;text-align:right;margin-left:auto}
+.usage-totals {display:grid;grid-column:1/-1;grid-template-columns:repeat(6,1fr);margin:0;gap:.6rem;font-size:.89rem}
+.usage-totals dt {font-size:.8rem;color:var(--quiet)}
+.usage-totals dd {margin:0;font-weight:600}
+@media(max-width:850px) {
+  .usage-totals {grid-template-columns:repeat(3,1fr)}
+  .usage-row {grid-template-columns:1fr}
+  .usage-mark strong {min-width:auto}
+  #usage-panel select {width:100%}
+}
+@media(max-width:440px) {
+  .usage-totals {grid-template-columns:repeat(2,1fr)}
+}

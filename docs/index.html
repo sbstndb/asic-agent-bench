@@ -9,11 +9,12 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="task.css">
   <link rel="stylesheet" href="catalogue.css">
-  <link rel="stylesheet" href="results.css?v=compare6">
+  <link rel="stylesheet" href="results.css?v=usage1">
   <link rel="stylesheet" href="run-charts.css">
   <link rel="stylesheet" href="identity.css">
-  <script src="run-charts.js" defer></script>
-  <script src="results.js?v=compare6" defer></script>
+  <script src="usage.js?v=1" defer></script>
+  <script src="run-charts.js?v=usage1" defer></script>
+  <script src="results.js?v=usage1" defer></script>
   <script src="catalogue.js" defer></script>
 </head>
 <body class="catalogue-page">
@@ -685,6 +686,7 @@
           <details class="campaign-progress"><summary>Publication progress by campaign</summary><div id="res-progress"></div></details>
           <div class="bench-actions" id="res-actions">
             <button type="button" id="res-clear">Reset comparison</button>
+            <button type="button" id="res-usage">Cost &amp; tokens ↓</button>
             <button type="button" id="res-jump">Case results ↓</button>
             <button type="button" id="res-chip" hidden>Physical results ↓</button>
           </div>
@@ -699,6 +701,27 @@
             <input id="res-model" aria-label="Filter models and harnesses" type="search" placeholder="Model or harness">
           </div>
           <div id="res-models"></div>
+          <section id="usage-panel" aria-labelledby="usage-heading">
+            <div class="res-head">
+              <h3 id="usage-heading">Cost &amp; tokens</h3>
+              <select id="usage-metric" aria-label="Cost or token metric"></select>
+            </div>
+            <p class="res-note">Selected models and filtered tasks. Failures count toward spend. Bars compare the chosen metric from zero. Figures below each bar are totals. Cached tokens are part of input.</p>
+            <div class="usage-controls">
+              <select id="usage-task" aria-label="Compare cost for a specific task"></select>
+              <label><input id="usage-common" type="checkbox"> Only tasks attempted by all selected models</label>
+            </div>
+            <div id="usage-list"></div>
+            <details class="campaign-progress">
+              <summary>GPT rates and calculation</summary>
+              <p>These subscription runs have no API invoice. Estimates use standard text rates in USD per million tokens on 14 December 2026.</p>
+              <ul>
+                <li><a href="https://developers.openai.com/api/docs/models/gpt-6-luna">Luna</a> · $0.10 input · $0.01 cached · $0.50 output</li>
+                <li><a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">Astra</a> · $8 input · $0.40 cached · $40 output</li>
+              </ul>
+              <p>Long-context surcharges are excluded. Shared tasks can use different harnesses. <a href="methodologie.html#pricing">Calculation and limitations ↗</a></p>
+            </details>
+          </section>
           <section id="res-silicon" hidden aria-labelledby="silicon-title">
             <div class="res-head"><h3 id="silicon-title">Post-route measurements</h3>
             <select id="res-design" aria-label="Physical design"></select></div>

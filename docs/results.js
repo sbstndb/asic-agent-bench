@@ -51,9 +51,10 @@
     const mid = Math.floor(times.length / 2);
     return {
       pass:rows.filter(passed).length,
+      estimated:rows.some(r => r.estimated),
       time:times.length % 2 ? times[mid] : (times[mid-1] + times[mid])/2,
-      cost:rows.length && rows.every(r => Number.isFinite(r.cost_usd))
-        ? rows.reduce((v,r) => v+r.cost_usd, 0) : null,
+      cost:rows.length && rows.every(r => Number.isFinite(r.display_cost))
+        ? rows.reduce((v,r) => v+r.display_cost, 0) : null,
     };
   }
   function matching(rows, selection) {
@@ -65,7 +66,7 @@
     ui("scope").replaceChildren();
     ui("domain").length = ui("level").length = 1;
     const all = campaigns.flatMap((c,index) => c.runs.map((r,slot) => ({
-      ...r, slot, campaign:index, info:catalogue.get(r.task) || {title:r.task,level:r.difficulty || "unknown",domain:"Other"}
+      ...BenchUsage.enrich(r), slot, campaign:index, info:catalogue.get(r.task) || {title:r.task,level:r.difficulty || "unknown",domain:"Other"}
     })));
     const vmPair = ["luna-pilot-v1", "astra63-low-pilot-v1"];
     const paired = all.filter(r => vmPair.includes(campaigns[r.campaign].kind));
@@ -162,7 +163,7 @@
         }
         const identity = el("span",model);
         identity.append(el("small",harness(r)));
-        if (r.provider === "ChatGPT") identity.append(el("small","Subscription · offline VM"));
+        if (r.provider === "ChatGPT") identity.append(el("small","Subscription · API estimate · offline VM"));
         box.append(identity); first.append(box); tr.append(first);
         const rate = tr.insertCell();
         rate.append(el("strong",n ? stats.pass + " / " + n : "—"));
@@ -172,7 +173,7 @@
           rate.append(bar, el("span",(pass*100).toFixed(1)+"%"));
         }
         tr.insertCell().textContent = seconds(stats.time);
-        tr.insertCell().textContent = price(stats.cost);
+        tr.insertCell().textContent = ((stats.estimated && Number.isFinite(stats.cost) ? "Est. " : "") + price(stats.cost));
       }
       const wrap = el("div",null,"res-scroll");
       wrap.append(table);
@@ -226,6 +227,18 @@
       const matched = new Set(comparable);
       drawPhysical(multi && ui("match").checked ? comparable : subset);
       const tasks = by(multi && ui("match").checked ? comparable : subset,r => r.task);
+      const pick = document.getElementById("usage-task");
+      const common = document.getElementById("usage-common");
+      const before = pick.value;
+      const available = [...tasks].sort((a,b) => a[1][0].info.title.localeCompare(b[1][0].info.title));
+      pick.replaceChildren(new Option("All filtered tasks",""),...available.map(([task,rs]) => new Option(rs[0].info.title,task)));
+      if (tasks.has(before)) pick.value = before;
+      pick.onchange = common.onchange = () => {
+        const chosen = available.filter(([task,rs]) => (!pick.value || pick.value === task) &&
+          (!common.checked || by(rs,modelKey).size === selected.size));
+        BenchUsage.draw(by(chosen.flatMap(([,rs]) => rs),modelKey),modelLabel);
+      };
+      pick.onchange();
       const filter = ui("verdict").value;
       const mode = ui("sort").value;
       const cases = [...tasks.values()].filter(group => !filter || (filter === "different"
@@ -235,7 +248,7 @@
         const x = a[0].info, y = b[0].info;
         if (mode === "name") return x.title.localeCompare(y.title);
         if (mode === "level") return levels.indexOf(x.level)-levels.indexOf(y.level) || x.title.localeCompare(y.title);
-        const k = mode === "cost" ? "cost_usd" : "wall_seconds";
+        const k = mode === "cost" ? "display_cost" : "wall_seconds";
         return max(b,k)-max(a,k);
       });
       ui("count").textContent = cases.length + (cases.length === 1 ? " case" : " cases");
@@ -323,7 +336,7 @@
           const result = names[state] || stats.pass+" / "+attempts.length+" passed";
           const badge = el("span",result,"res-verdict res-"+state);
           if (!multi) {
-            b.append(name,el("span",seconds(stats.time),"res-duration"),el("span",price(stats.cost),"res-price"));
+            b.append(name,el("span",seconds(stats.time),"res-duration"),el("span",((stats.estimated && Number.isFinite(stats.cost) ? "Est. " : "") + price(stats.cost)),"res-price"));
           }
           b.append(badge);
           b.setAttribute("aria-label",[info.title,modelLabel(r),harness(r),result].join(", "));
@@ -357,12 +370,16 @@
     ui("clear").onclick = () => {
       ui("scope").value = "main";
       ui("sort").selectedIndex = 0;
+      document.getElementById("usage-common").checked = false;
+      document.getElementById("usage-task").value = "";
+      document.getElementById("usage-metric").value = "mean";
       order = "pass"; descending = true;
       changeScope();
       const url = new URL(location.href);
       for (const key of ["task","series","attempt","case","scope"]) url.searchParams.delete(key);
       history.replaceState(null,"",url);
     };
+    ui("usage").onclick = () => document.getElementById("usage-panel").scrollIntoView();
     ui("jump").onclick = () => ui("cases-head").scrollIntoView();
     ui("chip").onclick = () => ui("silicon").scrollIntoView();
     ui("scope").onchange = changeScope;
@@ -372,6 +389,7 @@
     const target = campaigns[series]?.runs[Number(requested.get("attempt"))];
     const linked = target && target.task === requested.get("case");
     const seriesKey = c => c && (c.kind || c.name);
+    const usageTask = document.getElementById("usage-task").value;
     if (saved) {
       const current = campaigns.findIndex(c => seriesKey(c) === saved.scope);
       if (["standard","vm"].includes(saved.scope)) ui("scope").value = saved.scope;
@@ -391,6 +409,11 @@
       order = saved.order;
       descending = saved.descending;
       reset(saved.page);
+      const taskPicker = document.getElementById("usage-task");
+      if ([...taskPicker.options].some(o => o.value === usageTask)) {
+        taskPicker.value = usageTask;
+        taskPicker.onchange();
+      }
       for (const item of document.querySelectorAll(".res-case")) {
         const previous = saved.opened.get(item.dataset.case);
         if (!previous) continue;
@@ -462,6 +485,7 @@
         if (!campaigns.length) {status.textContent = "No published results yet."; return;}
         snapshot = build(campaigns, snapshot?.());
         document.getElementById("campaigns").hidden = false;
+        if (!previous && location.hash === "#usage-panel") requestAnimationFrame(() => document.getElementById("usage-panel").scrollIntoView());
         previous = source;
         const series = campaigns.filter(c => c.kind !== "inkling-pilot-v1");
         const current = series.flatMap(c => c.runs);

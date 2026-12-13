@@ -264,8 +264,12 @@
     const points = run.trajectory || [];
     const final = run.verdict === "Valid" ? "Pass" : run.verdict === "Grader failed" ? "Fail" : run.verdict;
     root.append(stats([["Final verdict", final || "Unknown"],
-      ["Agent time",units(run.wall_seconds,"s",1)], ["Inference cost",money(run.cost_usd)],
+      ["Agent time",units(run.wall_seconds,"s",1)], [run.estimated ? "Estimated API cost" : "Inference cost",money(run.display_cost ?? run.cost_usd)],
       ["Tool calls",format(run.tool_calls)]]));
+    root.append(stats([["Input tokens",format(run.input_tokens)],["Output tokens",format(run.output_tokens)],
+      ["Uncached input",format(run.fresh)],["Cached input",format(run.cached_tokens)],
+      ["Input cache hit rate",BenchUsage.percent(run.hit)],["Reasoning in output",format(run.reasoning_output_tokens)]]));
+    if (run.estimated) root.append(html("p","note","API estimate at standard rates. This run used a subscription. Long-context surcharges are excluded."));
     if (run.finding) root.append(html("p","finding",run.finding));
     const phy = run.physical_result;
     if (phy) root.append(stats([["Cell area",units(phy.area_um2,"µm²")],
