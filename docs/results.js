@@ -25,6 +25,7 @@
   const names = {pass:"Pass", fail:"Fail", other:"Unscored"};
   const modelKey = r => JSON.stringify([r.model, r.harness, r.harness_version]);
   const modelLabel = r => r.model === "gpt-6.3-astra" ? "GPT-6.3 Astra · Low" :
+    r.model === "openrouter/qwen/qwen3.8-27b" ? "Qwen3.8 27B" :
     r.model === "gpt-6-luna" ? "GPT-6 Luna · High" : r.model === "openrouter/thinkingmachines/inkling-2-mini" ?
     "Inkling 2 Mini" : r.model === "openrouter/qwen/qwen4-35b-a3b" ? "Qwen4 35B" : r.model.replace(/^openrouter\//, "");
   const harness = r => [r.harness, r.harness_version].filter(Boolean).join(" ");
@@ -95,6 +96,7 @@
         const c = campaigns[i];
         if (c.finding) notes.add(c.finding);
         if (c.kind === "inkling-through-medium-v1") files.push(["inkling-through-medium.csv","Inkling through medium · CSV"]);
+        if (c.kind === "qwen38-27b-v1") files.push(["qwen38-27b.csv","Qwen3.8 27B · CSV"]);
         if (c.kind === "qwen4-through-medium-v1") files.push(["qwen4-through-medium.csv","Qwen4 through medium · CSV"]);
         if (c.kind === "inkling-hard-v1") files.push(["inkling-hard.csv","Inkling hard · CSV"]);
       }
