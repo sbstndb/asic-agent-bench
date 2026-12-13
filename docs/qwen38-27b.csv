@@ -36,3 +36,4 @@ tlm-tensor-codesign,hard,Completed,,Valid,0.490885444,332,1081.901142,1104,111.8
 tlm-tensor-cosim,hard,Completed,,Valid,0.160075631,151,437.643661,459,103.98,43,10,9,0,2224068,1869038,55545,1,44,44,44,,,,,
 tlm-watchdog,hard,Completed,,Valid,0.16951706,392,429.173677,451,74.6,47,6,2,0,3070489,3029123,71901,1,46,46,46,,,,,
 tlm-quantum,hard,Completed,,Grader failed,0.172188046,,468.857745,491,57.47,31,7,0,0,1727419,1697984,61893,1,31,31,31,,,,,
+tlm-nb-response,hard,Trial failed,,Grader failed,,,30.23349,51,18.51,0,1,0,0,,,,,0,,,,,,,
