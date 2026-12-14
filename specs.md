@@ -93,6 +93,12 @@ eight 64-bit transfers per cycle (64 GB/s at 1 GHz) for 2,048 cycles after
 and compare this variant separately from the 4×4. Use the dedicated
 [8×8 matrix](configs/crossbar-8x8.example.toml) for serial trials.
 
+Version 1.1 requires extracted setup and hold closure at both SS and FF
+with the same layout, SRAM abstract and parasitics. Apply the interface
+budgets in the public brief and reject incomplete timing constraints,
+transition, capacitance and routing violations. The v1.0 implementation
+is a functional baseline only. Keep its area out of v1.1 scoring.
+
 ### Tensor cores
 
 - **2×2×2 on ASAP7** is the reference task for the full flow. Start from an

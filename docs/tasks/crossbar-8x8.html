@@ -32,7 +32,7 @@
           <div><dt>Mission</dt><dd>Network design</dd></div>
           <div><dt>Difficulty</dt><dd>Very hard</dd></div>
           <div><dt>Agent limit</dt><dd>240 min</dd></div>
-          <div><dt>Verification</dt><dd>Simulation + ASAP7</dd></div>
+          <div><dt>Verification</dt><dd>Simulation + two-corner STA</dd></div>
         </dl>
       </div>
     </header>
@@ -65,7 +65,9 @@
       <p data-topic="Peak bandwidth">After 32 warm-up cycles, sustain eight accepted requests, eight logical SRAM commands and eight completed replies on every one of 2,048 consecutive edges. All sinks are ready. Test fixed one-to-one bank permutations with reads only, writes only and a 50/50 mix. Also test mixed traffic with each initiator advancing to the next bank modulo eight after each acceptance, starting at distinct banks. Each profile requires p99 ≤5 cycles. One idle lane fails the peak test.</p>
       <p data-topic="Contention">With all initiators targeting one bank, use the same warm-up and measurement window. Require one bank command and one reply per cycle, p99 ≤16 cycles and service spread ≤5%. With random banks and independent 50% response readiness, use 2,048 cycles without warm-up and require ≥3 replies/cycle and p99 ≤48. Both workloads use equal read/write probability.</p>
       <p data-topic="Measurement">Count replies only within each measurement window. Stop new offers at the end and drain with sinks ready. Latency counts cycles from first offer through final delivery, inclusive, including warm-up and drained items. Use nearest-rank p99 and a maximum of 256 cycles. Spread is (largest − smallest) / mean of completion counts per active source. Each trial must pass independently.</p>
-      <p data-topic="Deliverables">Submit design.v, a self-checking SystemVerilog testbench <code>tb.sv</code> with top tb that finishes within 30 seconds in Icarus, and a nonempty <code>report.md</code> explaining your design, test measurements and area/latency trade-offs. Use <code>bash run-flow.sh</code> for local ASAP7 measurements. Compile tb with design.v, system.v and $ORFS_FLOW/platforms/asap7/verilog/fakeram7_256x32.v using iverilog -g2012 -s tb. The full system uses a 162 × 164 µm die, fixed macro placement, a 1 GHz clock (1,000 ps period) and 250 ps I/O delays. Require zero detailed-routing errors and nonnegative setup and hold slack. Minimize standard-cell area after satisfying all constraints. The controller regenerates the authoritative reports.</p>
+      <p data-topic="Deliverables">Submit design.v, a self-checking SystemVerilog testbench <code>tb.sv</code> with top tb that finishes within 30 seconds in Icarus, and a nonempty <code>report.md</code> explaining your design, test measurements and area/latency trade-offs. Use <code>bash run-flow.sh</code> for local ASAP7 measurements. Compile tb with design.v, system.v and $ORFS_FLOW/platforms/asap7/verilog/fakeram7_256x32.v using iverilog -g2012 -s tb. Inspect <code>SS.rpt</code> and <code>FF.rpt</code> after each completed flow.</p>
+      <p data-topic="Integration budget">Use the fixed 162 × 164 µm die and macro placement. The clock period is 1,000 ps. Reserve 50 ps of setup uncertainty and 20 ps of hold uncertainty. Relative to the rising edge, inputs arrive 60–250 ps after launch. The receiver needs 250 ps setup and 30 ps hold (output delays −30/+250 ps). Model 50 ps input transitions, a 30 ps clock transition and 5 fF per output. These block budgets are fixed for every submission.</p>
+      <p data-topic="Physical closure">Route once with slow RVT cells. Meet setup and hold at both SS (0.63 V, 100 °C) and FF (0.77 V, 0 °C) on the same extracted layout with propagated clocks. Require nonnegative worst slack, zero total negative slack, complete timing constraints, zero maximum transition or capacitance violations and zero detailed-routing errors. Do not change the supplied timing constraints, libraries or wrapper. Minimize standard-cell area after satisfying all constraints. The controller regenerates the authoritative reports.</p>
     </article>
     <section id="evaluation" aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Evaluation</h2>
@@ -74,12 +76,17 @@
       <tr><td>Transport</td><td>The scoreboard mirrors all 2,048 words in SRAM command order, checks same-word collisions and rereads the full array across initiators and reset.</td><td>No corruption, duplication, loss or changed stalled payload.</td></tr>
       <tr><td>Liveness</td><td>Reset interrupts live traffic. Finite workload windows end with a drain.</td><td>Bounded evidence of progress, not a proof of deadlock freedom.</td></tr>
       <tr><td>Performance</td><td>The controller records per-source counts, throughput, maximum, p99 and spread in network.json.</td><td>All traffic profiles must pass individually.</td></tr>
-      <tr><td>Physical design</td><td>OpenROAD must find sixteen SRAM macros in the final database. The controller records physical.json and macros.tsv.</td><td>Rank passing implementations by standard-cell area within this task. Timing and DRC are gates.</td></tr>
+      <tr><td>Physical design</td><td>OpenROAD must find sixteen SRAM macros in the final database. The controller records physical.json and macros.tsv.</td><td>Rank passing implementations by standard-cell area within this task. Check the final implementation report and both independent STA runs. SS.json and FF.json record worst slack, TNS and electrical violations. A failure at either corner disqualifies the design.</td></tr>
       <tr><td>Submission</td><td>Compile and execute the submitted testbench. Require a report.</td><td>Test quality and report claims remain subject to manual review.</td></tr>
       </tbody></table></div>
     </section>
     <section aria-labelledby="reference-heading" id="reference">
-      <h2 id="reference-heading">Reference result</h2>
+      <h2 id="reference-heading">Reference audit · v1.1</h2>
+      <p><strong>RTL passed. Physical qualification failed.</strong> The v1.0 layout met its original single-corner slack and routing checks. The original report also recorded 212 transition violations outside those checks. For this audit we re-extracted the saved DEF and applied the v1.1 timing constraints without changing the layout.</p>
+      <div class="table-wrap" tabindex="0"><table class="protocol-table"><thead><tr><th>RVT corner</th><th>Setup (ps)</th><th>Hold (ps)</th><th>Slew violations</th></tr></thead>
+      <tbody><tr><td>SS</td><td>−756.10</td><td>−167.54</td><td>1,514</td></tr>
+      <tr><td>FF</td><td>−8.86</td><td>−86.81</td><td>0</td></tr></tbody></table></div>
+      <p>Only standard cells change corner. Both analyses share a single fakeram7 timing model and one extracted RC network. This academic flow cannot establish foundry signoff. Bandwidth below assumes a 1 GHz clock.</p>
       <figure class="technical-figure">
         <div class="diagram-scroll" tabindex="0"><a href="../assets/reference/crossbar-8x8.svg"><img src="../assets/reference/crossbar-8x8.svg" alt="Across 2,048 measured cycles the eight banks deliver 16,384 words. One shared bank delivers 2,048 words, split evenly among requesters. At 1 GHz each 64-bit transfer per cycle contributes 8 GB/s of payload." loading="lazy"></a></div>
         <figcaption>Across 2,048 measured cycles the eight banks deliver 16,384 words. One shared bank delivers 2,048 words, split evenly among requesters. At 1 GHz each 64-bit transfer per cycle contributes 8 GB/s of payload.</figcaption>
@@ -98,8 +105,8 @@
         <div class="diagram-scroll" tabindex="0"><a href="../assets/reference/crossbar-8x8.png"><img src="../assets/reference/crossbar-8x8.png" alt="Sixteen fixed 256 × 32 SRAM macros and top-level ASAP7 interconnect." loading="lazy"></a></div>
         <figcaption>Top-level routing from the final GDS. Bank outlines come from the OpenROAD database. Each 8.36 × 42 µm rectangle is one memory abstract. L and H identify the low and high halves of a 64-bit bank. Internal memory wiring is omitted.</figcaption>
       </figure>
-      <p>ASAP7 at 1 GHz · 2,537.370 µm² of standard cells plus 5,617.92 µm² of SRAM abstracts · 38.4475 ps setup slack · 5.800 ps hold slack · 0 routing errors.</p>
-      <p>One two-core calibration run took 21 min 12 s from synthesis through the final physical checks. Detailed routing took 17 min 15 s. Container memory peaked at 4.75 GiB, including file cache. These host measurements exclude the separate RTL simulation and do not enter the score.</p>
+      <p>Historical v1.0 run at a 1 GHz target · 2,537.370 µm² of standard cells plus 5,617.92 µm² of SRAM abstracts · 38.4475 ps setup slack · 5.800 ps hold slack · 0 routing errors.</p>
+      <p>The original two-core calibration run took 21 min 12 s from synthesis through the final physical checks. Detailed routing took 17 min 15 s. Container memory peaked at 4.75 GiB, including file cache. These host measurements exclude the separate RTL simulation and do not enter the score.</p>
     </section>
     <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/crossbar-8x8">Task source</a></p>
     </div>

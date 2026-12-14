@@ -223,6 +223,10 @@ procedure with only the `crossbar-8x8` grader directory and a fresh output
 path. Plan for a full physical flow per distinct replayed submission.
 The 8×8 example captures workspaces but disables automatic replay to limit
 routing cost. The final submission still receives full grading.
+For v1.1 rebuild the grader bundle and workspace together. Retain the
+SS and FF reports and JSON files alongside physical.json. The historical
+RTL baseline fails the stricter physical checks. No qualifying area
+reference has been established for this version.
 
 ### Running in batches
 

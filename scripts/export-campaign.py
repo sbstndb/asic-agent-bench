@@ -48,6 +48,17 @@ def fabric_metrics(path, task):
     if all(isinstance(physical.get(k), (int, float)) and math.isfinite(physical[k])
            for k in fields.values()):
         result["physical_result"] = {key: physical[k] for key, k in fields.items()}
+        if task == "crossbar-8x8":
+            phy = result["physical_result"]
+            corner_fields = {"setup_ps": "timing__setup__ws", "hold_ps": "timing__hold__ws",
+                             "slew": "timing__drv__max_slew", "cap": "timing__drv__max_cap"}
+            for corner in ("SS", "FF"):
+                data = read_object(path / (corner + ".json"))
+                if all(type(data.get(k)) in (int, float) and math.isfinite(data[k])
+                       for k in corner_fields.values()):
+                    phy[corner] = {key: data[k] for key, k in corner_fields.items()}
+                    for key in ("setup_ps", "hold_ps"):
+                        phy[key] = min(phy[key], phy[corner][key])
     return result
 
 

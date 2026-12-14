@@ -290,6 +290,12 @@
     if (phy) root.append(stats([["Cell area",units(phy.area_um2,"µm²")],
       ["Setup slack",units(phy.setup_ps,"ps")],["Hold slack",units(phy.hold_ps,"ps")],
       ["DRC errors",format(phy.drc_errors)]]));
+    for (const corner of ["SS","FF"]) {
+      const c = phy?.[corner];
+      if (c) root.append(stats([[corner+" setup",units(c.setup_ps,"ps")],
+        [corner+" hold",units(c.hold_ps,"ps")],[corner+" slew violations",format(c.slew)],
+        [corner+" capacitance violations",format(c.cap)]]));
+    }
     const proof = run.proof_progress?.final;
     if (finite(proof?.proved)) root.append(html("p","note",
       `Final proof verified ${proof.proved} of ${proof.obligations} obligations.`));

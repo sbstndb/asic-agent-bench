@@ -28,4 +28,3 @@ credentials_file = "codex.env"
 key = "finish__design__instance__area__stdcell"
 direction = "min"
 label = "8×8 crossbar cell area (µm²)"
-reference = 2537.37

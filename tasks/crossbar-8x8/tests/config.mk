@@ -10,3 +10,8 @@ export MACRO_PLACEMENT_TCL = $(BENCH_MACROS)
 export MACRO_PLACE_HALO = 2 2
 export PLACE_DENSITY = 0.35
 export TNS_END_PERCENT = 100
+# Optimize at slow process. Recheck both corners on the same extracted layout.
+export CORNER = WC
+export SLEW_MARGIN = 20
+export CAP_MARGIN = 10
+export HOLD_SLACK_MARGIN = 30

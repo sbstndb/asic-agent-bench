@@ -9,4 +9,10 @@ export BENCH_FINAL_ODB="$work/flow/results/asap7/sram_system/base/6_final.odb"
 export BENCH_MACRO_REPORT=/logs/verifier/macros.tsv
 "$ORFS_FLOW/../tools/install/OpenROAD/bin/openroad" -exit /tests/macros.tcl
 cp "$work/flow/reports/asap7/sram_system/base/metadata.json" /logs/verifier/physical.json
+export FINAL_DIR="${BENCH_FINAL_ODB%/*}" CONTRACT=/tests/constraint.sdc
+test -s "$FINAL_DIR/6_final.spef"
+for corner in SS FF; do
+  PVT="$corner" "$ORFS_FLOW/../tools/install/OpenROAD/bin/openroad" -threads 2 \
+    -metrics "/logs/verifier/$corner.json" -exit /tests/corners.tcl > "/logs/verifier/$corner.rpt"
+done
 python3 /tests/qualify.py /logs/verifier/physical.json
