@@ -148,6 +148,16 @@
       "width": 38.518,
       "wire_um": 11128
     },
+    "qwen36-35b-v1": {
+      "file": "tensorcore-2x2x2-qwen36-35b-v1.json",
+      "gds_sha256": "88ca0224e1932a5f84061d1209da3dda2a50a7e6855f0b26513e97739ceb765d",
+      "height": 41.578,
+      "sha256": "8af55bbf9dc4c80ede4fec8f6b58f6c3c4f9c7b60e20287c451c37724e8e213f",
+      "source": "replay",
+      "vias": 37925,
+      "width": 41.578,
+      "wire_um": 12655
+    },
     "qwen38-27b-v1": {
       "file": "tensorcore-2x2x2-qwen38-27b-v1.json",
       "gds_sha256": "6c7c84283a506c3ed7718a326ef18e1e588cf5cfe02be57cc0ad710d7999bcb7",
