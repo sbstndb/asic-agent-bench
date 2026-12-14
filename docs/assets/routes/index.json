@@ -118,6 +118,16 @@
     }
   },
   "tensorcore-2x2x2": {
+    "astra63-low-pilot-v1": {
+      "file": "tensorcore-2x2x2-astra63-low-pilot-v1.json",
+      "gds_sha256": "7447bf3d157b3bed6feb31e3711fc5ea86a68ac375d39119b0e816ea2b822d4f",
+      "height": 26.509,
+      "sha256": "a323a86dc1532d4423b0717a49e1f65c2a32f3b5261fe20f3f3d95a58a5538d2",
+      "source": "replay",
+      "vias": 15520,
+      "width": 26.509,
+      "wire_um": 4988
+    },
     "inkling-through-medium-v1": {
       "file": "tensorcore-2x2x2-inkling-through-medium-v1.json",
       "gds_sha256": "c37933675c804740be0defc79accb56fd1a6253cdcdc32e374804044cb98870a",
@@ -127,6 +137,26 @@
       "vias": 45388,
       "width": 45.691,
       "wire_um": 15563
+    },
+    "luna-pilot-v1": {
+      "file": "tensorcore-2x2x2-luna-pilot-v1.json",
+      "gds_sha256": "18b4bef73dba76ca7d1947148fcee6e2c839cd9a35bf14b5b08a3de57ad434b2",
+      "height": 38.518,
+      "sha256": "d39ef196a548d2657a61a1111fb71a15985e6b3e2e6fe88b93bec78fd5d97d8e",
+      "source": "replay",
+      "vias": 33377,
+      "width": 38.518,
+      "wire_um": 11128
+    },
+    "qwen38-27b-v1": {
+      "file": "tensorcore-2x2x2-qwen38-27b-v1.json",
+      "gds_sha256": "6c7c84283a506c3ed7718a326ef18e1e588cf5cfe02be57cc0ad710d7999bcb7",
+      "height": 38.017,
+      "sha256": "80a67be3208560637c674b2dd097dc5ee292c2923d56bad7df59e01eefcac73c",
+      "source": "replay",
+      "vias": 32109,
+      "width": 38.017,
+      "wire_um": 10467
     },
     "qwen4-through-medium-v1": {
       "file": "tensorcore-2x2x2-qwen4-through-medium-v1.json",
