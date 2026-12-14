@@ -1,4 +1,4 @@
-"""Drive independent target responses and account for every transfer at both interfaces."""
+"""Check bank commands and independently mirror the 1,024 SRAM words."""
 import json
 import random
 import subprocess
@@ -25,72 +25,100 @@ def lane(bits, width, i):
     return int(bits[::-1][width*i:width*(i+1)][::-1], 2)
 
 
-def exercise(mode, seed, length=2048, abort=False):
+memory = [None]*1024
+
+
+def reset():
+    _, ce, *_ = cycle(1,0,0,0)
+    assert int(ce,2)==0, "SRAM command during reset"
+
+
+def exercise(mode, seed, length=2048):
     rng = random.Random(seed)
-    cycle(1, 0, 0, 0, 0, 0, 0)
     pending = [None]*4
-    accepted, replies, expected, held = {}, {}, {}, {}
+    accepted, expected, held = {}, {}, {}
     born, count, latencies = [0]*4, [0]*4, []
+    sweep = mode in ("fill","verify")
+    issued = [0]*4
     for t in range(length+256):
-        jitter = mode == "mixed" and t < length
+        active = t < length
+        sinks = rng.getrandbits(4) if mode=="mixed" and active else 15
+        if mode=="isolation" and t<128:
+            sinks = 14
         for i in range(4):
-            if t < length and pending[i] is None and i not in accepted:
-                dst = rng.randrange(4) if jitter else (seed%4 if mode == "hotspot" else (i+seed)%4)
-                pending[i] = (rng.getrandbits(1)<<64) | (dst<<62) | rng.getrandbits(62)
-                born[i] = t
-        ready = rng.getrandbits(4) if jitter else 15
-        sinks = rng.getrandbits(4) if jitter else 15
-        returns = [None]*4
-        for j, (i, due, value) in replies.items():
-            ready &= ~(1<<j)
-            if t >= due:
-                returns[j] = value
-        ir, ov, data, rr, rv, rsp = cycle(0, valid(pending), packed(pending,65), ready,
-                                          valid(returns), packed(returns,34), sinks)
-        ir, ov, rr, rv = [int(x,2) for x in (ir, ov, rr, rv)]
+            if not active or pending[i] is not None or i in accepted:
+                continue
+            if mode=="collision":
+                if issued[i]:
+                    continue
+                # Three distinct stores and one load, serialized by actual bank order.
+                word, write = seed, i!=seed%4
+            elif sweep:
+                if issued[i] == 256:
+                    continue
+                word = issued[i]*4 + ((i + seed)%4)
+                write = mode=="fill"
+            else:
+                bank = (i+seed)%4 if mode=="parallel" else seed%4
+                if mode=="mixed":
+                    bank = rng.randrange(4)
+                # Keep command ownership unambiguous without adding a tag to SRAM.
+                reserved = {v>>34 & 1023 for v in [*pending,*accepted.values()] if v is not None}
+                word = 4*rng.randrange(256)+bank
+                while word in reserved:
+                    word = (word+4)%1024
+                write = rng.getrandbits(1) if mode!="isolation" else 0
+            pending[i] = (write<<64) | (word<<34) | rng.getrandbits(32)
+            born[i] = t
+            issued[i] += 1
+        ir, ce, we, rows, wd, rv, rsp = cycle(0,valid(pending),packed(pending,65),sinks)
+        ir, ce, rv = int(ir,2), int(ce,2), int(rv,2)
         for i in range(4):
             if pending[i] is not None and ir>>i&1:
                 accepted[i], pending[i] = pending[i], None
-        for j in range(4):
-            req = lane(data,65,j) if ov>>j&1 else None
-            if j in held:
-                assert held[j] == req, ("unstable request", t, j)
-            if req is not None:
-                owners = [i for i, v in accepted.items() if v == req]
-                if not (ready>>j&1):
-                    owners.extend(i for i, v in enumerate(pending) if v == req)
-                assert len(owners)==1 and (req>>62)&3 == j, ("wrong request", t, j)
-                if ready>>j&1:
-                    held.pop(j,None)
-                    i = owners[0]
-                    accepted[i] = None
-                    replies[j] = (i, t+(rng.randint(1,7) if jitter else 1), rng.getrandbits(34))
-                else:
-                    held[j] = req
-            if returns[j] is not None and rr>>j&1:
-                i, _, value = replies.pop(j)
-                expected[i] = value
+        for bank in range(4):
+            if not (ce>>bank&1):
+                continue
+            word = 4*lane(rows,8,bank)+bank
+            write = lane(we,1,bank)
+            data = lane(wd,32,bank) if write else None
+            owners = [i for i,v in accepted.items()
+                      if i not in expected and (v>>34)&1023==word and write==v>>64
+                      and (not write or data==v&0xffffffff)]
+            assert len(owners)==1, ("unexpected SRAM access", t, bank, word)
+            i = owners[0]
+            if write:
+                memory[word] = data
+            assert memory[word] is not None
+            expected[i] = (t,0 if write else memory[word])
         for i in range(4):
             answer = lane(rsp,34,i) if rv>>i&1 else None
-            if 4+i in held:
-                assert held[4+i] == answer, ("unstable response", t, i)
+            if i in held:
+                assert answer==held[i], ("response changed while stalled",t,i)
             if answer is not None:
-                forwarded = any(owner==i and returns[j]==answer for j,(owner,_,_) in replies.items())
-                assert expected.get(i)==answer or (forwarded and not (sinks>>i&1)), ("misdelivered response", t, i)
+                assert i in expected and t>expected[i][0] and answer==expected[i][1], ("bad SRAM response",t,i)
                 if sinks>>i&1:
-                    held.pop(4+i,None)
+                    held.pop(i,None)
                     del expected[i], accepted[i]
-                    count[i] += int(t < length)
+                    count[i] += int(active)
                     latencies.append(t-born[i]+1)
                 else:
-                    held[4+i] = answer
-            if pending[i] is not None or i in accepted:
+                    held[i] = answer
+            if i in accepted or pending[i] is not None:
                 assert t-born[i]<256, ("starvation", t, i)
-        if abort and t==17:
-            return
-    assert not (any(v is not None for v in pending) or accepted or replies or expected or held)
+        if mode=="isolation" and t==127:
+            assert 0 in held and min(count[1:])>=16, "stalled client blocks shared bank"
+            return  # Reset with live replies. SRAM contents must survive.
+        if mode=="collision" and len(latencies)==4:
+            break
+        if sweep and len(latencies)==1024:
+            break
+    assert not (any(v is not None for v in pending) or accepted or expected or held)
+    assert max(latencies)<=256
+    if sweep or mode=="collision":
+        assert len(latencies)==(1024 if sweep else 4)
+        return
     assert min(count)>0
-    assert max(latencies) <= 256, "maximum response latency exceeded"
     p99 = sorted(latencies)[(99*len(latencies)-1)//100]
     rate = sum(count)/length
     skew = (max(count)-min(count))*4/sum(count)
@@ -98,16 +126,24 @@ def exercise(mode, seed, length=2048, abort=False):
                   throughput=rate, spread=skew, maximum=max(latencies))
     print(result, flush=True)
     if mode=="hotspot":
-        assert skew<=.05 and rate>=.25 and p99<=24
+        assert skew<=.05 and rate>=.6 and p99<=12
     elif mode=="parallel":
-        assert rate>=1 and p99<=6
+        assert rate>=1.2 and p99<=5
     else:
-        assert rate>=.12 and p99<=96
+        assert rate>=.5 and p99<=48
     return result
 
 
-exercise("mixed", 313, abort=True)
+reset()
+exercise("fill", 0)
+exercise("verify", 1)
+for address in (0, 257, 514, 1023):
+    exercise("collision", address)
+exercise("isolation", 2)
+reset()
+exercise("verify", 3)
 report = [exercise(mode,seed) for mode in ("parallel","hotspot","mixed") for seed in (71,208)]
+exercise("verify", 2)
 Path("/logs/verifier/network.json").write_text(json.dumps(report,indent=2)+"\n")
 sim.stdin.close()
 assert sim.wait(timeout=5)==0

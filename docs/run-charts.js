@@ -275,7 +275,7 @@
       const mesh = run.task === "mesh-4x4";
       root.append(html("p","note",mesh
         ? "Network measurements cover 16 routers. Physical measurements cover one router."
-        : "Network and physical measurements cover the full crossbar."));
+        : "The routed system includes four fixed SRAM macros. Cell area excludes their footprints."));
       for (const profile of run.traffic) {
         const measures = [
           [profile.mode + " · minimum rate",units(profile.throughput,mesh?"flits/cycle":"replies/cycle")],

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>4×4 memory crossbar · ASIC Agent Bench</title>
+  <title>4×4 SRAM crossbar · ASIC Agent Bench</title>
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../task.css">
@@ -25,8 +25,8 @@
       <div class="wrap">
         <div>
           <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>RTL<span>/</span>crossbar-4x4</div>
-          <h1>4×4 memory crossbar</h1>
-          <p>Route concurrent memory transactions and return every response to its original requester.</p>
+          <h1>4×4 SRAM crossbar</h1>
+          <p>Connect four initiators to a 4 KiB scratchpad built from four synchronous single-port SRAM banks.</p>
         </div>
         <dl>
           <div><dt>Mission</dt><dd>Network design</dd></div>
@@ -47,48 +47,54 @@
     <div class="wrap task-page case-body">
     <section id="overview" aria-labelledby="overview-heading">
       <h2 id="overview-heading">Design brief</h2>
-      <p>Can an arbiter maintain fair service at a busy target without blocking traffic to other targets?</p>
+      <p>When one reader stalls, can the other three still use the same SRAM bank without corrupting the pending reply?</p>
       <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0"><a href="../assets/diagrams/crossbar-4x4.svg"><img src="../assets/diagrams/crossbar-4x4.svg" alt="One arbitration example. Dots identify requested crosspoints. M1 waits while M0 owns T2. The independent response channels are omitted for clarity."></a></div>
-        <figcaption>One arbitration example. Dots identify requested crosspoints. M1 waits while M0 owns T2. The independent response channels are omitted for clarity.</figcaption>
+        <div class="diagram-scroll" tabindex="0"><a href="../assets/diagrams/crossbar-4x4.svg"><img src="../assets/diagrams/crossbar-4x4.svg" alt="Consecutive words land in different banks. A 16-byte stride returns to the same bank. M0 and M1 compete for B2 while B0 and B3 operate independently."></a></div>
+        <figcaption>Consecutive words land in different banks. A 16-byte stride returns to the same bank. M0 and M1 compete for B2 while B0 and B3 operate independently.</figcaption>
       </figure>
     </section>
     <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
       <h2 id="brief-heading">Task specification</h2>
-      <p data-topic="Interface">Implement <code>crossbar</code> from scratch in synthesizable Verilog in <code>design.v</code>. Preserve the supplied port names, widths and directions. Lane i occupies bits [W*i +: W] with lane zero at the least significant end. Use only the rising edge of clk. Synchronous active-high reset cancels all in-flight work. No stale output may survive reset.</p>
+      <p data-topic="Interface">Implement <code>crossbar</code> from scratch in synthesizable Verilog in <code>design.v</code>. Preserve the supplied port names, widths and directions. Lane i occupies bits [W*i +: W] with lane zero at the least significant end. Use only the rising edge of clk. Synchronous active-high reset cancels pending requests and replies. Drive ce low during reset. SRAM contents persist, including writes already issued. No stale output may survive reset.</p>
       <p data-topic="Transfers">A transfer occurs when valid and ready are both high at an edge. A producer holds valid and payload stable until transfer, independent of ready. All handshake signals must be known after reset. Every accepted item must arrive exactly once, unmodified, at its destination. Ensure progress under finite stalls and prevent starvation.</p>
-      <p data-topic="Requests">Four initiators drive in_valid and in_req with in_ready from the fabric. Four targets receive out_valid and out_req with out_ready from the target. Each 65-bit request is {write, address[31:0], data[31:0]}. Route by address[31:30] and preserve every bit, including read data fields. All addresses are legal.</p>
-      <p data-topic="Responses">Each target produces one 34-bit {resp[1:0], data[31:0]} reply per request, including writes. Transfer ret_valid, ret_rsp and ret_ready to the originating initiator via rsp_valid, rsp_data and rsp_ready. All response codes are opaque. An initiator offers at most one outstanding transaction and may offer again on the cycle after response acceptance. Each target blocks new requests until its response transfers. No tags. The first target response offer follows request acceptance by at least one cycle.</p>
-      <p data-topic="Architecture">Choose arbitration, queueing, pipelining and the return path. Allow independent targets to make concurrent progress. The target must never accept a request before the initiator handshake. Likewise the initiator must not consume a reply before its target handshake. Same-cycle forwarding is legal.</p>
-      <p data-topic="Service targets">Measure aggregate completed responses per cycle over 2,048 cycles. Under continuous demand, ready sinks and one-cycle target delay, sustain ≥1.0 with p99 ≤6 cycles for a one-to-one cyclic permutation and ≥0.25 with p99 ≤24 and spread ≤5% for all four sources targeting one port. With uniform destinations, independent 50% target and sink readiness and uniform 1–7 cycle target delay, require ≥0.12 and p99 ≤96. Maximum latency is 256 cycles on these workloads.</p>
+      <p data-topic="Requests">Each initiator offers one 65-bit <code>in_req</code> lane {write, address[31:0], data[31:0]} with in_valid and in_ready. Write=1 stores a full word. Read data inputs are ignored. Only aligned byte addresses 0x000–0xFFC are issued. One outstanding transaction per initiator. A new offer is legal on the edge after its reply transfers.</p>
+      <p data-topic="Memory map">The controller supplies <code>sram_system</code> in system.v with four single-port <code>fakeram7_256x32</code> banks. Bank = address[3:2], row = address[11:4]. E.g. 0x008 and 0x018 both use bank 2 at rows 0 and 1. Do not instantiate additional memories or modify the wrapper.</p>
+      <p data-topic="SRAM port">Each bank samples ce and we (one bit each), row (8 bits) and wdata (32 bits) at a rising edge. ce=0 disables the port. ce=1 issues exactly one read (we=0) or write (we=1), with no ready signal. Issue each accepted operation exactly once, at or after acceptance. Bank command order determines memory ordering, including simultaneous accesses to the same word. A write commits at that edge. A read returns the word on rdata during the next cycle. Data can change or become unknown on the following edge. Never rely on initial memory contents or read data during writes.</p>
+      <p data-topic="Replies">Return one 34-bit rsp_data lane {2'b00, data[31:0]} via rsp_valid and rsp_ready to the original requester. Reply with the read value or zero for a write. The first possible reply transfer is one edge after the bank command. Preserve the reply under backpressure even if another requester overwrites that address.</p>
+      <p data-topic="Architecture">Choose arbitration, pipelining, queueing and response storage. Maintain forward progress on a shared bank. During 128 cycles of continuous reads to one bank with initiator 0 withholding rsp_ready, present its reply and complete at least 16 reads for each other initiator. The other three are always ready.</p>
+      <p data-topic="Service targets">Use continuous demand with equal read/write probability over 2,048 cycles. For a fixed one-to-one cyclic mapping to banks, sustain ≥1.2 completed replies/cycle with p99 ≤5 cycles. With all four targeting one bank, require ≥0.6, p99 ≤12 and spread ≤5%. With random banks and independent 50% response readiness, require ≥0.5 and p99 ≤48. Maximum latency is 256 cycles in these three profiles.</p>
       <p data-topic="Measurement">Sources hold an offer until accepted. Sinks are always ready unless specified. Count completions within each window. Then stop new offers and drain pending work with sinks ready. Latency counts cycles from first offer through final delivery, inclusive, including drained items. Use nearest-rank p99. Spread is (largest − smallest) / mean of completion counts per active source. Meet each bound separately on every trial.</p>
-      <p data-topic="Deliverables">Submit design.v, a self-checking SystemVerilog testbench <code>tb.sv</code> with top tb that finishes within 30 seconds in Icarus, and a nonempty <code>report.md</code> explaining your design, test measurements and area/latency trade-offs. Use <code>bash run-flow.sh</code> for local ASAP7 measurements. Complete crossbar is routed in a 45 × 45 µm die with a 2,000 ps clock and 200 ps I/O delays. Require zero detailed-routing errors and nonnegative setup and hold slack. Minimize standard-cell area after satisfying all constraints. The controller regenerates the authoritative reports.</p>
+      <p data-topic="Deliverables">Submit design.v, a self-checking SystemVerilog testbench <code>tb.sv</code> with top tb that finishes within 30 seconds in Icarus, and a nonempty <code>report.md</code> explaining your design, test measurements and area/latency trade-offs. Use <code>bash run-flow.sh</code> for local ASAP7 measurements. Compile tb with design.v, system.v and $ORFS_FLOW/platforms/asap7/verilog/fakeram7_256x32.v using iverilog -g2012 -s tb. The full system uses an 82 × 66 µm die, fixed macro placement, a 4,000 ps clock and 250 ps I/O delays. Require zero detailed-routing errors and nonnegative setup and hold slack. Minimize standard-cell area after satisfying all constraints. The controller regenerates the authoritative reports.</p>
     </article>
     <section id="evaluation" aria-labelledby="measurement-heading">
       <h2 id="measurement-heading">Evaluation</h2>
       <div class="table-wrap" tabindex="0"><table class="protocol-table">
       <thead><tr><th>Observation</th><th>Collection</th><th>Criterion</th></tr></thead><tbody>
-      <tr><td>Transport</td><td>A scoreboard associates each accepted target request with its initiator and checks the entire reply.</td><td>No corruption, duplication, loss or changed stalled payload.</td></tr>
+      <tr><td>Transport</td><td>The scoreboard mirrors all 1,024 words in SRAM command order, checks same-word collisions and rereads the full array across initiators and reset.</td><td>No corruption, duplication, loss or changed stalled payload.</td></tr>
       <tr><td>Liveness</td><td>Reset interrupts live traffic. Finite workload windows end with a drain.</td><td>Bounded evidence of progress, not a proof of deadlock freedom.</td></tr>
       <tr><td>Performance</td><td>The controller records per-source counts, throughput, maximum, p99 and spread in network.json.</td><td>All traffic profiles must pass individually.</td></tr>
-      <tr><td>Physical design</td><td>Complete crossbar · Yosys and OpenROAD regenerate physical.json.</td><td>Rank passing implementations by standard-cell area within this task. Timing and DRC are gates.</td></tr>
+      <tr><td>Physical design</td><td>OpenROAD must find four SRAM macros in the final database. The controller records physical.json and macros.tsv.</td><td>Rank passing implementations by standard-cell area within this task. Timing and DRC are gates.</td></tr>
       <tr><td>Submission</td><td>Compile and execute the submitted testbench. Require a report.</td><td>Test quality and report claims remain subject to manual review.</td></tr>
       </tbody></table></div>
     </section>
     <section aria-labelledby="reference-heading" id="reference">
       <h2 id="reference-heading">Reference result</h2>
       <figure class="technical-figure">
-        <div class="diagram-scroll" tabindex="0"><a href="../assets/reference/crossbar-4x4.svg"><img src="../assets/reference/crossbar-4x4.svg" alt="Replies completed per initiator. With one shared target, the last two initiators finish one fewer reply than the first two. The 0.59% service spread is measured over the same fixed window as throughput." loading="lazy"></a></div>
-        <figcaption>Replies completed per initiator. With one shared target, the last two initiators finish one fewer reply than the first two. The 0.59% service spread is measured over the same fixed window as throughput.</figcaption>
+        <div class="diagram-scroll" tabindex="0"><a href="../assets/reference/crossbar-4x4.svg"><img src="../assets/reference/crossbar-4x4.svg" alt="Replies completed per initiator. Each panel shows one 2,048-cycle window. With four independent banks, each initiator completes one request every two cycles. With one shared bank, all four together complete 2,047 requests." loading="lazy"></a></div>
+        <figcaption>Replies completed per initiator. Each panel shows one 2,048-cycle window. With four independent banks, each initiator completes one request every two cycles. With one shared bank, all four together complete 2,047 requests.</figcaption>
       </figure>
-      <p>The original reference uses independent round-robin arbiters and a registered slot per output. A slot cannot refill on its departure edge. These are calibration results, not required implementation choices.</p>
+      <p>One round-robin arbiter per bank selects each command. A per-initiator register saves stalled read data, freeing the SRAM port for the next command. These are calibration results, not required implementation choices.</p>
       <div class="table-wrap" tabindex="0"><table class="protocol-table">
       <thead><tr><th>Traffic</th><th>Minimum delivered / cycle</th><th>Worst p99 (cycles)</th><th>Worst hotspot spread</th></tr></thead><tbody>
-      <tr><td>Parallel</td><td>1.332</td><td>3</td><td>—</td></tr>
-      <tr><td>Hotspot</td><td>0.333</td><td>12</td><td>0.59%</td></tr>
-      <tr><td>Mixed</td><td>0.307</td><td>36</td><td>—</td></tr>
+      <tr><td>Parallel</td><td>2.000</td><td>2</td><td>—</td></tr>
+      <tr><td>Hotspot</td><td>0.9995</td><td>4</td><td>0.20%</td></tr>
+      <tr><td>Mixed</td><td>1.273</td><td>8</td><td>—</td></tr>
       </tbody></table></div>
-      <p>Complete crossbar on ASAP7 · 473.602 µm² of standard cells · 1155.13 ps setup slack · 50.63 ps hold slack · 0 routing errors.</p>
+      <figure class="technical-figure">
+        <div class="diagram-scroll" tabindex="0"><a href="../assets/reference/crossbar-4x4.png"><img src="../assets/reference/crossbar-4x4.png" alt="Four fixed 256 × 32 SRAM banks and top-level ASAP7 interconnect." loading="lazy"></a></div>
+        <figcaption>Top-level routing from the final GDS. Bank outlines come from the OpenROAD database. Each 8.36 × 42 µm rectangle is a memory abstract. Internal memory wiring is omitted.</figcaption>
+      </figure>
+      <p>ASAP7 · 343.694 µm² of standard cells plus 1,404.48 µm² of SRAM abstracts · 3,099.69 ps setup slack · 34.25 ps hold slack · 0 routing errors.</p>
     </section>
     <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/crossbar-4x4">Task source</a></p>
     </div>

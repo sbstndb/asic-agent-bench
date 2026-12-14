@@ -15,16 +15,15 @@ svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="840" height="360" viewBox
        '<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#102342">']
 for panel, mode in enumerate(profiles):
     rows = [r for r in data if r["mode"] == mode]
-    # The saturated patterns must reproduce counts independently of payload data.
-    row = rows[0]
-    assert all(r["delivered"] == row["delivered"] for r in rows)
+    # Use one complete window. The final winner can depend on prior bank traffic.
+    row = min(rows, key=lambda r: r["throughput"])
     left = 34 + 410*panel
     svg.append(f'<text x="{left+178}" y="35" font-size="21" font-weight="650">{mode.title()}</text>')
     for i, count in enumerate(row["delivered"]):
         x = left + 91*(i%4)
         y = 60 + 65*(i//4) if mesh else 215
         if not mesh:
-            height = round(count * 135 / 700, 2)
+            height = round(count * 135 / 1024, 2)
             svg.append(f'<rect x="{x}" y="{y-height}" width="80" height="{height}" fill="#14877b"/>')
         color = "#143b73" if count>=400 else "#1a7282" if count>=200 else "#d7e6f4"
         ink = "#fff" if count>=200 else "#102342"

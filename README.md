@@ -45,7 +45,7 @@ new components, write verification code and optimize working implementations.
 | --- | --- | --- |
 | RTL and interconnect | [Asynchronous FIFO](https://sbstndb.github.io/asic-agent-bench/docs/tasks/fifo-async.html) | Data transfer across independent clocks |
 | SystemC and RTL co-design | [DMA and banked scratchpad](https://sbstndb.github.io/asic-agent-bench/docs/tasks/tlm-dma.html) | Agreement between the transaction model and RTL |
-| Network design | [Memory crossbar](https://sbstndb.github.io/asic-agent-bench/docs/tasks/crossbar-4x4.html) and [XY mesh](https://sbstndb.github.io/asic-agent-bench/docs/tasks/mesh-4x4.html) | Traffic scoreboards, tail latency, fairness and routed area |
+| Network design | [SRAM crossbar](https://sbstndb.github.io/asic-agent-bench/docs/tasks/crossbar-4x4.html) and [XY mesh](https://sbstndb.github.io/asic-agent-bench/docs/tasks/mesh-4x4.html) | Traffic scoreboards, tail latency, fairness and routed area |
 | Processor design | [RV32 subset](https://sbstndb.github.io/asic-agent-bench/docs/tasks/rv32-mini.html) | Retirement traces checked against Sail |
 | Formal verification | [Booth multiplier](https://sbstndb.github.io/asic-agent-bench/docs/tasks/lean-booth.html) | Machine-checked Lean 4 proof |
 | Timing analysis | [Generated clock](https://sbstndb.github.io/asic-agent-bench/docs/tasks/sdc-generated-clock.html) | Timing analysis on SKY130 |

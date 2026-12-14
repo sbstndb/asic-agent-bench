@@ -5,19 +5,19 @@
 <path d="M72 60L438 60" stroke="#9fb4cb" stroke-width="3" fill="none"/>
 <path d="M160 36L160 349" stroke="#9fb4cb" stroke-width="3" fill="none"/>
 <text x="44" y="66" text-anchor="middle" font-size="17" fill="#102342">M0</text>
-<text x="160" y="378" text-anchor="middle" font-size="17" fill="#102342">T0</text>
+<text x="160" y="378" text-anchor="middle" font-size="17" fill="#102342">B0</text>
 <path d="M72 137L438 137" stroke="#9fb4cb" stroke-width="3" fill="none"/>
 <path d="M242 36L242 349" stroke="#9fb4cb" stroke-width="3" fill="none"/>
 <text x="44" y="143" text-anchor="middle" font-size="17" fill="#102342">M1</text>
-<text x="242" y="378" text-anchor="middle" font-size="17" fill="#102342">T1</text>
+<text x="242" y="378" text-anchor="middle" font-size="17" fill="#102342">B1</text>
 <path d="M72 214L438 214" stroke="#9fb4cb" stroke-width="3" fill="none"/>
 <path d="M324 36L324 349" stroke="#9fb4cb" stroke-width="3" fill="none"/>
 <text x="44" y="220" text-anchor="middle" font-size="17" fill="#102342">M2</text>
-<text x="324" y="378" text-anchor="middle" font-size="17" fill="#102342">T2</text>
+<text x="324" y="378" text-anchor="middle" font-size="17" fill="#102342">B2</text>
 <path d="M72 291L438 291" stroke="#9fb4cb" stroke-width="3" fill="none"/>
 <path d="M406 36L406 349" stroke="#9fb4cb" stroke-width="3" fill="none"/>
 <text x="44" y="297" text-anchor="middle" font-size="17" fill="#102342">M3</text>
-<text x="406" y="378" text-anchor="middle" font-size="17" fill="#102342">T3</text>
+<text x="406" y="378" text-anchor="middle" font-size="17" fill="#102342">B3</text>
 <path d="M72 60L324 60" stroke="#125cb3" stroke-width="5" fill="none"/>
 <path d="M324 60L324 343" stroke="#125cb3" stroke-width="5" fill="none"/>
 <path d="M316 333h16l-8 16Z" fill="#125cb3"/>
@@ -32,12 +32,12 @@
 <path d="M406 291L406 343" stroke="#76519f" stroke-width="5" fill="none"/>
 <path d="M398 333h16l-8 16Z" fill="#76519f"/>
 <circle cx="406" cy="291" r="8" fill="#76519f" stroke="white" stroke-width="2"/>
-<text x="498" y="64" text-anchor="start" font-size="18" fill="#125cb3">Address decode · bits 31–30</text>
-<text x="498" y="104" text-anchor="start" font-size="16" fill="#125cb3">M0   0x80000010 → T2</text>
-<text x="498" y="144" text-anchor="start" font-size="16" fill="#b74913">M1   0x80000020 → T2</text>
-<text x="498" y="184" text-anchor="start" font-size="16" fill="#00786d">M2   0x00000000 → T0</text>
-<text x="498" y="224" text-anchor="start" font-size="16" fill="#76519f">M3   0xC0000004 → T3</text>
-<text x="498" y="264" text-anchor="start" font-size="16" fill="#102342">M0 wins T2 in this example.</text>
-<text x="498" y="304" text-anchor="start" font-size="16" fill="#102342">T0 and T3 proceed independently.</text>
-<text x="498" y="344" text-anchor="start" font-size="16" fill="#102342">T2 must return its reply to M0.</text>
+<text x="498" y="64" text-anchor="start" font-size="18" fill="#125cb3">Bank select · address[3:2]</text>
+<text x="498" y="104" text-anchor="start" font-size="16" fill="#125cb3">M0   0x008 → B2, row 0</text>
+<text x="498" y="144" text-anchor="start" font-size="16" fill="#b74913">M1   0x018 → B2, row 1</text>
+<text x="498" y="184" text-anchor="start" font-size="16" fill="#00786d">M2   0x000 → B0, row 0</text>
+<text x="498" y="224" text-anchor="start" font-size="16" fill="#76519f">M3   0xFFC → B3, row 255</text>
+<text x="498" y="264" text-anchor="start" font-size="16" fill="#102342">M0 wins B2 in this example.</text>
+<text x="498" y="304" text-anchor="start" font-size="16" fill="#102342">B0 and B3 proceed independently.</text>
+<text x="498" y="344" text-anchor="start" font-size="16" fill="#102342">Each bank has one SRAM port.</text>
 </g></svg>

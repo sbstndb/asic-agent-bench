@@ -65,7 +65,7 @@ def pack(points):
 
 data["layers"] = {k: [pack(p) for p in v] for k, v in data["layers"].items()}
 data["macros"] = []
-if task == "tcm-macro":
+if task in {"tcm-macro", "crossbar-4x4"}:
     data["macros"] = [list(map(float, s.split()[1:])) for s in
                       (args.grade / "macros.tsv").read_text().splitlines()]
     if len(data["macros"]) != 4:

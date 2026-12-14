@@ -71,11 +71,13 @@ time, cost, and turn count on simple fixes.
 
 ### Interconnect design
 
-The [memory crossbar](docs/tasks/crossbar-4x4.html) and [XY mesh](docs/tasks/mesh-4x4.html)
+The [SRAM crossbar](docs/tasks/crossbar-4x4.html) and [XY mesh](docs/tasks/mesh-4x4.html)
 use a common traffic protocol for measurement. Start the latency clock at the
 first offer and include backpressure. Check integrity, service bounds and
 hotspot fairness before ranking qualified designs by routed standard-cell
-area. Measure the crossbar as a whole and the mesh as one physical router
+area. Route the crossbar with four fixed ASAP7 256×32 single-port SRAM abstracts.
+Interleave consecutive words across banks and score only the standard cells.
+Measure the mesh as one physical router
 plus a functional network of sixteen instances. Keep results separate by
 task. The [example matrix](configs/fabrics.example.toml) runs both profiles
 sequentially with one attempt per task.

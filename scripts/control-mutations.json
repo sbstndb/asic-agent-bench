@@ -3,7 +3,7 @@
   "axi-write-downsize": ["axi_write_downsize.sv", "saved_response <= m_bresp;", "saved_response <= ~m_bresp;"],
   "axis-downsize": ["axis_downsize.v", "last <= s_tlast;", "last <= !s_tlast;"],
   "axis-last": ["packet_source.v", "2'b01", "2'b10"],
-  "crossbar-4x4": ["design.v", "in_req[65*i+62+:2]==o", "in_req[65*i+61+:2]==o"],
+  "crossbar-4x4": ["design.v", "in_req[65*i+34+:2]==b", "in_req[65*i+35+:2]==b"],
   "mesh-4x4": ["design.v", "? 2 : 4", "? 4 : 2"],
   "fifo-async": ["async_fifo.sv", "assign rdata = mem", "assign rdata = ~mem"],
   "fifo-sync": ["fifo.v", "count < DEPTH || pop", "count < DEPTH"],
