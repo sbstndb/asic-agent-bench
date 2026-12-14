@@ -1,0 +1,28 @@
+{
+  "gt2n": {
+    "rtl_sha256": "5009f224876d39e5e77e59ee1528cb0d2a03697251f0971b77cf3e8b0426dd3e",
+    "global_route_stdcell_um2": 19.1359,
+    "global_route_setup_ps": 384.844,
+    "global_route_hold_ps": 0.0541373,
+    "wire_um": 700,
+    "router_drc": 0,
+    "final_spef": false,
+    "final_setup_ps": 384.844,
+    "final_hold_ps": 0.0541373,
+    "final_max_slew_violations": 0,
+    "final_max_cap_violations": 0
+  },
+  "asap7": {
+    "rtl_sha256": "5009f224876d39e5e77e59ee1528cb0d2a03697251f0971b77cf3e8b0426dd3e",
+    "global_route_stdcell_um2": 45.6791,
+    "global_route_setup_ps": 145.761,
+    "global_route_hold_ps": 5.14768,
+    "wire_um": 1020,
+    "router_drc": 0,
+    "final_spef": true,
+    "final_setup_ps": 169.556,
+    "final_hold_ps": 8.49947,
+    "final_max_slew_violations": 0,
+    "final_max_cap_violations": 0
+  }
+}

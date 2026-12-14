@@ -60,6 +60,8 @@ new components, write verification code and optimize working implementations.
 
 [Measurement protocol](https://sbstndb.github.io/asic-agent-bench/docs/methodologie.html) · [Published run data (JSON)](docs/results.json) · [Project specification](specs.md)
 
+[GT2N vs ASAP7 experiment](examples/gt2n/) · Compare identical GCD RTL at 1 GHz with same-scale GDS views.
+
 ## Quick start
 
 Run the RTL smoke suite on x86-64 Linux with Docker, Make and Python 3.
