@@ -3,6 +3,12 @@ if (resultsLink) {
   const task = location.pathname.split("/").pop().replace(/\.html$/, "");
   resultsLink.href = "../?task=" + encodeURIComponent(task) + "#resultats";
   resultsLink.textContent = "Case results";
+  if (["tensorcore-2x2x2","rv32-mini-ppa","tcm-macro","posteda-adder-area","ppa-gcd"].includes(task)) {
+    const route = document.createElement("a");
+    route.href = "../routes.html?task=" + encodeURIComponent(task);
+    route.textContent = "Compare routing";
+    resultsLink.after(route);
+  }
 }
 // Keep the section index in sync when a reader scrolls or follows a deep link.
 (() => {

@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="identity.css">
   <script src="usage.js?v=1" defer></script>
   <script src="run-charts.js?v=usage1" defer></script>
-  <script src="results.js?v=usage1" defer></script>
+  <script src="results.js?v=routes1" defer></script>
   <script src="catalogue.js" defer></script>
 </head>
 <body class="catalogue-page">
@@ -41,6 +41,7 @@
           <div class="bench-actions">
             <a href="#resultats">Compare models <span aria-hidden="true">↓</span></a>
             <a href="#catalogue">Explore cases</a>
+            <a href="routes.html">Compare routing ↗</a>
           </div>
         </div>
         <a class="bench-plate" href="tasks/tensorcore-2x2x2.html">
@@ -689,6 +690,7 @@
             <button type="button" id="res-usage">Cost &amp; tokens ↓</button>
             <button type="button" id="res-jump">Case results ↓</button>
             <button type="button" id="res-chip" hidden>Physical results ↓</button>
+            <a href="routes.html">Compare routing ↗</a>
           </div>
           <div class="res-controls">
             <label>Campaign<select id="res-scope"></select></label>
@@ -727,6 +729,7 @@
             <select id="res-design" aria-label="Physical design"></select></div>
             <p class="res-note">Standard-cell area in µm² excludes SRAM macros. Bars start at zero. Negative slack means a timing violation, even when the task passes. Compare area alongside throughput and latency.</p>
             <div id="res-bars"></div>
+            <a id="res-routes" href="routes.html">Compare this design’s routing ↗</a>
             <p class="res-note">Only selected runs with published area measurements appear here. Select a model name to inspect its run.</p>
           </section>
           <div class="res-head" id="res-cases-head">

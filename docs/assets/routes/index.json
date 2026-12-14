@@ -1,0 +1,142 @@
+{
+  "posteda-adder-area": {
+    "astra63-low-pilot-v1": {
+      "file": "posteda-adder-area-astra63-low-pilot-v1.json",
+      "gds_sha256": "d44999a63a2ac76cf887b349f15b6a0f9c2fd07b323e4bbb9504ca67323009a5",
+      "height": 8.533,
+      "sha256": "5607417d24e4f4f75fa14d0b1bcac962f7ab1c8b456faf0f551ba5c18b7d751b",
+      "source": "replay",
+      "vias": 1579,
+      "width": 8.533,
+      "wire_um": 363
+    },
+    "inkling-hard-v1": {
+      "file": "posteda-adder-area-inkling-hard-v1.json",
+      "gds_sha256": "dd3188d8b4c7cb07df855abc02da4d3a25e594a6f2320d9ca0e0e4105c9e8fed",
+      "height": 8.886,
+      "sha256": "425a2e4b6a4c51943b7edf8302887115c3630efe49b028fb7890cb3b0f9a9f29",
+      "source": "archive",
+      "vias": 1792,
+      "width": 8.886,
+      "wire_um": 396
+    },
+    "luna-pilot-v1": {
+      "file": "posteda-adder-area-luna-pilot-v1.json",
+      "gds_sha256": "f980864dbf47f62f6f5999c854024fefb6661d74b58a63ec5b13dfd50a9f595c",
+      "height": 10.162,
+      "sha256": "561aa5c56e184958361e56ac904d736aadf419c82fda65019bedb7497326f87f",
+      "source": "archive",
+      "vias": 2631,
+      "width": 10.162,
+      "wire_um": 634
+    }
+  },
+  "ppa-gcd": {
+    "astra63-low-pilot-v1": {
+      "file": "ppa-gcd-astra63-low-pilot-v1.json",
+      "gds_sha256": "44fc4626a43c408cea4893a0fd3e5309a81ba6fde0b93d81cfba6d9dac38f3a0",
+      "height": 9.621,
+      "sha256": "345fd5846897bf71eb661d745e0d807fce35dd777ed0e9f9267c4c4d6a3da2b4",
+      "source": "archive",
+      "vias": 3645,
+      "width": 9.621,
+      "wire_um": 980
+    },
+    "inkling-hard-v1": {
+      "file": "ppa-gcd-inkling-hard-v1.json",
+      "gds_sha256": "66a64ba08b02ea4b4b6b16169e11d4a517fee0bd07b2b1e9e6317d5e8c7c876a",
+      "height": 8.652,
+      "sha256": "ca567f36fdc8d2239766eaf58b40766bd32b01e1d1f8b06ae09c8a3aab6773dc",
+      "source": "archive",
+      "vias": 3594,
+      "width": 8.652,
+      "wire_um": 927
+    },
+    "luna-pilot-v1": {
+      "file": "ppa-gcd-luna-pilot-v1.json",
+      "gds_sha256": "cdab65578249619b0cae2045062d6b3133c21a758dfbbda1d8f5abb12b5b1914",
+      "height": 8.711,
+      "sha256": "50932e32c306f3d83c247fb64e09bb129d979d4416cfbf0162976c4a022b2d88",
+      "source": "archive",
+      "vias": 3626,
+      "width": 8.711,
+      "wire_um": 952
+    }
+  },
+  "rv32-mini-ppa": {
+    "astra63-low-pilot-v1": {
+      "file": "rv32-mini-ppa-astra63-low-pilot-v1.json",
+      "gds_sha256": "0a17c50dfb38b9a2325a9c45b72c9efb1cd3bc5ba39e1902caeb7e5179310f01",
+      "height": 37.385,
+      "sha256": "5e264667324037fec3ac11ee56c003950487669718d499a0b272fc562279424c",
+      "source": "archive",
+      "vias": 39173,
+      "width": 37.385,
+      "wire_um": 17571
+    },
+    "inkling-hard-v1": {
+      "file": "rv32-mini-ppa-inkling-hard-v1.json",
+      "gds_sha256": "17759950516361848ec0966ef4857fa1e736a103e790966d37bc2be7c4cca272",
+      "height": 51.796,
+      "sha256": "4aa63319968699072798387dd90648dbbb2f16ea12a4309939883ae6aa9ce61a",
+      "source": "archive",
+      "vias": 89009,
+      "width": 51.796,
+      "wire_um": 42766
+    }
+  },
+  "tcm-macro": {
+    "astra63-low-pilot-v1": {
+      "file": "tcm-macro-astra63-low-pilot-v1.json",
+      "gds_sha256": "59d249462575e74d2e79c4da72e4ed8419ca728cd33fe14eb3570cda745d9701",
+      "height": 66.0,
+      "sha256": "28b849b65580bd2b2242af6b190c489fde5aaf7765392506e67a3b8b4b4aa8d7",
+      "source": "archive",
+      "vias": 10576,
+      "width": 82.0,
+      "wire_um": 11221
+    },
+    "inkling-hard-v1": {
+      "file": "tcm-macro-inkling-hard-v1.json",
+      "gds_sha256": "aace83dd9a83f7044181ba3b648171180868411e660583bcd98c7fd6cd016fd1",
+      "height": 66.0,
+      "sha256": "4404f36fc6d83468afdd8e375280ee9357ba8d49f502d3bbb3194f4fd7c50589",
+      "source": "archive",
+      "vias": 10840,
+      "width": 82.0,
+      "wire_um": 11742
+    },
+    "luna-pilot-v1": {
+      "file": "tcm-macro-luna-pilot-v1.json",
+      "gds_sha256": "152b8834d996b84d5aa407a8630455b569baa5ddd9b1bd6892e345fa8b049bcf",
+      "height": 66.0,
+      "sha256": "17a32a5522f466f4381c231816d981828cdea0b15b33804ce66deeb6d9e6d798",
+      "source": "archive",
+      "vias": 10563,
+      "width": 82.0,
+      "wire_um": 11250
+    }
+  },
+  "tensorcore-2x2x2": {
+    "inkling-through-medium-v1": {
+      "file": "tensorcore-2x2x2-inkling-through-medium-v1.json",
+      "gds_sha256": "c37933675c804740be0defc79accb56fd1a6253cdcdc32e374804044cb98870a",
+      "height": 45.691,
+      "sha256": "e60c7cd193621d0e38e2beedd081b59350387bca4a3756e8bda3b9b8cd7ec44a",
+      "source": "replay",
+      "vias": 45388,
+      "width": 45.691,
+      "wire_um": 15563
+    },
+    "qwen4-through-medium-v1": {
+      "file": "tensorcore-2x2x2-qwen4-through-medium-v1.json",
+      "gds_sha256": "6f6c8dbac6606e3b125f0f702568dba7424e09e2298e93e6a39064db62e68121",
+      "height": 41.612,
+      "sha256": "d272c94d90d232a4b29cbfe002de9ed2577a94a24aef1c6aeea3d94035c7d7bd",
+      "source": "replay",
+      "vias": 38722,
+      "width": 41.612,
+      "wire_um": 13267
+    }
+  }
+}

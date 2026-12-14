@@ -198,6 +198,10 @@
       pick.onchange = () => {
         const runs = designs.get(pick.value).slice().sort((a,b) => a.physical_result.area_um2-b.physical_result.area_um2);
         const max = runs.at(-1).physical_result.area_um2 || 1;
+        const route = new URLSearchParams({task:pick.value});
+        route.set("a",campaigns[runs[0].campaign].kind);
+        if (runs.length > 1) route.set("b",campaigns[runs.at(-1).campaign].kind);
+        ui("routes").href = "routes.html?"+route;
         const fmt = n => Number.isFinite(n) ? n.toFixed(2) : "—";
         ui("bars").replaceChildren(...runs.map(r => {
           const row = el("div",null,"chip-row"), v = r.physical_result;

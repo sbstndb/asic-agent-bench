@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare routing · ASIC Agent Bench</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="task.css">
+  <link rel="stylesheet" href="routes.css">
+  <script defer src="routes.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="./"><img src="assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation"><a href="./#catalogue">Test cases</a><a href="./#resultats">Results</a><a href="methodologie.html">Methodology</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <div><p class="tag">ASAP7 / OpenROAD</p><h1>Compare routing</h1></div>
+      <label>Design<select id="task"></select></label>
+    </div>
+    <p id="status" role="status">Loading verified layouts…</p>
+    <div id="viewer" hidden>
+      <div class="tools">
+        <fieldset><legend>Visible metal layers</legend><div id="layers"></div></fieldset>
+        <div class="controls">
+          <button id="mode" aria-pressed="false">Overlay</button>
+          <button id="minus" aria-label="Zoom out">−</button>
+          <output id="zoom">1×</output>
+          <button id="plus" aria-label="Zoom in">+</button>
+          <button id="reset">Reset</button>
+        </div>
+      </div>
+      <div class="pair">
+        <label><b>A</b><select id="a" aria-label="Model A"></select></label>
+        <label><b>B</b><select id="b" aria-label="Model B"></select></label>
+      </div>
+      <div id="stage" class="pair">
+        <canvas id="left" tabindex="0" aria-label="Layout A"></canvas>
+        <canvas id="right" tabindex="0" aria-label="Layout B"></canvas>
+      </div>
+      <label id="curtain" hidden>A <input id="split" type="range" min="0" max="100" value="50" aria-label="Boundary between A and B"> B</label>
+      <div class="caption"><span id="hint">Shared scale · Zoom and drag either layout to inspect both.</span><a id="spec">View specification ↗</a></div>
+      <h2>Physical measurements</h2>
+      <p id="summary"></p>
+      <table id="metrics"><thead><tr><th>Metric</th><th>A</th><th>B</th><th>B − A</th></tr></thead><tbody></tbody></table>
+      <p class="caption"><a id="linkA">Run A ↗</a><a id="linkB">Run B ↗</a></p>
+      <details>
+        <summary>How to read these layouts</summary>
+        <p>Each panel shows top-level metal polygons from the final GDS, centered on the die at a common scale. The overlay aligns die centers, not logical nets. M2–M7 include power routing. Vias, internal cell wiring and macro internals are omitted. White dashed rectangles outline SRAM macros.</p>
+        <p>Use the layer controls to isolate routing directions. Zoom with + and −. Drag or use arrow keys on a focused panel to move both views. The URL records the design and selected runs.</p>
+        <p>Measurements refer to the full design regardless of layer visibility. Standard-cell area excludes macros. Wire length and via count come from OpenROAD detailed routing. Negative slack indicates a timing violation. A smaller area alone does not establish higher performance.</p>
+        <p>Archived layouts come from agent workspaces. Replayed layouts come from rerouting the submitted design with the grader configuration. The export checks cell and die area, wire length, via count, setup and hold slack and DRC count against the independent grade. Agreement on these values does not prove identical geometry.</p>
+        <p id="source"></p>
+        <a href="assets/routes/index.json">Geometry manifest and hashes ↗</a>
+      </details>
+    </div>
+  </main>
+</body>
+</html>
