@@ -39,3 +39,4 @@ tlm-quantum,hard,Completed,,Grader failed,0.172188046,,468.857745,491,57.47,31,7
 tlm-nb-response,hard,Completed,,Grader failed,0.36370798,,882.382628,904,148.83,67,5,0,0,4505520,3654231,95575,1,64,64,64,,,,,
 fifo-async,hard,Completed,,Grader failed,1.719645918,,2565.812978,2588,320.63,90,19,0,0,10878198,9762368,285468,1,90,91,91,,,,,
 axi-write-downsize,hard,Completed,,Grader failed,0.708921985,,733.518469,756,75.23,29,10,0,0,3493279,3087744,133392,1,30,30,30,,,,,Verifier timeout confirmed on a fresh 120 s replay after the first simulation was stopped manually at 30 min. The reset test waits for source W acceptance while destination WREADY is low. This design gates source WREADY on destination WREADY. The brief does not explicitly require buffering in that condition. Interpret this failure with caution.
+tcm-banked,hard,Completed,,Valid,0.307575886,121,934.501528,956,434.07,54,2,1,0,3793303,3652864,91852,1,49,49,49,,,,,
