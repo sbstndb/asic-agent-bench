@@ -5,36 +5,36 @@
 <rect x="34" y="80.0" width="80" height="135.0" fill="#14877b"/>
 <rect x="34" y="215" width="80" height="58" fill="#143b73" rx="4"/>
 <text x="74" y="234" font-size="14" fill="#fff">M0</text>
-<text x="74" y="261" font-size="22" fill="#fff">1024</text>
+<text x="74" y="261" font-size="22" fill="#fff">2048</text>
 <rect x="125" y="80.0" width="80" height="135.0" fill="#14877b"/>
 <rect x="125" y="215" width="80" height="58" fill="#143b73" rx="4"/>
 <text x="165" y="234" font-size="14" fill="#fff">M1</text>
-<text x="165" y="261" font-size="22" fill="#fff">1024</text>
+<text x="165" y="261" font-size="22" fill="#fff">2048</text>
 <rect x="216" y="80.0" width="80" height="135.0" fill="#14877b"/>
 <rect x="216" y="215" width="80" height="58" fill="#143b73" rx="4"/>
 <text x="256" y="234" font-size="14" fill="#fff">M2</text>
-<text x="256" y="261" font-size="22" fill="#fff">1024</text>
+<text x="256" y="261" font-size="22" fill="#fff">2048</text>
 <rect x="307" y="80.0" width="80" height="135.0" fill="#14877b"/>
 <rect x="307" y="215" width="80" height="58" fill="#143b73" rx="4"/>
 <text x="347" y="234" font-size="14" fill="#fff">M3</text>
-<text x="347" y="261" font-size="22" fill="#fff">1024</text>
-<text x="212" y="341" font-size="16">4,096 replies in 2,048 cycles</text>
+<text x="347" y="261" font-size="22" fill="#fff">2048</text>
+<text x="212" y="341" font-size="16">8,192 replies in 2,048 cycles</text>
 <text x="622" y="35" font-size="21" font-weight="650">Hotspot</text>
-<rect x="444" y="147.5" width="80" height="67.5" fill="#14877b"/>
+<rect x="444" y="181.25" width="80" height="33.75" fill="#14877b"/>
 <rect x="444" y="215" width="80" height="58" fill="#143b73" rx="4"/>
 <text x="484" y="234" font-size="14" fill="#fff">M0</text>
 <text x="484" y="261" font-size="22" fill="#fff">512</text>
-<rect x="535" y="147.5" width="80" height="67.5" fill="#14877b"/>
+<rect x="535" y="181.25" width="80" height="33.75" fill="#14877b"/>
 <rect x="535" y="215" width="80" height="58" fill="#143b73" rx="4"/>
 <text x="575" y="234" font-size="14" fill="#fff">M1</text>
 <text x="575" y="261" font-size="22" fill="#fff">512</text>
-<rect x="626" y="147.5" width="80" height="67.5" fill="#14877b"/>
+<rect x="626" y="181.25" width="80" height="33.75" fill="#14877b"/>
 <rect x="626" y="215" width="80" height="58" fill="#143b73" rx="4"/>
 <text x="666" y="234" font-size="14" fill="#fff">M2</text>
 <text x="666" y="261" font-size="22" fill="#fff">512</text>
-<rect x="717" y="147.63" width="80" height="67.37" fill="#14877b"/>
+<rect x="717" y="181.25" width="80" height="33.75" fill="#14877b"/>
 <rect x="717" y="215" width="80" height="58" fill="#143b73" rx="4"/>
 <text x="757" y="234" font-size="14" fill="#fff">M3</text>
-<text x="757" y="261" font-size="22" fill="#fff">511</text>
-<text x="622" y="341" font-size="16">2,047 replies in 2,048 cycles</text>
+<text x="757" y="261" font-size="22" fill="#fff">512</text>
+<text x="622" y="341" font-size="16">2,048 replies in 2,048 cycles</text>
 </g></svg>

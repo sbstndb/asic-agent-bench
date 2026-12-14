@@ -77,6 +77,10 @@ first offer and include backpressure. Check integrity, service bounds and
 hotspot fairness before ranking qualified designs by routed standard-cell
 area. Route the crossbar at 1 GHz (1,000 ps period, 250 ps I/O delays) with four fixed ASAP7 256×32 single-port SRAM abstracts.
 Interleave consecutive words across banks and score only the standard cells.
+Require four requests, four commands and four replies per cycle (16 GB/s)
+for 2,048 cycles after 32 warm-up cycles without bank conflicts. Check fixed
+and rotating mappings and full utilization of a single contended bank.
+Keep earlier single-outstanding results separate from the full-rate task.
 Measure the mesh as one physical router
 plus a functional network of sixteen instances. Keep results separate by
 task. The [example matrix](configs/fabrics.example.toml) runs both profiles

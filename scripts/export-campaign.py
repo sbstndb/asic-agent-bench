@@ -29,7 +29,7 @@ def fabric_metrics(path, task):
     traffic = read_object(path / "network.json")
     if traffic:
         profiles = []
-        for mode in ("parallel", "opposite", "transpose", "hotspot", "mixed"):
+        for mode in ("parallel", "rotate", "read", "write", "opposite", "transpose", "hotspot", "mixed"):
             group = [r for r in traffic if r["mode"] == mode]
             if group:
                 profiles.append({

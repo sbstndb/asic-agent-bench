@@ -23,7 +23,7 @@ for panel, mode in enumerate(profiles):
         x = left + 91*(i%4)
         y = 60 + 65*(i//4) if mesh else 215
         if not mesh:
-            height = round(count * 135 / 1024, 2)
+            height = round(count * 135 / row["cycles"], 2)
             svg.append(f'<rect x="{x}" y="{y-height}" width="80" height="{height}" fill="#14877b"/>')
         color = "#143b73" if count>=400 else "#1a7282" if count>=200 else "#d7e6f4"
         ink = "#fff" if count>=200 else "#102342"

@@ -29,7 +29,7 @@ module crossbar(
         rsp_data[34*i+:32] = fresh[i] ? rdata[32*bank[i]+:32] : saved[i];
     for (b=0;b<4;b=b+1) begin
       for (i=0;i<4;i=i+1)
-        eligible[i] = !reset && in_valid[i] && !rsp_valid[i] && in_req[65*i+34+:2]==b;
+        eligible[i] = !reset && in_valid[i] && (!rsp_valid[i] || rsp_ready[i]) && in_req[65*i+34+:2]==b;
       masked = eligible & mask[b];
       if (!masked) masked = eligible;
       grant[b] = masked & -masked;

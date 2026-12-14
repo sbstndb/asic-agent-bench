@@ -35,18 +35,25 @@ def reset():
 
 def exercise(mode, seed, length=2048):
     rng = random.Random(seed)
+    # Per initiator, commands wait for their bank and replies wait for their sink.
     pending = [None]*4
-    accepted, expected, held = {}, {}, {}
+    commands = [[] for _ in range(4)]
+    replies = [[] for _ in range(4)]
+    held = {}
     born, count, latencies = [0]*4, [0]*4, []
     sweep = mode in ("fill","verify")
+    peak = mode in ("parallel","rotate","read","write")
+    warmup = 32 if peak or mode=="hotspot" else 0
     issued = [0]*4
-    for t in range(length+256):
-        active = t < length
+    end = warmup+length
+    for t in range(end+256):
+        active = t < end
+        scoring = warmup <= t < end
         sinks = rng.getrandbits(4) if mode=="mixed" and active else 15
         if mode=="isolation" and t<128:
             sinks = 14
         for i in range(4):
-            if not active or pending[i] is not None or i in accepted:
+            if not active or pending[i] is not None or len(commands[i])+len(replies[i])>=4:
                 continue
             if mode=="collision":
                 if issued[i]:
@@ -59,53 +66,71 @@ def exercise(mode, seed, length=2048):
                 word = issued[i]*4 + ((i + seed)%4)
                 write = mode=="fill"
             else:
-                bank = (i+seed)%4 if mode=="parallel" else seed%4
+                bank = (i+seed)%4 if peak else seed%4
+                if mode=="rotate":
+                    bank = (bank+issued[i])%4
                 if mode=="mixed":
                     bank = rng.randrange(4)
-                # Keep command ownership unambiguous without adding a tag to SRAM.
-                reserved = {v>>34 & 1023 for v in [*pending,*accepted.values()] if v is not None}
+                # Avoid ambiguous untagged reads at different initiators.
+                reserved = {v>>34 & 1023 for v in pending if v is not None}
+                reserved.update(v>>34 & 1023 for q in commands for v,_ in q)
                 word = 4*rng.randrange(256)+bank
                 while word in reserved:
                     word = (word+4)%1024
                 write = rng.getrandbits(1) if mode!="isolation" else 0
+                if mode in ("read","write"):
+                    write = int(mode=="write")
             pending[i] = (write<<64) | (word<<34) | rng.getrandbits(32)
             born[i] = t
             issued[i] += 1
-        ir, ce, we, rows, wd, rv, rsp = cycle(0,valid(pending),packed(pending,65),sinks)
+        iv = valid(pending)
+        ir, ce, we, rows, wd, rv, rsp = cycle(0,iv,packed(pending,65),sinks)
         ir, ce, rv = int(ir,2), int(ce,2), int(rv,2)
+        if peak and scoring:
+            assert (iv & ir)==ce==(rv & sinks)==15, ("bubble in peak window",mode,t)
+        if mode=="hotspot" and scoring:
+            assert ce==1<<(seed%4) and (rv & sinks).bit_count()==1, ("idle hotspot",t)
         for i in range(4):
+            # A retiring reply and a new request can share the same edge.
+            answer = lane(rsp,34,i) if rv>>i&1 else None
+            if i in held:
+                assert answer==held[i], ("response changed while stalled",t,i)
+            if answer is not None:
+                assert replies[i] and answer==replies[i][0][0], ("bad SRAM response",t,i)
+                if sinks>>i&1:
+                    held.pop(i,None)
+                    _, start = replies[i].pop(0)
+                    count[i] += int(scoring)
+                    latencies.append(t-start+1)
+                else:
+                    held[i] = answer
             if pending[i] is not None and ir>>i&1:
-                accepted[i], pending[i] = pending[i], None
+                commands[i].append((pending[i],born[i]))
+                pending[i] = None
+        # Snapshot queue heads so bank enumeration cannot issue a second
+        # operation from the same initiator on this edge.
+        heads = {i:q[0][0] for i,q in enumerate(commands) if q}
         for bank in range(4):
             if not (ce>>bank&1):
                 continue
             word = 4*lane(rows,8,bank)+bank
             write = lane(we,1,bank)
             data = lane(wd,32,bank) if write else None
-            owners = [i for i,v in accepted.items()
-                      if i not in expected and (v>>34)&1023==word and write==v>>64
+            owners = [i for i,v in heads.items()
+                      if (v>>34)&1023==word and write==v>>64
                       and (not write or data==v&0xffffffff)]
             assert len(owners)==1, ("unexpected SRAM access", t, bank, word)
             i = owners[0]
+            del heads[i]
+            _, start = commands[i].pop(0)
             if write:
                 memory[word] = data
             assert memory[word] is not None
-            expected[i] = (t,0 if write else memory[word])
+            replies[i].append((0 if write else memory[word],start))
         for i in range(4):
-            answer = lane(rsp,34,i) if rv>>i&1 else None
-            if i in held:
-                assert answer==held[i], ("response changed while stalled",t,i)
-            if answer is not None:
-                assert i in expected and t>expected[i][0] and answer==expected[i][1], ("bad SRAM response",t,i)
-                if sinks>>i&1:
-                    held.pop(i,None)
-                    del expected[i], accepted[i]
-                    count[i] += int(active)
-                    latencies.append(t-born[i]+1)
-                else:
-                    held[i] = answer
-            if i in accepted or pending[i] is not None:
-                assert t-born[i]<256, ("starvation", t, i)
+            for q in (commands[i],replies[i]):
+                assert not q or t-q[0][1]<256, ("starvation",t,i)
+            assert pending[i] is None or t-born[i]<256, ("stalled offer",t,i)
         if mode=="isolation" and t==127:
             assert 0 in held and min(count[1:])>=16, "stalled client blocks shared bank"
             return  # Reset with live replies. SRAM contents must survive.
@@ -113,7 +138,7 @@ def exercise(mode, seed, length=2048):
             break
         if sweep and len(latencies)==1024:
             break
-    assert not (any(v is not None for v in pending) or accepted or expected or held)
+    assert not (valid(pending) or any(commands) or any(replies) or held)
     assert max(latencies)<=256
     if sweep or mode=="collision":
         assert len(latencies)==(1024 if sweep else 4)
@@ -122,15 +147,15 @@ def exercise(mode, seed, length=2048):
     p99 = sorted(latencies)[(99*len(latencies)-1)//100]
     rate = sum(count)/length
     skew = (max(count)-min(count))*4/sum(count)
-    result = dict(mode=mode, seed=seed, cycles=length, delivered=count, p99=p99,
+    result = dict(mode=mode, seed=seed, cycles=length, warmup=warmup, delivered=count, p99=p99,
                   throughput=rate, spread=skew, maximum=max(latencies))
     print(result, flush=True)
     if mode=="hotspot":
-        assert skew<=.05 and rate>=.6 and p99<=12
-    elif mode=="parallel":
-        assert rate>=1.2 and p99<=5
+        assert skew<=.05 and rate==1 and p99<=12
+    elif peak:
+        assert rate==4 and p99<=5
     else:
-        assert rate>=.5 and p99<=48
+        assert rate>=1.5 and p99<=48
     return result
 
 
@@ -142,7 +167,7 @@ for address in (0, 257, 514, 1023):
 exercise("isolation", 2)
 reset()
 exercise("verify", 3)
-report = [exercise(mode,seed) for mode in ("parallel","hotspot","mixed") for seed in (71,208)]
+report = [exercise(mode,seed) for mode in ("parallel","rotate","read","write","hotspot","mixed") for seed in (71,208)]
 exercise("verify", 2)
 Path("/logs/verifier/network.json").write_text(json.dumps(report,indent=2)+"\n")
 sim.stdin.close()
