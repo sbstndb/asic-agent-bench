@@ -82,31 +82,31 @@
     </section>
     <section aria-labelledby="reference-heading" id="reference">
       <h2 id="reference-heading">Reference audit · v1.1</h2>
-      <p><strong>RTL passed. Physical qualification failed.</strong> The v1.0 layout met its original single-corner slack and routing checks. The original report also recorded 212 transition violations outside those checks. For this audit we re-extracted the saved DEF and applied the v1.1 timing constraints without changing the layout.</p>
+      <p><strong>Passed at 1 GHz.</strong> The pipelined reference sustained eight transfers per cycle in RTL simulation. Independent post-route timing analyses of the same layout met both corners with zero total negative slack, transition violations, capacitance violations or routing errors.</p>
       <div class="table-wrap" tabindex="0"><table class="protocol-table"><thead><tr><th>RVT corner</th><th>Setup (ps)</th><th>Hold (ps)</th><th>Slew violations</th></tr></thead>
-      <tbody><tr><td>SS</td><td>−756.10</td><td>−167.54</td><td>1,514</td></tr>
-      <tr><td>FF</td><td>−8.86</td><td>−86.81</td><td>0</td></tr></tbody></table></div>
-      <p>Only standard cells change corner. Both analyses share a single fakeram7 timing model and one extracted RC network. This academic flow cannot establish foundry signoff. Bandwidth below assumes a 1 GHz clock.</p>
+      <tbody><tr><td>SS</td><td>+61.68</td><td>+68.72</td><td>0</td></tr>
+      <tr><td>FF</td><td>+255.74</td><td>+13.44</td><td>0</td></tr></tbody></table></div>
+      <p>The older layout missed setup by 756.10 ps at SS under this contract. The new implementation registers arbitration decisions and isolates the bank data multiplexer from the output load. The flow allows more hold buffers during clock tree synthesis and reserves timing margin during global routing. Both corners still share one SRAM timing model and one extracted RC network. These results establish closure within the academic ASAP7 model.</p>
       <figure class="technical-figure">
         <div class="diagram-scroll" tabindex="0"><a href="../assets/reference/crossbar-8x8.svg"><img src="../assets/reference/crossbar-8x8.svg" alt="Across 2,048 measured cycles the eight banks deliver 16,384 words. One shared bank delivers 2,048 words, split evenly among requesters. At 1 GHz each 64-bit transfer per cycle contributes 8 GB/s of payload." loading="lazy"></a></div>
         <figcaption>Across 2,048 measured cycles the eight banks deliver 16,384 words. One shared bank delivers 2,048 words, split evenly among requesters. At 1 GHz each 64-bit transfer per cycle contributes 8 GB/s of payload.</figcaption>
       </figure>
-      <p>The reference registers one command per bank. A request accepted at edge n reaches SRAM at n+1 and retires at n+2 if the sink is ready. Two reply slots per initiator absorb stalls. This gives three inclusive latency samples and one transfer per lane per cycle in steady state. These are calibration results, not required implementation choices.</p>
+      <p>Without contention, a request accepted at edge n reaches SRAM at n+1. The fabric registers its response at n+2 and the requester consumes it at n+3 when ready. That is three elapsed periods and four inclusive samples. Each output holds the head and two additional replies during a stall. Two repeated simulations gave identical results.</p>
       <div class="table-wrap" tabindex="0"><table class="protocol-table">
       <thead><tr><th>Traffic</th><th>Minimum delivered / cycle</th><th>Worst p99 (cycles)</th><th>Worst hotspot spread</th></tr></thead><tbody>
-      <tr><td>Fixed banks · mixed</td><td>8.000</td><td>3</td><td>—</td></tr>
-      <tr><td>Fixed banks · reads</td><td>8.000</td><td>3</td><td>—</td></tr>
-      <tr><td>Fixed banks · writes</td><td>8.000</td><td>3</td><td>—</td></tr>
-      <tr><td>Rotating banks</td><td>8.000</td><td>3</td><td>—</td></tr>
-      <tr><td>Hotspot</td><td>1.000</td><td>10</td><td>0.00%</td></tr>
-      <tr><td>Random banks with stalls</td><td>3.647</td><td>14</td><td>—</td></tr>
+      <tr><td>Fixed banks · mixed</td><td>8.000</td><td>4</td><td>—</td></tr>
+      <tr><td>Fixed banks · reads</td><td>8.000</td><td>4</td><td>—</td></tr>
+      <tr><td>Fixed banks · writes</td><td>8.000</td><td>4</td><td>—</td></tr>
+      <tr><td>Rotating banks</td><td>8.000</td><td>4</td><td>—</td></tr>
+      <tr><td>Hotspot</td><td>1.000</td><td>16</td><td>0.00%</td></tr>
+      <tr><td>Random banks with stalls</td><td>3.520</td><td>16</td><td>—</td></tr>
       </tbody></table></div>
       <figure class="technical-figure">
         <div class="diagram-scroll" tabindex="0"><a href="../assets/reference/crossbar-8x8.png"><img src="../assets/reference/crossbar-8x8.png" alt="Sixteen fixed 256 × 32 SRAM macros and top-level ASAP7 interconnect." loading="lazy"></a></div>
         <figcaption>Top-level routing from the final GDS. Bank outlines come from the OpenROAD database. Each 8.36 × 42 µm rectangle is one memory abstract. L and H identify the low and high halves of a 64-bit bank. Internal memory wiring is omitted.</figcaption>
       </figure>
-      <p>Historical v1.0 run at a 1 GHz target · 2,537.370 µm² of standard cells plus 5,617.92 µm² of SRAM abstracts · 38.4475 ps setup slack · 5.800 ps hold slack · 0 routing errors.</p>
-      <p>The original two-core calibration run took 21 min 12 s from synthesis through the final physical checks. Detailed routing took 17 min 15 s. Container memory peaked at 4.75 GiB, including file cache. These host measurements exclude the separate RTL simulation and do not enter the score.</p>
+      <p>Standard cells occupy 3,410.22 µm². The sixteen SRAM abstracts occupy another 5,617.92 µm². Total routed wire length is 274.91 mm.</p>
+      <p>The successful stages ran sequentially on two cores in about 23 minutes combined, including 17 min 43 s for detailed routing. Peak container memory reached 5.12 GiB including file cache. These figures exclude exploration, RTL simulation and separate corner checks. <a href="../assets/reference/crossbar-8x8.json">Download measurements (JSON)</a></p>
     </section>
     <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/crossbar-8x8">Task source</a></p>
     </div>

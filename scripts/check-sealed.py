@@ -32,9 +32,14 @@ for task in sorted(tasks.glob("*/task.toml")):
         for path in dest.rglob("*"):
             assert not path.is_symlink() and path.name not in {".git", "__pycache__", "solution", ".env"}
             if path.is_file() and path.is_relative_to(dest/"environment/workspace"):
-                # Public converter required by the supplied run-flow.sh. Its controller
-                # copy is immutable and does not include timing or area thresholds.
-                if (source.name, path.name) == ("tcm-macro", "placement.py"):
+                # Public implementation helpers used by run-flow.sh. The grader
+                # supplies its own immutable copy. These helpers do not grade results.
+                if (source.name, path.name) in {
+                    ("tcm-macro", "placement.py"),
+                    ("crossbar-8x8", "repair.tcl"),
+                    ("crossbar-8x8", "route-margin.tcl"),
+                }:
+                    assert path.read_bytes() == (source/"tests"/path.name).read_bytes()
                     continue
                 assert hashlib.sha256(path.read_bytes()).digest() not in forbidden, path
         print(source.name, "OK")

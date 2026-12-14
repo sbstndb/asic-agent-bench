@@ -224,9 +224,11 @@ path. Plan for a full physical flow per distinct replayed submission.
 The 8×8 example captures workspaces but disables automatic replay to limit
 routing cost. The final submission still receives full grading.
 For v1.1 rebuild the grader bundle and workspace together. Retain the
-SS and FF reports and JSON files alongside physical.json. The historical
-RTL baseline fails the stricter physical checks. No qualifying area
-reference has been established for this version.
+SS and FF reports and JSON files alongside physical.json. The v1.1 reference
+uses 3,410.22 µm² of standard cells. Supply both repair.tcl and
+route-margin.tcl with config.mk. These implementation hooks increase the
+CTS buffer allowance and target extra slack during global routing.
+The independent checks use the original v1.1 SDC on both corners.
 
 ### Running in batches
 

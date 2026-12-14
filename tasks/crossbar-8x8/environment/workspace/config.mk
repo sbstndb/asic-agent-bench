@@ -15,3 +15,5 @@ export CORNER = WC
 export SLEW_MARGIN = 20
 export CAP_MARGIN = 10
 export HOLD_SLACK_MARGIN = 30
+export PRE_CTS_TCL = $(dir $(BENCH_SDC))repair.tcl
+export PRE_GLOBAL_ROUTE_TCL = $(dir $(BENCH_SDC))route-margin.tcl

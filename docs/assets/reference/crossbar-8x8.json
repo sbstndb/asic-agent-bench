@@ -1,0 +1,71 @@
+{
+  "task": "crossbar-8x8",
+  "version": "1.1",
+  "kind": "reference",
+  "period_ps": 1000,
+  "macro_count": 16,
+  "macro_area_um2": 5617.92,
+  "wire_length_um": 274909,
+  "traffic": [
+    {
+      "mode": "parallel",
+      "throughput": 8.0,
+      "p99": 4,
+      "maximum": 4,
+      "spread": null
+    },
+    {
+      "mode": "rotate",
+      "throughput": 8.0,
+      "p99": 4,
+      "maximum": 4,
+      "spread": null
+    },
+    {
+      "mode": "read",
+      "throughput": 8.0,
+      "p99": 4,
+      "maximum": 4,
+      "spread": null
+    },
+    {
+      "mode": "write",
+      "throughput": 8.0,
+      "p99": 4,
+      "maximum": 4,
+      "spread": null
+    },
+    {
+      "mode": "hotspot",
+      "throughput": 1.0,
+      "p99": 16,
+      "maximum": 18,
+      "spread": 0.0
+    },
+    {
+      "mode": "mixed",
+      "throughput": 3.52001953125,
+      "p99": 16,
+      "maximum": 28,
+      "spread": null
+    }
+  ],
+  "physical_result": {
+    "area_um2": 3410.22,
+    "setup_ps": 61.6786,
+    "hold_ps": 13.439,
+    "drc_errors": 0,
+    "SS": {
+      "setup_ps": 61.6786,
+      "hold_ps": 68.7171,
+      "slew": 0,
+      "cap": 0
+    },
+    "FF": {
+      "setup_ps": 255.737,
+      "hold_ps": 13.439,
+      "slew": 0,
+      "cap": 0
+    }
+  }
+}

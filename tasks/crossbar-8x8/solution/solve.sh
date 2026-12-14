@@ -11,78 +11,95 @@ module crossbar(
   output reg [7:0] ce, we, output reg [63:0] row,
   output reg [511:0] wdata, input [511:0] rdata
 );
-  // Stage 1 reserves a reply slot and registers a one-hot command per bank.
-  // Stage 2 accesses SRAM. Stage 3 forwards its data or saves a stalled reply.
-  reg [7:0] mask [0:7], grant [0:7];
-  reg [7:0] eligible, masked, enable;
-  reg [7:0] issued, returning, issued_read, return_read;
-  reg [2:0] issued_bank [0:7], return_bank [0:7];
-  reg [1:0] used [0:7];
-  reg [63:0] head [0:7], tail [0:7], live [0:7];
-  reg [7:0] space;
-  integer i,b,j;
+  // Each requester owns one input register. A losing command stays there
+  // until its bank grants it. Concurrent winners issue on the next edge.
+  reg [7:0] pending [0:7], selected [0:7], mask [0:7];
+  reg [72:0] payload [0:7];
+  reg [7:0] requests [0:7], winners [0:7], next_mask [0:7];
+  reg [7:0] read_from [0:7], returning;
+  reg [63:0] head [0:7], second [0:7], third [0:7];
+  reg [7:0] two, three;
+  reg [7:0] blocked, delayed, cool1, cool2;
+  reg [7:0] masked;
+  reg [72:0] command;
+  reg [63:0] answer [0:7];
+  integer i,b;
   always @* begin
-    ce = reset ? 0 : enable;
-    in_ready = 0;
-    rsp_data = 0;
+    blocked = 0;
+    for (b=0;b<8;b=b+1)
+      blocked = blocked | pending[b];
+    // Stop taking new work on a stall. At most two more replies can
+    // arrive behind the stalled head (issue and return stages).
+    in_ready = ~(blocked | cool1 | cool2) & (~rsp_valid | rsp_ready);
     for (i=0;i<8;i=i+1) begin
-      live[i] = return_read[i] ? rdata[64*return_bank[i]+:64] : 0;
-      rsp_valid[i] = (used[i]!=0) || returning[i];
-      rsp_data[66*i+:64] = used[i]!=0 ? head[i] : live[i];
-      space[i] = (used[i] + {1'b0,returning[i]} + {1'b0,issued[i]} < 2)
-                 || (rsp_valid[i] && rsp_ready[i]);
+      rsp_data[66*i+:66] = {2'b0,head[i]};
+      answer[i] = 0;
+      for (b=0;b<8;b=b+1)
+        answer[i] = answer[i] | ({64{read_from[i][b]}} & rdata[64*b+:64]);
     end
     for (b=0;b<8;b=b+1) begin
-      for (i=0;i<8;i=i+1)
-        eligible[i] = !reset && in_valid[i] && space[i] && in_req[97*i+67+:3]==b;
-      masked = eligible & mask[b];
-      if (!masked) masked = eligible;
-      grant[b] = masked & -masked;
-      in_ready = in_ready | grant[b];
+      command = 0;
+      for (i=0;i<8;i=i+1) begin
+        requests[b][i] = pending[b][i] ||
+            (in_ready[i] && in_valid[i] && in_req[97*i+67+:3]==b);
+        command = command | ({73{selected[b][i]}} & payload[i]);
+      end
+      ce[b] = !reset && |selected[b];
+      {we[b],row[8*b+:8],wdata[64*b+:64]} = command;
+      // Compute both priority encoders in parallel. Prefix tests also
+      // compute the round-robin starting mask without a carry chain.
+      masked = requests[b] & mask[b];
+      for (i=0;i<8;i=i+1) begin
+        winners[b][i] = (masked[i] && !(|(masked & ((1<<i)-1)))) ||
+          (!(|masked) && requests[b][i] && !(|(requests[b] & ((1<<i)-1))));
+        next_mask[b][i] = |((|masked ? masked : requests[b]) & ((1<<i)-1));
+      end
     end
   end
 
-  reg [72:0] command [0:7];
-  integer m,k;
-  always @* begin
-    for (m=0;m<8;m=m+1) begin
-      command[m] = 0;
-      for (k=0;k<8;k=k+1)
-        command[m] = command[m] | ({73{grant[m][k]}} &
-          {in_req[97*k+96],in_req[97*k+70+:8],in_req[97*k+:64]});
-    end
-  end
-
+  integer j,k;
   always @(posedge clk) begin
     if (reset) begin
-      issued <= 0;
+      rsp_valid <= 0;
+      delayed <= 0; cool1 <= 0; cool2 <= 0;
       returning <= 0;
-      enable <= 0;
+      two <= 0;
+      three <= 0;
       for (j=0;j<8;j=j+1) begin
+        pending[j] <= 0;
         mask[j] <= 0;
-        used[j] <= 0;
+        selected[j] <= 0;
       end
     end else begin
-      issued <= in_ready;
-      returning <= issued;
-      return_read <= issued_read;
+      delayed <= blocked;
+      cool1 <= blocked & delayed;
+      cool2 <= cool1;
       for (j=0;j<8;j=j+1) begin
-        enable[j] <= |grant[j];
-        if (|grant[j]) mask[j] <= -(grant[j] << 1);
-        {we[j],row[8*j+:8],wdata[64*j+:64]} <= command[j];
-        issued_bank[j] <= in_req[97*j+67+:3];
-        issued_read[j] <= !in_req[97*j+96];
-        return_bank[j] <= issued_bank[j];
-
-        // Simultaneous pop and push advances the FIFO without a bubble.
+        selected[j] <= winners[j];
+        pending[j] <= requests[j] & ~winners[j];
+        if (|requests[j]) mask[j] <= next_mask[j];
+        if (in_ready[j])
+          payload[j] <= {in_req[97*j+96],in_req[97*j+70+:8],in_req[97*j+:64]};
+        returning[j] <= 0;
+        for (k=0;k<8;k=k+1) begin
+          if (selected[k][j]) returning[j] <= 1;
+          read_from[j][k] <= selected[k][j] && !payload[j][72];
+        end
+        // A registered output isolates the external load from the bank mux.
         if (rsp_valid[j] && rsp_ready[j]) begin
-          if (used[j]==2) head[j] <= tail[j];
-          else if (returning[j]) head[j] <= live[j];
-          if (!returning[j]) used[j] <= used[j]-1;
+          rsp_valid[j] <= two[j] || returning[j];
+          two[j] <= three[j] || (two[j] && returning[j]);
+          three[j] <= three[j] && returning[j];
+          head[j] <= two[j] ? second[j] : answer[j];
+          second[j] <= three[j] ? third[j] : answer[j];
+          third[j] <= answer[j];
         end else if (returning[j]) begin
-          if (used[j]==0) head[j] <= live[j];
-          else tail[j] <= live[j];
-          used[j] <= used[j]+1;
+          rsp_valid[j] <= 1;
+          two[j] <= rsp_valid[j];
+          three[j] <= two[j];
+          if (!rsp_valid[j]) head[j] <= answer[j];
+          if (!two[j]) second[j] <= answer[j];
+          third[j] <= answer[j];
         end
       end
     end
@@ -108,8 +125,9 @@ module tb;
     if (in_ready[2]!==1) $fatal;
     @(negedge clk); in_valid=1; rsp_ready=3;
     in_req[0+:97]={1'b1,32'h3ff8,64'hfeedabcd};
-    @(posedge clk); if (in_ready[0]!==1 || rsp_valid!==2 || rsp_data[66+:66]!==0) $fatal;
+    @(posedge clk); if (in_ready[0]!==1) $fatal;
     @(negedge clk); in_valid=0;
+    @(posedge clk); if (rsp_valid!==2 || rsp_data[66+:66]!==0) $fatal;
     repeat (3) begin
       @(posedge clk);
       if (rsp_valid[2]!==1 || rsp_data[132+:66]!==66'h089abcdef12345678) $fatal;
@@ -117,14 +135,44 @@ module tb;
     @(negedge clk); rsp_ready=4;
     repeat (2) @(posedge clk);
     if (rsp_valid!==0) $fatal;
+    // Fill all three reply slots on lane zero. Queue read, write, read
+    // while stalled, then pop in order and check both versions of the word.
+    @(negedge clk); rsp_ready=0; in_valid=1;
+    in_req[0+:97]={1'b0,32'h3ff8,64'h0};
+    @(posedge clk); if (in_ready[0]!==1) $fatal;
+    @(negedge clk); in_req[0+:97]={1'b1,32'h3ff8,64'hface1234};
+    @(posedge clk); if (in_ready[0]!==1) $fatal;
+    @(negedge clk); in_req[0+:97]={1'b0,32'h3ff8,64'h0};
+    @(posedge clk); if (in_ready[0]!==1) $fatal;
+    @(negedge clk); in_valid=0;
+    repeat (5) begin
+      @(posedge clk);
+      if (rsp_valid!==1 || rsp_data[0+:66]!==66'hfeedabcd) $fatal;
+    end
+    @(negedge clk); rsp_ready=1;
+    @(posedge clk); if (rsp_valid!==1 || rsp_data[0+:66]!==66'hfeedabcd) $fatal;
+    @(posedge clk); if (rsp_valid!==1 || rsp_data[0+:66]!==0) $fatal;
+    @(posedge clk); if (rsp_valid!==1 || rsp_data[0+:66]!==66'hface1234) $fatal;
+    @(posedge clk); if (rsp_valid!==0) $fatal;
     $finish;
   end
 endmodule
 TB
 cat >report.md <<'REPORT'
-Eight parallel round-robin arbiters register one command per bank.
-Each initiator reserves up to two replies with fall-through forwarding.
-This trades storage for a shorter path into the SRAM. The local test
-reads the last 64-bit word and stalls the reply across an overwrite.
-Run bash run-flow.sh to measure area and timing on ASAP7.
+Each requester holds its payload until its bank grants it. Eight round-robin
+arbiters register one-hot selections. The SRAM samples the selected word
+at n+1 on an uncontended request accepted at n. The client captures the
+response at n+2 and can retire it at n+3. This sustains one transfer per
+lane per cycle with four outstanding requests allowed by the source.
+
+After two consecutive blocked cycles, the requester pauses admission for
+two cycles beyond its grant. This limits queueing behind a hot bank.
+Stalling the response head blocks further admissions immediately. At most
+two previously accepted operations remain behind it, so each output has
+a head and two extra registers. This costs storage but removes the bank
+multiplexer from the output path.
+
+The local test checks a stalled read across an overwrite and fills all
+three reply slots with a read/write/read sequence. Run bash run-flow.sh
+to measure cell area, timing and electrical limits on ASAP7.
 REPORT

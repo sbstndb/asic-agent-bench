@@ -7,7 +7,7 @@ import tempfile
 task = Path(__file__).resolve().parents[1] / "tasks/crossbar-8x8"
 public = task / "environment/workspace"
 grader = task / "tests"
-for file in ("constraint.sdc", "config.mk"):
+for file in ("constraint.sdc", "config.mk", "repair.tcl", "route-margin.tcl"):
     assert (grader / file).read_bytes() == (public / file).read_bytes()
 assert (grader / "corners.tcl").read_text().startswith((public / "corners.tcl").read_text())
 qualify = runpy.run_path(str(grader / "qualify.py"))["qualify"]
