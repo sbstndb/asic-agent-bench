@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="task.css">
   <link rel="stylesheet" href="routes.css">
-  <script defer src="routes.js"></script>
+  <script defer src="routes.js?v=2"></script>
 </head>
 <body>
   <header class="top">
@@ -20,7 +20,7 @@
   <main class="wrap">
     <div class="heading">
       <div><p class="tag">ASAP7 / OpenROAD</p><h1>Compare routing</h1></div>
-      <label>Design<select id="task"></select></label>
+      <label>Design <span id="count"></span><select id="task"></select></label>
     </div>
     <p id="status" role="status">Loading verified layouts…</p>
     <div id="viewer" hidden>

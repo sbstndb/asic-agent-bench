@@ -5,15 +5,16 @@
   const designs = {"tensorcore-2x2x2":"2×2×2 tensor core","tcm-macro":"Four-bank SRAM macro integration",
     "rv32-mini-ppa":"Mini RV32 area optimization","posteda-adder-area":"PostEDA-Bench adder","ppa-gcd":"Budgeted PPA optimization"};
   const names = {"openrouter/qwen/qwen4-35b-a3b":"Qwen4 35B","openrouter/qwen/qwen3.8-27b":"Qwen3.8 27B",
-    "openrouter/qwen/qwen3.6-35b-a3b":"Qwen3.6 35B","gpt-6.3-astra":"Astra 6.3 Low",
-    "gpt-6-luna":"Luna High","openrouter/thinkingmachines/inkling-2-mini":"Inkling 2 Mini"};
+    "openrouter/qwen/qwen3.6-35b-a3b":"Qwen3.6 35B","gpt-6.3-astra":"OpenAI Astra 6.3 Low",
+    "gpt-6-luna":"OpenAI Luna High","openrouter/thinkingmachines/inkling-2-mini":"Inkling 2 Mini"};
   const get = async url => {
     const response = await fetch(url);
     if (!response.ok) throw Error(url);
     return response.json();
   };
   const path = "assets/routes/";
-  const [index, results] = await Promise.all([get(path+"index.json"),get("results.json")]);
+  const revision = Math.floor(Date.now()/60000);
+  const [index, results] = await Promise.all([get(path+"index.json?v="+revision),get("results.json?v="+revision)]);
   const params = new URLSearchParams(location.search);
   const task = $("task"), a = $("a"), b = $("b");
   const canvases = [$("left"),$("right")];
@@ -172,7 +173,7 @@
     $("status").textContent="Loading routing geometry…";
     $("stage").style.visibility="hidden";
     $("spec").href="tasks/"+task.value+".html";
-    history.replaceState(null,"","?"+new URLSearchParams({task:task.value,a:a.value,b:b.value}));
+    history.replaceState(null,"","?"+new URLSearchParams({v:2,task:task.value,a:a.value,b:b.value}));
     try {
       await Promise.all(next.map(async r=>{r.geometry=await get(path+r.file);}));
       if (id!==sequence) return;
@@ -189,6 +190,7 @@
   }
   function choose(initial) {
     const ids=Object.keys(index[task.value]);
+    $("count").textContent="· "+ids.length+" models";
     const options=ids.map(k=>[k,find(k)]).sort((a,b)=>a[1].area_um2-b[1].area_um2);
     for(const select of [a,b]) select.replaceChildren(...options.map(([k,r])=>new Option(r.name,k)));
     const prior=initial && params.get("a");

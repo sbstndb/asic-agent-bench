@@ -201,7 +201,7 @@
         const route = new URLSearchParams({task:pick.value});
         route.set("a",campaigns[runs[0].campaign].kind);
         if (runs.length > 1) route.set("b",campaigns[runs.at(-1).campaign].kind);
-        ui("routes").href = "routes.html?"+route;
+        ui("routes").href = "routes.html?v=2&"+route;
         const fmt = n => Number.isFinite(n) ? n.toFixed(2) : "—";
         ui("bars").replaceChildren(...runs.map(r => {
           const row = el("div",null,"chip-row"), v = r.physical_result;
