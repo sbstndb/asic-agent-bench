@@ -83,6 +83,16 @@
       "vias": 89009,
       "width": 51.796,
       "wire_um": 42766
+    },
+    "luna-pilot-v1": {
+      "file": "rv32-mini-ppa-luna-pilot-v1.json",
+      "gds_sha256": "67bde87832cfac84b9d4c58f5a934daed39f7bd228804442e548aa57109c925d",
+      "height": 50.064,
+      "sha256": "19266812d70bf63e1759aef07089536619e20e579b76b2cd2a780649e96763c4",
+      "source": "replay",
+      "vias": 83857,
+      "width": 50.064,
+      "wire_um": 42370
     }
   },
   "tcm-macro": {
