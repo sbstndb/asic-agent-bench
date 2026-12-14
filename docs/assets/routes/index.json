@@ -4,6 +4,13 @@
       "file": "posteda-adder-area-astra63-low-pilot-v1.json",
       "gds_sha256": "d44999a63a2ac76cf887b349f15b6a0f9c2fd07b323e4bbb9504ca67323009a5",
       "height": 8.533,
+      "metal_pct": {
+        "M2": 7.1059,
+        "M3": 3.8655,
+        "M4": 2.2988,
+        "M5": 5.2081,
+        "M6": 7.6893
+      },
       "sha256": "5607417d24e4f4f75fa14d0b1bcac962f7ab1c8b456faf0f551ba5c18b7d751b",
       "source": "replay",
       "vias": 1579,
@@ -14,6 +21,13 @@
       "file": "posteda-adder-area-inkling-hard-v1.json",
       "gds_sha256": "dd3188d8b4c7cb07df855abc02da4d3a25e594a6f2320d9ca0e0e4105c9e8fed",
       "height": 8.886,
+      "metal_pct": {
+        "M2": 7.1635,
+        "M3": 4.6351,
+        "M4": 1.399,
+        "M5": 5.4084,
+        "M6": 10.0145
+      },
       "sha256": "425a2e4b6a4c51943b7edf8302887115c3630efe49b028fb7890cb3b0f9a9f29",
       "source": "archive",
       "vias": 1792,
@@ -24,6 +38,13 @@
       "file": "posteda-adder-area-luna-pilot-v1.json",
       "gds_sha256": "f980864dbf47f62f6f5999c854024fefb6661d74b58a63ec5b13dfd50a9f595c",
       "height": 10.162,
+      "metal_pct": {
+        "M2": 9.2299,
+        "M3": 5.1602,
+        "M4": 1.4869,
+        "M5": 4.3832,
+        "M6": 9.0361
+      },
       "sha256": "561aa5c56e184958361e56ac904d736aadf419c82fda65019bedb7497326f87f",
       "source": "archive",
       "vias": 2631,
@@ -36,6 +57,14 @@
       "file": "ppa-gcd-astra63-low-pilot-v1.json",
       "gds_sha256": "44fc4626a43c408cea4893a0fd3e5309a81ba6fde0b93d81cfba6d9dac38f3a0",
       "height": 9.621,
+      "metal_pct": {
+        "M2": 13.3194,
+        "M3": 6.6442,
+        "M4": 4.6446,
+        "M5": 5.0081,
+        "M6": 13.0383,
+        "M7": 0.5896
+      },
       "sha256": "345fd5846897bf71eb661d745e0d807fce35dd777ed0e9f9267c4c4d6a3da2b4",
       "source": "archive",
       "vias": 3645,
@@ -46,6 +75,14 @@
       "file": "ppa-gcd-inkling-hard-v1.json",
       "gds_sha256": "66a64ba08b02ea4b4b6b16169e11d4a517fee0bd07b2b1e9e6317d5e8c7c876a",
       "height": 8.652,
+      "metal_pct": {
+        "M2": 13.6728,
+        "M3": 8.5414,
+        "M4": 5.769,
+        "M5": 5.477,
+        "M6": 14.4046,
+        "M7": 0.8645
+      },
       "sha256": "ca567f36fdc8d2239766eaf58b40766bd32b01e1d1f8b06ae09c8a3aab6773dc",
       "source": "archive",
       "vias": 3594,
@@ -56,6 +93,14 @@
       "file": "ppa-gcd-luna-pilot-v1.json",
       "gds_sha256": "cdab65578249619b0cae2045062d6b3133c21a758dfbbda1d8f5abb12b5b1914",
       "height": 8.711,
+      "metal_pct": {
+        "M2": 13.2318,
+        "M3": 8.5529,
+        "M4": 6.7217,
+        "M5": 5.5386,
+        "M6": 14.4356,
+        "M7": 0.7409
+      },
       "sha256": "50932e32c306f3d83c247fb64e09bb129d979d4416cfbf0162976c4a022b2d88",
       "source": "archive",
       "vias": 3626,
@@ -68,6 +113,14 @@
       "file": "rv32-mini-ppa-astra63-low-pilot-v1.json",
       "gds_sha256": "0a17c50dfb38b9a2325a9c45b72c9efb1cd3bc5ba39e1902caeb7e5179310f01",
       "height": 37.385,
+      "metal_pct": {
+        "M2": 14.7078,
+        "M3": 11.47,
+        "M4": 3.8528,
+        "M5": 4.5517,
+        "M6": 10.4315,
+        "M7": 0.1213
+      },
       "sha256": "5e264667324037fec3ac11ee56c003950487669718d499a0b272fc562279424c",
       "source": "archive",
       "vias": 39173,
@@ -78,6 +131,14 @@
       "file": "rv32-mini-ppa-inkling-hard-v1.json",
       "gds_sha256": "17759950516361848ec0966ef4857fa1e736a103e790966d37bc2be7c4cca272",
       "height": 51.796,
+      "metal_pct": {
+        "M2": 15.7822,
+        "M3": 13.9889,
+        "M4": 6.3748,
+        "M5": 5.8058,
+        "M6": 11.1026,
+        "M7": 0.2976
+      },
       "sha256": "4aa63319968699072798387dd90648dbbb2f16ea12a4309939883ae6aa9ce61a",
       "source": "archive",
       "vias": 89009,
@@ -88,6 +149,14 @@
       "file": "rv32-mini-ppa-luna-pilot-v1.json",
       "gds_sha256": "67bde87832cfac84b9d4c58f5a934daed39f7bd228804442e548aa57109c925d",
       "height": 50.064,
+      "metal_pct": {
+        "M2": 16.061,
+        "M3": 14.4828,
+        "M4": 6.9222,
+        "M5": 6.1013,
+        "M6": 10.3936,
+        "M7": 0.3537
+      },
       "sha256": "19266812d70bf63e1759aef07089536619e20e579b76b2cd2a780649e96763c4",
       "source": "replay",
       "vias": 83857,
@@ -100,6 +169,14 @@
       "file": "tcm-macro-astra63-low-pilot-v1.json",
       "gds_sha256": "59d249462575e74d2e79c4da72e4ed8419ca728cd33fe14eb3570cda745d9701",
       "height": 66.0,
+      "metal_pct": {
+        "M2": 3.7857,
+        "M3": 1.1592,
+        "M4": 0.4466,
+        "M5": 4.9002,
+        "M6": 12.0089,
+        "M7": 0.0278
+      },
       "sha256": "28b849b65580bd2b2242af6b190c489fde5aaf7765392506e67a3b8b4b4aa8d7",
       "source": "archive",
       "vias": 10576,
@@ -110,6 +187,14 @@
       "file": "tcm-macro-inkling-hard-v1.json",
       "gds_sha256": "aace83dd9a83f7044181ba3b648171180868411e660583bcd98c7fd6cd016fd1",
       "height": 66.0,
+      "metal_pct": {
+        "M2": 3.6484,
+        "M3": 0.9697,
+        "M4": 0.2647,
+        "M5": 5.0434,
+        "M6": 12.935,
+        "M7": 0.0203
+      },
       "sha256": "4404f36fc6d83468afdd8e375280ee9357ba8d49f502d3bbb3194f4fd7c50589",
       "source": "archive",
       "vias": 10840,
@@ -120,6 +205,14 @@
       "file": "tcm-macro-luna-pilot-v1.json",
       "gds_sha256": "152b8834d996b84d5aa407a8630455b569baa5ddd9b1bd6892e345fa8b049bcf",
       "height": 66.0,
+      "metal_pct": {
+        "M2": 3.6676,
+        "M3": 1.1909,
+        "M4": 0.2975,
+        "M5": 4.8052,
+        "M6": 12.5115,
+        "M7": 0.021
+      },
       "sha256": "17a32a5522f466f4381c231816d981828cdea0b15b33804ce66deeb6d9e6d798",
       "source": "archive",
       "vias": 10563,
@@ -132,6 +225,14 @@
       "file": "tensorcore-2x2x2-astra63-low-pilot-v1.json",
       "gds_sha256": "7447bf3d157b3bed6feb31e3711fc5ea86a68ac375d39119b0e816ea2b822d4f",
       "height": 26.509,
+      "metal_pct": {
+        "M2": 11.7163,
+        "M3": 5.7775,
+        "M4": 1.5146,
+        "M5": 4.52,
+        "M6": 10.3194,
+        "M7": 0.2777
+      },
       "sha256": "a323a86dc1532d4423b0717a49e1f65c2a32f3b5261fe20f3f3d95a58a5538d2",
       "source": "replay",
       "vias": 15520,
@@ -142,6 +243,14 @@
       "file": "tensorcore-2x2x2-inkling-through-medium-v1.json",
       "gds_sha256": "c37933675c804740be0defc79accb56fd1a6253cdcdc32e374804044cb98870a",
       "height": 45.691,
+      "metal_pct": {
+        "M2": 11.6332,
+        "M3": 7.1405,
+        "M4": 1.3728,
+        "M5": 4.4489,
+        "M6": 9.8857,
+        "M7": 0.2992
+      },
       "sha256": "e60c7cd193621d0e38e2beedd081b59350387bca4a3756e8bda3b9b8cd7ec44a",
       "source": "replay",
       "vias": 45388,
@@ -152,6 +261,14 @@
       "file": "tensorcore-2x2x2-luna-pilot-v1.json",
       "gds_sha256": "18b4bef73dba76ca7d1947148fcee6e2c839cd9a35bf14b5b08a3de57ad434b2",
       "height": 38.518,
+      "metal_pct": {
+        "M2": 11.9239,
+        "M3": 6.6361,
+        "M4": 1.4856,
+        "M5": 4.5172,
+        "M6": 10.088,
+        "M7": 0.2413
+      },
       "sha256": "d39ef196a548d2657a61a1111fb71a15985e6b3e2e6fe88b93bec78fd5d97d8e",
       "source": "replay",
       "vias": 33377,
@@ -162,6 +279,14 @@
       "file": "tensorcore-2x2x2-qwen36-35b-v1.json",
       "gds_sha256": "88ca0224e1932a5f84061d1209da3dda2a50a7e6855f0b26513e97739ceb765d",
       "height": 41.578,
+      "metal_pct": {
+        "M2": 11.9463,
+        "M3": 6.4287,
+        "M4": 1.4582,
+        "M5": 4.7748,
+        "M6": 10.7205,
+        "M7": 0.2065
+      },
       "sha256": "8af55bbf9dc4c80ede4fec8f6b58f6c3c4f9c7b60e20287c451c37724e8e213f",
       "source": "replay",
       "vias": 37925,
@@ -172,6 +297,14 @@
       "file": "tensorcore-2x2x2-qwen38-27b-v1.json",
       "gds_sha256": "6c7c84283a506c3ed7718a326ef18e1e588cf5cfe02be57cc0ad710d7999bcb7",
       "height": 38.017,
+      "metal_pct": {
+        "M2": 11.8238,
+        "M3": 6.5351,
+        "M4": 1.2586,
+        "M5": 4.5876,
+        "M6": 10.1511,
+        "M7": 0.1946
+      },
       "sha256": "80a67be3208560637c674b2dd097dc5ee292c2923d56bad7df59e01eefcac73c",
       "source": "replay",
       "vias": 32109,
@@ -182,6 +315,14 @@
       "file": "tensorcore-2x2x2-qwen4-through-medium-v1.json",
       "gds_sha256": "6f6c8dbac6606e3b125f0f702568dba7424e09e2298e93e6a39064db62e68121",
       "height": 41.612,
+      "metal_pct": {
+        "M2": 12.5071,
+        "M3": 6.5665,
+        "M4": 1.5574,
+        "M5": 4.6429,
+        "M6": 10.6443,
+        "M7": 0.1856
+      },
       "sha256": "d272c94d90d232a4b29cbfe002de9ed2577a94a24aef1c6aeea3d94035c7d7bd",
       "source": "replay",
       "vias": 38722,

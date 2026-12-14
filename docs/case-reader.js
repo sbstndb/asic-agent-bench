@@ -5,7 +5,7 @@ if (resultsLink) {
   resultsLink.textContent = "Case results";
   if (["tensorcore-2x2x2","rv32-mini-ppa","tcm-macro","posteda-adder-area","ppa-gcd"].includes(task)) {
     const route = document.createElement("a");
-    route.href = "../routes.html?v=2&task=" + encodeURIComponent(task);
+    route.href = "../routes.html?v=3&task=" + encodeURIComponent(task);
     route.textContent = "Compare routing";
     resultsLink.after(route);
   }

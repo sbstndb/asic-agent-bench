@@ -71,6 +71,11 @@ if task == "tcm-macro":
     if len(data["macros"]) != 4:
         parser.error("expected four macro outlines")
 payload = json.dumps(data, separators=(",", ":"), allow_nan=False).encode()
+coverage_script = Path(__file__).with_name("route-coverage.py").resolve()
+coverage = json.loads(subprocess.check_output([
+    "docker", "run", "--rm", "-i", "--network", "none", "--memory", "2g", "--cpus", "1",
+    "-v", f"{coverage_script}:/coverage.py:ro", "--entrypoint", "python3", image, "/coverage.py"],
+    input=payload, timeout=120))
 out = Path("docs/assets/routes")
 out.mkdir(exist_ok=True)
 filename = f"{task}-{campaign}.json"
@@ -78,7 +83,7 @@ filename = f"{task}-{campaign}.json"
 index = out / "index.json"
 entries = json.loads(index.read_text()) if index.exists() else {}
 entries.setdefault(task, {})[campaign] = dict(
-    file=filename, source="replay" if args.replayed else "archive",
+    metal_pct=coverage, file=filename, source="replay" if args.replayed else "archive",
     width=width, height=height, wire_um=grade[keys["wire_um"]], vias=grade[keys["vias"]],
     sha256=hashlib.sha256(payload).hexdigest(),
     gds_sha256=hashlib.sha256((layout / "6_final.gds").read_bytes()).hexdigest())

@@ -58,3 +58,8 @@ summary {cursor:pointer;font-weight:700}
   th,td {padding:.6rem .25rem}
   th:first-child {width:31%}
 }
+#metal {background:white;padding:1rem;border:1px solid #d5dfeb;color:#455b77;font-size:.86rem}
+#metal>div {display:grid;grid-template-columns:2rem 1fr 1fr;align-items:center;gap:.8rem;margin-bottom:.8rem;font-weight:600;color:#112543}
+#metal>div>div>div {margin-top:.25rem;background:#edf2f9}
+#metal>div>div>div>div {height:.55rem;background:#125fb0}
+#metal>div>div+div>div>div {background:#007968}

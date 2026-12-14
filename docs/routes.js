@@ -160,6 +160,25 @@
       }
       const d=v[key]-u[key];row.insertCell().textContent=(d>0?"+":"")+format(d,digits);
     }
+    $("coverage").hidden=!pair.every(r=>r.metal_pct);
+    $("metal").replaceChildren();
+    if (!$("coverage").hidden) {
+      const ceiling=Math.max(5,Math.ceil(Math.max(...pair.flatMap(r=>Object.values(r.metal_pct)))/5)*5);
+      for (const layer of Object.keys(colors)) {
+        const row=document.createElement("div");
+        row.textContent=layer;
+        for (const [i,r] of pair.entries()) {
+          const value=r.metal_pct[layer];
+          const col=document.createElement("div");
+          col.textContent=(i?"B · ":"A · ")+(value==null?"—":value.toFixed(2)+"%");
+          const track=document.createElement("div"),bar=document.createElement("div");
+          bar.style.width=((value||0)/ceiling)*100+"%";
+          track.append(bar);col.append(track);row.append(col);
+        }
+        $("metal").append(row);
+      }
+      $("metal").append("Shared scale · 0–"+ceiling+"%");
+    }
     $("source").textContent=pair.map((r,i)=>(i?"B":"A")+" · "+r.name+" · "+(r.source==="replay"?"Replayed":"Archived")).join(" / ");
     for (const [i,r] of pair.entries()) {
       const link=$(i?"linkB":"linkA");

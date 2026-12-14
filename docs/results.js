@@ -89,6 +89,7 @@
       models = by(cohort,modelKey);
       selected.clear();
       [...models.keys()].forEach(key => selected.add(key));
+      ui("shared").checked = false;
       ui("match").checked = selected.size > 1 && matching(
         cohort.filter(r => selected.has(modelKey(r))), selected).length > 0;
       ui("model").value = ui("verdict").value = ui("level").value = ui("domain").value = ui("query").value = "";
@@ -111,6 +112,13 @@
       reset();
     }
 
+    function comparableRows(subset) {
+      if (selected.size < 2) return subset;
+      if (ui("match").checked) return matching(subset,selected);
+      if (ui("shared").checked) return [...by(subset,r=>r.task).values()]
+        .filter(group=>by(group,modelKey).size===selected.size).flat();
+      return subset;
+    }
     function drawModels(rows) {
       const m = ui("models");
       const multiple = models.size > 1;
@@ -129,23 +137,33 @@
         } else h.textContent = text;
         head.append(h);
       }
-      const common = selected.size > 1 && ui("match").checked;
-      const groups = by(common ? matching(rows.filter(r => selected.has(modelKey(r))), selected) : rows,modelKey);
+      const common = selected.size > 1 && (ui("match").checked || ui("shared").checked);
+      const filtered = comparableRows(rows.filter(r=>selected.has(modelKey(r))));
+      const total = by(common ? filtered : rows,r=>r.task).size;
+      const coverage = new Map([...by(rows,modelKey)].map(([k,rs])=>[k,by(rs,r=>r.task).size]));
+      const max = by(rows,r=>r.task).size;
+      ui("all").onclick=()=>{models.forEach((_,k)=>selected.add(k));reset();};
+      const full = [...coverage].filter(([,n])=>n===max);
+      ui("full").disabled=!full.length;
+      ui("full").onclick=()=>{selected.clear();full.forEach(([k])=>selected.add(k));reset();};
+      renderComparison({ui,el,by,modelKey,modelLabel,models,selected,rows:filtered,metrics,passed,verdict,seconds,price,campaigns,levels,label});
+      const groups = by(common ? filtered : rows,modelKey);
       const scores = [];
       for (const [key,model] of models) {
         const r = model[0], subset = groups.get(key) || [];
         if (!norm(modelLabel(r)+" "+harness(r)).includes(norm(ui("model").value.trim()))) continue;
         const stats = metrics(subset);
-        scores.push({r,key,stats,n:subset.length,model:modelLabel(r),pass:stats.pass/subset.length,time:stats.time,cost:stats.cost});
+        scores.push({r,key,stats,covered:by(subset,r=>r.task).size,n:subset.length,model:modelLabel(r),pass:stats.pass/subset.length,time:stats.time,cost:stats.cost});
       }
       scores.sort((a,b) => {
+        if ((a.covered===total)!==(b.covered===total)) return a.covered===total ? -1 : 1;
         if (order === "model") return a.model.localeCompare(b.model)*(descending ? -1 : 1);
         const x = a[order], y = b[order];
         if (!Number.isFinite(x) || !Number.isFinite(y)) return Number.isFinite(y) - Number.isFinite(x);
         return (x-y)*(descending ? -1 : 1);
       });
       const body = table.createTBody();
-      for (const {key,r,stats,n,model,pass} of scores) {
+      for (const {key,r,stats,n,model,pass,covered} of scores) {
         const tr = body.insertRow();
         const first = el("th"); first.scope = "row";
         const box = el("label");
@@ -162,7 +180,10 @@
           box.append(check);
         }
         const identity = el("span",model);
-        identity.append(el("small",harness(r)));
+        identity.append(el("small",harness(r)+" · "+(r.model.includes("/qwen/")?"Open weights":r.provider==="ChatGPT"?"Proprietary":"API")));
+        const count=coverage.get(key)||0;
+        identity.append(el("small",count+" / "+max+" tasks"+(count<max?" · Partial":" · Full"),count<max?"partial":"complete"));
+        if (covered<total) tr.className="incomplete";
         if (r.provider === "ChatGPT") identity.append(el("small","Subscription · API estimate · offline VM"));
         box.append(identity); first.append(box); tr.append(first);
         const rate = tr.insertCell();
@@ -181,8 +202,8 @@
       if (!scores.length) m.append(el("p","No model matches your search."));
       if (multiple) {
         const note = common
-          ? "Scores use only selected models and cases with matching conditions. Unselected models show a dash."
-          : "Scores include all filtered attempts. Coverage varies. Check models to compare their runs below.";
+          ? "Scores use only selected models and shared tasks. Unselected models show a dash. Coverage is measured before intersection."
+          : "Full coverage first, then partial campaigns. Select models for the charts and matrix. Coverage uses tasks with published runs in this scope.";
         const pilot = scores.some(s => s.r.provider === "ChatGPT");
         m.append(el("p",pilot ? "Astra and Luna use the same offline VM tool. Use the Astra vs Luna campaign to compare them directly. " + note : note,"res-note"));
       }
@@ -201,7 +222,7 @@
         const route = new URLSearchParams({task:pick.value});
         route.set("a",campaigns[runs[0].campaign].kind);
         if (runs.length > 1) route.set("b",campaigns[runs.at(-1).campaign].kind);
-        ui("routes").href = "routes.html?v=2&"+route;
+        ui("routes").href = "routes.html?v=3&"+route;
         const fmt = n => Number.isFinite(n) ? n.toFixed(2) : "—";
         ui("bars").replaceChildren(...runs.map(r => {
           const row = el("div",null,"chip-row"), v = r.physical_result;
@@ -229,8 +250,8 @@
       const subset = rows.filter(r => selected.has(modelKey(r)));
       const comparable = multi ? matching(subset,selected) : subset;
       const matched = new Set(comparable);
-      drawPhysical(multi && ui("match").checked ? comparable : subset);
-      const tasks = by(multi && ui("match").checked ? comparable : subset,r => r.task);
+      drawPhysical(comparableRows(subset));
+      const tasks = by(comparableRows(subset),r => r.task);
       const pick = document.getElementById("usage-task");
       const common = document.getElementById("usage-common");
       const before = pick.value;
@@ -386,6 +407,10 @@
     ui("usage").onclick = () => document.getElementById("usage-panel").scrollIntoView();
     ui("jump").onclick = () => ui("cases-head").scrollIntoView();
     ui("chip").onclick = () => ui("silicon").scrollIntoView();
+    ui("overlap").onclick=()=>{ui("shared").checked=true;ui("shared").onchange();document.getElementById("compare").scrollIntoView();};
+    ui("shared").onchange=()=>{ui("match").checked=false;reset();};
+    ui("match").onchange=()=>{ui("shared").checked=false;reset();};
+    ui("axis").onchange=ui("paint").onchange=()=>reset(page);
     ui("scope").onchange = changeScope;
     for (const field of ["level","domain","query","model","match","verdict","sort"]) ui(field).oninput = reset;
     const requested = new URLSearchParams(location.search);
@@ -407,7 +432,7 @@
       if (keep.length && saved.modelCount > 1) {
         selected.clear();
         keep.forEach(key => selected.add(key));
-        ui("match").checked = saved.match;
+        ui("match").checked = saved.match;ui("shared").checked=saved.shared;
       }
       if ([...ui("design").options].some(o => o.value === saved.design)) ui("design").value = saved.design;
       order = saved.order;
@@ -467,7 +492,7 @@
       const fields = ["level","domain","query","model","verdict","sort"];
       return {
         scope:["standard","vm"].includes(ui("scope").value) ? ui("scope").value : seriesKey(campaigns[ui("scope").value]),
-        allSelected:selected.size === models.size, chosen:[...selected], modelCount:models.size, match:ui("match").checked,
+        allSelected:selected.size === models.size, chosen:[...selected], modelCount:models.size, match:ui("match").checked,shared:ui("shared").checked,
         filters:Object.fromEntries(fields.map(k => [k,ui(k).value])),
         design:ui("design").value,page,order,descending,opened,x:window.scrollX,y:window.scrollY
       };
@@ -498,6 +523,12 @@
           line.append(el("strong",c.runs.length + (c.planned ? " / "+c.planned : "") + " published"));
           return line;
         }));
+        const overview=document.getElementById("overview");
+        overview.replaceChildren();
+        for(const [value,name,href] of [[by(current,modelKey).size,"Configurations","#resultats"],[by(current,r=>r.task).size,"Tested tasks","#matrix"],[current.length,"Runs","#res-cases-head"],[catalogue.size,"All tasks","#catalogue"]]){
+          const a=el("a",name);a.href=href;a.prepend(el("strong",value));overview.append(a);
+        }
+        if(!previous && ["#compare","#matrix","#catalogue","#res-cases-head"].includes(location.hash)) requestAnimationFrame(()=>document.querySelector(location.hash).scrollIntoView());
         status.dataset.progress = by(current,modelKey).size+" model configurations · "+by(current,r=>r.task).size+" cases · "+current.length+" runs";
       }
       const clock = new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});

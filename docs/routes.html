@@ -7,14 +7,14 @@
   <link rel="icon" href="assets/logo.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="task.css">
-  <link rel="stylesheet" href="routes.css">
-  <script defer src="routes.js?v=2"></script>
+  <link rel="stylesheet" href="routes.css?v=3">
+  <script defer src="routes.js?v=3"></script>
 </head>
 <body>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="./"><img src="assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
-      <nav aria-label="Main navigation"><a href="./#catalogue">Test cases</a><a href="./#resultats">Results</a><a href="methodologie.html">Methodology</a></nav>
+      <nav aria-label="Main navigation"><a href="./#catalogue">Test cases</a><a href="./#resultats">Leaderboard</a><a href="./#compare">Compare</a><a href="./#matrix">Matrix</a><a href="methodologie.html">Methodology</a></nav>
     </div>
   </header>
   <main class="wrap">
@@ -48,6 +48,11 @@
       <p id="summary"></p>
       <table id="metrics"><thead><tr><th>Metric</th><th>A</th><th>B</th><th>B − A</th></tr></thead><tbody></tbody></table>
       <p class="caption"><a id="linkA">Run A ↗</a><a id="linkB">Run B ↗</a></p>
+      <section id="coverage" hidden>
+        <h2>Metal coverage by layer</h2>
+        <p>Share of die area covered by the displayed top-level geometry on each layer. KLayout counts overlaps once and includes power rails. This measures metal coverage, not routing congestion.</p>
+        <div id="metal"></div>
+      </section>
       <details>
         <summary>How to read these layouts</summary>
         <p>Each panel shows top-level metal polygons from the final GDS, centered on the die at a common scale. The overlay aligns die centers, not logical nets. M2–M7 include power routing. Vias, internal cell wiring and macro internals are omitted. White dashed rectangles outline SRAM macros.</p>

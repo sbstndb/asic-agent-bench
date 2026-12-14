@@ -1,0 +1,66 @@
+#overview {display:grid;grid-template-columns:repeat(4,1fr);padding-block:1.6rem;gap:1rem}
+#overview a {text-decoration:none;font-size:.9rem;color:#486080;border-left:3px solid #1979cf;padding-left:1rem}
+#overview strong {display:block;font:700 1.8rem/1.2 system-ui;color:#081637}
+#overview a:hover strong {color:#116ab4}
+.scope-row {display:flex;align-items:center;gap:.7rem 1rem;flex-wrap:wrap;font-size:.88rem}
+.scope-row label {display:flex;align-items:center;gap:.35rem;cursor:pointer}
+.scope-row button {background:white;border:1px solid #b1c2da;border-radius:.35rem;padding:.42rem .65rem}
+.scope-row button:hover {background:#dcecff}
+#res-models .partial {color:#934707}
+#res-models .complete {color:#067461}
+#res-models tr:not(.incomplete)+.incomplete>* {border-top:4px solid #bccde2}
+.analysis {background:white;border:1px solid #d5dfeb;border-radius:.6rem;padding:clamp(.65rem,2vw,1.6rem);min-width:0;scroll-margin-top:1rem;font-variant-numeric:tabular-nums}
+.analysis p,.analysis small {font-size:.87rem;color:#465c77}
+.analysis h4 {margin:1.6rem 0 0;font:700 1.2rem system-ui;letter-spacing:-.025em}
+#res-plot {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);align-items:center;gap:1.3rem}
+#res-plot svg {width:100%;font:12px system-ui;fill:#415574}
+#res-plot circle {cursor:pointer}
+.point-list button {width:100%;display:grid;align-items:center;grid-template-columns:1fr auto 3.7rem;text-align:right;font-size:.86rem;border:none;border-bottom:1px solid #dae3ef;background:white;padding:.55rem .3rem .55rem .7rem;border-left:4px solid var(--series)}
+.point-list button.lit {background:#edf5ff}
+.point-list button span:first-child {text-align:left;font-weight:650}
+.point-list small,#res-grid small {display:block;font-size:.76rem;font-weight:450}
+#res-duel,#res-grid {overflow:auto}
+#res-grid {max-height:68vh;border:1px solid #dce4ef}
+.analysis table {border-collapse:separate;border-spacing:0;width:100%;font-size:.88rem}
+.analysis th,.analysis td {padding:.6rem;border:none;border-bottom:1px solid #e1e9f2;text-align:right;white-space:nowrap}
+.analysis thead th {position:sticky;top:0;background:#0b2045;color:white;z-index:2}
+.analysis th:first-child {text-align:left;position:sticky;left:0;z-index:1}
+.analysis tbody th {background:#f5f8fc}
+.analysis thead th:first-child {z-index:3}
+#res-duel summary {cursor:pointer;color:#115a9e;text-decoration:underline}
+#res-duel details a {display:block;white-space:normal;min-width:10rem}
+#res-grid thead th:not(:first-child) {text-align:center;min-width:6.5rem;white-space:normal}
+#res-grid th:first-child {min-width:12rem;max-width:16rem;white-space:normal}
+#res-grid th a {color:#172f54;text-decoration:none}
+#res-grid td {text-align:center;padding:2px;color:#60758d}
+#res-grid td a {display:block;text-decoration:none;color:#092451;border-radius:.24rem;padding:.75rem .18rem;font-weight:700}
+#res-grid td a.pass {background:#daf3ec;color:#006756}
+#res-grid td a.fail {background:#ffe0dc;color:#a52a1c}
+#res-grid td a.other {background:#fff1cf}
+#res-grid td a:hover,#res-grid td a:focus-visible {outline:2px solid #145db9;outline-offset:-2px}
+@media(max-width:900px){
+ #res-plot {grid-template-columns:100%;gap:.3rem}
+ #overview {grid-template-columns:1fr 1fr}
+ .analysis th:first-child,#res-grid th:first-child {min-width:7rem;max-width:8rem;white-space:normal}
+ .analysis table {font-size:.79rem}
+ .point-list button {font-size:.78rem}
+ .analysis select {max-width:100%}
+ .catalogue-page .top nav {flex-wrap:wrap;row-gap:.45rem}
+}
+#compare .scope-row {margin-bottom:1rem}
+#res-models {scroll-margin-top:9rem}
+#res-models .res-score thead th {color:white}
+@media(min-width:950px){
+ .catalogue-page .top {position:sticky;top:0;z-index:10}
+ html {scroll-padding-top:5rem}
+}
+#res-duel table {margin-bottom:.65rem}
+#res-duel th {font-size:.8rem}
+#res-grid {margin-top:.65rem}
+#matrix>a {font-size:.86rem}
+@media(max-width:949px){
+ .catalogue-page .top nav {display:flex;gap:.45rem 1rem;justify-content:flex-start}
+ .catalogue-page .top nav a {padding-block:.25rem}
+ .catalogue-page .bar {flex-wrap:wrap}
+ .scope-row input {width:1.1rem;height:1.1rem}
+}
