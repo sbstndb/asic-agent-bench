@@ -275,6 +275,7 @@
       const mesh = run.task === "mesh-4x4";
       root.append(html("p","note",mesh
         ? "Network measurements cover 16 routers. Physical measurements cover one router."
+        : run.task === "crossbar-8x8" ? "The routed system includes sixteen fixed SRAM macros. Cell area excludes their footprints."
         : "The routed system includes four fixed SRAM macros. Cell area excludes their footprints."));
       for (const profile of run.traffic) {
         const measures = [

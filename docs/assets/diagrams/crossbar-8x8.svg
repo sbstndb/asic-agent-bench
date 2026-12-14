@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="492" viewBox="0 0 880 492">
+<title>Eight independent 64-bit transfers on one clock edge</title>
+<rect width="880" height="492" fill="#f3f7fc"/>
+<g font-family="system-ui,sans-serif" fill="#102342" font-size="16">
+<rect x="510" y="24" width="346" height="440" rx="8" fill="white" stroke="#cfdaea"/>
+<text x="25" y="34" text-anchor="start" font-size="20" fill="#102342">One conflict-free permutation</text>
+<path d="M62 69L482 69" stroke="#bdcbd9" stroke-width="1"/>
+<path d="M98 52L98 370" stroke="#bdcbd9" stroke-width="1"/>
+<text x="28" y="74" text-anchor="start" font-size="16" fill="#102342">M0</text>
+<text x="98" y="392" text-anchor="middle" font-size="16" fill="#102342">B0</text>
+<path d="M62 107L482 107" stroke="#bdcbd9" stroke-width="1"/>
+<path d="M150 52L150 370" stroke="#bdcbd9" stroke-width="1"/>
+<text x="28" y="112" text-anchor="start" font-size="16" fill="#102342">M1</text>
+<text x="150" y="392" text-anchor="middle" font-size="16" fill="#102342">B1</text>
+<path d="M62 145L482 145" stroke="#bdcbd9" stroke-width="1"/>
+<path d="M202 52L202 370" stroke="#bdcbd9" stroke-width="1"/>
+<text x="28" y="150" text-anchor="start" font-size="16" fill="#102342">M2</text>
+<text x="202" y="392" text-anchor="middle" font-size="16" fill="#102342">B2</text>
+<path d="M62 183L482 183" stroke="#bdcbd9" stroke-width="1"/>
+<path d="M254 52L254 370" stroke="#bdcbd9" stroke-width="1"/>
+<text x="28" y="188" text-anchor="start" font-size="16" fill="#102342">M3</text>
+<text x="254" y="392" text-anchor="middle" font-size="16" fill="#102342">B3</text>
+<path d="M62 221L482 221" stroke="#bdcbd9" stroke-width="1"/>
+<path d="M306 52L306 370" stroke="#bdcbd9" stroke-width="1"/>
+<text x="28" y="226" text-anchor="start" font-size="16" fill="#102342">M4</text>
+<text x="306" y="392" text-anchor="middle" font-size="16" fill="#102342">B4</text>
+<path d="M62 259L482 259" stroke="#bdcbd9" stroke-width="1"/>
+<path d="M358 52L358 370" stroke="#bdcbd9" stroke-width="1"/>
+<text x="28" y="264" text-anchor="start" font-size="16" fill="#102342">M5</text>
+<text x="358" y="392" text-anchor="middle" font-size="16" fill="#102342">B5</text>
+<path d="M62 297L482 297" stroke="#bdcbd9" stroke-width="1"/>
+<path d="M410 52L410 370" stroke="#bdcbd9" stroke-width="1"/>
+<text x="28" y="302" text-anchor="start" font-size="16" fill="#102342">M6</text>
+<text x="410" y="392" text-anchor="middle" font-size="16" fill="#102342">B6</text>
+<path d="M62 335L482 335" stroke="#bdcbd9" stroke-width="1"/>
+<path d="M462 52L462 370" stroke="#bdcbd9" stroke-width="1"/>
+<text x="28" y="340" text-anchor="start" font-size="16" fill="#102342">M7</text>
+<text x="462" y="392" text-anchor="middle" font-size="16" fill="#102342">B7</text>
+<path d="M62 69L202 69" stroke="#00786d" stroke-width="3"/>
+<path d="M202 69L202 370" stroke="#00786d" stroke-width="3"/>
+<circle cx="202" cy="69" r="6" fill="#00786d" stroke="white"/>
+<rect x="180" y="404" width="21" height="42" rx="2" fill="#00786d"/>
+<text x="191" y="430" text-anchor="middle" font-size="12" fill="white">32</text>
+<rect x="203" y="404" width="21" height="42" rx="2" fill="#00786d"/>
+<text x="214" y="430" text-anchor="middle" font-size="12" fill="white">32</text>
+<path d="M62 107L254 107" stroke="#125cb3" stroke-width="3"/>
+<path d="M254 107L254 370" stroke="#125cb3" stroke-width="3"/>
+<circle cx="254" cy="107" r="6" fill="#125cb3" stroke="white"/>
+<rect x="232" y="404" width="21" height="42" rx="2" fill="#125cb3"/>
+<text x="243" y="430" text-anchor="middle" font-size="12" fill="white">32</text>
+<rect x="255" y="404" width="21" height="42" rx="2" fill="#125cb3"/>
+<text x="266" y="430" text-anchor="middle" font-size="12" fill="white">32</text>
+<path d="M62 145L306 145" stroke="#125cb3" stroke-width="3"/>
+<path d="M306 145L306 370" stroke="#125cb3" stroke-width="3"/>
+<circle cx="306" cy="145" r="6" fill="#125cb3" stroke="white"/>
+<rect x="284" y="404" width="21" height="42" rx="2" fill="#125cb3"/>
+<text x="295" y="430" text-anchor="middle" font-size="12" fill="white">32</text>
+<rect x="307" y="404" width="21" height="42" rx="2" fill="#125cb3"/>
+<text x="318" y="430" text-anchor="middle" font-size="12" fill="white">32</text>
+<path d="M62 183L358 183" stroke="#125cb3" stroke-width="3"/>
+<path d="M358 183L358 370" stroke="#125cb3" stroke-width="3"/>
+<circle cx="358" cy="183" r="6" fill="#125cb3" stroke="white"/>
+<rect x="336" y="404" width="21" height="42" rx="2" fill="#125cb3"/>
+<text x="347" y="430" text-anchor="middle" font-size="12" fill="white">32</text>
+<rect x="359" y="404" width="21" height="42" rx="2" fill="#125cb3"/>
+<text x="370" y="430" text-anchor="middle" font-size="12" fill="white">32</text>
+<path d="M62 221L410 221" stroke="#125cb3" stroke-width="3"/>
+<path d="M410 221L410 370" stroke="#125cb3" stroke-width="3"/>
+<circle cx="410" cy="221" r="6" fill="#125cb3" stroke="white"/>
+<rect x="388" y="404" width="21" height="42" rx="2" fill="#125cb3"/>
+<text x="399" y="430" text-anchor="middle" font-size="12" fill="white">32</text>
+<rect x="411" y="404" width="21" height="42" rx="2" fill="#125cb3"/>
+<text x="422" y="430" text-anchor="middle" font-size="12" fill="white">32</text>
+<path d="M62 259L462 259" stroke="#125cb3" stroke-width="3"/>
+<path d="M462 259L462 370" stroke="#125cb3" stroke-width="3"/>
+<circle cx="462" cy="259" r="6" fill="#125cb3" stroke="white"/>
+<rect x="440" y="404" width="21" height="42" rx="2" fill="#125cb3"/>
+<text x="451" y="430" text-anchor="middle" font-size="12" fill="white">32</text>
+<rect x="463" y="404" width="21" height="42" rx="2" fill="#125cb3"/>
+<text x="474" y="430" text-anchor="middle" font-size="12" fill="white">32</text>
+<path d="M62 297L98 297" stroke="#125cb3" stroke-width="3"/>
+<path d="M98 297L98 370" stroke="#125cb3" stroke-width="3"/>
+<circle cx="98" cy="297" r="6" fill="#125cb3" stroke="white"/>
+<rect x="76" y="404" width="21" height="42" rx="2" fill="#125cb3"/>
+<text x="87" y="430" text-anchor="middle" font-size="12" fill="white">32</text>
+<rect x="99" y="404" width="21" height="42" rx="2" fill="#125cb3"/>
+<text x="110" y="430" text-anchor="middle" font-size="12" fill="white">32</text>
+<path d="M62 335L150 335" stroke="#125cb3" stroke-width="3"/>
+<path d="M150 335L150 370" stroke="#125cb3" stroke-width="3"/>
+<circle cx="150" cy="335" r="6" fill="#125cb3" stroke="white"/>
+<rect x="128" y="404" width="21" height="42" rx="2" fill="#125cb3"/>
+<text x="139" y="430" text-anchor="middle" font-size="12" fill="white">32</text>
+<rect x="151" y="404" width="21" height="42" rx="2" fill="#125cb3"/>
+<text x="162" y="430" text-anchor="middle" font-size="12" fill="white">32</text>
+<text x="254" y="474" text-anchor="middle" font-size="16" fill="#102342">Two 32-bit macros per logical bank</text>
+<text x="530" y="58" text-anchor="start" font-size="20" fill="#102342">Byte address · 16 KiB</text>
+<rect x="530" y="79" width="141" height="40" fill="#125cb3"/>
+<text x="600.5" y="104" text-anchor="middle" font-size="15" fill="white">Row [13:6]</text>
+<rect x="673" y="79" width="107" height="40" fill="#00786d"/>
+<text x="726.5" y="104" text-anchor="middle" font-size="15" fill="white">Bank [5:3]</text>
+<rect x="782" y="79" width="56" height="40" fill="#445671"/>
+<text x="810.0" y="104" text-anchor="middle" font-size="15" fill="white">000</text>
+<text x="530" y="151" text-anchor="start" font-size="16" fill="#00786d">0x0010 → bank 2, row 0</text>
+<text x="530" y="181" text-anchor="start" font-size="16" fill="#00786d">0x0050 → bank 2, row 1</text>
+<path d="M530 210L835 210" stroke="#bdcbd9" stroke-width="1"/>
+<text x="530" y="247" text-anchor="start" font-size="20" fill="#102342">Reference pipeline</text>
+<text x="530" y="282" text-anchor="start" font-size="16" fill="#125cb3">n</text>
+<text x="601" y="282" text-anchor="start" font-size="16" fill="#102342">Grant request</text>
+<text x="530" y="319" text-anchor="start" font-size="16" fill="#125cb3">n + 1</text>
+<text x="601" y="319" text-anchor="start" font-size="16" fill="#102342">Access both SRAM halves</text>
+<text x="530" y="356" text-anchor="start" font-size="16" fill="#125cb3">n + 2</text>
+<text x="601" y="356" text-anchor="start" font-size="16" fill="#102342">Return 64-bit word</text>
+<path d="M530 380L835 380" stroke="#bdcbd9" stroke-width="1"/>
+<text x="530" y="413" text-anchor="start" font-size="18" fill="#125cb3">8 words × 8 bytes × 1 GHz</text>
+<text x="530" y="445" text-anchor="start" font-size="20" fill="#00786d">64 GB/s aggregate</text>
+</g></svg>

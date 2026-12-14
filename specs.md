@@ -86,6 +86,13 @@ plus a functional network of sixteen instances. Keep results separate by
 task. The [example matrix](configs/fabrics.example.toml) runs both profiles
 sequentially with one attempt per task.
 
+The [8×8 variant](docs/tasks/crossbar-8x8.html) doubles both port count and
+word width. Each bank combines two 256×32 ASAP7 memory abstracts. Sustain
+eight 64-bit transfers per cycle (64 GB/s at 1 GHz) for 2,048 cycles after
+32 warm-up cycles in each conflict-free profile. Score standard cells only
+and compare this variant separately from the 4×4. Use the dedicated
+[8×8 matrix](configs/crossbar-8x8.example.toml) for serial trials.
+
 ### Tensor cores
 
 - **2×2×2 on ASAP7** is the reference task for the full flow. Start from an

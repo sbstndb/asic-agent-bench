@@ -23,7 +23,7 @@ def read_object(path):
 
 def fabric_metrics(path, task):
     """Publish only aggregate controller measurements, never vectors or seeds."""
-    if task not in {"crossbar-4x4", "mesh-4x4"}:
+    if task not in {"crossbar-4x4", "crossbar-8x8", "mesh-4x4"}:
         return {}
     result = {}
     traffic = read_object(path / "network.json")

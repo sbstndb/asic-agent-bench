@@ -1,0 +1,31 @@
+# Copy beside a private codex.env file and the crossbar-8x8 controller-side grader pack.
+[campaign]
+tasks = ["crossbar-8x8"]
+repeats = 1
+ram_mib = 10240
+vcpus = 2
+eda_threads = 2
+agent_seconds = 14400
+checkpoint_seconds = 600
+replay_checkpoints = false
+grader_root = "graders"
+
+[[profile]]
+name = "inkling"
+harness = "codex"
+model = "openrouter/thinkingmachines/inkling-2-mini"
+version = "0.177.1"
+credentials_file = "codex.env"
+
+[[profile]]
+name = "qwen4"
+harness = "codex"
+model = "openrouter/qwen/qwen4-35b-a3b"
+version = "0.177.1"
+credentials_file = "codex.env"
+
+[physical_metrics.crossbar-8x8]
+key = "finish__design__instance__area__stdcell"
+direction = "min"
+label = "8×8 crossbar cell area (µm²)"
+reference = 2537.37

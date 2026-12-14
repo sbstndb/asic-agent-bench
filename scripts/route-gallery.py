@@ -65,11 +65,11 @@ def pack(points):
 
 data["layers"] = {k: [pack(p) for p in v] for k, v in data["layers"].items()}
 data["macros"] = []
-if task in {"tcm-macro", "crossbar-4x4"}:
+if task in {"tcm-macro", "crossbar-4x4", "crossbar-8x8"}:
     data["macros"] = [list(map(float, s.split()[1:])) for s in
                       (args.grade / "macros.tsv").read_text().splitlines()]
-    if len(data["macros"]) != 4:
-        parser.error("expected four macro outlines")
+    if len(data["macros"]) != (16 if task == "crossbar-8x8" else 4):
+        parser.error("incorrect number of macro outlines")
 payload = json.dumps(data, separators=(",", ":"), allow_nan=False).encode()
 coverage_script = Path(__file__).with_name("route-coverage.py").resolve()
 coverage = json.loads(subprocess.check_output([

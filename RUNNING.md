@@ -218,6 +218,12 @@ For reference calibration, regenerate a service diagram with
 `python3 scripts/fabric-figure.py TASK RUN/grade/network.json` using the
 appropriate reference run. This updates the corresponding Pages asset.
 
+The separate [8×8 example](configs/crossbar-8x8.example.toml) uses the same
+procedure with only the `crossbar-8x8` grader directory and a fresh output
+path. Plan for a full physical flow per distinct replayed submission.
+The 8×8 example captures workspaces but disables automatic replay to limit
+routing cost. The final submission still receives full grading.
+
 ### Running in batches
 
 Use one directory per campaign and one controller at a time per SSH port.

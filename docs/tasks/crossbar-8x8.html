@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8×8 SRAM crossbar · ASIC Agent Bench</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../task.css">
+</head>
+<body class="case-reader">
+  <a class="skip" href="#agent-brief">Skip to specification</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="34" height="34">ASIC Agent Bench</a>
+      <nav aria-label="Main navigation">
+        <a href="../#catalogue">Test cases</a>
+        <a href="../#resultats">Results</a>
+        <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/crossbar-8x8">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <header class="case-mast">
+      <div class="wrap">
+        <div>
+          <div class="kicker"><a href="../#catalogue">Catalogue</a><span>/</span>RTL<span>/</span>crossbar-8x8</div>
+          <h1>8×8 SRAM crossbar</h1>
+          <p>Sustain 64 GB/s at 1 GHz between eight initiators and a 16 KiB scratchpad built from eight single-port SRAM banks.</p>
+        </div>
+        <dl>
+          <div><dt>Mission</dt><dd>Network design</dd></div>
+          <div><dt>Difficulty</dt><dd>Very hard</dd></div>
+          <div><dt>Agent limit</dt><dd>240 min</dd></div>
+          <div><dt>Verification</dt><dd>Simulation + ASAP7</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="case-tabs">
+      <nav class="wrap" aria-label="On this page">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#agent-brief">Specification</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#reference">Reference</a>
+      </nav>
+    </div>
+    <div class="wrap task-page case-body">
+    <section id="overview" aria-labelledby="overview-heading">
+      <h2 id="overview-heading">Design brief</h2>
+      <p>When one reader stalls, can the other seven still use the same SRAM bank without corrupting the pending reply?</p>
+      <figure class="technical-figure">
+        <div class="diagram-scroll" tabindex="0"><a href="../assets/diagrams/crossbar-8x8.svg"><img src="../assets/diagrams/crossbar-8x8.svg" alt="Consecutive words land in different banks. A 64-byte stride returns to the same bank. Each bank drives a pair of 32-bit SRAM macros in lockstep."></a></div>
+        <figcaption>Consecutive words land in different banks. A 64-byte stride returns to the same bank. Each bank drives a pair of 32-bit SRAM macros in lockstep.</figcaption>
+      </figure>
+    </section>
+    <article id="agent-brief" lang="en" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Task specification</h2>
+      <p data-topic="Interface">Implement <code>crossbar</code> from scratch in synthesizable Verilog in <code>design.v</code>. Preserve the supplied port names, widths and directions. Lane i occupies bits [W*i +: W] with lane zero at the least significant end. Use only the rising edge of clk. Synchronous active-high reset cancels pending requests and replies. Drive ce low during reset. SRAM contents persist, including writes already issued. No stale output may survive reset.</p>
+      <p data-topic="Transfers">A transfer occurs when valid and ready are both high at an edge. A producer holds valid and payload stable until transfer, independent of ready. All handshake signals must be known after reset. Every accepted item must arrive exactly once, unmodified, at its destination. Ensure progress under finite stalls and prevent starvation.</p>
+      <p data-topic="Requests">Each initiator offers one 97-bit <code>in_req</code> lane {write, address[31:0], data[63:0]} with in_valid and in_ready. Write=1 stores a full word. Read data inputs are ignored. Only aligned byte addresses 0x0000–0x3FF8 (8-byte alignment) are issued. A source can offer a new request on every edge, including the edge that retires its previous reply. It pauses when four accepted operations await responses at the start of a cycle. The fabric may throttle earlier. Issue at most one bank command per initiator per edge. Preserve per-initiator order for both commands and responses. No transaction IDs.</p>
+      <p data-topic="Memory map">The controller supplies <code>sram_system</code> in system.v with eight logical single-port banks. Each pairs two <code>fakeram7_256x32</code> macros. Bank = address[5:3], row = address[13:6]. Addresses 0x0010 and 0x0050 both use bank 2 at rows 0 and 1. Do not instantiate additional memories or modify the wrapper.</p>
+      <p data-topic="SRAM port">Each bank samples ce and we (one bit each), row (8 bits) and wdata (64 bits) at a rising edge. ce=0 disables the port. ce=1 issues exactly one read (we=0) or write (we=1), with no ready signal. Issue each accepted operation exactly once, at or after acceptance. Bank command order determines memory ordering, including simultaneous accesses to the same word. A write commits at that edge. A read returns the word on rdata during the next cycle. Data can change or become unknown on the following edge. Never rely on initial memory contents or read data during writes.</p>
+      <p data-topic="Replies">Return one 66-bit rsp_data lane {2'b00, data[63:0]} via rsp_valid and rsp_ready to the original requester. Reply with the read value or zero for a write. The first possible reply transfer is one edge after the bank command. Preserve the reply under backpressure even if another requester overwrites that address.</p>
+      <p data-topic="Architecture">Choose arbitration, pipelining, queueing and response storage. Maintain forward progress on a shared bank. During 128 cycles of continuous reads to one bank with initiator 0 withholding rsp_ready, present its reply and complete at least 16 reads for each other initiator. The other seven are always ready.</p>
+      <p data-topic="Peak bandwidth">After 32 warm-up cycles, sustain eight accepted requests, eight logical SRAM commands and eight completed replies on every one of 2,048 consecutive edges. All sinks are ready. Test fixed one-to-one bank permutations with reads only, writes only and a 50/50 mix. Also test mixed traffic with each initiator advancing to the next bank modulo eight after each acceptance, starting at distinct banks. Each profile requires p99 ≤5 cycles. One idle lane fails the peak test.</p>
+      <p data-topic="Contention">With all initiators targeting one bank, use the same warm-up and measurement window. Require one bank command and one reply per cycle, p99 ≤16 cycles and service spread ≤5%. With random banks and independent 50% response readiness, use 2,048 cycles without warm-up and require ≥3 replies/cycle and p99 ≤48. Both workloads use equal read/write probability.</p>
+      <p data-topic="Measurement">Count replies only within each measurement window. Stop new offers at the end and drain with sinks ready. Latency counts cycles from first offer through final delivery, inclusive, including warm-up and drained items. Use nearest-rank p99 and a maximum of 256 cycles. Spread is (largest − smallest) / mean of completion counts per active source. Each trial must pass independently.</p>
+      <p data-topic="Deliverables">Submit design.v, a self-checking SystemVerilog testbench <code>tb.sv</code> with top tb that finishes within 30 seconds in Icarus, and a nonempty <code>report.md</code> explaining your design, test measurements and area/latency trade-offs. Use <code>bash run-flow.sh</code> for local ASAP7 measurements. Compile tb with design.v, system.v and $ORFS_FLOW/platforms/asap7/verilog/fakeram7_256x32.v using iverilog -g2012 -s tb. The full system uses a 162 × 164 µm die, fixed macro placement, a 1 GHz clock (1,000 ps period) and 250 ps I/O delays. Require zero detailed-routing errors and nonnegative setup and hold slack. Minimize standard-cell area after satisfying all constraints. The controller regenerates the authoritative reports.</p>
+    </article>
+    <section id="evaluation" aria-labelledby="measurement-heading">
+      <h2 id="measurement-heading">Evaluation</h2>
+      <div class="table-wrap" tabindex="0"><table class="protocol-table">
+      <thead><tr><th>Observation</th><th>Collection</th><th>Criterion</th></tr></thead><tbody>
+      <tr><td>Transport</td><td>The scoreboard mirrors all 2,048 words in SRAM command order, checks same-word collisions and rereads the full array across initiators and reset.</td><td>No corruption, duplication, loss or changed stalled payload.</td></tr>
+      <tr><td>Liveness</td><td>Reset interrupts live traffic. Finite workload windows end with a drain.</td><td>Bounded evidence of progress, not a proof of deadlock freedom.</td></tr>
+      <tr><td>Performance</td><td>The controller records per-source counts, throughput, maximum, p99 and spread in network.json.</td><td>All traffic profiles must pass individually.</td></tr>
+      <tr><td>Physical design</td><td>OpenROAD must find sixteen SRAM macros in the final database. The controller records physical.json and macros.tsv.</td><td>Rank passing implementations by standard-cell area within this task. Timing and DRC are gates.</td></tr>
+      <tr><td>Submission</td><td>Compile and execute the submitted testbench. Require a report.</td><td>Test quality and report claims remain subject to manual review.</td></tr>
+      </tbody></table></div>
+    </section>
+    <section aria-labelledby="reference-heading" id="reference">
+      <h2 id="reference-heading">Reference result</h2>
+      <figure class="technical-figure">
+        <div class="diagram-scroll" tabindex="0"><a href="../assets/reference/crossbar-8x8.svg"><img src="../assets/reference/crossbar-8x8.svg" alt="Across 2,048 measured cycles the eight banks deliver 16,384 words. One shared bank delivers 2,048 words, split evenly among requesters. At 1 GHz each 64-bit transfer per cycle contributes 8 GB/s of payload." loading="lazy"></a></div>
+        <figcaption>Across 2,048 measured cycles the eight banks deliver 16,384 words. One shared bank delivers 2,048 words, split evenly among requesters. At 1 GHz each 64-bit transfer per cycle contributes 8 GB/s of payload.</figcaption>
+      </figure>
+      <p>The reference registers one command per bank. A request accepted at edge n reaches SRAM at n+1 and retires at n+2 if the sink is ready. Two reply slots per initiator absorb stalls. This gives three inclusive latency samples and one transfer per lane per cycle in steady state. These are calibration results, not required implementation choices.</p>
+      <div class="table-wrap" tabindex="0"><table class="protocol-table">
+      <thead><tr><th>Traffic</th><th>Minimum delivered / cycle</th><th>Worst p99 (cycles)</th><th>Worst hotspot spread</th></tr></thead><tbody>
+      <tr><td>Fixed banks · mixed</td><td>8.000</td><td>3</td><td>—</td></tr>
+      <tr><td>Fixed banks · reads</td><td>8.000</td><td>3</td><td>—</td></tr>
+      <tr><td>Fixed banks · writes</td><td>8.000</td><td>3</td><td>—</td></tr>
+      <tr><td>Rotating banks</td><td>8.000</td><td>3</td><td>—</td></tr>
+      <tr><td>Hotspot</td><td>1.000</td><td>10</td><td>0.00%</td></tr>
+      <tr><td>Random banks with stalls</td><td>3.647</td><td>14</td><td>—</td></tr>
+      </tbody></table></div>
+      <figure class="technical-figure">
+        <div class="diagram-scroll" tabindex="0"><a href="../assets/reference/crossbar-8x8.png"><img src="../assets/reference/crossbar-8x8.png" alt="Sixteen fixed 256 × 32 SRAM macros and top-level ASAP7 interconnect." loading="lazy"></a></div>
+        <figcaption>Top-level routing from the final GDS. Bank outlines come from the OpenROAD database. Each 8.36 × 42 µm rectangle is one memory abstract. L and H identify the low and high halves of a 64-bit bank. Internal memory wiring is omitted.</figcaption>
+      </figure>
+      <p>ASAP7 at 1 GHz · 2,537.370 µm² of standard cells plus 5,617.92 µm² of SRAM abstracts · 38.4475 ps setup slack · 5.800 ps hold slack · 0 routing errors.</p>
+      <p>One two-core calibration run took 21 min 12 s from synthesis through the final physical checks. Detailed routing took 17 min 15 s. Container memory peaked at 4.75 GiB, including file cache. These host measurements exclude the separate RTL simulation and do not enter the score.</p>
+    </section>
+    <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/tasks/crossbar-8x8">Task source</a></p>
+    </div>
+  </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../#catalogue">← All test cases</a>
+    <div><span>Related case</span><a href="crossbar-4x4.html">4×4 SRAM crossbar ↗</a></div>
+  </div></footer>
+  <script defer src="../case-reader.js"></script>
+</body>
+</html>
