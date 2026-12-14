@@ -69,6 +69,17 @@ time, cost, and turn count on simple fixes.
 | ASIC flow | Synthesis diagnosis, SDC repair, metric collection, and run comparison |
 | Optimization | Budgeted PPA exploration starting from an existing design. The agent chooses when to use a fast stage and when to run full routing. |
 
+### Interconnect design
+
+The [memory crossbar](docs/tasks/crossbar-4x4.html) and [XY mesh](docs/tasks/mesh-4x4.html)
+use a common traffic protocol for measurement. Start the latency clock at the
+first offer and include backpressure. Check integrity, service bounds and
+hotspot fairness before ranking qualified designs by routed standard-cell
+area. Measure the crossbar as a whole and the mesh as one physical router
+plus a functional network of sixteen instances. Keep results separate by
+task. The [example matrix](configs/fabrics.example.toml) runs both profiles
+sequentially with one attempt per task.
+
 ### Tensor cores
 
 - **2×2×2 on ASAP7** is the reference task for the full flow. Start from an

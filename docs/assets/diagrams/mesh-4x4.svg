@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 404" width="840" height="404">
+<rect width="840" height="404" fill="#f3f7fc"/>
+<g font-family="system-ui,sans-serif" fill="#102342" font-size="16">
+<rect x="480" y="24" width="336" height="356" rx="8" fill="#fff" stroke="#cfdaea"/>
+<path d="M65 55L395 55" stroke="#9fb4cb" stroke-width="3" fill="none"/>
+<path d="M65 55L65 349" stroke="#9fb4cb" stroke-width="3" fill="none"/>
+<path d="M65 153L395 153" stroke="#9fb4cb" stroke-width="3" fill="none"/>
+<path d="M175 55L175 349" stroke="#9fb4cb" stroke-width="3" fill="none"/>
+<path d="M65 251L395 251" stroke="#9fb4cb" stroke-width="3" fill="none"/>
+<path d="M285 55L285 349" stroke="#9fb4cb" stroke-width="3" fill="none"/>
+<path d="M65 349L395 349" stroke="#9fb4cb" stroke-width="3" fill="none"/>
+<path d="M395 55L395 349" stroke="#9fb4cb" stroke-width="3" fill="none"/>
+<path d="M65 55L175 55" stroke="#125cb3" stroke-width="6" fill="none"/>
+<path transform="translate(130 55) rotate(0)" d="M-9 -9L8 0L-9 9Z" fill="#125cb3"/>
+<path d="M175 55L285 55" stroke="#125cb3" stroke-width="6" fill="none"/>
+<path transform="translate(240 55) rotate(0)" d="M-9 -9L8 0L-9 9Z" fill="#125cb3"/>
+<path d="M285 55L285 153" stroke="#00786d" stroke-width="6" fill="none"/>
+<path transform="translate(285 112) rotate(90)" d="M-9 -9L8 0L-9 9Z" fill="#00786d"/>
+<path d="M285 153L285 251" stroke="#00786d" stroke-width="6" fill="none"/>
+<path transform="translate(285 210) rotate(90)" d="M-9 -9L8 0L-9 9Z" fill="#00786d"/>
+<path d="M285 251L285 349" stroke="#00786d" stroke-width="6" fill="none"/>
+<path transform="translate(285 308) rotate(90)" d="M-9 -9L8 0L-9 9Z" fill="#00786d"/>
+<path d="M395 349L285 349" stroke="#b74913" stroke-width="6" fill="none"/>
+<path transform="translate(330 349) rotate(180)" d="M-9 -9L8 0L-9 9Z" fill="#b74913"/>
+<rect x="41" y="35" width="48" height="40" rx="5" fill="#125cb3"/>
+<text x="65" y="61" text-anchor="middle" font-size="17" fill="white">0</text>
+<rect x="151" y="35" width="48" height="40" rx="5" fill="#125cb3"/>
+<text x="175" y="61" text-anchor="middle" font-size="17" fill="white">1</text>
+<rect x="261" y="35" width="48" height="40" rx="5" fill="#00786d"/>
+<text x="285" y="61" text-anchor="middle" font-size="17" fill="white">2</text>
+<rect x="371" y="35" width="48" height="40" rx="5" fill="#314968"/>
+<text x="395" y="61" text-anchor="middle" font-size="17" fill="white">3</text>
+<rect x="41" y="133" width="48" height="40" rx="5" fill="#314968"/>
+<text x="65" y="159" text-anchor="middle" font-size="17" fill="white">4</text>
+<rect x="151" y="133" width="48" height="40" rx="5" fill="#314968"/>
+<text x="175" y="159" text-anchor="middle" font-size="17" fill="white">5</text>
+<rect x="261" y="133" width="48" height="40" rx="5" fill="#00786d"/>
+<text x="285" y="159" text-anchor="middle" font-size="17" fill="white">6</text>
+<rect x="371" y="133" width="48" height="40" rx="5" fill="#314968"/>
+<text x="395" y="159" text-anchor="middle" font-size="17" fill="white">7</text>
+<rect x="41" y="231" width="48" height="40" rx="5" fill="#314968"/>
+<text x="65" y="257" text-anchor="middle" font-size="17" fill="white">8</text>
+<rect x="151" y="231" width="48" height="40" rx="5" fill="#314968"/>
+<text x="175" y="257" text-anchor="middle" font-size="17" fill="white">9</text>
+<rect x="261" y="231" width="48" height="40" rx="5" fill="#00786d"/>
+<text x="285" y="257" text-anchor="middle" font-size="17" fill="white">10</text>
+<rect x="371" y="231" width="48" height="40" rx="5" fill="#314968"/>
+<text x="395" y="257" text-anchor="middle" font-size="17" fill="white">11</text>
+<rect x="41" y="329" width="48" height="40" rx="5" fill="#314968"/>
+<text x="65" y="355" text-anchor="middle" font-size="17" fill="white">12</text>
+<rect x="151" y="329" width="48" height="40" rx="5" fill="#314968"/>
+<text x="175" y="355" text-anchor="middle" font-size="17" fill="white">13</text>
+<rect x="261" y="329" width="48" height="40" rx="5" fill="#00786d"/>
+<text x="285" y="355" text-anchor="middle" font-size="17" fill="white">14</text>
+<rect x="371" y="329" width="48" height="40" rx="5" fill="#b74913"/>
+<text x="395" y="355" text-anchor="middle" font-size="17" fill="white">15</text>
+<text x="498" y="64" text-anchor="start" font-size="18" fill="#125cb3">XY routing · 0 → 14</text>
+<text x="498" y="104" text-anchor="start" font-size="16" fill="#125cb3">X first    0 → 1 → 2</text>
+<text x="498" y="144" text-anchor="start" font-size="16" fill="#00786d">Y next   2 → 6 → 10 → 14</text>
+<text x="498" y="184" text-anchor="start" font-size="16" fill="#b74913">Contention at node 14</text>
+<text x="498" y="224" text-anchor="start" font-size="16" fill="#b74913">Node 15 also sends to 14.</text>
+<text x="498" y="264" text-anchor="start" font-size="16" fill="#102342">Only one local transfer can occur</text>
+<text x="498" y="304" text-anchor="start" font-size="16" fill="#102342">per cycle. Hold the other flit</text>
+<text x="498" y="344" text-anchor="start" font-size="16" fill="#102342">until its handshake completes.</text>
+</g></svg>

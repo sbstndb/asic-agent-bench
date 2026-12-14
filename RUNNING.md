@@ -188,6 +188,36 @@ the task and profile matrix. With the flag omitted, the runner executes the
 matrix serially and writes one record per run to `OUTPUT/runs.jsonl`.
 [configs/oracle.toml](configs/oracle.toml) provides an example that runs without a model.
 
+### Interconnect campaign
+
+The [fabric comparison](configs/fabrics.example.toml) defines four serial trials.
+Keep the controller copies of both graders outside the agent VM. After building
+the physical image, run the following from the repository root with a fresh
+working directory.
+
+```bash
+work=$(mktemp -d)
+cp configs/fabrics.example.toml "$work/campaign.toml"
+mkdir "$work/graders"
+for task in crossbar-4x4 mesh-4x4; do
+  cp -R "tasks/$task/tests" "$work/graders/$task"
+done
+python3 scripts/campaign.py "$work/campaign.toml" BASE.qcow2 "$work/runs" --dry-run
+```
+
+For a measured campaign, place the profile credentials in the private
+`$work/codex.env`, replace `BASE.qcow2` with the prepared disk path and
+remove `--dry-run`. Choose persistent storage for the work directory before
+starting paid runs. Each run can use four agent hours plus independent
+routing and checkpoint replays. The example uses a ten-minute capture interval.
+
+The grader writes per-window service data to `grade/network.json` and ORFS
+metrics to `grade/physical.json`. The campaign export takes the worst latency,
+lowest throughput and worst hotspot spread across repeated traffic windows.
+For reference calibration, regenerate a service diagram with
+`python3 scripts/fabric-figure.py TASK RUN/grade/network.json` using the
+appropriate reference run. This updates the corresponding Pages asset.
+
 ### Running in batches
 
 Use one directory per campaign and one controller at a time per SSH port.

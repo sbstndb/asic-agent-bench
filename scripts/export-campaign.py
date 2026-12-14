@@ -1,6 +1,7 @@
 """Export only publication-safe campaign metrics to a GitHub Pages JSON file."""
 import argparse
 import hashlib
+import math
 import json
 from pathlib import Path
 import subprocess
@@ -18,6 +19,36 @@ rows = []
 metrics = Path(__file__).with_name("metrics.py")
 def read_object(path):
     return json.loads(path.read_text()) if path.is_file() else {}
+
+
+def fabric_metrics(path, task):
+    """Publish only aggregate controller measurements, never vectors or seeds."""
+    if task not in {"crossbar-4x4", "mesh-4x4"}:
+        return {}
+    result = {}
+    traffic = read_object(path / "network.json")
+    if traffic:
+        profiles = []
+        for mode in ("parallel", "opposite", "transpose", "hotspot", "mixed"):
+            group = [r for r in traffic if r["mode"] == mode]
+            if group:
+                profiles.append({
+                    "mode": mode,
+                    "throughput": min(r["throughput"] for r in group),
+                    "p99": max(r["p99"] for r in group),
+                    "maximum": max(r["maximum"] for r in group),
+                    "spread": max(r["spread"] for r in group) if mode == "hotspot" else None,
+                })
+        result["traffic"] = profiles
+    physical = read_object(path / "physical.json")
+    fields = {"area_um2": "finish__design__instance__area__stdcell",
+              "setup_ps": "finish__timing__setup__ws",
+              "hold_ps": "finish__timing__hold__ws",
+              "drc_errors": "detailedroute__route__drc_errors"}
+    if all(isinstance(physical.get(k), (int, float)) and math.isfinite(physical[k])
+           for k in fields.values()):
+        result["physical_result"] = {key: physical[k] for key, k in fields.items()}
+    return result
 
 
 def comparison_conditions(path, replays):
@@ -120,6 +151,7 @@ with (args.campaign / "runs.jsonl").open() as records:
             "model_requests": data.get("model_requests"),
             "tool_calls": data.get("tool_calls"),
             "trajectory": trajectory,
+            **fabric_metrics(path / "grade", run["task"]),
             **summarize(trajectory, proof_metrics(path / "grade")),
             "comparison": comparison_conditions(path, replays),
             "metric_key": metric.get("key"),

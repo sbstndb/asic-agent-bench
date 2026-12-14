@@ -1,0 +1,37 @@
+# Copy beside a private codex.env file and the two controller-side grader packs.
+[campaign]
+tasks = ["crossbar-4x4", "mesh-4x4"]
+repeats = 1
+ram_mib = 10240
+vcpus = 2
+eda_threads = 2
+agent_seconds = 14400
+checkpoint_seconds = 600
+replay_checkpoints = true
+grader_root = "graders"
+
+[[profile]]
+name = "inkling"
+harness = "codex"
+model = "openrouter/thinkingmachines/inkling-2-mini"
+version = "0.177.1"
+credentials_file = "codex.env"
+
+[[profile]]
+name = "qwen4"
+harness = "codex"
+model = "openrouter/qwen/qwen4-35b-a3b"
+version = "0.177.1"
+credentials_file = "codex.env"
+
+[physical_metrics.crossbar-4x4]
+key = "finish__design__instance__area__stdcell"
+direction = "min"
+label = "Crossbar cell area (µm²)"
+reference = 473.602
+
+[physical_metrics.mesh-4x4]
+key = "finish__design__instance__area__stdcell"
+direction = "min"
+label = "Router cell area (µm²)"
+reference = 320.541

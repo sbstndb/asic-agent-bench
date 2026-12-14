@@ -222,6 +222,7 @@
         const route = new URLSearchParams({task:pick.value});
         route.set("a",campaigns[runs[0].campaign].kind);
         if (runs.length > 1) route.set("b",campaigns[runs.at(-1).campaign].kind);
+        ui("routes").hidden = ["mesh-4x4","crossbar-4x4"].includes(pick.value);
         ui("routes").href = "routes.html?v=3&"+route;
         const fmt = n => Number.isFinite(n) ? n.toFixed(2) : "—";
         ui("bars").replaceChildren(...runs.map(r => {

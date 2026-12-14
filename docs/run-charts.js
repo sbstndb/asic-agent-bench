@@ -271,6 +271,20 @@
       ["Input cache hit rate",BenchUsage.percent(run.hit)],["Reasoning in output",format(run.reasoning_output_tokens)]]));
     if (run.estimated) root.append(html("p","note","API estimate at standard rates. This run used a subscription. Long-context surcharges are excluded."));
     if (run.finding) root.append(html("p","finding",run.finding));
+    if (run.traffic?.length) {
+      const mesh = run.task === "mesh-4x4";
+      root.append(html("p","note",mesh
+        ? "Network measurements cover 16 routers. Physical measurements cover one router."
+        : "Network and physical measurements cover the full crossbar."));
+      for (const profile of run.traffic) {
+        const measures = [
+          [profile.mode + " · minimum rate",units(profile.throughput,mesh?"flits/cycle":"replies/cycle")],
+          ["Worst p99",units(profile.p99,"cycles")],["Maximum",units(profile.maximum,"cycles")]
+        ];
+        if (finite(profile.spread)) measures.push(["Service spread",units(100*profile.spread,"%")]);
+        root.append(stats(measures));
+      }
+    }
     const phy = run.physical_result;
     if (phy) root.append(stats([["Cell area",units(phy.area_um2,"µm²")],
       ["Setup slack",units(phy.setup_ps,"ps")],["Hold slack",units(phy.hold_ps,"ps")],
