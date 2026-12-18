@@ -65,8 +65,8 @@
           "cost_coverage": 4,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "iverilog": 2,
-            "vvp": 2
+            "vvp": 2,
+            "iverilog": 2
           },
           "nonzero_shell_results": 0,
           "difficulty": "very-easy"
@@ -133,9 +133,9 @@
           "cost_coverage": 6,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "iverilog": 2,
-            "verilator": 2,
             "yosys": 1,
+            "verilator": 2,
+            "iverilog": 2,
             "vvp": 1
           },
           "nonzero_shell_results": 0,
@@ -211,9 +211,9 @@
           "cost_coverage": 9,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "iverilog": 5,
-            "verilator": 2,
             "yosys": 2,
+            "verilator": 2,
+            "iverilog": 5,
             "vvp": 3
           },
           "nonzero_shell_results": 2,
@@ -415,8 +415,8 @@
           "cost_coverage": 6,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "iverilog": 3,
             "verilator": 3,
+            "iverilog": 3,
             "vvp": 2
           },
           "nonzero_shell_results": 1,
@@ -880,6 +880,159 @@
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
             "g++": 4
+          },
+          "nonzero_shell_results": 2,
+          "difficulty": "easy"
+        },
+        {
+          "task": "tlm-byte-enable",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 65.800392,
+          "grader_wall_seconds": 1.6350487840827554,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 33.38,
+          "cost_usd": 0.0097981,
+          "input_tokens": 244665,
+          "cached_tokens": 227840,
+          "output_tokens": 15092,
+          "first_qualified_wall_seconds": 31,
+          "first_qualified_cpu_seconds": 12.262467,
+          "turns": 14,
+          "model_requests": 14,
+          "tool_calls": 13,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 12.262467,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 4,
+              "logged_cost_usd": 0.00164388
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 1800,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "4eb85a95f5e1c458427d8df39d0bd9e0d2832e5bb0b7ecdbfa66e0b6915ef44c"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 89,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 14,
+          "cost_coverage": 14,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 5
+          },
+          "nonzero_shell_results": 3,
+          "difficulty": "easy"
+        },
+        {
+          "task": "fifo-sync",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 182.686458,
+          "grader_wall_seconds": 0.3107863280456513,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 117.81,
+          "cost_usd": 0.008692344,
+          "input_tokens": 496949,
+          "cached_tokens": 469504,
+          "output_tokens": 19802,
+          "first_qualified_wall_seconds": 61,
+          "first_qualified_cpu_seconds": 16.182984,
+          "turns": 23,
+          "model_requests": 23,
+          "tool_calls": 22,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 11.413824,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.000223163
+            },
+            {
+              "wall_seconds": 61,
+              "cpu_seconds": 16.182984,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 5,
+              "logged_cost_usd": 0.003126124
+            },
+            {
+              "wall_seconds": 182,
+              "cpu_seconds": 99.032295,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 22,
+              "logged_cost_usd": 0.008312038
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "28510a410a99430c992d404c09c98945c4ab8a107102852b2a2d7638b0d68d66"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 205,
+          "checkpoint_count": 3,
+          "valid_checkpoints": 2,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 23,
+          "cost_coverage": 23,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "yosys": 7,
+            "verilator": 7,
+            "iverilog": 9,
+            "vvp": 7
           },
           "nonzero_shell_results": 2,
           "difficulty": "easy"
