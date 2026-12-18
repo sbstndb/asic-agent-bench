@@ -14,3 +14,5 @@ tlm-w1c,easy,Completed,,Valid,0.01619122,62,50.934165,74,29.7,10,2,1,0,181750,16
 tlm-byte-enable,easy,Completed,,Valid,0.0097981,31,65.800392,89,33.38,13,1,1,0,244665,227840,15092,1,14,14,14,,,,,,,OpenRouter automatic routing. Inference precision varied or was undisclosed.
 fifo-sync,easy,Completed,,Valid,0.008692344,61,182.686458,205,117.81,22,3,2,0,496949,469504,19802,1,23,23,23,,,,,,,OpenRouter automatic routing. Inference precision varied or was undisclosed.
 scan-chain,easy,Completed,,Valid,0.002440087,31,63.461568,86,25.56,7,1,1,0,86173,77696,4697,1,8,8,8,,,,,DeepInfra,fp8,"DeepInfra via OpenRouter. FP8 requested, no provider fallback. Provider verified from generation receipts."
+formal-gray,easy,Completed,,Valid,0.003792059,62,132.662338,156,31.56,8,2,1,0,127793,121984,9742,1,9,9,9,,,,,DeepInfra,fp8,"DeepInfra via OpenRouter. FP8 requested, no provider fallback. Provider verified from generation receipts."
+lean-sat8,easy,Completed,,Valid,0.001422475,121,112.448252,134,32.85,6,2,1,0,54947,52736,3574,1,5,5,5,,,,,DeepInfra,fp8,"DeepInfra via OpenRouter. FP8 requested, no provider fallback. Provider verified from generation receipts."
