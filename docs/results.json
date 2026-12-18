@@ -3974,10 +3974,216 @@
             "hold_ps": 47.5498,
             "drc_errors": 0.0
           }
+        },
+        {
+          "task": "lean-rv32",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-flash",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 161.302666,
+          "grader_wall_seconds": 9.971264315070584,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 75.18,
+          "cost_usd": 0.015685345,
+          "input_tokens": 658493,
+          "cached_tokens": 617984,
+          "output_tokens": 12357,
+          "first_qualified_wall_seconds": 181,
+          "first_qualified_cpu_seconds": 54.007917,
+          "turns": 23,
+          "model_requests": 23,
+          "tool_calls": 23,
+          "trajectory": [
+            {
+              "wall_seconds": 30,
+              "cpu_seconds": 13.545616,
+              "qualified": false,
+              "quality": null,
+              "proved": 0,
+              "obligations": 5,
+              "verification_seconds": 0.47409577504731715,
+              "peak_rss_kib": 512372,
+              "best_proved": 0,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.00128083
+            },
+            {
+              "wall_seconds": 60,
+              "cpu_seconds": 19.510076,
+              "qualified": false,
+              "quality": null,
+              "proved": 0,
+              "obligations": 5,
+              "verification_seconds": 0,
+              "peak_rss_kib": null,
+              "best_proved": 0,
+              "logged_requests": 9,
+              "logged_cost_usd": 0.004618745
+            },
+            {
+              "wall_seconds": 60,
+              "cpu_seconds": 19.674076,
+              "qualified": false,
+              "quality": null,
+              "proved": 0,
+              "obligations": 5,
+              "verification_seconds": 0,
+              "peak_rss_kib": null,
+              "best_proved": 0,
+              "logged_requests": 9,
+              "logged_cost_usd": 0.004618745
+            },
+            {
+              "wall_seconds": 91,
+              "cpu_seconds": 30.383626,
+              "qualified": false,
+              "quality": null,
+              "proved": 0,
+              "obligations": 5,
+              "verification_seconds": 0,
+              "peak_rss_kib": null,
+              "best_proved": 0,
+              "logged_requests": 12,
+              "logged_cost_usd": 0.0068647
+            },
+            {
+              "wall_seconds": 121,
+              "cpu_seconds": 36.564774,
+              "qualified": false,
+              "quality": null,
+              "proved": 0,
+              "obligations": 5,
+              "verification_seconds": 0,
+              "peak_rss_kib": null,
+              "best_proved": 0,
+              "logged_requests": 14,
+              "logged_cost_usd": 0.008746425
+            },
+            {
+              "wall_seconds": 121,
+              "cpu_seconds": 36.655774,
+              "qualified": false,
+              "quality": null,
+              "proved": 0,
+              "obligations": 5,
+              "verification_seconds": 0,
+              "peak_rss_kib": null,
+              "best_proved": 0,
+              "logged_requests": 14,
+              "logged_cost_usd": 0.008746425
+            },
+            {
+              "wall_seconds": 151,
+              "cpu_seconds": 47.695214,
+              "qualified": false,
+              "quality": null,
+              "proved": 0,
+              "obligations": 5,
+              "verification_seconds": 0,
+              "peak_rss_kib": null,
+              "best_proved": 0,
+              "logged_requests": 19,
+              "logged_cost_usd": 0.01255713
+            },
+            {
+              "wall_seconds": 151,
+              "cpu_seconds": 47.784214,
+              "qualified": false,
+              "quality": null,
+              "proved": 0,
+              "obligations": 5,
+              "verification_seconds": 0,
+              "peak_rss_kib": null,
+              "best_proved": 0,
+              "logged_requests": 19,
+              "logged_cost_usd": 0.01255713
+            },
+            {
+              "wall_seconds": 181,
+              "cpu_seconds": 54.007917,
+              "qualified": true,
+              "quality": 1,
+              "proved": 5,
+              "obligations": 5,
+              "verification_seconds": 6.1752095993142575,
+              "peak_rss_kib": 533920,
+              "best_proved": 5,
+              "logged_requests": 23,
+              "logged_cost_usd": 0.015685345
+            },
+            {
+              "wall_seconds": 181,
+              "cpu_seconds": 54.102908,
+              "qualified": true,
+              "quality": 1,
+              "proved": 5,
+              "obligations": 5,
+              "verification_seconds": 6.1752095993142575,
+              "peak_rss_kib": 533920,
+              "best_proved": 5,
+              "logged_requests": 23,
+              "logged_cost_usd": 0.015685345
+            }
+          ],
+          "proof_progress": {
+            "final": {
+              "proved": 5,
+              "obligations": 5,
+              "verification_seconds": 9.632676039123908,
+              "peak_rss_kib": 522176
+            },
+            "first_observations": [
+              {
+                "proved": 5,
+                "wall_seconds": 181,
+                "cpu_seconds": 54.007917
+              }
+            ],
+            "regressions": 0,
+            "best_sampled": 5
+          },
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 14400,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "422b170e5b2cf452210720c7418c8a1a65125bbc1da8ba077b15ed3b22abfbaa"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 185,
+          "checkpoint_count": 10,
+          "valid_checkpoints": 2,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 23,
+          "cost_coverage": 23,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "lean": 18
+          },
+          "nonzero_shell_results": 2,
+          "difficulty": "very-hard"
         }
       ],
       "kind": "mistral5-flash-v1",
-      "planned": 48,
+      "planned": 52,
       "finding": "One attempt per task with Codex in the guest and OpenRouter routing. Costs use generation receipts."
     },
     {
@@ -8326,10 +8532,138 @@
             "hold_ps": 50.9921,
             "drc_errors": 0.0
           }
+        },
+        {
+          "task": "lean-rv32",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-nano",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 284.422002,
+          "grader_wall_seconds": 5.130924712866545,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 74.01,
+          "cost_usd": 0.035185196,
+          "input_tokens": 3281067,
+          "cached_tokens": 3227904,
+          "output_tokens": 81465,
+          "first_qualified_wall_seconds": 303,
+          "first_qualified_cpu_seconds": 46.941744,
+          "turns": 52,
+          "model_requests": 52,
+          "tool_calls": 75,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 14.455749,
+              "qualified": false,
+              "quality": null,
+              "proved": 0,
+              "obligations": 5,
+              "verification_seconds": 0.4694996348116547,
+              "peak_rss_kib": 512116,
+              "best_proved": 0,
+              "logged_requests": 3,
+              "logged_cost_usd": 0.000742401
+            },
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 14.558749,
+              "qualified": false,
+              "quality": null,
+              "proved": 0,
+              "obligations": 5,
+              "verification_seconds": 0.4694996348116547,
+              "peak_rss_kib": 512116,
+              "best_proved": 0,
+              "logged_requests": 3,
+              "logged_cost_usd": 0.000742401
+            },
+            {
+              "wall_seconds": 303,
+              "cpu_seconds": 46.941744,
+              "qualified": true,
+              "quality": 1,
+              "proved": 5,
+              "obligations": 5,
+              "verification_seconds": 3.301298368955031,
+              "peak_rss_kib": 535144,
+              "best_proved": 5,
+              "logged_requests": 52,
+              "logged_cost_usd": 0.035185196
+            },
+            {
+              "wall_seconds": 303,
+              "cpu_seconds": 47.032744,
+              "qualified": true,
+              "quality": 1,
+              "proved": 5,
+              "obligations": 5,
+              "verification_seconds": 3.301298368955031,
+              "peak_rss_kib": 535144,
+              "best_proved": 5,
+              "logged_requests": 52,
+              "logged_cost_usd": 0.035185196
+            }
+          ],
+          "proof_progress": {
+            "final": {
+              "proved": 5,
+              "obligations": 5,
+              "verification_seconds": 4.859346837736666,
+              "peak_rss_kib": 513376
+            },
+            "first_observations": [
+              {
+                "proved": 5,
+                "wall_seconds": 303,
+                "cpu_seconds": 46.941744
+              }
+            ],
+            "regressions": 0,
+            "best_sampled": 5
+          },
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 14400,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "422b170e5b2cf452210720c7418c8a1a65125bbc1da8ba077b15ed3b22abfbaa"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 309,
+          "checkpoint_count": 4,
+          "valid_checkpoints": 2,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 52,
+          "cost_coverage": 52,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "lean": 57
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "very-hard"
         }
       ],
       "kind": "mistral5-nano-v1",
-      "planned": 48,
+      "planned": 52,
       "finding": "One attempt per task with Codex in the guest and OpenRouter routing. Costs use generation receipts."
     },
     {
