@@ -1,6 +1,1493 @@
 {
   "campaigns": [
     {
+      "name": "Mistral 5 Flash",
+      "runs": [
+        {
+          "task": "signed-add",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-flash",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 17.994671,
+          "grader_wall_seconds": 0.3163068238645792,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 25.26,
+          "cost_usd": 0.002020145,
+          "input_tokens": 44605,
+          "cached_tokens": 34816,
+          "output_tokens": 1857,
+          "first_qualified_wall_seconds": 31,
+          "first_qualified_cpu_seconds": 13.938765,
+          "turns": 5,
+          "model_requests": 5,
+          "tool_calls": 4,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 13.938765,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 5,
+              "logged_cost_usd": 0.002020145
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "30f8e910d8803e86adec5d4155ff256dccf250a502eaab0e8f9820989e13cc14"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 42,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 5,
+          "cost_coverage": 5,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "iverilog": 2,
+            "vvp": 2
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "very-easy"
+        },
+        {
+          "task": "modulo-seven",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-flash",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 17.728747,
+          "grader_wall_seconds": 0.2253055921755731,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 25.81,
+          "cost_usd": 0.002218375,
+          "input_tokens": 55311,
+          "cached_tokens": 45056,
+          "output_tokens": 1928,
+          "first_qualified_wall_seconds": 31,
+          "first_qualified_cpu_seconds": 14.152198,
+          "turns": 6,
+          "model_requests": 6,
+          "tool_calls": 5,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 14.152198,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 6,
+              "logged_cost_usd": 0.002218375
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "740457e710245c82da1f9f7ce9d3a6e3fe4fba10fdda8cd29a820d741d098963"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 42,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 6,
+          "cost_coverage": 6,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "verilator": 2,
+            "iverilog": 2,
+            "vvp": 1
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "very-easy"
+        },
+        {
+          "task": "stall-register",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-flash",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 23.300975,
+          "grader_wall_seconds": 0.22526707383804023,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 23.69,
+          "cost_usd": 0.00197844,
+          "input_tokens": 46536,
+          "cached_tokens": 43008,
+          "output_tokens": 3568,
+          "first_qualified_wall_seconds": 30,
+          "first_qualified_cpu_seconds": 12.488165,
+          "turns": 5,
+          "model_requests": 5,
+          "tool_calls": 4,
+          "trajectory": [
+            {
+              "wall_seconds": 30,
+              "cpu_seconds": 12.488165,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 4,
+              "logged_cost_usd": 0.001597745
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "4d9c40d2d6862e8c9fe69fcc7be30fee13ac46f9624e8eff7a26cd9a040e65cf"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 45,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 5,
+          "cost_coverage": 5,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "verilator": 2,
+            "iverilog": 2,
+            "vvp": 1
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "very-easy"
+        },
+        {
+          "task": "tlm-axi-id",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-flash",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 16.124145,
+          "grader_wall_seconds": 0.9571394021622837,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 25.3,
+          "cost_usd": 0.001322075,
+          "input_tokens": 47251,
+          "cached_tokens": 42496,
+          "output_tokens": 972,
+          "first_qualified_wall_seconds": 30,
+          "first_qualified_cpu_seconds": 15.488051,
+          "turns": 5,
+          "model_requests": 5,
+          "tool_calls": 4,
+          "trajectory": [
+            {
+              "wall_seconds": 30,
+              "cpu_seconds": 15.488051,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 5,
+              "logged_cost_usd": 0.001322075
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "3e113683d3c27204029f318a67321f2a5690b20963026af4ad365db395b534ff"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 40,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 5,
+          "cost_coverage": 5,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 2
+          },
+          "nonzero_shell_results": 1,
+          "difficulty": "very-easy"
+        },
+        {
+          "task": "tlm-delay",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-flash",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 32.532209,
+          "grader_wall_seconds": 1.375969624845311,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 26.65,
+          "cost_usd": 0.003162425,
+          "input_tokens": 88737,
+          "cached_tokens": 82432,
+          "output_tokens": 4900,
+          "first_qualified_wall_seconds": 31,
+          "first_qualified_cpu_seconds": 12.605007,
+          "turns": 8,
+          "model_requests": 8,
+          "tool_calls": 10,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 12.605007,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 4,
+              "logged_cost_usd": 0.0011922
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "b185a28ce07d4a7f3dc8a928e1680aa046a1f70863c00d6f6af4c50320910c66"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 56,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 8,
+          "cost_coverage": 8,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 3
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "very-easy"
+        },
+        {
+          "task": "axis-last",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-flash",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 29.430584,
+          "grader_wall_seconds": 0.23649321403354406,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 25.68,
+          "cost_usd": 0.00240676,
+          "input_tokens": 71132,
+          "cached_tokens": 66560,
+          "output_tokens": 3649,
+          "first_qualified_wall_seconds": 31,
+          "first_qualified_cpu_seconds": 12.362819,
+          "turns": 7,
+          "model_requests": 7,
+          "tool_calls": 6,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 12.362819,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 3,
+              "logged_cost_usd": 0.00088073
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "6094a7af7f9ebe72797fac32366d86a7038dd7b1c9b80e342ddea0d73ca4a2de"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 53,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 7,
+          "cost_coverage": 7,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "verilator": 3,
+            "iverilog": 3,
+            "vvp": 2
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "very-easy"
+        },
+        {
+          "task": "yosys-top",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-flash",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 17.881779,
+          "grader_wall_seconds": 0.3347070370800793,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 25.39,
+          "cost_usd": 0.001183015,
+          "input_tokens": 37055,
+          "cached_tokens": 31232,
+          "output_tokens": 604,
+          "first_qualified_wall_seconds": 31,
+          "first_qualified_cpu_seconds": 14.107731,
+          "turns": 4,
+          "model_requests": 4,
+          "tool_calls": 3,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 14.107731,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 4,
+              "logged_cost_usd": 0.001183015
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "7be9c79d5e7059d3eb35b281908a9570c993713b5971d7e80348fdf79ed7aea5"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 41,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 4,
+          "cost_coverage": 4,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "yosys": 2
+          },
+          "nonzero_shell_results": 1,
+          "difficulty": "very-easy"
+        },
+        {
+          "task": "report-units",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-flash",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 22.081989,
+          "grader_wall_seconds": 0.3822230170480907,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 25.59,
+          "cost_usd": 0.001656625,
+          "input_tokens": 45469,
+          "cached_tokens": 41984,
+          "output_tokens": 2553,
+          "first_qualified_wall_seconds": 31,
+          "first_qualified_cpu_seconds": 13.441913,
+          "turns": 5,
+          "model_requests": 5,
+          "tool_calls": 4,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 13.441913,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 4,
+              "logged_cost_usd": 0.001302485
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "a345c60e7f355f824bc1f8b8f58cf7f0cdb502d404c65dc0772a5e1ab1e48e55"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 46,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 5,
+          "cost_coverage": 5,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {},
+          "nonzero_shell_results": 0,
+          "difficulty": "very-easy"
+        },
+        {
+          "task": "report-completeness",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-flash",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 29.709237,
+          "grader_wall_seconds": 0.4398661449085921,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 26.75,
+          "cost_usd": 0.002716715,
+          "input_tokens": 60463,
+          "cached_tokens": 56320,
+          "output_tokens": 5259,
+          "first_qualified_wall_seconds": null,
+          "first_qualified_cpu_seconds": null,
+          "turns": 6,
+          "model_requests": 6,
+          "tool_calls": 5,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 12.508117,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 3,
+              "logged_cost_usd": 0.00122421
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "1acd27b1d4f7ae99d0c4b7679ec1d300e6b9c2e570117dadc6c93895aba5d285"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 53,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 0,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 6,
+          "cost_coverage": 6,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {},
+          "nonzero_shell_results": 0,
+          "difficulty": "very-easy"
+        },
+        {
+          "task": "tlm-memory-tests",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-flash",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 93.283925,
+          "grader_wall_seconds": 1.3008228121325374,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 34.54,
+          "cost_usd": 0.010026725,
+          "input_tokens": 327865,
+          "cached_tokens": 317440,
+          "output_tokens": 16547,
+          "first_qualified_wall_seconds": 91,
+          "first_qualified_cpu_seconds": 17.593991,
+          "turns": 17,
+          "model_requests": 17,
+          "tool_calls": 16,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 13.051518,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.000505855
+            },
+            {
+              "wall_seconds": 91,
+              "cpu_seconds": 17.593991,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 12,
+              "logged_cost_usd": 0.00674008
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 1800,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "40050c3ffac7f644a68431295ffc349ff51c7ad3fe57b879594e641f8a919562"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 118,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 17,
+          "cost_coverage": 17,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 6
+          },
+          "nonzero_shell_results": 2,
+          "difficulty": "easy"
+        },
+        {
+          "task": "tlm-clint-reset",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-flash",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 34.68791,
+          "grader_wall_seconds": 1.0341865250375122,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 27.19,
+          "cost_usd": 0.00300633,
+          "input_tokens": 86874,
+          "cached_tokens": 81408,
+          "output_tokens": 4716,
+          "first_qualified_wall_seconds": 30,
+          "first_qualified_cpu_seconds": 12.741576,
+          "turns": 8,
+          "model_requests": 8,
+          "tool_calls": 7,
+          "trajectory": [
+            {
+              "wall_seconds": 30,
+              "cpu_seconds": 12.741576,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 3,
+              "logged_cost_usd": 0.000886085
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 1800,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "a7fee5f246fb543dd865082e057bc79a1b423a80c148c91cb4aba4510d137f6f"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 59,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 8,
+          "cost_coverage": 8,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 2
+          },
+          "nonzero_shell_results": 1,
+          "difficulty": "easy"
+        },
+        {
+          "task": "tlm-w1c",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-flash",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 36.743261,
+          "grader_wall_seconds": 0.9642204900737852,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 27.78,
+          "cost_usd": 0.00375844,
+          "input_tokens": 107204,
+          "cached_tokens": 98816,
+          "output_tokens": 5475,
+          "first_qualified_wall_seconds": 30,
+          "first_qualified_cpu_seconds": 12.775966,
+          "turns": 9,
+          "model_requests": 9,
+          "tool_calls": 8,
+          "trajectory": [
+            {
+              "wall_seconds": 30,
+              "cpu_seconds": 12.775966,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 3,
+              "logged_cost_usd": 0.0011375
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 1800,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "cb22dac7b9070261cc285db0764762553cfca47b4f2e704b96d8d77b04a87a4d"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 61,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 9,
+          "cost_coverage": 9,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 2
+          },
+          "nonzero_shell_results": 1,
+          "difficulty": "easy"
+        },
+        {
+          "task": "tlm-byte-enable",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-flash",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 29.358899,
+          "grader_wall_seconds": 1.4812286619562656,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 27.48,
+          "cost_usd": 0.00246289,
+          "input_tokens": 49134,
+          "cached_tokens": 45056,
+          "output_tokens": 4905,
+          "first_qualified_wall_seconds": 31,
+          "first_qualified_cpu_seconds": 13.26393,
+          "turns": 5,
+          "model_requests": 5,
+          "tool_calls": 4,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 13.26393,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 3,
+              "logged_cost_usd": 0.00099018
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 1800,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "4eb85a95f5e1c458427d8df39d0bd9e0d2832e5bb0b7ecdbfa66e0b6915ef44c"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 54,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 5,
+          "cost_coverage": 5,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 2
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "easy"
+        },
+        {
+          "task": "fifo-sync",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-flash",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 73.086213,
+          "grader_wall_seconds": 0.22790782107040286,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 35.82,
+          "cost_usd": 0.00940164,
+          "input_tokens": 225080,
+          "cached_tokens": 202752,
+          "output_tokens": 15076,
+          "first_qualified_wall_seconds": 31,
+          "first_qualified_cpu_seconds": 13.641473,
+          "turns": 12,
+          "model_requests": 12,
+          "tool_calls": 11,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 13.641473,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 3,
+              "logged_cost_usd": 0.00110303
+            },
+            {
+              "wall_seconds": 61,
+              "cpu_seconds": 16.528187,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 7,
+              "logged_cost_usd": 0.00555776
+            },
+            {
+              "wall_seconds": 91,
+              "cpu_seconds": 21.27293,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 12,
+              "logged_cost_usd": 0.00940164
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "28510a410a99430c992d404c09c98945c4ab8a107102852b2a2d7638b0d68d66"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 97,
+          "checkpoint_count": 3,
+          "valid_checkpoints": 3,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 12,
+          "cost_coverage": 12,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "verilator": 5,
+            "iverilog": 6,
+            "vvp": 2
+          },
+          "nonzero_shell_results": 1,
+          "difficulty": "easy"
+        },
+        {
+          "task": "scan-chain",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-flash",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 18.841749,
+          "grader_wall_seconds": 0.2518563698977232,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 26.09,
+          "cost_usd": 0.00200516,
+          "input_tokens": 44948,
+          "cached_tokens": 34816,
+          "output_tokens": 1687,
+          "first_qualified_wall_seconds": 31,
+          "first_qualified_cpu_seconds": 13.727188,
+          "turns": 5,
+          "model_requests": 5,
+          "tool_calls": 4,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 13.727188,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 5,
+              "logged_cost_usd": 0.00200516
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 900,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "fe7fadf06ae68d3853d5dcf3fd476bf90328c35d4afa1006983acde0d114140e"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 43,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 5,
+          "cost_coverage": 5,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "verilator": 2,
+            "iverilog": 2,
+            "vvp": 1
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "easy"
+        },
+        {
+          "task": "formal-gray",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-flash",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 28.825731,
+          "grader_wall_seconds": 0.2951912069693208,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 27.61,
+          "cost_usd": 0.002884485,
+          "input_tokens": 74065,
+          "cached_tokens": 66048,
+          "output_tokens": 4057,
+          "first_qualified_wall_seconds": 32,
+          "first_qualified_cpu_seconds": 12.890929,
+          "turns": 6,
+          "model_requests": 6,
+          "tool_calls": 5,
+          "trajectory": [
+            {
+              "wall_seconds": 32,
+              "cpu_seconds": 12.890929,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.00088744
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 1800,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "512bc104726eaea09a6604641e4d41607fb15025c52a31a29bd25c5d9fd690d2"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 54,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 6,
+          "cost_coverage": 6,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "yosys": 2
+          },
+          "nonzero_shell_results": 1,
+          "difficulty": "easy"
+        },
+        {
+          "task": "lean-sat8",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-flash",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 25.764873,
+          "grader_wall_seconds": 4.971131386933848,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 26.35,
+          "cost_usd": 0.00176623,
+          "input_tokens": 28086,
+          "cached_tokens": 20480,
+          "output_tokens": 2372,
+          "first_qualified_wall_seconds": 31,
+          "first_qualified_cpu_seconds": 12.180045,
+          "turns": 3,
+          "model_requests": 3,
+          "tool_calls": 2,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 12.180045,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.001273935
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 3600,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "b3f7f2b8baa85e75f95603f845dcd54e46f7bd97a2d697668fc8497cd68474cd"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 50,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 3,
+          "cost_coverage": 3,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "lean": 2
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "easy"
+        },
+        {
+          "task": "tlm-calibration",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-flash",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 69.837713,
+          "grader_wall_seconds": 6.08927164087072,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 42.6,
+          "cost_usd": 0.006803025,
+          "input_tokens": 159329,
+          "cached_tokens": 144384,
+          "output_tokens": 11430,
+          "first_qualified_wall_seconds": 61,
+          "first_qualified_cpu_seconds": 21.581352,
+          "turns": 10,
+          "model_requests": 10,
+          "tool_calls": 9,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 13.597311,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 4,
+              "logged_cost_usd": 0.00167968
+            },
+            {
+              "wall_seconds": 61,
+              "cpu_seconds": 21.581352,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 8,
+              "logged_cost_usd": 0.004843455
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 5400,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "f112b3d9bdb19fd6b8f7c4b8b2ad133de480a297c6c65a6f3aae87ca205f39ae"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 93,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 10,
+          "cost_coverage": 10,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "verilator": 6
+          },
+          "nonzero_shell_results": 2,
+          "difficulty": "medium"
+        },
+        {
+          "task": "tlm-alu-codesign",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-flash",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 94.719184,
+          "grader_wall_seconds": 6.468606720911339,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 44.9,
+          "cost_usd": 0.01063003,
+          "input_tokens": 403010,
+          "cached_tokens": 387584,
+          "output_tokens": 13885,
+          "first_qualified_wall_seconds": 31,
+          "first_qualified_cpu_seconds": 11.873442,
+          "turns": 20,
+          "model_requests": 20,
+          "tool_calls": 23,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 11.873442,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 3,
+              "logged_cost_usd": 0.001546785
+            },
+            {
+              "wall_seconds": 61,
+              "cpu_seconds": 20.214733,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 8,
+              "logged_cost_usd": 0.00384758
+            },
+            {
+              "wall_seconds": 92,
+              "cpu_seconds": 27.269735,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 14,
+              "logged_cost_usd": 0.00737866
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 5400,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "5c3cc6897d554fee601852936c649b6df72beedd51bbaaa7cb52b538080a1e21"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 119,
+          "checkpoint_count": 3,
+          "valid_checkpoints": 3,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 20,
+          "cost_coverage": 20,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "verilator": 10,
+            "make": 1
+          },
+          "nonzero_shell_results": 2,
+          "difficulty": "medium"
+        },
+        {
+          "task": "tlm-fifo-cosim",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-flash",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 67.925395,
+          "grader_wall_seconds": 6.016614431049675,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 37.07,
+          "cost_usd": 0.00712649,
+          "input_tokens": 223526,
+          "cached_tokens": 206848,
+          "output_tokens": 9299,
+          "first_qualified_wall_seconds": 61,
+          "first_qualified_cpu_seconds": 15.277623,
+          "turns": 15,
+          "model_requests": 15,
+          "tool_calls": 14,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 12.7433,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 3,
+              "logged_cost_usd": 0.001173215
+            },
+            {
+              "wall_seconds": 61,
+              "cpu_seconds": 15.277623,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 12,
+              "logged_cost_usd": 0.00484995
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 3600,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "0894f083cc01090023eb1410500eb005016a3cd38fab9949c6ae816ee19a4705"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 92,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 15,
+          "cost_coverage": 15,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "verilator": 7
+          },
+          "nonzero_shell_results": 1,
+          "difficulty": "medium"
+        },
+        {
+          "task": "tlm-gpio",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-flash",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 66.49162,
+          "grader_wall_seconds": 1.2710651869419962,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 32.35,
+          "cost_usd": 0.006870705,
+          "input_tokens": 200569,
+          "cached_tokens": 188928,
+          "output_tokens": 10956,
+          "first_qualified_wall_seconds": 31,
+          "first_qualified_cpu_seconds": 11.905367,
+          "turns": 13,
+          "model_requests": 13,
+          "tool_calls": 12,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 11.905367,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 4,
+              "logged_cost_usd": 0.001847065
+            },
+            {
+              "wall_seconds": 61,
+              "cpu_seconds": 16.556029,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 8,
+              "logged_cost_usd": 0.00370933
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 3600,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "e9bce55da9bafbd6e1dc9eb2196b9f26a9c1aa0c541a2989d202a945425ac310"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 90,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 2,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 13,
+          "cost_coverage": 13,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 6
+          },
+          "nonzero_shell_results": 3,
+          "difficulty": "medium"
+        }
+      ],
+      "kind": "mistral5-flash-v1",
+      "planned": 32,
+      "finding": "One attempt per task with Codex in the guest and OpenRouter routing. Costs use generation receipts."
+    },
+    {
       "name": "Mistral 5 Nano",
       "runs": [
         {
@@ -1570,1418 +3057,6 @@
         }
       ],
       "kind": "mistral5-nano-v1",
-      "planned": 32,
-      "finding": "One attempt per task with Codex in the guest and OpenRouter routing. Costs use generation receipts."
-    },
-    {
-      "name": "Mistral 5 Flash",
-      "runs": [
-        {
-          "task": "signed-add",
-          "harness": "codex",
-          "harness_version": "0.177.1",
-          "model": "openrouter/mistralai/mistral-5-flash",
-          "provider": "openrouter",
-          "repeat": 1,
-          "verdict": "Valid",
-          "execution": "Completed",
-          "wall_seconds": 17.994671,
-          "grader_wall_seconds": 0.3163068238645792,
-          "helper_route_attempts": null,
-          "helper_route_attempts_without_end": null,
-          "helper_route_wall_seconds": null,
-          "cpu_seconds": 25.26,
-          "cost_usd": 0.002020145,
-          "input_tokens": 44605,
-          "cached_tokens": 34816,
-          "output_tokens": 1857,
-          "first_qualified_wall_seconds": 31,
-          "first_qualified_cpu_seconds": 13.938765,
-          "turns": 5,
-          "model_requests": 5,
-          "tool_calls": 4,
-          "trajectory": [
-            {
-              "wall_seconds": 31,
-              "cpu_seconds": 13.938765,
-              "qualified": true,
-              "quality": 1,
-              "logged_requests": 5,
-              "logged_cost_usd": 0.002020145
-            }
-          ],
-          "comparison": {
-            "vm": {
-              "acceleration": "kvm",
-              "cpu_model": "host",
-              "ram_mib": "4096",
-              "vcpus": "2"
-            },
-            "budget": {
-              "agent_seconds": 900,
-              "cpu_seconds": null,
-              "checkpoint_seconds": 30
-            },
-            "eda_threads": 2,
-            "id": "30f8e910d8803e86adec5d4155ff256dccf250a502eaab0e8f9820989e13cc14"
-          },
-          "metric_key": null,
-          "metric_reference": null,
-          "metric_label": "Verdict",
-          "metric_direction": "max",
-          "wall_seconds_including_export": 42,
-          "checkpoint_count": 1,
-          "valid_checkpoints": 1,
-          "observed_regressions": 0,
-          "native_turns": 1,
-          "provider_requests": 5,
-          "cost_coverage": 5,
-          "cost_source": "OpenRouter generation receipts",
-          "tool_mentions": {
-            "iverilog": 2,
-            "vvp": 2
-          },
-          "nonzero_shell_results": 0,
-          "difficulty": "very-easy"
-        },
-        {
-          "task": "modulo-seven",
-          "harness": "codex",
-          "harness_version": "0.177.1",
-          "model": "openrouter/mistralai/mistral-5-flash",
-          "provider": "openrouter",
-          "repeat": 1,
-          "verdict": "Valid",
-          "execution": "Completed",
-          "wall_seconds": 17.728747,
-          "grader_wall_seconds": 0.2253055921755731,
-          "helper_route_attempts": null,
-          "helper_route_attempts_without_end": null,
-          "helper_route_wall_seconds": null,
-          "cpu_seconds": 25.81,
-          "cost_usd": 0.002218375,
-          "input_tokens": 55311,
-          "cached_tokens": 45056,
-          "output_tokens": 1928,
-          "first_qualified_wall_seconds": 31,
-          "first_qualified_cpu_seconds": 14.152198,
-          "turns": 6,
-          "model_requests": 6,
-          "tool_calls": 5,
-          "trajectory": [
-            {
-              "wall_seconds": 31,
-              "cpu_seconds": 14.152198,
-              "qualified": true,
-              "quality": 1,
-              "logged_requests": 6,
-              "logged_cost_usd": 0.002218375
-            }
-          ],
-          "comparison": {
-            "vm": {
-              "acceleration": "kvm",
-              "cpu_model": "host",
-              "ram_mib": "4096",
-              "vcpus": "2"
-            },
-            "budget": {
-              "agent_seconds": 900,
-              "cpu_seconds": null,
-              "checkpoint_seconds": 30
-            },
-            "eda_threads": 2,
-            "id": "740457e710245c82da1f9f7ce9d3a6e3fe4fba10fdda8cd29a820d741d098963"
-          },
-          "metric_key": null,
-          "metric_reference": null,
-          "metric_label": "Verdict",
-          "metric_direction": "max",
-          "wall_seconds_including_export": 42,
-          "checkpoint_count": 1,
-          "valid_checkpoints": 1,
-          "observed_regressions": 0,
-          "native_turns": 1,
-          "provider_requests": 6,
-          "cost_coverage": 6,
-          "cost_source": "OpenRouter generation receipts",
-          "tool_mentions": {
-            "verilator": 2,
-            "iverilog": 2,
-            "vvp": 1
-          },
-          "nonzero_shell_results": 0,
-          "difficulty": "very-easy"
-        },
-        {
-          "task": "stall-register",
-          "harness": "codex",
-          "harness_version": "0.177.1",
-          "model": "openrouter/mistralai/mistral-5-flash",
-          "provider": "openrouter",
-          "repeat": 1,
-          "verdict": "Valid",
-          "execution": "Completed",
-          "wall_seconds": 23.300975,
-          "grader_wall_seconds": 0.22526707383804023,
-          "helper_route_attempts": null,
-          "helper_route_attempts_without_end": null,
-          "helper_route_wall_seconds": null,
-          "cpu_seconds": 23.69,
-          "cost_usd": 0.00197844,
-          "input_tokens": 46536,
-          "cached_tokens": 43008,
-          "output_tokens": 3568,
-          "first_qualified_wall_seconds": 30,
-          "first_qualified_cpu_seconds": 12.488165,
-          "turns": 5,
-          "model_requests": 5,
-          "tool_calls": 4,
-          "trajectory": [
-            {
-              "wall_seconds": 30,
-              "cpu_seconds": 12.488165,
-              "qualified": true,
-              "quality": 1,
-              "logged_requests": 4,
-              "logged_cost_usd": 0.001597745
-            }
-          ],
-          "comparison": {
-            "vm": {
-              "acceleration": "kvm",
-              "cpu_model": "host",
-              "ram_mib": "4096",
-              "vcpus": "2"
-            },
-            "budget": {
-              "agent_seconds": 900,
-              "cpu_seconds": null,
-              "checkpoint_seconds": 30
-            },
-            "eda_threads": 2,
-            "id": "4d9c40d2d6862e8c9fe69fcc7be30fee13ac46f9624e8eff7a26cd9a040e65cf"
-          },
-          "metric_key": null,
-          "metric_reference": null,
-          "metric_label": "Verdict",
-          "metric_direction": "max",
-          "wall_seconds_including_export": 45,
-          "checkpoint_count": 1,
-          "valid_checkpoints": 1,
-          "observed_regressions": 0,
-          "native_turns": 1,
-          "provider_requests": 5,
-          "cost_coverage": 5,
-          "cost_source": "OpenRouter generation receipts",
-          "tool_mentions": {
-            "verilator": 2,
-            "iverilog": 2,
-            "vvp": 1
-          },
-          "nonzero_shell_results": 0,
-          "difficulty": "very-easy"
-        },
-        {
-          "task": "tlm-axi-id",
-          "harness": "codex",
-          "harness_version": "0.177.1",
-          "model": "openrouter/mistralai/mistral-5-flash",
-          "provider": "openrouter",
-          "repeat": 1,
-          "verdict": "Valid",
-          "execution": "Completed",
-          "wall_seconds": 16.124145,
-          "grader_wall_seconds": 0.9571394021622837,
-          "helper_route_attempts": null,
-          "helper_route_attempts_without_end": null,
-          "helper_route_wall_seconds": null,
-          "cpu_seconds": 25.3,
-          "cost_usd": 0.001322075,
-          "input_tokens": 47251,
-          "cached_tokens": 42496,
-          "output_tokens": 972,
-          "first_qualified_wall_seconds": 30,
-          "first_qualified_cpu_seconds": 15.488051,
-          "turns": 5,
-          "model_requests": 5,
-          "tool_calls": 4,
-          "trajectory": [
-            {
-              "wall_seconds": 30,
-              "cpu_seconds": 15.488051,
-              "qualified": true,
-              "quality": 1,
-              "logged_requests": 5,
-              "logged_cost_usd": 0.001322075
-            }
-          ],
-          "comparison": {
-            "vm": {
-              "acceleration": "kvm",
-              "cpu_model": "host",
-              "ram_mib": "4096",
-              "vcpus": "2"
-            },
-            "budget": {
-              "agent_seconds": 900,
-              "cpu_seconds": null,
-              "checkpoint_seconds": 30
-            },
-            "eda_threads": 2,
-            "id": "3e113683d3c27204029f318a67321f2a5690b20963026af4ad365db395b534ff"
-          },
-          "metric_key": null,
-          "metric_reference": null,
-          "metric_label": "Verdict",
-          "metric_direction": "max",
-          "wall_seconds_including_export": 40,
-          "checkpoint_count": 1,
-          "valid_checkpoints": 1,
-          "observed_regressions": 0,
-          "native_turns": 1,
-          "provider_requests": 5,
-          "cost_coverage": 5,
-          "cost_source": "OpenRouter generation receipts",
-          "tool_mentions": {
-            "g++": 2
-          },
-          "nonzero_shell_results": 1,
-          "difficulty": "very-easy"
-        },
-        {
-          "task": "tlm-delay",
-          "harness": "codex",
-          "harness_version": "0.177.1",
-          "model": "openrouter/mistralai/mistral-5-flash",
-          "provider": "openrouter",
-          "repeat": 1,
-          "verdict": "Valid",
-          "execution": "Completed",
-          "wall_seconds": 32.532209,
-          "grader_wall_seconds": 1.375969624845311,
-          "helper_route_attempts": null,
-          "helper_route_attempts_without_end": null,
-          "helper_route_wall_seconds": null,
-          "cpu_seconds": 26.65,
-          "cost_usd": 0.003162425,
-          "input_tokens": 88737,
-          "cached_tokens": 82432,
-          "output_tokens": 4900,
-          "first_qualified_wall_seconds": 31,
-          "first_qualified_cpu_seconds": 12.605007,
-          "turns": 8,
-          "model_requests": 8,
-          "tool_calls": 10,
-          "trajectory": [
-            {
-              "wall_seconds": 31,
-              "cpu_seconds": 12.605007,
-              "qualified": true,
-              "quality": 1,
-              "logged_requests": 4,
-              "logged_cost_usd": 0.0011922
-            }
-          ],
-          "comparison": {
-            "vm": {
-              "acceleration": "kvm",
-              "cpu_model": "host",
-              "ram_mib": "4096",
-              "vcpus": "2"
-            },
-            "budget": {
-              "agent_seconds": 900,
-              "cpu_seconds": null,
-              "checkpoint_seconds": 30
-            },
-            "eda_threads": 2,
-            "id": "b185a28ce07d4a7f3dc8a928e1680aa046a1f70863c00d6f6af4c50320910c66"
-          },
-          "metric_key": null,
-          "metric_reference": null,
-          "metric_label": "Verdict",
-          "metric_direction": "max",
-          "wall_seconds_including_export": 56,
-          "checkpoint_count": 1,
-          "valid_checkpoints": 1,
-          "observed_regressions": 0,
-          "native_turns": 1,
-          "provider_requests": 8,
-          "cost_coverage": 8,
-          "cost_source": "OpenRouter generation receipts",
-          "tool_mentions": {
-            "g++": 3
-          },
-          "nonzero_shell_results": 0,
-          "difficulty": "very-easy"
-        },
-        {
-          "task": "axis-last",
-          "harness": "codex",
-          "harness_version": "0.177.1",
-          "model": "openrouter/mistralai/mistral-5-flash",
-          "provider": "openrouter",
-          "repeat": 1,
-          "verdict": "Valid",
-          "execution": "Completed",
-          "wall_seconds": 29.430584,
-          "grader_wall_seconds": 0.23649321403354406,
-          "helper_route_attempts": null,
-          "helper_route_attempts_without_end": null,
-          "helper_route_wall_seconds": null,
-          "cpu_seconds": 25.68,
-          "cost_usd": 0.00240676,
-          "input_tokens": 71132,
-          "cached_tokens": 66560,
-          "output_tokens": 3649,
-          "first_qualified_wall_seconds": 31,
-          "first_qualified_cpu_seconds": 12.362819,
-          "turns": 7,
-          "model_requests": 7,
-          "tool_calls": 6,
-          "trajectory": [
-            {
-              "wall_seconds": 31,
-              "cpu_seconds": 12.362819,
-              "qualified": true,
-              "quality": 1,
-              "logged_requests": 3,
-              "logged_cost_usd": 0.00088073
-            }
-          ],
-          "comparison": {
-            "vm": {
-              "acceleration": "kvm",
-              "cpu_model": "host",
-              "ram_mib": "4096",
-              "vcpus": "2"
-            },
-            "budget": {
-              "agent_seconds": 900,
-              "cpu_seconds": null,
-              "checkpoint_seconds": 30
-            },
-            "eda_threads": 2,
-            "id": "6094a7af7f9ebe72797fac32366d86a7038dd7b1c9b80e342ddea0d73ca4a2de"
-          },
-          "metric_key": null,
-          "metric_reference": null,
-          "metric_label": "Verdict",
-          "metric_direction": "max",
-          "wall_seconds_including_export": 53,
-          "checkpoint_count": 1,
-          "valid_checkpoints": 1,
-          "observed_regressions": 0,
-          "native_turns": 1,
-          "provider_requests": 7,
-          "cost_coverage": 7,
-          "cost_source": "OpenRouter generation receipts",
-          "tool_mentions": {
-            "verilator": 3,
-            "iverilog": 3,
-            "vvp": 2
-          },
-          "nonzero_shell_results": 0,
-          "difficulty": "very-easy"
-        },
-        {
-          "task": "yosys-top",
-          "harness": "codex",
-          "harness_version": "0.177.1",
-          "model": "openrouter/mistralai/mistral-5-flash",
-          "provider": "openrouter",
-          "repeat": 1,
-          "verdict": "Valid",
-          "execution": "Completed",
-          "wall_seconds": 17.881779,
-          "grader_wall_seconds": 0.3347070370800793,
-          "helper_route_attempts": null,
-          "helper_route_attempts_without_end": null,
-          "helper_route_wall_seconds": null,
-          "cpu_seconds": 25.39,
-          "cost_usd": 0.001183015,
-          "input_tokens": 37055,
-          "cached_tokens": 31232,
-          "output_tokens": 604,
-          "first_qualified_wall_seconds": 31,
-          "first_qualified_cpu_seconds": 14.107731,
-          "turns": 4,
-          "model_requests": 4,
-          "tool_calls": 3,
-          "trajectory": [
-            {
-              "wall_seconds": 31,
-              "cpu_seconds": 14.107731,
-              "qualified": true,
-              "quality": 1,
-              "logged_requests": 4,
-              "logged_cost_usd": 0.001183015
-            }
-          ],
-          "comparison": {
-            "vm": {
-              "acceleration": "kvm",
-              "cpu_model": "host",
-              "ram_mib": "4096",
-              "vcpus": "2"
-            },
-            "budget": {
-              "agent_seconds": 900,
-              "cpu_seconds": null,
-              "checkpoint_seconds": 30
-            },
-            "eda_threads": 2,
-            "id": "7be9c79d5e7059d3eb35b281908a9570c993713b5971d7e80348fdf79ed7aea5"
-          },
-          "metric_key": null,
-          "metric_reference": null,
-          "metric_label": "Verdict",
-          "metric_direction": "max",
-          "wall_seconds_including_export": 41,
-          "checkpoint_count": 1,
-          "valid_checkpoints": 1,
-          "observed_regressions": 0,
-          "native_turns": 1,
-          "provider_requests": 4,
-          "cost_coverage": 4,
-          "cost_source": "OpenRouter generation receipts",
-          "tool_mentions": {
-            "yosys": 2
-          },
-          "nonzero_shell_results": 1,
-          "difficulty": "very-easy"
-        },
-        {
-          "task": "report-units",
-          "harness": "codex",
-          "harness_version": "0.177.1",
-          "model": "openrouter/mistralai/mistral-5-flash",
-          "provider": "openrouter",
-          "repeat": 1,
-          "verdict": "Valid",
-          "execution": "Completed",
-          "wall_seconds": 22.081989,
-          "grader_wall_seconds": 0.3822230170480907,
-          "helper_route_attempts": null,
-          "helper_route_attempts_without_end": null,
-          "helper_route_wall_seconds": null,
-          "cpu_seconds": 25.59,
-          "cost_usd": 0.001656625,
-          "input_tokens": 45469,
-          "cached_tokens": 41984,
-          "output_tokens": 2553,
-          "first_qualified_wall_seconds": 31,
-          "first_qualified_cpu_seconds": 13.441913,
-          "turns": 5,
-          "model_requests": 5,
-          "tool_calls": 4,
-          "trajectory": [
-            {
-              "wall_seconds": 31,
-              "cpu_seconds": 13.441913,
-              "qualified": true,
-              "quality": 1,
-              "logged_requests": 4,
-              "logged_cost_usd": 0.001302485
-            }
-          ],
-          "comparison": {
-            "vm": {
-              "acceleration": "kvm",
-              "cpu_model": "host",
-              "ram_mib": "4096",
-              "vcpus": "2"
-            },
-            "budget": {
-              "agent_seconds": 900,
-              "cpu_seconds": null,
-              "checkpoint_seconds": 30
-            },
-            "eda_threads": 2,
-            "id": "a345c60e7f355f824bc1f8b8f58cf7f0cdb502d404c65dc0772a5e1ab1e48e55"
-          },
-          "metric_key": null,
-          "metric_reference": null,
-          "metric_label": "Verdict",
-          "metric_direction": "max",
-          "wall_seconds_including_export": 46,
-          "checkpoint_count": 1,
-          "valid_checkpoints": 1,
-          "observed_regressions": 0,
-          "native_turns": 1,
-          "provider_requests": 5,
-          "cost_coverage": 5,
-          "cost_source": "OpenRouter generation receipts",
-          "tool_mentions": {},
-          "nonzero_shell_results": 0,
-          "difficulty": "very-easy"
-        },
-        {
-          "task": "report-completeness",
-          "harness": "codex",
-          "harness_version": "0.177.1",
-          "model": "openrouter/mistralai/mistral-5-flash",
-          "provider": "openrouter",
-          "repeat": 1,
-          "verdict": "Valid",
-          "execution": "Completed",
-          "wall_seconds": 29.709237,
-          "grader_wall_seconds": 0.4398661449085921,
-          "helper_route_attempts": null,
-          "helper_route_attempts_without_end": null,
-          "helper_route_wall_seconds": null,
-          "cpu_seconds": 26.75,
-          "cost_usd": 0.002716715,
-          "input_tokens": 60463,
-          "cached_tokens": 56320,
-          "output_tokens": 5259,
-          "first_qualified_wall_seconds": null,
-          "first_qualified_cpu_seconds": null,
-          "turns": 6,
-          "model_requests": 6,
-          "tool_calls": 5,
-          "trajectory": [
-            {
-              "wall_seconds": 31,
-              "cpu_seconds": 12.508117,
-              "qualified": false,
-              "quality": null,
-              "logged_requests": 3,
-              "logged_cost_usd": 0.00122421
-            }
-          ],
-          "comparison": {
-            "vm": {
-              "acceleration": "kvm",
-              "cpu_model": "host",
-              "ram_mib": "4096",
-              "vcpus": "2"
-            },
-            "budget": {
-              "agent_seconds": 900,
-              "cpu_seconds": null,
-              "checkpoint_seconds": 30
-            },
-            "eda_threads": 2,
-            "id": "1acd27b1d4f7ae99d0c4b7679ec1d300e6b9c2e570117dadc6c93895aba5d285"
-          },
-          "metric_key": null,
-          "metric_reference": null,
-          "metric_label": "Verdict",
-          "metric_direction": "max",
-          "wall_seconds_including_export": 53,
-          "checkpoint_count": 1,
-          "valid_checkpoints": 0,
-          "observed_regressions": 0,
-          "native_turns": 1,
-          "provider_requests": 6,
-          "cost_coverage": 6,
-          "cost_source": "OpenRouter generation receipts",
-          "tool_mentions": {},
-          "nonzero_shell_results": 0,
-          "difficulty": "very-easy"
-        },
-        {
-          "task": "tlm-memory-tests",
-          "harness": "codex",
-          "harness_version": "0.177.1",
-          "model": "openrouter/mistralai/mistral-5-flash",
-          "provider": "openrouter",
-          "repeat": 1,
-          "verdict": "Valid",
-          "execution": "Completed",
-          "wall_seconds": 93.283925,
-          "grader_wall_seconds": 1.3008228121325374,
-          "helper_route_attempts": null,
-          "helper_route_attempts_without_end": null,
-          "helper_route_wall_seconds": null,
-          "cpu_seconds": 34.54,
-          "cost_usd": 0.010026725,
-          "input_tokens": 327865,
-          "cached_tokens": 317440,
-          "output_tokens": 16547,
-          "first_qualified_wall_seconds": 91,
-          "first_qualified_cpu_seconds": 17.593991,
-          "turns": 17,
-          "model_requests": 17,
-          "tool_calls": 16,
-          "trajectory": [
-            {
-              "wall_seconds": 31,
-              "cpu_seconds": 13.051518,
-              "qualified": false,
-              "quality": null,
-              "logged_requests": 2,
-              "logged_cost_usd": 0.000505855
-            },
-            {
-              "wall_seconds": 91,
-              "cpu_seconds": 17.593991,
-              "qualified": true,
-              "quality": 1,
-              "logged_requests": 12,
-              "logged_cost_usd": 0.00674008
-            }
-          ],
-          "comparison": {
-            "vm": {
-              "acceleration": "kvm",
-              "cpu_model": "host",
-              "ram_mib": "4096",
-              "vcpus": "2"
-            },
-            "budget": {
-              "agent_seconds": 1800,
-              "cpu_seconds": null,
-              "checkpoint_seconds": 30
-            },
-            "eda_threads": 2,
-            "id": "40050c3ffac7f644a68431295ffc349ff51c7ad3fe57b879594e641f8a919562"
-          },
-          "metric_key": null,
-          "metric_reference": null,
-          "metric_label": "Verdict",
-          "metric_direction": "max",
-          "wall_seconds_including_export": 118,
-          "checkpoint_count": 2,
-          "valid_checkpoints": 1,
-          "observed_regressions": 0,
-          "native_turns": 1,
-          "provider_requests": 17,
-          "cost_coverage": 17,
-          "cost_source": "OpenRouter generation receipts",
-          "tool_mentions": {
-            "g++": 6
-          },
-          "nonzero_shell_results": 2,
-          "difficulty": "easy"
-        },
-        {
-          "task": "tlm-clint-reset",
-          "harness": "codex",
-          "harness_version": "0.177.1",
-          "model": "openrouter/mistralai/mistral-5-flash",
-          "provider": "openrouter",
-          "repeat": 1,
-          "verdict": "Valid",
-          "execution": "Completed",
-          "wall_seconds": 34.68791,
-          "grader_wall_seconds": 1.0341865250375122,
-          "helper_route_attempts": null,
-          "helper_route_attempts_without_end": null,
-          "helper_route_wall_seconds": null,
-          "cpu_seconds": 27.19,
-          "cost_usd": 0.00300633,
-          "input_tokens": 86874,
-          "cached_tokens": 81408,
-          "output_tokens": 4716,
-          "first_qualified_wall_seconds": 30,
-          "first_qualified_cpu_seconds": 12.741576,
-          "turns": 8,
-          "model_requests": 8,
-          "tool_calls": 7,
-          "trajectory": [
-            {
-              "wall_seconds": 30,
-              "cpu_seconds": 12.741576,
-              "qualified": true,
-              "quality": 1,
-              "logged_requests": 3,
-              "logged_cost_usd": 0.000886085
-            }
-          ],
-          "comparison": {
-            "vm": {
-              "acceleration": "kvm",
-              "cpu_model": "host",
-              "ram_mib": "4096",
-              "vcpus": "2"
-            },
-            "budget": {
-              "agent_seconds": 1800,
-              "cpu_seconds": null,
-              "checkpoint_seconds": 30
-            },
-            "eda_threads": 2,
-            "id": "a7fee5f246fb543dd865082e057bc79a1b423a80c148c91cb4aba4510d137f6f"
-          },
-          "metric_key": null,
-          "metric_reference": null,
-          "metric_label": "Verdict",
-          "metric_direction": "max",
-          "wall_seconds_including_export": 59,
-          "checkpoint_count": 1,
-          "valid_checkpoints": 1,
-          "observed_regressions": 0,
-          "native_turns": 1,
-          "provider_requests": 8,
-          "cost_coverage": 8,
-          "cost_source": "OpenRouter generation receipts",
-          "tool_mentions": {
-            "g++": 2
-          },
-          "nonzero_shell_results": 1,
-          "difficulty": "easy"
-        },
-        {
-          "task": "tlm-w1c",
-          "harness": "codex",
-          "harness_version": "0.177.1",
-          "model": "openrouter/mistralai/mistral-5-flash",
-          "provider": "openrouter",
-          "repeat": 1,
-          "verdict": "Valid",
-          "execution": "Completed",
-          "wall_seconds": 36.743261,
-          "grader_wall_seconds": 0.9642204900737852,
-          "helper_route_attempts": null,
-          "helper_route_attempts_without_end": null,
-          "helper_route_wall_seconds": null,
-          "cpu_seconds": 27.78,
-          "cost_usd": 0.00375844,
-          "input_tokens": 107204,
-          "cached_tokens": 98816,
-          "output_tokens": 5475,
-          "first_qualified_wall_seconds": 30,
-          "first_qualified_cpu_seconds": 12.775966,
-          "turns": 9,
-          "model_requests": 9,
-          "tool_calls": 8,
-          "trajectory": [
-            {
-              "wall_seconds": 30,
-              "cpu_seconds": 12.775966,
-              "qualified": true,
-              "quality": 1,
-              "logged_requests": 3,
-              "logged_cost_usd": 0.0011375
-            }
-          ],
-          "comparison": {
-            "vm": {
-              "acceleration": "kvm",
-              "cpu_model": "host",
-              "ram_mib": "4096",
-              "vcpus": "2"
-            },
-            "budget": {
-              "agent_seconds": 1800,
-              "cpu_seconds": null,
-              "checkpoint_seconds": 30
-            },
-            "eda_threads": 2,
-            "id": "cb22dac7b9070261cc285db0764762553cfca47b4f2e704b96d8d77b04a87a4d"
-          },
-          "metric_key": null,
-          "metric_reference": null,
-          "metric_label": "Verdict",
-          "metric_direction": "max",
-          "wall_seconds_including_export": 61,
-          "checkpoint_count": 1,
-          "valid_checkpoints": 1,
-          "observed_regressions": 0,
-          "native_turns": 1,
-          "provider_requests": 9,
-          "cost_coverage": 9,
-          "cost_source": "OpenRouter generation receipts",
-          "tool_mentions": {
-            "g++": 2
-          },
-          "nonzero_shell_results": 1,
-          "difficulty": "easy"
-        },
-        {
-          "task": "tlm-byte-enable",
-          "harness": "codex",
-          "harness_version": "0.177.1",
-          "model": "openrouter/mistralai/mistral-5-flash",
-          "provider": "openrouter",
-          "repeat": 1,
-          "verdict": "Valid",
-          "execution": "Completed",
-          "wall_seconds": 29.358899,
-          "grader_wall_seconds": 1.4812286619562656,
-          "helper_route_attempts": null,
-          "helper_route_attempts_without_end": null,
-          "helper_route_wall_seconds": null,
-          "cpu_seconds": 27.48,
-          "cost_usd": 0.00246289,
-          "input_tokens": 49134,
-          "cached_tokens": 45056,
-          "output_tokens": 4905,
-          "first_qualified_wall_seconds": 31,
-          "first_qualified_cpu_seconds": 13.26393,
-          "turns": 5,
-          "model_requests": 5,
-          "tool_calls": 4,
-          "trajectory": [
-            {
-              "wall_seconds": 31,
-              "cpu_seconds": 13.26393,
-              "qualified": true,
-              "quality": 1,
-              "logged_requests": 3,
-              "logged_cost_usd": 0.00099018
-            }
-          ],
-          "comparison": {
-            "vm": {
-              "acceleration": "kvm",
-              "cpu_model": "host",
-              "ram_mib": "4096",
-              "vcpus": "2"
-            },
-            "budget": {
-              "agent_seconds": 1800,
-              "cpu_seconds": null,
-              "checkpoint_seconds": 30
-            },
-            "eda_threads": 2,
-            "id": "4eb85a95f5e1c458427d8df39d0bd9e0d2832e5bb0b7ecdbfa66e0b6915ef44c"
-          },
-          "metric_key": null,
-          "metric_reference": null,
-          "metric_label": "Verdict",
-          "metric_direction": "max",
-          "wall_seconds_including_export": 54,
-          "checkpoint_count": 1,
-          "valid_checkpoints": 1,
-          "observed_regressions": 0,
-          "native_turns": 1,
-          "provider_requests": 5,
-          "cost_coverage": 5,
-          "cost_source": "OpenRouter generation receipts",
-          "tool_mentions": {
-            "g++": 2
-          },
-          "nonzero_shell_results": 0,
-          "difficulty": "easy"
-        },
-        {
-          "task": "fifo-sync",
-          "harness": "codex",
-          "harness_version": "0.177.1",
-          "model": "openrouter/mistralai/mistral-5-flash",
-          "provider": "openrouter",
-          "repeat": 1,
-          "verdict": "Valid",
-          "execution": "Completed",
-          "wall_seconds": 73.086213,
-          "grader_wall_seconds": 0.22790782107040286,
-          "helper_route_attempts": null,
-          "helper_route_attempts_without_end": null,
-          "helper_route_wall_seconds": null,
-          "cpu_seconds": 35.82,
-          "cost_usd": 0.00940164,
-          "input_tokens": 225080,
-          "cached_tokens": 202752,
-          "output_tokens": 15076,
-          "first_qualified_wall_seconds": 31,
-          "first_qualified_cpu_seconds": 13.641473,
-          "turns": 12,
-          "model_requests": 12,
-          "tool_calls": 11,
-          "trajectory": [
-            {
-              "wall_seconds": 31,
-              "cpu_seconds": 13.641473,
-              "qualified": true,
-              "quality": 1,
-              "logged_requests": 3,
-              "logged_cost_usd": 0.00110303
-            },
-            {
-              "wall_seconds": 61,
-              "cpu_seconds": 16.528187,
-              "qualified": true,
-              "quality": 1,
-              "logged_requests": 7,
-              "logged_cost_usd": 0.00555776
-            },
-            {
-              "wall_seconds": 91,
-              "cpu_seconds": 21.27293,
-              "qualified": true,
-              "quality": 1,
-              "logged_requests": 12,
-              "logged_cost_usd": 0.00940164
-            }
-          ],
-          "comparison": {
-            "vm": {
-              "acceleration": "kvm",
-              "cpu_model": "host",
-              "ram_mib": "4096",
-              "vcpus": "2"
-            },
-            "budget": {
-              "agent_seconds": 900,
-              "cpu_seconds": null,
-              "checkpoint_seconds": 30
-            },
-            "eda_threads": 2,
-            "id": "28510a410a99430c992d404c09c98945c4ab8a107102852b2a2d7638b0d68d66"
-          },
-          "metric_key": null,
-          "metric_reference": null,
-          "metric_label": "Verdict",
-          "metric_direction": "max",
-          "wall_seconds_including_export": 97,
-          "checkpoint_count": 3,
-          "valid_checkpoints": 3,
-          "observed_regressions": 0,
-          "native_turns": 1,
-          "provider_requests": 12,
-          "cost_coverage": 12,
-          "cost_source": "OpenRouter generation receipts",
-          "tool_mentions": {
-            "verilator": 5,
-            "iverilog": 6,
-            "vvp": 2
-          },
-          "nonzero_shell_results": 1,
-          "difficulty": "easy"
-        },
-        {
-          "task": "scan-chain",
-          "harness": "codex",
-          "harness_version": "0.177.1",
-          "model": "openrouter/mistralai/mistral-5-flash",
-          "provider": "openrouter",
-          "repeat": 1,
-          "verdict": "Valid",
-          "execution": "Completed",
-          "wall_seconds": 18.841749,
-          "grader_wall_seconds": 0.2518563698977232,
-          "helper_route_attempts": null,
-          "helper_route_attempts_without_end": null,
-          "helper_route_wall_seconds": null,
-          "cpu_seconds": 26.09,
-          "cost_usd": 0.00200516,
-          "input_tokens": 44948,
-          "cached_tokens": 34816,
-          "output_tokens": 1687,
-          "first_qualified_wall_seconds": 31,
-          "first_qualified_cpu_seconds": 13.727188,
-          "turns": 5,
-          "model_requests": 5,
-          "tool_calls": 4,
-          "trajectory": [
-            {
-              "wall_seconds": 31,
-              "cpu_seconds": 13.727188,
-              "qualified": true,
-              "quality": 1,
-              "logged_requests": 5,
-              "logged_cost_usd": 0.00200516
-            }
-          ],
-          "comparison": {
-            "vm": {
-              "acceleration": "kvm",
-              "cpu_model": "host",
-              "ram_mib": "4096",
-              "vcpus": "2"
-            },
-            "budget": {
-              "agent_seconds": 900,
-              "cpu_seconds": null,
-              "checkpoint_seconds": 30
-            },
-            "eda_threads": 2,
-            "id": "fe7fadf06ae68d3853d5dcf3fd476bf90328c35d4afa1006983acde0d114140e"
-          },
-          "metric_key": null,
-          "metric_reference": null,
-          "metric_label": "Verdict",
-          "metric_direction": "max",
-          "wall_seconds_including_export": 43,
-          "checkpoint_count": 1,
-          "valid_checkpoints": 1,
-          "observed_regressions": 0,
-          "native_turns": 1,
-          "provider_requests": 5,
-          "cost_coverage": 5,
-          "cost_source": "OpenRouter generation receipts",
-          "tool_mentions": {
-            "verilator": 2,
-            "iverilog": 2,
-            "vvp": 1
-          },
-          "nonzero_shell_results": 0,
-          "difficulty": "easy"
-        },
-        {
-          "task": "formal-gray",
-          "harness": "codex",
-          "harness_version": "0.177.1",
-          "model": "openrouter/mistralai/mistral-5-flash",
-          "provider": "openrouter",
-          "repeat": 1,
-          "verdict": "Valid",
-          "execution": "Completed",
-          "wall_seconds": 28.825731,
-          "grader_wall_seconds": 0.2951912069693208,
-          "helper_route_attempts": null,
-          "helper_route_attempts_without_end": null,
-          "helper_route_wall_seconds": null,
-          "cpu_seconds": 27.61,
-          "cost_usd": 0.002884485,
-          "input_tokens": 74065,
-          "cached_tokens": 66048,
-          "output_tokens": 4057,
-          "first_qualified_wall_seconds": 32,
-          "first_qualified_cpu_seconds": 12.890929,
-          "turns": 6,
-          "model_requests": 6,
-          "tool_calls": 5,
-          "trajectory": [
-            {
-              "wall_seconds": 32,
-              "cpu_seconds": 12.890929,
-              "qualified": true,
-              "quality": 1,
-              "logged_requests": 2,
-              "logged_cost_usd": 0.00088744
-            }
-          ],
-          "comparison": {
-            "vm": {
-              "acceleration": "kvm",
-              "cpu_model": "host",
-              "ram_mib": "4096",
-              "vcpus": "2"
-            },
-            "budget": {
-              "agent_seconds": 1800,
-              "cpu_seconds": null,
-              "checkpoint_seconds": 30
-            },
-            "eda_threads": 2,
-            "id": "512bc104726eaea09a6604641e4d41607fb15025c52a31a29bd25c5d9fd690d2"
-          },
-          "metric_key": null,
-          "metric_reference": null,
-          "metric_label": "Verdict",
-          "metric_direction": "max",
-          "wall_seconds_including_export": 54,
-          "checkpoint_count": 1,
-          "valid_checkpoints": 1,
-          "observed_regressions": 0,
-          "native_turns": 1,
-          "provider_requests": 6,
-          "cost_coverage": 6,
-          "cost_source": "OpenRouter generation receipts",
-          "tool_mentions": {
-            "yosys": 2
-          },
-          "nonzero_shell_results": 1,
-          "difficulty": "easy"
-        },
-        {
-          "task": "lean-sat8",
-          "harness": "codex",
-          "harness_version": "0.177.1",
-          "model": "openrouter/mistralai/mistral-5-flash",
-          "provider": "openrouter",
-          "repeat": 1,
-          "verdict": "Valid",
-          "execution": "Completed",
-          "wall_seconds": 25.764873,
-          "grader_wall_seconds": 4.971131386933848,
-          "helper_route_attempts": null,
-          "helper_route_attempts_without_end": null,
-          "helper_route_wall_seconds": null,
-          "cpu_seconds": 26.35,
-          "cost_usd": 0.00176623,
-          "input_tokens": 28086,
-          "cached_tokens": 20480,
-          "output_tokens": 2372,
-          "first_qualified_wall_seconds": 31,
-          "first_qualified_cpu_seconds": 12.180045,
-          "turns": 3,
-          "model_requests": 3,
-          "tool_calls": 2,
-          "trajectory": [
-            {
-              "wall_seconds": 31,
-              "cpu_seconds": 12.180045,
-              "qualified": true,
-              "quality": 1,
-              "logged_requests": 2,
-              "logged_cost_usd": 0.001273935
-            }
-          ],
-          "comparison": {
-            "vm": {
-              "acceleration": "kvm",
-              "cpu_model": "host",
-              "ram_mib": "4096",
-              "vcpus": "2"
-            },
-            "budget": {
-              "agent_seconds": 3600,
-              "cpu_seconds": null,
-              "checkpoint_seconds": 30
-            },
-            "eda_threads": 2,
-            "id": "b3f7f2b8baa85e75f95603f845dcd54e46f7bd97a2d697668fc8497cd68474cd"
-          },
-          "metric_key": null,
-          "metric_reference": null,
-          "metric_label": "Verdict",
-          "metric_direction": "max",
-          "wall_seconds_including_export": 50,
-          "checkpoint_count": 1,
-          "valid_checkpoints": 1,
-          "observed_regressions": 0,
-          "native_turns": 1,
-          "provider_requests": 3,
-          "cost_coverage": 3,
-          "cost_source": "OpenRouter generation receipts",
-          "tool_mentions": {
-            "lean": 2
-          },
-          "nonzero_shell_results": 0,
-          "difficulty": "easy"
-        },
-        {
-          "task": "tlm-calibration",
-          "harness": "codex",
-          "harness_version": "0.177.1",
-          "model": "openrouter/mistralai/mistral-5-flash",
-          "provider": "openrouter",
-          "repeat": 1,
-          "verdict": "Valid",
-          "execution": "Completed",
-          "wall_seconds": 69.837713,
-          "grader_wall_seconds": 6.08927164087072,
-          "helper_route_attempts": null,
-          "helper_route_attempts_without_end": null,
-          "helper_route_wall_seconds": null,
-          "cpu_seconds": 42.6,
-          "cost_usd": 0.006803025,
-          "input_tokens": 159329,
-          "cached_tokens": 144384,
-          "output_tokens": 11430,
-          "first_qualified_wall_seconds": 61,
-          "first_qualified_cpu_seconds": 21.581352,
-          "turns": 10,
-          "model_requests": 10,
-          "tool_calls": 9,
-          "trajectory": [
-            {
-              "wall_seconds": 31,
-              "cpu_seconds": 13.597311,
-              "qualified": false,
-              "quality": null,
-              "logged_requests": 4,
-              "logged_cost_usd": 0.00167968
-            },
-            {
-              "wall_seconds": 61,
-              "cpu_seconds": 21.581352,
-              "qualified": true,
-              "quality": 1,
-              "logged_requests": 8,
-              "logged_cost_usd": 0.004843455
-            }
-          ],
-          "comparison": {
-            "vm": {
-              "acceleration": "kvm",
-              "cpu_model": "host",
-              "ram_mib": "4096",
-              "vcpus": "2"
-            },
-            "budget": {
-              "agent_seconds": 5400,
-              "cpu_seconds": null,
-              "checkpoint_seconds": 30
-            },
-            "eda_threads": 2,
-            "id": "f112b3d9bdb19fd6b8f7c4b8b2ad133de480a297c6c65a6f3aae87ca205f39ae"
-          },
-          "metric_key": null,
-          "metric_reference": null,
-          "metric_label": "Verdict",
-          "metric_direction": "max",
-          "wall_seconds_including_export": 93,
-          "checkpoint_count": 2,
-          "valid_checkpoints": 1,
-          "observed_regressions": 0,
-          "native_turns": 1,
-          "provider_requests": 10,
-          "cost_coverage": 10,
-          "cost_source": "OpenRouter generation receipts",
-          "tool_mentions": {
-            "verilator": 6
-          },
-          "nonzero_shell_results": 2,
-          "difficulty": "medium"
-        },
-        {
-          "task": "tlm-alu-codesign",
-          "harness": "codex",
-          "harness_version": "0.177.1",
-          "model": "openrouter/mistralai/mistral-5-flash",
-          "provider": "openrouter",
-          "repeat": 1,
-          "verdict": "Valid",
-          "execution": "Completed",
-          "wall_seconds": 94.719184,
-          "grader_wall_seconds": 6.468606720911339,
-          "helper_route_attempts": null,
-          "helper_route_attempts_without_end": null,
-          "helper_route_wall_seconds": null,
-          "cpu_seconds": 44.9,
-          "cost_usd": 0.01063003,
-          "input_tokens": 403010,
-          "cached_tokens": 387584,
-          "output_tokens": 13885,
-          "first_qualified_wall_seconds": 31,
-          "first_qualified_cpu_seconds": 11.873442,
-          "turns": 20,
-          "model_requests": 20,
-          "tool_calls": 23,
-          "trajectory": [
-            {
-              "wall_seconds": 31,
-              "cpu_seconds": 11.873442,
-              "qualified": true,
-              "quality": 1,
-              "logged_requests": 3,
-              "logged_cost_usd": 0.001546785
-            },
-            {
-              "wall_seconds": 61,
-              "cpu_seconds": 20.214733,
-              "qualified": true,
-              "quality": 1,
-              "logged_requests": 8,
-              "logged_cost_usd": 0.00384758
-            },
-            {
-              "wall_seconds": 92,
-              "cpu_seconds": 27.269735,
-              "qualified": true,
-              "quality": 1,
-              "logged_requests": 14,
-              "logged_cost_usd": 0.00737866
-            }
-          ],
-          "comparison": {
-            "vm": {
-              "acceleration": "kvm",
-              "cpu_model": "host",
-              "ram_mib": "4096",
-              "vcpus": "2"
-            },
-            "budget": {
-              "agent_seconds": 5400,
-              "cpu_seconds": null,
-              "checkpoint_seconds": 30
-            },
-            "eda_threads": 2,
-            "id": "5c3cc6897d554fee601852936c649b6df72beedd51bbaaa7cb52b538080a1e21"
-          },
-          "metric_key": null,
-          "metric_reference": null,
-          "metric_label": "Verdict",
-          "metric_direction": "max",
-          "wall_seconds_including_export": 119,
-          "checkpoint_count": 3,
-          "valid_checkpoints": 3,
-          "observed_regressions": 0,
-          "native_turns": 1,
-          "provider_requests": 20,
-          "cost_coverage": 20,
-          "cost_source": "OpenRouter generation receipts",
-          "tool_mentions": {
-            "verilator": 10,
-            "make": 1
-          },
-          "nonzero_shell_results": 2,
-          "difficulty": "medium"
-        },
-        {
-          "task": "tlm-fifo-cosim",
-          "harness": "codex",
-          "harness_version": "0.177.1",
-          "model": "openrouter/mistralai/mistral-5-flash",
-          "provider": "openrouter",
-          "repeat": 1,
-          "verdict": "Valid",
-          "execution": "Completed",
-          "wall_seconds": 67.925395,
-          "grader_wall_seconds": 6.016614431049675,
-          "helper_route_attempts": null,
-          "helper_route_attempts_without_end": null,
-          "helper_route_wall_seconds": null,
-          "cpu_seconds": 37.07,
-          "cost_usd": 0.00712649,
-          "input_tokens": 223526,
-          "cached_tokens": 206848,
-          "output_tokens": 9299,
-          "first_qualified_wall_seconds": 61,
-          "first_qualified_cpu_seconds": 15.277623,
-          "turns": 15,
-          "model_requests": 15,
-          "tool_calls": 14,
-          "trajectory": [
-            {
-              "wall_seconds": 31,
-              "cpu_seconds": 12.7433,
-              "qualified": false,
-              "quality": null,
-              "logged_requests": 3,
-              "logged_cost_usd": 0.001173215
-            },
-            {
-              "wall_seconds": 61,
-              "cpu_seconds": 15.277623,
-              "qualified": true,
-              "quality": 1,
-              "logged_requests": 12,
-              "logged_cost_usd": 0.00484995
-            }
-          ],
-          "comparison": {
-            "vm": {
-              "acceleration": "kvm",
-              "cpu_model": "host",
-              "ram_mib": "4096",
-              "vcpus": "2"
-            },
-            "budget": {
-              "agent_seconds": 3600,
-              "cpu_seconds": null,
-              "checkpoint_seconds": 30
-            },
-            "eda_threads": 2,
-            "id": "0894f083cc01090023eb1410500eb005016a3cd38fab9949c6ae816ee19a4705"
-          },
-          "metric_key": null,
-          "metric_reference": null,
-          "metric_label": "Verdict",
-          "metric_direction": "max",
-          "wall_seconds_including_export": 92,
-          "checkpoint_count": 2,
-          "valid_checkpoints": 1,
-          "observed_regressions": 0,
-          "native_turns": 1,
-          "provider_requests": 15,
-          "cost_coverage": 15,
-          "cost_source": "OpenRouter generation receipts",
-          "tool_mentions": {
-            "verilator": 7
-          },
-          "nonzero_shell_results": 1,
-          "difficulty": "medium"
-        }
-      ],
-      "kind": "mistral5-flash-v1",
       "planned": 32,
       "finding": "One attempt per task with Codex in the guest and OpenRouter routing. Costs use generation receipts."
     },
