@@ -24,7 +24,8 @@
   const verdict = r => passed(r) ? "pass" : r.verdict === "Grader failed" ? "fail" : "other";
   const names = {pass:"Pass", fail:"Fail", other:"Unscored"};
   const modelKey = r => JSON.stringify([r.model, r.harness, r.harness_version]);
-  const modelLabel = r => r.model === "openrouter/mistralai/mistral-5-nano" ? "Mistral 5 Nano" :
+  const modelLabel = r => r.model === "openrouter/mistralai/mistral-5-flash" ? "Mistral 5 Flash" :
+    r.model === "openrouter/mistralai/mistral-5-nano" ? "Mistral 5 Nano" :
     r.model === "openrouter/recursive/flint-v1.1:free" ? "Flint 1.1" :
     r.model === "openrouter/qwen/qwen3.6-35b-a3b" ? "Qwen3.6 35B" : r.model === "gpt-6.3-astra" ? "GPT-6.3 Astra · Low" :
     r.model === "openrouter/qwen/qwen3.8-27b" ? "Qwen3.8 27B" :
@@ -100,6 +101,7 @@
         const c = campaigns[i];
         if (c.finding) notes.add(c.finding);
         if (c.kind === "inkling-through-medium-v1") files.push(["inkling-through-medium.csv","Inkling through medium · CSV"]);
+        if (c.kind === "mistral5-flash-v1") files.push(["mistral5-flash.csv","Mistral 5 Flash · CSV"]);
         if (c.kind === "mistral5-nano-v1") files.push(["mistral5-nano.csv","Mistral 5 Nano · CSV"]);
         if (c.kind === "flint11-v1") files.push(["flint11.csv","Flint 1.1 · CSV"]);
         if (c.kind === "qwen36-35b-v1") files.push(["qwen36-35b.csv","Qwen3.6 35B · CSV"]);
