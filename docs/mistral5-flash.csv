@@ -8,3 +8,4 @@ axis-last,very-easy,Completed,,Valid,0.00240676,31,29.430584,53,25.68,6,1,1,0,71
 yosys-top,very-easy,Completed,,Valid,0.001183015,31,17.881779,41,25.39,3,1,1,0,37055,31232,604,1,4,4,4,,,,,
 report-units,very-easy,Completed,,Valid,0.001656625,31,22.081989,46,25.59,4,1,1,0,45469,41984,2553,1,5,5,5,,,,,
 report-completeness,very-easy,Completed,,Valid,0.002716715,,29.709237,53,26.75,5,1,0,0,60463,56320,5259,1,6,6,6,,,,,
+tlm-memory-tests,easy,Completed,,Valid,0.010026725,91,93.283925,118,34.54,16,2,1,0,327865,317440,16547,1,17,17,17,,,,,

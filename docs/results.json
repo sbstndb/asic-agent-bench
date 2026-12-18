@@ -608,10 +608,85 @@
           "tool_mentions": {},
           "nonzero_shell_results": 0,
           "difficulty": "very-easy"
+        },
+        {
+          "task": "tlm-memory-tests",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-flash",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 93.283925,
+          "grader_wall_seconds": 1.3008228121325374,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 34.54,
+          "cost_usd": 0.010026725,
+          "input_tokens": 327865,
+          "cached_tokens": 317440,
+          "output_tokens": 16547,
+          "first_qualified_wall_seconds": 91,
+          "first_qualified_cpu_seconds": 17.593991,
+          "turns": 17,
+          "model_requests": 17,
+          "tool_calls": 16,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 13.051518,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.000505855
+            },
+            {
+              "wall_seconds": 91,
+              "cpu_seconds": 17.593991,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 12,
+              "logged_cost_usd": 0.00674008
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 1800,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "40050c3ffac7f644a68431295ffc349ff51c7ad3fe57b879594e641f8a919562"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 118,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 17,
+          "cost_coverage": 17,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 6
+          },
+          "nonzero_shell_results": 2,
+          "difficulty": "easy"
         }
       ],
       "kind": "mistral5-flash-v1",
-      "planned": 9,
+      "planned": 17,
       "finding": "One attempt per task with Codex in the guest and OpenRouter routing. Costs use generation receipts."
     },
     {
