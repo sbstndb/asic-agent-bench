@@ -608,6 +608,137 @@
           "tool_mentions": {},
           "nonzero_shell_results": 0,
           "difficulty": "very-easy"
+        },
+        {
+          "task": "tlm-memory-tests",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/mistralai/mistral-5-nano",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 512.763664,
+          "grader_wall_seconds": 1.2462784240487963,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 108.82,
+          "cost_usd": 0.114827072,
+          "input_tokens": 11231079,
+          "cached_tokens": 11159040,
+          "output_tokens": 182007,
+          "first_qualified_wall_seconds": 303,
+          "first_qualified_cpu_seconds": 36.029661,
+          "turns": 94,
+          "model_requests": 94,
+          "tool_calls": 93,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 13.035686,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 6,
+              "logged_cost_usd": 0.000887961
+            },
+            {
+              "wall_seconds": 303,
+              "cpu_seconds": 36.029661,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 55,
+              "logged_cost_usd": 0.057478707
+            },
+            {
+              "wall_seconds": 303,
+              "cpu_seconds": 36.139657,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 55,
+              "logged_cost_usd": 0.057478707
+            },
+            {
+              "wall_seconds": 363,
+              "cpu_seconds": 39.781665,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 65,
+              "logged_cost_usd": 0.071741731
+            },
+            {
+              "wall_seconds": 393,
+              "cpu_seconds": 45.779785,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 73,
+              "logged_cost_usd": 0.081715296
+            },
+            {
+              "wall_seconds": 423,
+              "cpu_seconds": 54.390723,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 81,
+              "logged_cost_usd": 0.091909009
+            },
+            {
+              "wall_seconds": 453,
+              "cpu_seconds": 58.398472,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 84,
+              "logged_cost_usd": 0.097249173
+            },
+            {
+              "wall_seconds": 483,
+              "cpu_seconds": 62.77013,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 87,
+              "logged_cost_usd": 0.103182228
+            },
+            {
+              "wall_seconds": 514,
+              "cpu_seconds": 70.159162,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 91,
+              "logged_cost_usd": 0.110217505
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 1800,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "40050c3ffac7f644a68431295ffc349ff51c7ad3fe57b879594e641f8a919562"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 537,
+          "checkpoint_count": 9,
+          "valid_checkpoints": 8,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 94,
+          "cost_coverage": 94,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 31
+          },
+          "nonzero_shell_results": 5,
+          "difficulty": "easy"
         }
       ],
       "kind": "mistral5-nano-v1",
