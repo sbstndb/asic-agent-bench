@@ -2,3 +2,6 @@ task,difficulty,execution,original_verdict,verdict,cost_usd,first_qualified_wall
 signed-add,very-easy,Completed,,Valid,0.002482954,,31.320535,56,26.38,5,1,0,0,36572,12032,1441,1,4,4,4,,,,,
 modulo-seven,very-easy,Completed,,Valid,0.002181033,31,33.85672,57,27.0,8,1,1,0,64301,50432,4070,1,6,6,6,,,,,
 stall-register,very-easy,Completed,,Valid,0.003556125,61,58.342404,81,29.43,12,2,1,0,126374,110592,8202,1,9,9,9,,,,,
+tlm-axi-id,very-easy,Completed,,Valid,0.003733048,32,32.953419,57,26.86,7,1,1,0,91042,84096,3881,1,8,8,8,,,,,
+tlm-delay,very-easy,Completed,,Valid,0.002691697,31,53.993113,76,29.24,5,1,1,0,68751,60416,6351,1,6,6,6,,,,,
+axis-last,very-easy,Completed,,Valid,0.003831936,32,28.875386,51,20.75,5,1,1,0,62924,45568,5013,1,6,6,6,,,,,
