@@ -5,3 +5,6 @@ stall-register,very-easy,Completed,,Valid,0.00197844,30,23.300975,45,23.69,4,1,1
 tlm-axi-id,very-easy,Completed,,Valid,0.001322075,30,16.124145,40,25.3,4,1,1,0,47251,42496,972,1,5,5,5,,,,,
 tlm-delay,very-easy,Completed,,Valid,0.003162425,31,32.532209,56,26.65,10,1,1,0,88737,82432,4900,1,8,8,8,,,,,
 axis-last,very-easy,Completed,,Valid,0.00240676,31,29.430584,53,25.68,6,1,1,0,71132,66560,3649,1,7,7,7,,,,,
+yosys-top,very-easy,Completed,,Valid,0.001183015,31,17.881779,41,25.39,3,1,1,0,37055,31232,604,1,4,4,4,,,,,
+report-units,very-easy,Completed,,Valid,0.001656625,31,22.081989,46,25.59,4,1,1,0,45469,41984,2553,1,5,5,5,,,,,
+report-completeness,very-easy,Completed,,Valid,0.002716715,,29.709237,53,26.75,5,1,0,0,60463,56320,5259,1,6,6,6,,,,,
