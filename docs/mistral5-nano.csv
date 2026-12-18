@@ -1,0 +1,2 @@
+task,difficulty,execution,original_verdict,verdict,cost_usd,first_qualified_wall_seconds,wall_seconds,wall_seconds_including_export,cpu_seconds,tool_calls,checkpoint_count,valid_checkpoints,observed_regressions,input_tokens,cached_tokens,output_tokens,native_turns,turns,provider_requests,cost_coverage,area_um2,setup_ps,hold_ps,drc_errors,finding
+signed-add,very-easy,Completed,,Valid,0.001198272,30,16.638878,41,25.85,7,1,1,0,72762,60672,1229,1,8,8,8,,,,,
