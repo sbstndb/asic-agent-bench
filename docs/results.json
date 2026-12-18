@@ -1113,9 +1113,9 @@
           "cost_coverage": 8,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "yosys": 1,
-            "iverilog": 4,
             "verilator": 4,
+            "iverilog": 4,
+            "yosys": 1,
             "vvp": 3
           },
           "nonzero_shell_results": 0,
@@ -1358,8 +1358,8 @@
           "cost_coverage": 31,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "g++": 3,
-            "verilator": 12
+            "verilator": 12,
+            "g++": 3
           },
           "nonzero_shell_results": 3,
           "difficulty": "medium",
@@ -1595,6 +1595,240 @@
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
             "g++": 5
+          },
+          "nonzero_shell_results": 2,
+          "difficulty": "medium",
+          "finding": "DeepInfra via OpenRouter. FP8 requested, no provider fallback. Provider verified from generation receipts.",
+          "inference_provider": "DeepInfra",
+          "requested_quantization": "fp8"
+        },
+        {
+          "task": "tlm-phase-checker",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 300.433962,
+          "grader_wall_seconds": 1.284653367009014,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 46.02,
+          "cost_usd": 0.023799294,
+          "input_tokens": 673160,
+          "cached_tokens": 657664,
+          "output_tokens": 21589,
+          "first_qualified_wall_seconds": 182,
+          "first_qualified_cpu_seconds": 13.489862,
+          "turns": 24,
+          "model_requests": 24,
+          "tool_calls": 23,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 10.921525,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.000256355
+            },
+            {
+              "wall_seconds": 182,
+              "cpu_seconds": 13.489862,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 9,
+              "logged_cost_usd": 0.018631714
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 3600,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "474489ad90b080644f60398de3a0d42962dca972817c98c46d5661a9e873b0b2"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 323,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 24,
+          "cost_coverage": 24,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 7
+          },
+          "nonzero_shell_results": 5,
+          "difficulty": "medium",
+          "finding": "DeepInfra via OpenRouter. FP8 requested, no provider fallback. Provider verified from generation receipts.",
+          "inference_provider": "DeepInfra",
+          "requested_quantization": "fp8"
+        },
+        {
+          "task": "tlm-dmi-cache",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 733.684809,
+          "grader_wall_seconds": 1.5463007630314678,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 111.84,
+          "cost_usd": 0.067206689,
+          "input_tokens": 1642288,
+          "cached_tokens": 1604608,
+          "output_tokens": 57131,
+          "first_qualified_wall_seconds": 424,
+          "first_qualified_cpu_seconds": 56.492747,
+          "turns": 25,
+          "model_requests": 25,
+          "tool_calls": 24,
+          "trajectory": [
+            {
+              "wall_seconds": 32,
+              "cpu_seconds": 11.357072,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 4,
+              "logged_cost_usd": 0.000767028
+            },
+            {
+              "wall_seconds": 424,
+              "cpu_seconds": 56.492747,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 12,
+              "logged_cost_usd": 0.04856932
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 3600,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "b9e18d0d8587e946c1b1553f3350cbb38f1e710d77f15168df89168d24cc2ac1"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 756,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 25,
+          "cost_coverage": 25,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 9
+          },
+          "nonzero_shell_results": 4,
+          "difficulty": "medium",
+          "finding": "DeepInfra via OpenRouter. FP8 requested, no provider fallback. Provider verified from generation receipts.",
+          "inference_provider": "DeepInfra",
+          "requested_quantization": "fp8"
+        },
+        {
+          "task": "tlm-uart",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 65.144151,
+          "grader_wall_seconds": 1.7895543640479445,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 26.7,
+          "cost_usd": 0.002162357,
+          "input_tokens": 95699,
+          "cached_tokens": 91264,
+          "output_tokens": 4964,
+          "first_qualified_wall_seconds": 62,
+          "first_qualified_cpu_seconds": 14.304516,
+          "turns": 8,
+          "model_requests": 8,
+          "tool_calls": 7,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 11.065367,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.000212141
+            },
+            {
+              "wall_seconds": 62,
+              "cpu_seconds": 14.304516,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 6,
+              "logged_cost_usd": 0.001632327
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 3600,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "19f1d3d688f22606407ec82ec441f2292d7748e1c6466edd7e00c7f90df19345"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 88,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 8,
+          "cost_coverage": 8,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 4
           },
           "nonzero_shell_results": 2,
           "difficulty": "medium",
