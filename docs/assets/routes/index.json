@@ -50,6 +50,23 @@
       "vias": 2631,
       "width": 10.162,
       "wire_um": 634
+    },
+    "mistral5-flash-v1": {
+      "file": "posteda-adder-area-mistral5-flash-v1.json",
+      "gds_sha256": "696e16bba8aae717696cee6b73f70de6c6b9e268ae67f9ece5d52adfb8ef76fc",
+      "height": 10.162,
+      "metal_pct": {
+        "M2": 9.2299,
+        "M3": 5.1602,
+        "M4": 1.4869,
+        "M5": 4.3832,
+        "M6": 9.0361
+      },
+      "sha256": "561aa5c56e184958361e56ac904d736aadf419c82fda65019bedb7497326f87f",
+      "source": "archive",
+      "vias": 2631,
+      "width": 10.162,
+      "wire_um": 634
     }
   },
   "ppa-gcd": {
@@ -106,6 +123,42 @@
       "vias": 3626,
       "width": 8.711,
       "wire_um": 952
+    },
+    "mistral5-flash-v1": {
+      "file": "ppa-gcd-mistral5-flash-v1.json",
+      "gds_sha256": "1403003b9b8601cb4f4b9a7b1eee30f17988aa96576f0617e20366a66982533e",
+      "height": 8.652,
+      "metal_pct": {
+        "M2": 13.6728,
+        "M3": 8.5414,
+        "M4": 5.769,
+        "M5": 5.477,
+        "M6": 14.4046,
+        "M7": 0.8645
+      },
+      "sha256": "ca567f36fdc8d2239766eaf58b40766bd32b01e1d1f8b06ae09c8a3aab6773dc",
+      "source": "archive",
+      "vias": 3594,
+      "width": 8.652,
+      "wire_um": 927
+    },
+    "mistral5-nano-v1": {
+      "file": "ppa-gcd-mistral5-nano-v1.json",
+      "gds_sha256": "818900a791d8c338208430642913ce963812d0901d98640d8e32b5fb3fa39a20",
+      "height": 9.539,
+      "metal_pct": {
+        "M2": 12.8067,
+        "M3": 7.0189,
+        "M4": 4.9717,
+        "M5": 4.8546,
+        "M6": 13.0848,
+        "M7": 0.7405
+      },
+      "sha256": "a7cb8545f10d69ed285df5cdf65f2daec3a2232083d61af64c60cff650ddad99",
+      "source": "archive",
+      "vias": 3547,
+      "width": 9.539,
+      "wire_um": 961
     }
   },
   "rv32-mini-ppa": {
@@ -162,6 +215,42 @@
       "vias": 83857,
       "width": 50.064,
       "wire_um": 42370
+    },
+    "mistral5-flash-v1": {
+      "file": "rv32-mini-ppa-mistral5-flash-v1.json",
+      "gds_sha256": "fad9c0a960c01738341098875761703a2e1d391b05317fe49059e57ce5efb603",
+      "height": 40.58,
+      "metal_pct": {
+        "M2": 13.884,
+        "M3": 9.9781,
+        "M4": 2.7249,
+        "M5": 5.3386,
+        "M6": 12.8686,
+        "M7": 3.5781
+      },
+      "sha256": "3c85079f7677fd84a2f5a1c57bb328a0588d86c58d5a33e69a1e661b9d89cbe5",
+      "source": "archive",
+      "vias": 44289,
+      "width": 40.58,
+      "wire_um": 21126
+    },
+    "mistral5-nano-v1": {
+      "file": "rv32-mini-ppa-mistral5-nano-v1.json",
+      "gds_sha256": "df65b21c09f965a087ad8b0e52d30fd0aa9e0c246f8696804f882a3b984b4a47",
+      "height": 45.991,
+      "metal_pct": {
+        "M2": 14.627,
+        "M3": 10.5319,
+        "M4": 2.8511,
+        "M5": 4.8614,
+        "M6": 10.5129,
+        "M7": 0.3081
+      },
+      "sha256": "aa77d1977f298af343d6cad34235fdb22ce3ee30cc9558d5b1547305c1c03e68",
+      "source": "archive",
+      "vias": 56386,
+      "width": 45.991,
+      "wire_um": 24630
     }
   },
   "tcm-macro": {
@@ -218,6 +307,42 @@
       "vias": 10563,
       "width": 82.0,
       "wire_um": 11250
+    },
+    "mistral5-flash-v1": {
+      "file": "tcm-macro-mistral5-flash-v1.json",
+      "gds_sha256": "360bc93ef880227239ed88ce26bc41b74e0e2adacd4486aaddc551cee34c7eb4",
+      "height": 66.0,
+      "metal_pct": {
+        "M2": 3.6594,
+        "M3": 1.3187,
+        "M4": 0.4421,
+        "M5": 4.724,
+        "M6": 12.3488,
+        "M7": 0.036
+      },
+      "sha256": "39e3e44144d374496d1aee0b7f53a8f74b22e9383d663b330a42a1d1f2994ca4",
+      "source": "archive",
+      "vias": 11809,
+      "width": 82.0,
+      "wire_um": 11535
+    },
+    "mistral5-nano-v1": {
+      "file": "tcm-macro-mistral5-nano-v1.json",
+      "gds_sha256": "d74f87aaebcf28561ac3cabd7c767862f3c037d8fa6a964731742e1066d50975",
+      "height": 66.0,
+      "metal_pct": {
+        "M2": 3.9224,
+        "M3": 1.5289,
+        "M4": 0.5303,
+        "M5": 5.2749,
+        "M6": 12.3084,
+        "M7": 0.081
+      },
+      "sha256": "aef7758f961b3f253c67b720de67ca42e1f484aca795c161b65f1ab4c3aba864",
+      "source": "archive",
+      "vias": 11481,
+      "width": 82.0,
+      "wire_um": 13418
     }
   },
   "tensorcore-2x2x2": {
@@ -238,6 +363,24 @@
       "vias": 15520,
       "width": 26.509,
       "wire_um": 4988
+    },
+    "deepseek1214-v1": {
+      "file": "tensorcore-2x2x2-deepseek1214-v1.json",
+      "gds_sha256": "6d430b0b13d80a1db33401778951298fef7025856149d44cc26482ed63a6e9e5",
+      "height": 41.585,
+      "metal_pct": {
+        "M2": 11.883,
+        "M3": 6.3449,
+        "M4": 1.6534,
+        "M5": 4.9314,
+        "M6": 10.7873,
+        "M7": 0.2171
+      },
+      "sha256": "36b96f0a90ebbed2327d6bd6d78c90c7f78f1b9ba68d88ff9947b44b028b6a50",
+      "source": "replay",
+      "vias": 38137,
+      "width": 41.585,
+      "wire_um": 12812
     },
     "inkling-through-medium-v1": {
       "file": "tensorcore-2x2x2-inkling-through-medium-v1.json",
@@ -274,6 +417,24 @@
       "vias": 33377,
       "width": 38.518,
       "wire_um": 11128
+    },
+    "mistral5-flash-v1": {
+      "file": "tensorcore-2x2x2-mistral5-flash-v1.json",
+      "gds_sha256": "4e83a11f96f0ecb1e9b0d846d2a0a13c8145985062dfce8425d5793a0365b910",
+      "height": 38.17,
+      "metal_pct": {
+        "M2": 12.1162,
+        "M3": 6.9533,
+        "M4": 1.4336,
+        "M5": 4.5629,
+        "M6": 10.1097,
+        "M7": 0.2243
+      },
+      "sha256": "6c2f4a1e4f9805c9b3f6ee524e0627522084c8b9edc52a85d2463c43a9e747d4",
+      "source": "replay",
+      "vias": 33114,
+      "width": 38.17,
+      "wire_um": 11252
     },
     "qwen36-35b-v1": {
       "file": "tensorcore-2x2x2-qwen36-35b-v1.json",

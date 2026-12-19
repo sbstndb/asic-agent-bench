@@ -141,7 +141,7 @@
     const c=results.campaigns.find(c=>c.kind===kind);
     const slot=c.runs.findIndex(r=>r.task===task.value);
     const run=c.runs[slot];
-    return {...index[task.value][kind],...run.physical_result,name:names[run.model] || run.model,
+    return {...index[task.value][kind],...run.physical_result,name:names[run.model] || c.name || run.model,
       href:"./?"+new URLSearchParams({series:kind,case:task.value,attempt:slot})+"#resultats"};
   }
   function report() {
@@ -209,12 +209,22 @@
   }
   function choose(initial) {
     const ids=Object.keys(index[task.value]);
+    const prior=initial ? params.get("a") : a.value;
+    const other=initial ? params.get("b") : b.value;
+    const missing=[];
+    for (const c of results.campaigns) {
+      if (ids.includes(c.kind)) continue;
+      const run=c.runs.find(r=>r.task===task.value);
+      if (!run) continue;
+      const reason=run.verdict==="Valid" ? "verified layout unavailable" : run.verdict;
+      missing.push((names[run.model] || c.name || run.model)+" ("+reason+")");
+    }
+    $("missing").hidden=!missing.length;
+    $("missing").textContent="Excluded from this comparison · "+missing.join(" · ");
     $("count").textContent="· "+ids.length+" models";
     const options=ids.map(k=>[k,find(k)]).sort((a,b)=>a[1].area_um2-b[1].area_um2);
     for(const select of [a,b]) select.replaceChildren(...options.map(([k,r])=>new Option(r.name,k)));
-    const prior=initial && params.get("a");
-    const other=initial && params.get("b");
-    a.value=ids.includes(prior)?prior:options[0][0];
+    a.value=ids.includes(prior)?prior:options.find(([k])=>k!==other)[0];
     b.value=ids.includes(other) && other!==a.value?other:options.map(o=>o[0]).reverse().find(k=>k!==a.value);
     load();
   }

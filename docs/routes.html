@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="task.css">
   <link rel="stylesheet" href="routes.css?v=3">
-  <script defer src="routes.js?v=3"></script>
+  <script defer src="routes.js?v=4"></script>
 </head>
 <body>
   <header class="top">
@@ -44,6 +44,7 @@
       </div>
       <label id="curtain" hidden>A <input id="split" type="range" min="0" max="100" value="50" aria-label="Boundary between A and B"> B</label>
       <div class="caption"><span id="hint">Shared scale · Zoom and drag either layout to inspect both.</span><a id="spec">View specification ↗</a></div>
+      <p class="caption" id="missing" hidden></p>
       <h2>Physical measurements</h2>
       <p id="summary"></p>
       <table id="metrics"><thead><tr><th>Metric</th><th>A</th><th>B</th><th>B − A</th></tr></thead><tbody></tbody></table>
