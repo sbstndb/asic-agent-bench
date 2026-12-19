@@ -157,8 +157,8 @@
           "cost_coverage": 8,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "verilator": 2,
             "yosys": 1,
+            "verilator": 2,
             "iverilog": 2,
             "vvp": 1
           },
@@ -235,8 +235,8 @@
           "cost_coverage": 9,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "verilator": 2,
             "yosys": 1,
+            "verilator": 2,
             "iverilog": 4,
             "vvp": 3
           },
@@ -487,8 +487,8 @@
           "cost_coverage": 8,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "verilator": 2,
             "yosys": 2,
+            "verilator": 2,
             "iverilog": 3,
             "vvp": 2
           },
@@ -1166,8 +1166,8 @@
           "cost_coverage": 8,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "verilator": 2,
             "yosys": 2,
+            "verilator": 2,
             "iverilog": 4,
             "vvp": 2
           },
@@ -1252,13 +1252,89 @@
           "cost_coverage": 7,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "verilator": 2,
             "yosys": 2,
+            "verilator": 2,
             "iverilog": 2,
             "vvp": 1
           },
           "nonzero_shell_results": 1,
           "difficulty": "easy"
+        },
+        {
+          "task": "formal-gray",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/meta/muse-glimmer-1.5",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Trial failed",
+          "wall_seconds": 62.555594,
+          "grader_wall_seconds": 0.2928664330393076,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 27.88,
+          "cost_usd": 0.00660428,
+          "input_tokens": 51826,
+          "cached_tokens": 46592,
+          "output_tokens": 2642,
+          "first_qualified_wall_seconds": 62,
+          "first_qualified_cpu_seconds": 12.328439,
+          "turns": 5,
+          "model_requests": 5,
+          "tool_calls": 5,
+          "trajectory": [
+            {
+              "wall_seconds": 32,
+              "cpu_seconds": 11.700492,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.00188214
+            },
+            {
+              "wall_seconds": 62,
+              "cpu_seconds": 12.328439,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 3,
+              "logged_cost_usd": 0.00285884
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 1800,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "512bc104726eaea09a6604641e4d41607fb15025c52a31a29bd25c5d9fd690d2"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 87,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 5,
+          "cost_coverage": 5,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "yosys": 3
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "easy",
+          "finding": "The API rate limit (HTTP 429) interrupted the agent after it had written its solution. The independent grader verified the final submission with Yosys SAT."
         }
       ],
       "kind": "glimmer15-v1",

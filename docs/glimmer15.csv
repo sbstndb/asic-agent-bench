@@ -14,3 +14,4 @@ tlm-w1c,easy,Completed,,Valid,0.02812646,62,105.259893,129,36.43,17,4,3,0,276957
 tlm-byte-enable,easy,Completed,,Valid,0.01895556,61,78.468465,102,32.73,9,3,2,0,142018,113664,4919,1,10,10,10,,,,,
 fifo-sync,easy,Completed,,Valid,0.01610228,62,71.156971,95,30.04,7,3,2,0,102218,77312,4615,1,8,8,8,,,,,
 scan-chain,easy,Completed,,Valid,0.00929712,61,51.953245,75,27.65,6,3,2,0,72052,58368,2381,1,7,7,7,,,,,
+formal-gray,easy,Trial failed,,Valid,0.00660428,62,62.555594,87,27.88,5,2,1,0,51826,46592,2642,1,5,5,5,,,,,The API rate limit (HTTP 429) interrupted the agent after it had written its solution. The independent grader verified the final submission with Yosys SAT.
