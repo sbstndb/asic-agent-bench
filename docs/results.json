@@ -3170,8 +3170,8 @@
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
             "yosys": 11,
-            "iverilog": 12,
             "verilator": 7,
+            "iverilog": 12,
             "vvp": 8
           },
           "nonzero_shell_results": 1,
@@ -3266,8 +3266,8 @@
           "cost_coverage": 10,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "iverilog": 5,
             "verilator": 3,
+            "iverilog": 5,
             "vvp": 4,
             "yosys": 2
           },
@@ -3348,8 +3348,8 @@
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
             "yosys": 3,
-            "iverilog": 7,
             "verilator": 2,
+            "iverilog": 7,
             "vvp": 6
           },
           "nonzero_shell_results": 0,
@@ -3461,9 +3461,9 @@
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
             "yosys": 2,
-            "iverilog": 6,
             "vvp": 5,
-            "verilator": 5
+            "verilator": 5,
+            "iverilog": 6
           },
           "nonzero_shell_results": 2,
           "difficulty": "hard",
@@ -3646,6 +3646,469 @@
           "difficulty": "hard",
           "finding": "DeepInfra via OpenRouter. FP8 requested, no provider fallback. Provider verified from generation receipts.",
           "inference_provider": "DeepInfra",
+          "requested_quantization": "fp8"
+        },
+        {
+          "task": "posteda-adder-area",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Trial failed",
+          "wall_seconds": 14400.40501,
+          "grader_wall_seconds": 36.3751084189862,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 5901.32,
+          "cost_usd": null,
+          "input_tokens": 102046992,
+          "cached_tokens": 101103232,
+          "output_tokens": 972553,
+          "first_qualified_wall_seconds": 181,
+          "first_qualified_cpu_seconds": 83.219502,
+          "turns": 790,
+          "model_requests": 790,
+          "tool_calls": 839,
+          "trajectory": [
+            {
+              "wall_seconds": 181,
+              "cpu_seconds": 83.219502,
+              "qualified": true,
+              "quality": 37.1644
+            },
+            {
+              "wall_seconds": 361,
+              "cpu_seconds": 177.54861,
+              "qualified": true,
+              "quality": 37.1644
+            },
+            {
+              "wall_seconds": 541,
+              "cpu_seconds": 217.661996,
+              "qualified": true,
+              "quality": 27.3812
+            },
+            {
+              "wall_seconds": 721,
+              "cpu_seconds": 269.576043,
+              "qualified": false,
+              "quality": null
+            },
+            {
+              "wall_seconds": 901,
+              "cpu_seconds": 308.046564,
+              "qualified": true,
+              "quality": 27.5125
+            },
+            {
+              "wall_seconds": 1081,
+              "cpu_seconds": 490.383634,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 1262,
+              "cpu_seconds": 654.071192,
+              "qualified": false,
+              "quality": null
+            },
+            {
+              "wall_seconds": 1442,
+              "cpu_seconds": 735.964158,
+              "qualified": false,
+              "quality": null
+            },
+            {
+              "wall_seconds": 1622,
+              "cpu_seconds": 847.933476,
+              "qualified": true,
+              "quality": 27.3375
+            },
+            {
+              "wall_seconds": 1802,
+              "cpu_seconds": 1044.66442,
+              "qualified": true,
+              "quality": 27.1188
+            },
+            {
+              "wall_seconds": 1982,
+              "cpu_seconds": 1046.282934,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 2162,
+              "cpu_seconds": 1091.327263,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 2523,
+              "cpu_seconds": 1217.839234,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 2703,
+              "cpu_seconds": 1287.816805,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 2883,
+              "cpu_seconds": 1382.599773,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 3063,
+              "cpu_seconds": 1401.47122,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 3604,
+              "cpu_seconds": 1645.228148,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 3784,
+              "cpu_seconds": 1728.297265,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 3964,
+              "cpu_seconds": 1786.480709,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 4144,
+              "cpu_seconds": 1789.727632,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 4324,
+              "cpu_seconds": 1805.358133,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 4504,
+              "cpu_seconds": 1825.198787,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 5045,
+              "cpu_seconds": 1843.679201,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 5225,
+              "cpu_seconds": 1917.706862,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 5405,
+              "cpu_seconds": 2070.860231,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 5585,
+              "cpu_seconds": 2147.552948,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 5766,
+              "cpu_seconds": 2196.955197,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 6126,
+              "cpu_seconds": 2230.619742,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 6306,
+              "cpu_seconds": 2232.068593,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 6486,
+              "cpu_seconds": 2252.291617,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 6667,
+              "cpu_seconds": 2303.544054,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 6847,
+              "cpu_seconds": 2370.367237,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 7027,
+              "cpu_seconds": 2491.481593,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 7207,
+              "cpu_seconds": 2651.138431,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 7387,
+              "cpu_seconds": 2681.146514,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 7568,
+              "cpu_seconds": 2771.662286,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 7748,
+              "cpu_seconds": 2891.915805,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 7928,
+              "cpu_seconds": 2940.045159,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 8468,
+              "cpu_seconds": 2988.696157,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 8829,
+              "cpu_seconds": 3009.391187,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 9009,
+              "cpu_seconds": 3067.847992,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 9189,
+              "cpu_seconds": 3155.945204,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 9369,
+              "cpu_seconds": 3322.847028,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 9550,
+              "cpu_seconds": 3465.197525,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 9730,
+              "cpu_seconds": 3606.2403,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 9910,
+              "cpu_seconds": 3646.28118,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 10090,
+              "cpu_seconds": 3653.401205,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 10271,
+              "cpu_seconds": 3720.976493,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 10451,
+              "cpu_seconds": 3843.368987,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 10631,
+              "cpu_seconds": 3951.180934,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 10811,
+              "cpu_seconds": 4095.967012,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 10991,
+              "cpu_seconds": 4114.594587,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 11172,
+              "cpu_seconds": 4181.39586,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 11352,
+              "cpu_seconds": 4194.64102,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 11532,
+              "cpu_seconds": 4276.805183,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 11712,
+              "cpu_seconds": 4306.215968,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 11893,
+              "cpu_seconds": 4369.168813,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 12253,
+              "cpu_seconds": 4610.809004,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 12433,
+              "cpu_seconds": 4738.294194,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 12613,
+              "cpu_seconds": 4779.777112,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 12794,
+              "cpu_seconds": 4826.160848,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 12974,
+              "cpu_seconds": 4934.298043,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 13154,
+              "cpu_seconds": 5079.015272,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 13334,
+              "cpu_seconds": 5157.209915,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 13514,
+              "cpu_seconds": 5255.581522,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 13695,
+              "cpu_seconds": 5310.96425,
+              "qualified": true,
+              "quality": 26.696
+            },
+            {
+              "wall_seconds": 14416,
+              "cpu_seconds": 5357.773749,
+              "qualified": true,
+              "quality": 26.696
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "10240",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 14400,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 180
+            },
+            "eda_threads": 2,
+            "id": "a9f6a267dcf5b48abcade92bca5676924d79fb6fdeb96c2ef055faf50f07bb46"
+          },
+          "metric_key": "finish__design__instance__area__stdcell",
+          "metric_reference": 47.8078,
+          "metric_label": "Standard-cell area (µm²)",
+          "metric_direction": "min",
+          "wall_seconds_including_export": 14442,
+          "agent_timeout": true,
+          "estimated_key_delta_usd": 0.807908932,
+          "cost_source": "Incomplete session log",
+          "provider_requests": null,
+          "cost_coverage": 0,
+          "difficulty": "hard",
+          "physical_result": {
+            "area_um2": 26.696,
+            "setup_ps": 13.0793,
+            "hold_ps": 232.751,
+            "drc_errors": 0.0
+          },
+          "finding": "The agent timed out at four hours. The independent grader passed the final submission. The same cell area was observed at 18 min 01 s. Guest storage filled and truncated the session log. The key balance fell by about $0.808. Exact cost is unavailable. DeepInfra FP8 requested with fallback disabled.",
           "requested_quantization": "fp8"
         }
       ],
