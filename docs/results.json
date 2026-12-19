@@ -2752,8 +2752,8 @@
           "cost_coverage": 21,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "g++": 3,
-            "verilator": 9
+            "verilator": 9,
+            "g++": 3
           },
           "nonzero_shell_results": 0,
           "difficulty": "hard"
@@ -2828,8 +2828,8 @@
           "cost_coverage": 24,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "g++": 1,
-            "verilator": 13
+            "verilator": 13,
+            "g++": 1
           },
           "nonzero_shell_results": 3,
           "difficulty": "hard"
@@ -3145,9 +3145,9 @@
           "cost_coverage": 9,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "yosys": 5,
-            "iverilog": 5,
             "verilator": 3,
+            "iverilog": 5,
+            "yosys": 5,
             "vvp": 3
           },
           "nonzero_shell_results": 0,
@@ -3231,9 +3231,9 @@
           "cost_coverage": 11,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "yosys": 4,
-            "iverilog": 4,
             "verilator": 4,
+            "iverilog": 4,
+            "yosys": 4,
             "vvp": 3
           },
           "nonzero_shell_results": 0,
@@ -3301,9 +3301,9 @@
           "cost_coverage": 7,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "yosys": 1,
-            "iverilog": 3,
             "verilator": 2,
+            "iverilog": 3,
+            "yosys": 1,
             "vvp": 2
           },
           "nonzero_shell_results": 1,
@@ -3387,9 +3387,9 @@
           "cost_coverage": 12,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "yosys": 2,
-            "iverilog": 4,
             "verilator": 3,
+            "iverilog": 4,
+            "yosys": 2,
             "vvp": 3
           },
           "nonzero_shell_results": 0,
@@ -3563,6 +3563,91 @@
           },
           "nonzero_shell_results": 0,
           "difficulty": "hard"
+        },
+        {
+          "task": "posteda-adder-area",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/meta/muse-glimmer-1.5",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 491.111838,
+          "grader_wall_seconds": 41.49480027402751,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 524.61,
+          "cost_usd": 0.07499446,
+          "input_tokens": 1289906,
+          "cached_tokens": 1267219,
+          "output_tokens": 14583,
+          "first_qualified_wall_seconds": null,
+          "first_qualified_cpu_seconds": null,
+          "turns": 39,
+          "model_requests": 39,
+          "tool_calls": 38,
+          "trajectory": [
+            {
+              "wall_seconds": 181,
+              "cpu_seconds": 157.330723,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 19,
+              "logged_cost_usd": 0.031116
+            },
+            {
+              "wall_seconds": 361,
+              "cpu_seconds": 338.518247,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 28,
+              "logged_cost_usd": 0.04996032
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "10240",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 14400,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 180
+            },
+            "eda_threads": 2,
+            "id": "a9f6a267dcf5b48abcade92bca5676924d79fb6fdeb96c2ef055faf50f07bb46"
+          },
+          "metric_key": "finish__design__instance__area__stdcell",
+          "metric_reference": 47.8078,
+          "metric_label": "Standard-cell area (µm²)",
+          "metric_direction": "min",
+          "wall_seconds_including_export": 517,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 0,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 39,
+          "cost_coverage": 39,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "make": 10,
+            "yosys": 2,
+            "verilator": 1,
+            "iverilog": 4,
+            "vvp": 4
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "hard",
+          "physical_result": {
+            "area_um2": 37.0769,
+            "setup_ps": 26.6874,
+            "hold_ps": 233.257,
+            "drc_errors": 0.0
+          }
         }
       ],
       "kind": "glimmer15-v1",
