@@ -1335,6 +1335,73 @@
           "nonzero_shell_results": 0,
           "difficulty": "easy",
           "finding": "The API rate limit (HTTP 429) interrupted the agent after it had written its solution. The independent grader verified the final submission with Yosys SAT."
+        },
+        {
+          "task": "lean-sat8",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/meta/muse-glimmer-1.5",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 34.431122,
+          "grader_wall_seconds": 3.4562974970322102,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 32.92,
+          "cost_usd": 0.01056222,
+          "input_tokens": 62085,
+          "cached_tokens": 39168,
+          "output_tokens": 1767,
+          "first_qualified_wall_seconds": null,
+          "first_qualified_cpu_seconds": null,
+          "turns": 6,
+          "model_requests": 6,
+          "tool_calls": 5,
+          "trajectory": [
+            {
+              "wall_seconds": 32,
+              "cpu_seconds": 12.177758,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 1,
+              "logged_cost_usd": 0.0029931
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 3600,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "b3f7f2b8baa85e75f95603f845dcd54e46f7bd97a2d697668fc8497cd68474cd"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 59,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 0,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 6,
+          "cost_coverage": 6,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "lean": 3
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "easy"
         }
       ],
       "kind": "glimmer15-v1",
