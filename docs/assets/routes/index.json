@@ -17,6 +17,23 @@
       "width": 8.533,
       "wire_um": 363
     },
+    "deepseek1214-v1": {
+      "file": "posteda-adder-area-deepseek1214-v1.json",
+      "gds_sha256": "79e35157c81da247e1f25aed2ef7eef0f379e9dc2f3f031fa60cef259ab6c64e",
+      "height": 8.822,
+      "metal_pct": {
+        "M2": 7.4181,
+        "M3": 4.28,
+        "M4": 1.6553,
+        "M5": 5.2565,
+        "M6": 10.0045
+      },
+      "sha256": "cf865599fce3b820f55457b74580519096895cf08b1fb0da51832c0882ce40df",
+      "source": "replay",
+      "vias": 1661,
+      "width": 8.822,
+      "wire_um": 400
+    },
     "inkling-hard-v1": {
       "file": "posteda-adder-area-inkling-hard-v1.json",
       "gds_sha256": "dd3188d8b4c7cb07df855abc02da4d3a25e594a6f2320d9ca0e0e4105c9e8fed",

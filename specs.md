@@ -181,6 +181,11 @@ sessions.
 - Start with **generous wall-time budgets**, configurable per task. Also set
   a cumulative CPU-time limit for selected tasks, including PPA sweeps.
   Interrupted builds consume the budget. Measure grader cost separately.
+- Record agent termination separately from the design verdict. When the
+  agent reaches its time limit, grade the final workspace captured at cutoff.
+  Count a pass only if the independent grader validates that submission.
+  Retain the timeout and flag incomplete logs or costs. A passing checkpoint
+  alone cannot establish a final pass.
 - Record the final verdict, total elapsed time, and time to the first
   validated checkpoint. Collect provider cost, input/output/cache tokens,
   model requests, the native turn counter, tool calls, and EDA flow launches
