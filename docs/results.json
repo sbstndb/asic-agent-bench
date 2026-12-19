@@ -2582,10 +2582,93 @@
             "hold_ps": 45.4525,
             "drc_errors": 0.0
           }
+        },
+        {
+          "task": "tlm-dma",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/meta/muse-glimmer-1.5",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 95.17356,
+          "grader_wall_seconds": 8.49968129512854,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 61.01,
+          "cost_usd": 0.04190404,
+          "input_tokens": 482722,
+          "cached_tokens": 460096,
+          "output_tokens": 13927,
+          "first_qualified_wall_seconds": 91,
+          "first_qualified_cpu_seconds": 36.312164,
+          "turns": 20,
+          "model_requests": 20,
+          "tool_calls": 19,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 11.765657,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 1,
+              "logged_cost_usd": 0.0028572
+            },
+            {
+              "wall_seconds": 61,
+              "cpu_seconds": 19.937738,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 9,
+              "logged_cost_usd": 0.02121876
+            },
+            {
+              "wall_seconds": 91,
+              "cpu_seconds": 36.312164,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 15,
+              "logged_cost_usd": 0.0319341
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 5400,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "5d0bbe34ceaba26bcc80dfb922235c0d6e7112204f1b0b7fed0721318fe6f2db"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 120,
+          "checkpoint_count": 3,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 20,
+          "cost_coverage": 20,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "verilator": 13
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "hard"
         }
       ],
       "kind": "glimmer15-v1",
-      "planned": 32,
+      "planned": 48,
       "finding": "One attempt per task with Codex in the guest and OpenRouter routing. Costs use generation receipts."
     },
     {
