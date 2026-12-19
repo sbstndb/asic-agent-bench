@@ -2530,10 +2530,107 @@
           "finding": "DeepInfra via OpenRouter. FP8 requested, no provider fallback. Provider verified from generation receipts.",
           "inference_provider": "DeepInfra",
           "requested_quantization": "fp8"
+        },
+        {
+          "task": "tlm-dma",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 1441.08707,
+          "grader_wall_seconds": 6.967223647981882,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 155.52,
+          "cost_usd": 0.048828297,
+          "input_tokens": 4829458,
+          "cached_tokens": 4788608,
+          "output_tokens": 104580,
+          "first_qualified_wall_seconds": 604,
+          "first_qualified_cpu_seconds": 20.500938,
+          "turns": 60,
+          "model_requests": 60,
+          "tool_calls": 59,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 11.646761,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 4,
+              "logged_cost_usd": 0.000505686
+            },
+            {
+              "wall_seconds": 604,
+              "cpu_seconds": 20.500938,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 15,
+              "logged_cost_usd": 0.015462805
+            },
+            {
+              "wall_seconds": 1086,
+              "cpu_seconds": 52.720435,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 42,
+              "logged_cost_usd": 0.032380992
+            },
+            {
+              "wall_seconds": 1387,
+              "cpu_seconds": 86.947633,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 57,
+              "logged_cost_usd": 0.045912178
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 5400,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "5d0bbe34ceaba26bcc80dfb922235c0d6e7112204f1b0b7fed0721318fe6f2db"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 1464,
+          "checkpoint_count": 4,
+          "valid_checkpoints": 3,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 60,
+          "cost_coverage": 60,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "verilator": 20,
+            "g++": 2,
+            "iverilog": 1,
+            "yosys": 19
+          },
+          "nonzero_shell_results": 8,
+          "difficulty": "hard",
+          "finding": "DeepInfra via OpenRouter. FP8 requested, no provider fallback. Provider verified from generation receipts.",
+          "inference_provider": "DeepInfra",
+          "requested_quantization": "fp8"
         }
       ],
       "kind": "deepseek1214-v1",
-      "planned": 32,
+      "planned": 48,
       "finding": "OpenRouter automatic routing on the first 14 tasks. DeepInfra FP8 requested from scan-chain onwards, with provider fallback disabled."
     },
     {
