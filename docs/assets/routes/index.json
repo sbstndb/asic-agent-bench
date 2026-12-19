@@ -215,6 +215,24 @@
       "width": 37.385,
       "wire_um": 17571
     },
+    "deepseek1214-v1": {
+      "file": "rv32-mini-ppa-deepseek1214-v1.json",
+      "gds_sha256": "0065b3f220dea0a206f8bee1b3e58eca20b6adb842f635c4e1d4e6965a91aa13",
+      "height": 34.832,
+      "metal_pct": {
+        "M2": 14.19,
+        "M3": 10.8615,
+        "M4": 4.1373,
+        "M5": 4.6095,
+        "M6": 9.5531,
+        "M7": 0.1744
+      },
+      "sha256": "d3c927d52fc2d9a10bbc110e4a3f899e1d3f4a530cdb9bfd75db59412c872ecd",
+      "source": "archive",
+      "vias": 32825,
+      "width": 34.832,
+      "wire_um": 14716
+    },
     "inkling-hard-v1": {
       "file": "rv32-mini-ppa-inkling-hard-v1.json",
       "gds_sha256": "17759950516361848ec0966ef4857fa1e736a103e790966d37bc2be7c4cca272",
