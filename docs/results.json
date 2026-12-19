@@ -2665,6 +2665,98 @@
           },
           "nonzero_shell_results": 0,
           "difficulty": "hard"
+        },
+        {
+          "task": "tlm-tensor-codesign",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/meta/muse-glimmer-1.5",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 110.020106,
+          "grader_wall_seconds": 13.957970783114433,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 64.29,
+          "cost_usd": 0.04034656,
+          "input_tokens": 479644,
+          "cached_tokens": 457024,
+          "output_tokens": 12733,
+          "first_qualified_wall_seconds": 60,
+          "first_qualified_cpu_seconds": 15.995499,
+          "turns": 21,
+          "model_requests": 21,
+          "tool_calls": 20,
+          "trajectory": [
+            {
+              "wall_seconds": 30,
+              "cpu_seconds": 12.457235,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 1,
+              "logged_cost_usd": 0.0028146
+            },
+            {
+              "wall_seconds": 60,
+              "cpu_seconds": 15.995499,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 6,
+              "logged_cost_usd": 0.01337264
+            },
+            {
+              "wall_seconds": 90,
+              "cpu_seconds": 21.422653,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 15,
+              "logged_cost_usd": 0.02919664
+            },
+            {
+              "wall_seconds": 121,
+              "cpu_seconds": 38.07672,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 21,
+              "logged_cost_usd": 0.04034656
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 5400,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "b0cb117eaf977d629527806f98ad6eb5a5a68b7e3bdb849e718a2e5a3abcd0cf"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 143,
+          "checkpoint_count": 4,
+          "valid_checkpoints": 3,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 21,
+          "cost_coverage": 21,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "g++": 3,
+            "verilator": 9
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "hard"
         }
       ],
       "kind": "glimmer15-v1",
