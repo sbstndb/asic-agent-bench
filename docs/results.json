@@ -3308,6 +3308,261 @@
           },
           "nonzero_shell_results": 1,
           "difficulty": "hard"
+        },
+        {
+          "task": "sram-ecc",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/meta/muse-glimmer-1.5",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 44.385661,
+          "grader_wall_seconds": 0.4211834599263966,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 30.87,
+          "cost_usd": 0.019967,
+          "input_tokens": 193854,
+          "cached_tokens": 189440,
+          "output_tokens": 9221,
+          "first_qualified_wall_seconds": 61,
+          "first_qualified_cpu_seconds": 16.025035,
+          "turns": 12,
+          "model_requests": 12,
+          "tool_calls": 11,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 13.123203,
+              "qualified": false,
+              "quality": null,
+              "logged_requests": 3,
+              "logged_cost_usd": 0.00184888
+            },
+            {
+              "wall_seconds": 61,
+              "cpu_seconds": 16.025035,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 12,
+              "logged_cost_usd": 0.019967
+            },
+            {
+              "wall_seconds": 61,
+              "cpu_seconds": 16.118035,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 12,
+              "logged_cost_usd": 0.019967
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 7200,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "a2c8fe4751012275de5f600d475241811659a40ac3b89e665f7f64691a6ec0ba"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 70,
+          "checkpoint_count": 3,
+          "valid_checkpoints": 2,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 12,
+          "cost_coverage": 12,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "yosys": 2,
+            "iverilog": 4,
+            "verilator": 3,
+            "vvp": 3
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "hard"
+        },
+        {
+          "task": "formal-fifo",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/meta/muse-glimmer-1.5",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 26.1765,
+          "grader_wall_seconds": 0.42870066594332457,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 29.49,
+          "cost_usd": 0.01108308,
+          "input_tokens": 121158,
+          "cached_tokens": 112812,
+          "output_tokens": 3389,
+          "first_qualified_wall_seconds": 31,
+          "first_qualified_cpu_seconds": 13.228747,
+          "turns": 9,
+          "model_requests": 9,
+          "tool_calls": 8,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 13.228747,
+              "qualified": true,
+              "quality": 1,
+              "logged_requests": 3,
+              "logged_cost_usd": 0.00497932
+            }
+          ],
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 5400,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "7ae3306ac0a4146f8b8ed1a227590b0c0a9e2ec1913ad1a1cae80801252a5ec3"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 52,
+          "checkpoint_count": 1,
+          "valid_checkpoints": 1,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 9,
+          "cost_coverage": 9,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "yosys": 5
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "hard"
+        },
+        {
+          "task": "lean-booth",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/meta/muse-glimmer-1.5",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Grader failed",
+          "execution": "Completed",
+          "wall_seconds": 52.496025,
+          "grader_wall_seconds": 3.2466588439419866,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 42.25,
+          "cost_usd": 0.02019354,
+          "input_tokens": 236267,
+          "cached_tokens": 230016,
+          "output_tokens": 7598,
+          "first_qualified_wall_seconds": null,
+          "first_qualified_cpu_seconds": null,
+          "turns": 15,
+          "model_requests": 15,
+          "tool_calls": 14,
+          "trajectory": [
+            {
+              "wall_seconds": 31,
+              "cpu_seconds": 13.236959,
+              "qualified": false,
+              "quality": null,
+              "proved": 0,
+              "obligations": 3,
+              "verification_seconds": 0.3306468538939953,
+              "peak_rss_kib": 501892,
+              "best_proved": 0,
+              "logged_requests": 2,
+              "logged_cost_usd": 0.0035715
+            },
+            {
+              "wall_seconds": 61,
+              "cpu_seconds": 20.165678,
+              "qualified": false,
+              "quality": null,
+              "proved": 1,
+              "obligations": 3,
+              "verification_seconds": 0.3575248799752444,
+              "peak_rss_kib": 506876,
+              "best_proved": 1,
+              "logged_requests": 13,
+              "logged_cost_usd": 0.01787814
+            }
+          ],
+          "proof_progress": {
+            "final": {
+              "proved": 1,
+              "obligations": 3,
+              "verification_seconds": 2.943332166178152,
+              "peak_rss_kib": 486356
+            },
+            "first_observations": [
+              {
+                "proved": 1,
+                "wall_seconds": 61,
+                "cpu_seconds": 20.165678
+              }
+            ],
+            "regressions": 0,
+            "best_sampled": 1
+          },
+          "comparison": {
+            "vm": {
+              "acceleration": "kvm",
+              "cpu_model": "host",
+              "ram_mib": "4096",
+              "vcpus": "2"
+            },
+            "budget": {
+              "agent_seconds": 7200,
+              "cpu_seconds": null,
+              "checkpoint_seconds": 30
+            },
+            "eda_threads": 2,
+            "id": "33eb5494538d40a5405bfd551c4f6390a68a60a42b6bb372d2eb2308d4d3636f"
+          },
+          "metric_key": null,
+          "metric_reference": null,
+          "metric_label": "Verdict",
+          "metric_direction": "max",
+          "wall_seconds_including_export": 79,
+          "checkpoint_count": 2,
+          "valid_checkpoints": 0,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 15,
+          "cost_coverage": 15,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "lean": 14
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "hard"
         }
       ],
       "kind": "glimmer15-v1",
