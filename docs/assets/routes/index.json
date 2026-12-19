@@ -325,6 +325,24 @@
       "width": 82.0,
       "wire_um": 11221
     },
+    "deepseek1214-v1": {
+      "file": "tcm-macro-deepseek1214-v1.json",
+      "gds_sha256": "a12d5346c2723210691414419831731f09346c29e9dfa4f0bce3f67d272fae45",
+      "height": 66.0,
+      "metal_pct": {
+        "M2": 3.7587,
+        "M3": 0.8984,
+        "M4": 0.3196,
+        "M5": 5.0156,
+        "M6": 13.2561,
+        "M7": 0.0491
+      },
+      "sha256": "411e2770cb682d0dc97e619bf984cc0c1cad7dd07e0a37f34b1b36e714b2e6ff",
+      "source": "archive",
+      "vias": 11024,
+      "width": 82.0,
+      "wire_um": 12087
+    },
     "inkling-hard-v1": {
       "file": "tcm-macro-inkling-hard-v1.json",
       "gds_sha256": "aace83dd9a83f7044181ba3b648171180868411e660583bcd98c7fd6cd016fd1",
