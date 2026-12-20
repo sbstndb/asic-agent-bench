@@ -17,13 +17,17 @@ def load(path, expected):
                 if current in rows:
                     raise ValueError(f"{path}: duplicate {current}")
                 rows[current] = {}
+            elif match := re.fullmatch(r"P99 cycles=(\d+) samples=(\d+)\n", line):
+                if "p99" in rows[current] or not min(map(int, match.groups())):
+                    raise ValueError(f"{path}: invalid latency for {current}")
+                rows[current]["p99"] = int(match[1])
             elif match := re.fullmatch(r"(PASS|KERNEL) cycles=(\d+) requests=(\d+)\n", line):
                 kind, cycles, requests = match.groups()
                 row = rows[current]
                 if kind in row or not min(int(cycles), int(requests)):
                     raise ValueError(f"{path}: invalid data for {current}")
                 row[kind] = (int(cycles), int(requests))
-            elif line.startswith("- /suite/system.sv:") and "Verilog $finish" in line:
+            elif line.startswith("- ") and "system.sv:" in line and "Verilog $finish" in line:
                 rows[current]["finished"] = True
     if set(rows) != expected:
         raise ValueError(f"{path}: incomplete or unexpected workload list")

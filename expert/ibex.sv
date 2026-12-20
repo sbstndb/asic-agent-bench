@@ -15,8 +15,13 @@ module probe;
   int due[16], data[16];
   int head, tail, expected, count, cycles, redirects;
   logic held;
+  int pause_start, pause_length;
   logic [31:0] prior;
   initial begin
+    if ($value$plusargs("pause=%d",pause_start)) begin
+      if (!$value$plusargs("duration=%d",pause_length) || pause_length<1)
+        $fatal(1,"missing stall duration");
+    end
     for(int profile=0;profile<3;profile++) begin
       rst_n=0; redirect=0; ready=0; grant=0; rsp=0; target=0;
       repeat(4) @(negedge clk);
@@ -27,7 +32,7 @@ module probe;
           target=32'h1000+redirects*256;
           expected=target; redirects++;
         end
-        ready=!redirect && (profile==0 || cycles%9!=2);
+        ready=!redirect && !(cycles>=pause_start && cycles<pause_start+pause_length) && (profile==0 || cycles%9!=2);
         grant=profile==0 || cycles%7!=4;
         rsp=head<tail && due[head%16]==cycles;
         word_in=rsp ? data[head%16] : 0;

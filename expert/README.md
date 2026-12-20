@@ -53,28 +53,71 @@ diff -u expert/chisel/results.json /data/tracker/results.json
 Run `python3 expert/publish.py` to rebuild the web dataset from the three
 reviewed JSON files in this directory.
 
-## Ibex public pilot
+## Ibex public pilot v2
 
-The [agent brief](agent/instruction.md) includes the traffic cap and other
-performance limits. Package the pinned tree outside the repository. Send
-only the generated instruction and environment to the guest. Keep the
-reference experiments, scoring scripts and private validation on the
-controller. Never mount a host checkout or credentials into the workspace.
+The [brief](agent/instruction.md) specifies legal edits, bus semantics and the
+measurement window. Keep v1 calibration separate. The four archived candidates
+did not receive v2 feedback. No official scores can be inferred from them.
+
+Build the physical and SystemC images locally first. Use Clang/LLD 20.1.8 on
+the controller and an empty output directory outside the repository. The
+packager checks every upstream binary hash. Only send the generated instruction
+and environment to a disposable guest. Never mount host checkouts or credentials.
+The guest needs both local images at build time. Do not substitute a different
+harness image for the base when building the trusted replay image.
 
 ```sh
+make physical-image
 python3 expert/agent/package.py /data/expert-sources /data/public-ibex
-docker build --network=none -t ibex-public:dev /data/public-ibex/environment
+docker build --network=none -t ibex-public:v2 /data/public-ibex/environment
 python3 expert/agent/test_measure.py
-python3 expert/agent/replay.py ibex-public:dev /data/run/final
+python3 expert/agent/test_v2.py
 ```
 
-Inside the guest, run `./measure` and `./measure fetch`. Each row shows
-baseline and current cycles, accepted instruction requests and the integer
-request ceiling. A nonzero exit indicates a regression or a failed probe.
-The controller replay mounts only the candidate RTL into the trusted image
-and repeats both probes. This is diagnostic feedback. Inspect RTL changes,
-verify submission integrity and run independent qualification before scoring.
-No private holdout or physical signoff is included in this pilot.
+| Command in guest | Scope |
+| --- | --- |
+| `./measure check` | RTL file set, selected module headers and predictor wiring |
+| `./measure` | Nine small CPU cases |
+| `./measure fetch` | Three prefetch profiles |
+| `./measure stall` | Three profiles with 20 cycles of consumer backpressure |
+| `./measure programs` | 162 upstream cases plus 12 generated differential cases |
+| `./measure physical synth` | Yosys mapping with ASAP7, cached in /tmp per RTL digest |
+| `./measure physical floorplan` | ORFS floorplan with a 1 ns target. Later stages are optional |
+
+Each generated program uses 64 loop iterations, conditional branches and
+integer multiply, divide or remainder. An independent Python model supplies
+the expected accumulator after every operation. The simulator checks every
+store and the exact trace length. Variable instruction delays and grant
+stalls are deterministic per case. This is a partial differential check.
+It does not compare the full architectural state at every instruction.
+
+### Controller-only holdout
+
+Freeze once before evaluating any submission. Keep the directory private and
+record its digest, image ID, public input and controller revision with the
+campaign. Use the same frozen cases for all entries. Start by replaying the
+original source tree as the workspace, then use a clean, immutable snapshot
+of each final submission. A new freeze creates a separate experiment.
+
+```sh
+python3 expert/agent/freeze.py /data/private-v2 > /data/private-v2.sha256
+image=$(docker image inspect -f '{{.Id}}' ibex-public:v2)
+python3 expert/agent/replay.py "$image" /data/expert-sources \
+  --holdout /data/private-v2 --digest "$(cat /data/private-v2.sha256)"
+python3 expert/agent/replay.py "$image" /data/run/final \
+  --holdout /data/private-v2 --digest "$(cat /data/private-v2.sha256)"
+```
+
+The controller stages only regular submitted RTL files in a read-only mount.
+Without holdout arguments the replay is public-only. The private extension
+adds four distinct stall trials across three profiles and 16 generated
+programs at three delays. The pilot freeze commitment is
+`69c1ca7e1025c3e17c553f1f8f6160f05743b5a0feb36ba75b9e43de85a2056e`.
+Keep private logs out of the guest and public results. Isolate controller
+replays from untrusted submissions and inspect RTL changes for manipulation
+of simulation or parameter semantics. Static checks do not prove equivalence.
+Physical stages are separate from replay. Timing and area remain diagnostic
+until the routed baseline, resource budget and full workload suite qualify.
 
 ## Ibex upstream program regression
 
@@ -83,7 +126,7 @@ from the [pinned Ibex vendor directory](https://github.com/lowRISC/ibex/tree/b7d
 Credit goes to the Regents of the University of California and the RISC-V
 contributors. Build inputs retain their upstream license. Only our bare-metal
 adapter and measurements live here. These public programs do not belong in
-a secret holdout. The pilot guest does not receive this controller harness.
+a secret holdout. The v2 guest receives the public examples and their checks.
 
 Use Clang and LLD with the RISC-V target (tested with Ubuntu 20.1.8 of both
 tools), the SystemC image and a fresh output directory. Build once and share

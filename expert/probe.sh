@@ -22,7 +22,7 @@ cpu)
 ibex)
   verilator "${flags[@]}" --assert -Iibex/vendor/lowrisc_ip/ip/prim/rtl \
     ibex/rtl/ibex_fetch_fifo.sv ibex/rtl/ibex_prefetch_buffer.sv "$bench/ibex.sv"
-  /tmp/build/Vprobe ;;
+  /tmp/build/Vprobe "${@:2}" ;;
 gemmini)
   mkdir -p /tmp/include
   sed 's/^#define gemmini_fence().*/#define gemmini_fence() ((void)0)/' gemmini-rocc-tests/include/gemmini.h >/tmp/include/gemmini.h

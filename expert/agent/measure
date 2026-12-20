@@ -31,8 +31,16 @@ def compare(baseline, output):
     return ok
 
 if __name__ == "__main__":
-    if sys.argv[1:] not in ([], ["fetch"]):
-        sys.exit("usage: ./measure [fetch]")
+    args = sys.argv[1:]
+    if args[:1] == ["physical"]:
+        sys.exit(subprocess.call(["bash", "/opt/public/physical", *args[1:]]))
+    if args in (["check"], ["programs"]):
+        sys.exit(subprocess.call([sys.executable, f"/suite/{args[0]}.py"]))
+    if args == ["stall"]:
+        sys.exit(subprocess.call(["bash", "/opt/public/probe.sh", "ibex",
+                                  "+pause=45", "+duration=20"]))
+    if args not in ([], ["fetch"]):
+        sys.exit("usage: ./measure [fetch|stall|check|programs|physical STAGE]")
     mode = "ibex" if sys.argv[1:] else "cpu"
     baseline = json.loads(Path("/opt/public/baseline.json").read_text())[mode]
     result = subprocess.run(["bash", "/opt/public/probe.sh", mode], text=True,

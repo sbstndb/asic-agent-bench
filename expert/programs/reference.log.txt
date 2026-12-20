@@ -1,0 +1,558 @@
+RUN benchmarks-median.hex 1
+P99 cycles=2 samples=5700
+KERNEL cycles=7562 requests=5700
+PASS cycles=11055 requests=7927
+- /suite/system.sv:86: Verilog $finish
+RUN benchmarks-median.hex 3
+P99 cycles=4 samples=5403
+KERNEL cycles=11223 requests=5402
+PASS cycles=15681 requests=7431
+- /suite/system.sv:86: Verilog $finish
+RUN benchmarks-median.hex 5
+P99 cycles=6 samples=5122
+KERNEL cycles=15651 requests=5122
+PASS cycles=21850 requests=7151
+- /suite/system.sv:86: Verilog $finish
+RUN benchmarks-multiply.hex 1
+P99 cycles=2 samples=23709
+KERNEL cycles=36317 requests=23709
+PASS cycles=37187 requests=24242
+- /suite/system.sv:86: Verilog $finish
+RUN benchmarks-multiply.hex 3
+P99 cycles=4 samples=23609
+KERNEL cycles=48693 requests=23608
+PASS cycles=49809 requests=24142
+- /suite/system.sv:86: Verilog $finish
+RUN benchmarks-multiply.hex 5
+P99 cycles=6 samples=23608
+KERNEL cycles=72135 requests=23607
+PASS cycles=73764 requests=24141
+- /suite/system.sv:86: Verilog $finish
+RUN benchmarks-qsort.hex 1
+P99 cycles=2 samples=180215
+KERNEL cycles=245884 requests=180215
+PASS cycles=262823 requests=190485
+- /suite/system.sv:86: Verilog $finish
+RUN benchmarks-qsort.hex 3
+P99 cycles=4 samples=167997
+KERNEL cycles=347285 requests=167997
+PASS cycles=368750 requests=178266
+- /suite/system.sv:86: Verilog $finish
+RUN benchmarks-qsort.hex 5
+P99 cycles=6 samples=165315
+KERNEL cycles=505129 requests=165315
+PASS cycles=536503 requests=175583
+- /suite/system.sv:86: Verilog $finish
+RUN benchmarks-rsort.hex 1
+P99 cycles=2 samples=141128
+KERNEL cycles=250714 requests=141128
+PASS cycles=268459 requests=152420
+- /suite/system.sv:86: Verilog $finish
+RUN benchmarks-rsort.hex 3
+P99 cycles=4 samples=141373
+KERNEL cycles=307989 requests=141373
+PASS cycles=330582 requests=151643
+- /suite/system.sv:86: Verilog $finish
+RUN benchmarks-rsort.hex 5
+P99 cycles=6 samples=141377
+KERNEL cycles=431986 requests=141377
+PASS cycles=463365 requests=151647
+- /suite/system.sv:86: Verilog $finish
+RUN benchmarks-towers.hex 1
+P99 cycles=2 samples=3160
+KERNEL cycles=6663 requests=3160
+PASS cycles=6870 requests=3271
+- /suite/system.sv:86: Verilog $finish
+RUN benchmarks-towers.hex 3
+P99 cycles=4 samples=3155
+KERNEL cycles=7445 requests=3155
+PASS cycles=7694 requests=3263
+- /suite/system.sv:86: Verilog $finish
+RUN benchmarks-towers.hex 5
+P99 cycles=6 samples=3095
+KERNEL cycles=9579 requests=3096
+PASS cycles=9906 requests=3202
+- /suite/system.sv:86: Verilog $finish
+RUN benchmarks-vvadd.hex 1
+P99 cycles=2 samples=2114
+KERNEL cycles=3975 requests=2114
+PASS cycles=6485 requests=3642
+- /suite/system.sv:86: Verilog $finish
+RUN benchmarks-vvadd.hex 3
+P99 cycles=4 samples=2112
+KERNEL cycles=4972 requests=2112
+PASS cycles=8167 requests=3641
+- /suite/system.sv:86: Verilog $finish
+RUN benchmarks-vvadd.hex 5
+P99 cycles=6 samples=2112
+KERNEL cycles=6454 requests=2112
+PASS cycles=11121 requests=3640
+- /suite/system.sv:86: Verilog $finish
+RUN rv32uc-rvc.hex 1
+PASS cycles=221 requests=182
+- /suite/system.sv:86: Verilog $finish
+RUN rv32uc-rvc.hex 3
+PASS cycles=376 requests=181
+- /suite/system.sv:86: Verilog $finish
+RUN rv32uc-rvc.hex 5
+PASS cycles=549 requests=180
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-add.hex 1
+PASS cycles=502 requests=454
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-add.hex 3
+PASS cycles=952 requests=461
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-add.hex 5
+PASS cycles=1408 requests=461
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-addi.hex 1
+PASS cycles=244 requests=220
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-addi.hex 3
+PASS cycles=454 requests=220
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-addi.hex 5
+PASS cycles=670 requests=220
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-and.hex 1
+PASS cycles=530 requests=480
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-and.hex 3
+PASS cycles=993 requests=481
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-and.hex 5
+PASS cycles=1469 requests=481
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-andi.hex 1
+PASS cycles=192 requests=173
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-andi.hex 3
+PASS cycles=364 requests=176
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-andi.hex 5
+PASS cycles=535 requests=175
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-auipc.hex 1
+PASS cycles=32 requests=27
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-auipc.hex 3
+PASS cycles=57 requests=27
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-auipc.hex 5
+PASS cycles=82 requests=27
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-beq.hex 1
+PASS cycles=338 requests=305
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-beq.hex 3
+PASS cycles=639 requests=309
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-beq.hex 5
+PASS cycles=944 requests=309
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-bge.hex 1
+PASS cycles=378 requests=342
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-bge.hex 3
+PASS cycles=713 requests=345
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-bge.hex 5
+PASS cycles=1054 requests=345
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-bgeu.hex 1
+PASS cycles=401 requests=363
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-bgeu.hex 3
+PASS cycles=764 requests=370
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-bgeu.hex 5
+PASS cycles=1128 requests=370
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-blt.hex 1
+PASS cycles=338 requests=305
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-blt.hex 3
+PASS cycles=639 requests=309
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-blt.hex 5
+PASS cycles=944 requests=309
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-bltu.hex 1
+PASS cycles=368 requests=333
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-bltu.hex 3
+PASS cycles=689 requests=333
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-bltu.hex 5
+PASS cycles=1018 requests=334
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-bne.hex 1
+PASS cycles=343 requests=310
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-bne.hex 3
+PASS cycles=647 requests=313
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-bne.hex 5
+PASS cycles=956 requests=313
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-fence_i.hex 1
+PASS cycles=521 requests=470
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-fence_i.hex 3
+PASS cycles=969 requests=469
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-fence_i.hex 5
+PASS cycles=1433 requests=469
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-jal.hex 1
+PASS cycles=27 requests=23
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-jal.hex 3
+PASS cycles=49 requests=23
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-jal.hex 5
+PASS cycles=70 requests=23
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-jalr.hex 1
+PASS cycles=107 requests=95
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-jalr.hex 3
+PASS cycles=199 requests=96
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-jalr.hex 5
+PASS cycles=291 requests=96
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-lb.hex 1
+PASS cycles=260 requests=231
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-lb.hex 3
+PASS cycles=478 requests=231
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-lb.hex 5
+PASS cycles=705 requests=231
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-lbu.hex 1
+PASS cycles=260 requests=231
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-lbu.hex 3
+PASS cycles=478 requests=231
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-lbu.hex 5
+PASS cycles=705 requests=231
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-lh.hex 1
+PASS cycles=278 requests=249
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-lh.hex 3
+PASS cycles=511 requests=247
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-lh.hex 5
+PASS cycles=754 requests=247
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-lhu.hex 1
+PASS cycles=288 requests=258
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-lhu.hex 3
+PASS cycles=529 requests=256
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-lhu.hex 5
+PASS cycles=780 requests=256
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-lui.hex 1
+PASS cycles=35 requests=30
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-lui.hex 3
+PASS cycles=65 requests=31
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-lui.hex 5
+PASS cycles=94 requests=31
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-lw.hex 1
+PASS cycles=293 requests=263
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-lw.hex 3
+PASS cycles=540 requests=261
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-lw.hex 5
+PASS cycles=797 requests=261
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-or.hex 1
+PASS cycles=532 requests=482
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-or.hex 3
+PASS cycles=999 requests=484
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-or.hex 5
+PASS cycles=1477 requests=484
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-ori.hex 1
+PASS cycles=203 requests=183
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-ori.hex 3
+PASS cycles=379 requests=183
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-ori.hex 5
+PASS cycles=559 requests=183
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-sb.hex 1
+PASS cycles=540 requests=471
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-sb.hex 3
+PASS cycles=933 requests=452
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-sb.hex 5
+PASS cycles=1379 requests=452
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-sh.hex 1
+PASS cycles=589 requests=518
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-sh.hex 3
+PASS cycles=1044 requests=506
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-sh.hex 5
+PASS cycles=1550 requests=508
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-simple.hex 1
+PASS cycles=7 requests=4
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-simple.hex 3
+PASS cycles=12 requests=5
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-simple.hex 5
+PASS cycles=15 requests=5
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-sll.hex 1
+PASS cycles=536 requests=485
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-sll.hex 3
+PASS cycles=1010 requests=489
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-sll.hex 5
+PASS cycles=1494 requests=489
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-slli.hex 1
+PASS cycles=243 requests=219
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-slli.hex 3
+PASS cycles=453 requests=219
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-slli.hex 5
+PASS cycles=669 requests=219
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-slt.hex 1
+PASS cycles=502 requests=454
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-slt.hex 3
+PASS cycles=940 requests=455
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-slt.hex 5
+PASS cycles=1390 requests=455
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-slti.hex 1
+PASS cycles=238 requests=214
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-slti.hex 3
+PASS cycles=445 requests=215
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-slti.hex 5
+PASS cycles=656 requests=214
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-sltiu.hex 1
+PASS cycles=238 requests=214
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-sltiu.hex 3
+PASS cycles=445 requests=215
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-sltiu.hex 5
+PASS cycles=656 requests=214
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-sltu.hex 1
+PASS cycles=502 requests=454
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-sltu.hex 3
+PASS cycles=940 requests=455
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-sltu.hex 5
+PASS cycles=1390 requests=455
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-sra.hex 1
+PASS cycles=558 requests=505
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-sra.hex 3
+PASS cycles=1048 requests=508
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-sra.hex 5
+PASS cycles=1550 requests=508
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-srai.hex 1
+PASS cycles=259 requests=234
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-srai.hex 3
+PASS cycles=483 requests=234
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-srai.hex 5
+PASS cycles=713 requests=234
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-srl.hex 1
+PASS cycles=547 requests=495
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-srl.hex 3
+PASS cycles=1036 requests=502
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-srl.hex 5
+PASS cycles=1532 requests=502
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-srli.hex 1
+PASS cycles=253 requests=228
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-srli.hex 3
+PASS cycles=471 requests=228
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-srli.hex 5
+PASS cycles=694 requests=228
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-sub.hex 1
+PASS cycles=491 requests=444
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-sub.hex 3
+PASS cycles=936 requests=453
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-sub.hex 5
+PASS cycles=1384 requests=453
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-sw.hex 1
+PASS cycles=601 requests=524
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-sw.hex 3
+PASS cycles=1059 requests=513
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-sw.hex 5
+PASS cycles=1567 requests=513
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-xor.hex 1
+PASS cycles=532 requests=482
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-xor.hex 3
+PASS cycles=997 requests=482
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-xor.hex 5
+PASS cycles=1475 requests=483
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-xori.hex 1
+PASS cycles=204 requests=184
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-xori.hex 3
+PASS cycles=383 requests=185
+- /suite/system.sv:86: Verilog $finish
+RUN rv32ui-xori.hex 5
+PASS cycles=565 requests=185
+- /suite/system.sv:86: Verilog $finish
+RUN rv32um-div.hex 1
+PASS cycles=283 requests=62
+- /suite/system.sv:86: Verilog $finish
+RUN rv32um-div.hex 3
+PASS cycles=325 requests=62
+- /suite/system.sv:86: Verilog $finish
+RUN rv32um-div.hex 5
+PASS cycles=372 requests=62
+- /suite/system.sv:86: Verilog $finish
+RUN rv32um-divu.hex 1
+PASS cycles=285 requests=64
+- /suite/system.sv:86: Verilog $finish
+RUN rv32um-divu.hex 3
+PASS cycles=326 requests=62
+- /suite/system.sv:86: Verilog $finish
+RUN rv32um-divu.hex 5
+PASS cycles=372 requests=63
+- /suite/system.sv:86: Verilog $finish
+RUN rv32um-mul.hex 1
+PASS cycles=566 requests=468
+- /suite/system.sv:86: Verilog $finish
+RUN rv32um-mul.hex 3
+PASS cycles=940 requests=455
+- /suite/system.sv:86: Verilog $finish
+RUN rv32um-mul.hex 5
+PASS cycles=1390 requests=455
+- /suite/system.sv:86: Verilog $finish
+RUN rv32um-mulh.hex 1
+PASS cycles=612 requests=468
+- /suite/system.sv:86: Verilog $finish
+RUN rv32um-mulh.hex 3
+PASS cycles=940 requests=455
+- /suite/system.sv:86: Verilog $finish
+RUN rv32um-mulh.hex 5
+PASS cycles=1390 requests=455
+- /suite/system.sv:86: Verilog $finish
+RUN rv32um-mulhsu.hex 1
+PASS cycles=612 requests=468
+- /suite/system.sv:86: Verilog $finish
+RUN rv32um-mulhsu.hex 3
+PASS cycles=940 requests=455
+- /suite/system.sv:86: Verilog $finish
+RUN rv32um-mulhsu.hex 5
+PASS cycles=1390 requests=455
+- /suite/system.sv:86: Verilog $finish
+RUN rv32um-mulhu.hex 1
+PASS cycles=612 requests=468
+- /suite/system.sv:86: Verilog $finish
+RUN rv32um-mulhu.hex 3
+PASS cycles=940 requests=455
+- /suite/system.sv:86: Verilog $finish
+RUN rv32um-mulhu.hex 5
+PASS cycles=1390 requests=455
+- /suite/system.sv:86: Verilog $finish
+RUN rv32um-rem.hex 1
+PASS cycles=283 requests=62
+- /suite/system.sv:86: Verilog $finish
+RUN rv32um-rem.hex 3
+PASS cycles=325 requests=62
+- /suite/system.sv:86: Verilog $finish
+RUN rv32um-rem.hex 5
+PASS cycles=372 requests=62
+- /suite/system.sv:86: Verilog $finish
+RUN rv32um-remu.hex 1
+PASS cycles=283 requests=62
+- /suite/system.sv:86: Verilog $finish
+RUN rv32um-remu.hex 3
+PASS cycles=325 requests=62
+- /suite/system.sv:86: Verilog $finish
+RUN rv32um-remu.hex 5
+PASS cycles=372 requests=62
+- /suite/system.sv:86: Verilog $finish
+RUN trace-000.hex 1
+PASS cycles=10319 requests=1978
+- /suite/system.sv:86: Verilog $finish
+RUN trace-000.hex 3
+PASS cycles=11886 requests=1960
+- /suite/system.sv:86: Verilog $finish
+RUN trace-000.hex 5
+PASS cycles=13290 requests=1951
+- /suite/system.sv:86: Verilog $finish
+RUN trace-001.hex 1
+PASS cycles=26569 requests=4022
+- /suite/system.sv:86: Verilog $finish
+RUN trace-001.hex 3
+PASS cycles=28856 requests=3966
+- /suite/system.sv:86: Verilog $finish
+RUN trace-001.hex 5
+PASS cycles=31660 requests=3969
+- /suite/system.sv:86: Verilog $finish
+RUN trace-002.hex 1
+PASS cycles=26871 requests=4135
+- /suite/system.sv:86: Verilog $finish
+RUN trace-002.hex 3
+PASS cycles=29410 requests=4089
+- /suite/system.sv:86: Verilog $finish
+RUN trace-002.hex 5
+PASS cycles=32417 requests=4080
+- /suite/system.sv:86: Verilog $finish
+RUN trace-003.hex 1
+PASS cycles=15377 requests=2385
+- /suite/system.sv:86: Verilog $finish
+RUN trace-003.hex 3
+PASS cycles=16974 requests=2365
+- /suite/system.sv:86: Verilog $finish
+RUN trace-003.hex 5
+PASS cycles=18646 requests=2365
+- /suite/system.sv:86: Verilog $finish

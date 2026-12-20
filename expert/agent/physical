@@ -1,0 +1,10 @@
+#!/bin/bash
+set -eu
+stage=${1:-synth}
+case "$stage" in synth|floorplan|place|grt|route|finish) ;; *) exit 2 ;; esac
+# Reuse intermediates only for identical RTL.
+key=$(cd /workspace/ibex/rtl && sha256sum * | sha256sum | cut -d' ' -f1)
+work=/tmp/ppa-$key
+mkdir -p "$work"
+echo "ASAP7 $stage at $work"
+exec make -C "$ORFS_FLOW" DESIGN_CONFIG=/bench/physical/config.mk WORK_HOME="$work" NUM_CORES=2 "$stage"
