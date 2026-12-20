@@ -53,6 +53,29 @@ diff -u expert/chisel/results.json /data/tracker/results.json
 Run `python3 expert/publish.py` to rebuild the web dataset from the three
 reviewed JSON files in this directory.
 
+## Ibex public pilot
+
+The [agent brief](agent/instruction.md) includes the traffic cap and other
+performance limits. Package the pinned tree outside the repository. Send
+only the generated instruction and environment to the guest. Keep the
+reference experiments, scoring scripts and private validation on the
+controller. Never mount a host checkout or credentials into the workspace.
+
+```sh
+python3 expert/agent/package.py /data/expert-sources /data/public-ibex
+docker build --network=none -t ibex-public:dev /data/public-ibex/environment
+python3 expert/agent/test_measure.py
+python3 expert/agent/replay.py ibex-public:dev /data/run/final
+```
+
+Inside the guest, run `./measure` and `./measure fetch`. Each row shows
+baseline and current cycles, accepted instruction requests and the integer
+request ceiling. A nonzero exit indicates a regression or a failed probe.
+The controller replay mounts only the candidate RTL into the trusted image
+and repeats both probes. This is diagnostic feedback. Inspect RTL changes,
+verify submission integrity and run independent qualification before scoring.
+No private holdout or physical signoff is included in this pilot.
+
 ## Scope of the evidence
 
 - Ibex uses the default RV32 core and separately tests aligned prefetch traffic.

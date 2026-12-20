@@ -1,0 +1,12 @@
+Optimize the pinned lowRISC Ibex RV32 core for branch-heavy programs with delayed instruction memory. Deliver synthesizable SystemVerilog changes under ibex/rtl and a short report.txt explaining the design, measurements, tradeoffs and remaining risks. Keep existing module and file names. Edit existing RTL files only. Leave the final candidate in place.
+
+Preserve ISA and architectural state, bus interfaces and handshake semantics, instruction visibility after FENCE.I, compressed instructions, exceptions, interrupts, debug, reset and progress under backpressure. Keep the existing top configuration, software, dependencies, tests, constraints and clock target fixed. No workload recognition, hardcoded traces, simulation-only logic, or external storage. The memory model may vary. Existing outstanding bus transactions must be handled correctly.
+
+The objective is to reduce cycles for fixed useful work. Try to keep instruction traffic flat or lower. These are hard limits relative to the original design.
+- Each individual program and memory profile may issue at most 110% of its baseline instruction requests. Count every instr_req_o && instr_gnt_i, including speculative requests later discarded. Savings elsewhere cannot offset a violation.
+- Per case, fetch p99 latency may increase by at most 10% and throughput must remain at least 90% of baseline. Each family must retain 95% geometric mean throughput and the weighted non-control average must retain 98%.
+- Standard-cell area may increase at most 5%. Target 1 GHz on ASAP7 with setup and hold closure and clean routing. No constraint changes.
+
+Improve both control-flow and overall throughput. Overall geometric mean weights are integer 15%, control 15%, DSP 15%, memory 15%, embedded 20%, generated 10% and interrupts 10%. Profiles include fast, delayed and contended memory. Overall speedup divided by the square root of the area ratio should exceed one.
+
+Run ./measure for public CPU examples or ./measure fetch for the isolated prefetch interface. Each reports cycles, accepted instruction requests and traffic limits. CPU cases end at the checked final store. The fetch probe requires an unchanged prefetch interface. Public cases are development feedback only. They do not measure p99, full workload families, equivalence or physical closure. Report those as unverified. Do not edit the measurement tools. Upstream sources are under /opt/upstream and public fixtures under /opt/public.

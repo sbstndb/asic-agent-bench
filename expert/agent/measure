@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Public feedback for a development VM. Never used to award a score."""
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+def compare(baseline, output):
+    def records(lines):
+        rows = {}
+        for line in lines:
+            if not line.startswith(("CPU workload=", "Ibex profile=")):
+                continue
+            key, cycles, requests = re.split(r" cycles=| requests=", line)
+            if key in rows:
+                raise ValueError(f"duplicate case {key}")
+            rows[key] = int(cycles), int(requests.split()[0])
+        return rows
+    ref, new = records(baseline), records(output)
+    if not ref or ref.keys() != new.keys():
+        raise ValueError("Incomplete or unexpected profiles")
+    ok = True
+    for name, (cycles, requests) in ref.items():
+        c, r = new[name]
+        limit = requests * 11 // 10
+        valid = r <= limit and 10 * cycles >= 9 * c and c > 0 and r > 0
+        ok &= valid
+        print(f"{name} cycles {cycles}->{c} requests {requests}->{r} max {limit}",
+              "within sample limits" if valid else "REGRESSION")
+    return ok
+
+if __name__ == "__main__":
+    if sys.argv[1:] not in ([], ["fetch"]):
+        sys.exit("usage: ./measure [fetch]")
+    mode = "ibex" if sys.argv[1:] else "cpu"
+    baseline = json.loads(Path("/opt/public/baseline.json").read_text())[mode]
+    result = subprocess.run(["bash", "/opt/public/probe.sh", mode], text=True,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    if result.returncode:
+        sys.exit(result.stdout[-3500:])
+    if not compare(baseline, result.stdout.splitlines()):
+        sys.exit(1)
