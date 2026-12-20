@@ -3145,8 +3145,8 @@
           "cost_coverage": 9,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "verilator": 3,
             "iverilog": 5,
+            "verilator": 3,
             "yosys": 5,
             "vvp": 3
           },
@@ -3231,8 +3231,8 @@
           "cost_coverage": 11,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "verilator": 4,
             "iverilog": 4,
+            "verilator": 4,
             "yosys": 4,
             "vvp": 3
           },
@@ -3301,8 +3301,8 @@
           "cost_coverage": 7,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "verilator": 2,
             "iverilog": 3,
+            "verilator": 2,
             "yosys": 1,
             "vvp": 2
           },
@@ -3387,8 +3387,8 @@
           "cost_coverage": 12,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "verilator": 3,
             "iverilog": 4,
+            "verilator": 3,
             "yosys": 2,
             "vvp": 3
           },
@@ -3634,10 +3634,10 @@
           "cost_coverage": 39,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
-            "make": 10,
             "yosys": 2,
-            "verilator": 1,
+            "make": 10,
             "iverilog": 4,
+            "verilator": 1,
             "vvp": 4
           },
           "nonzero_shell_results": 0,
@@ -3951,9 +3951,9 @@
           "cost_coverage": 38,
           "cost_source": "OpenRouter generation receipts",
           "tool_mentions": {
+            "openroad": 1,
             "verilator": 2,
             "yosys": 1,
-            "openroad": 1,
             "iverilog": 6,
             "vvp": 5,
             "make": 1
@@ -3964,6 +3964,60 @@
             "area_um2": 947.015,
             "setup_ps": 2517.58,
             "hold_ps": 34.0748,
+            "drc_errors": 0.0
+          }
+        },
+        {
+          "task": "tcm-macro",
+          "harness": "codex",
+          "harness_version": "0.177.1",
+          "model": "openrouter/meta/muse-glimmer-1.5",
+          "provider": "openrouter",
+          "repeat": 1,
+          "verdict": "Valid",
+          "execution": "Completed",
+          "wall_seconds": 145.566378,
+          "grader_wall_seconds": 98.12088616890833,
+          "helper_route_attempts": null,
+          "helper_route_attempts_without_end": null,
+          "helper_route_wall_seconds": null,
+          "cpu_seconds": 192.52,
+          "cost_usd": 0.02945562,
+          "input_tokens": 343562,
+          "cached_tokens": 320373,
+          "output_tokens": 8070,
+          "first_qualified_wall_seconds": null,
+          "first_qualified_cpu_seconds": null,
+          "turns": 16,
+          "model_requests": 16,
+          "tool_calls": 15,
+          "trajectory": [],
+          "comparison": null,
+          "metric_key": "finish__design__instance__area__stdcell",
+          "metric_reference": 150.043,
+          "metric_label": "Standard-cell area (µm²)",
+          "metric_direction": "min",
+          "wall_seconds_including_export": 175,
+          "checkpoint_count": 0,
+          "valid_checkpoints": 0,
+          "observed_regressions": 0,
+          "native_turns": 1,
+          "provider_requests": 16,
+          "cost_coverage": 16,
+          "cost_source": "OpenRouter generation receipts",
+          "tool_mentions": {
+            "iverilog": 3,
+            "openroad": 1,
+            "verilator": 1,
+            "yosys": 1,
+            "vvp": 2
+          },
+          "nonzero_shell_results": 0,
+          "difficulty": "hard",
+          "physical_result": {
+            "area_um2": 127.021,
+            "setup_ps": 3363.97,
+            "hold_ps": 48.4758,
             "drc_errors": 0.0
           }
         }
