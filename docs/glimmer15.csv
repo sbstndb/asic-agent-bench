@@ -45,3 +45,4 @@ formal-fifo,hard,Completed,,Valid,0.01108308,31,26.1765,52,29.49,8,1,1,0,121158,
 lean-booth,hard,Completed,,Grader failed,0.02019354,,52.496025,79,42.25,14,2,0,0,236267,230016,7598,1,15,15,15,,,,,
 posteda-adder-area,hard,Completed,,Valid,0.07499446,,491.111838,517,524.61,38,2,0,0,1289906,1267219,14583,1,39,39,39,37.0769,26.6874,233.257,0.0,
 ppa-gcd,hard,Trial failed,,Valid,0.0924286,,3440.007982,3530,4289.78,49,19,0,0,1568246,1510480,12233,1,50,50,50,50.7967,-39.0726,47.2779,0.0,The agent submitted candidate.json before guest disk exhaustion interrupted Harbor cleanup. The independent grader passed the final configuration. Setup slack improved against the reference but remained negative.
+rv32-mini-ppa,hard,Completed,,Valid,0.22696886,361,2004.842867,2046,3150.11,37,4,3,0,1325840,747809,19706,1,38,38,38,947.015,2517.58,34.0748,0.0,
