@@ -1,0 +1,70 @@
+{
+  "revisions": {
+    "ibex": [
+      "lowRISC/ibex",
+      "b7dbf47a631d6b6485e3a06a8183d33dfc26c5d7"
+    ],
+    "axi": [
+      "pulp-platform/axi",
+      "5210dd43453c63c596d5bad32c4e751dec1396e3"
+    ],
+    "common_cells": [
+      "pulp-platform/common_cells",
+      "db42769334b4589b4b3fc671b34513bdb98be565"
+    ],
+    "tech_cells_generic": [
+      "pulp-platform/tech_cells_generic",
+      "55cb54513e2d426be5992d311cb9d5dbcad10c78"
+    ],
+    "gemmini": [
+      "ucb-bar/gemmini",
+      "27e74cd9b676e24a904fd876fd841a81a9c9f429"
+    ],
+    "gemmini-rocc-tests": [
+      "ucb-bar/gemmini-rocc-tests",
+      "a8e1f335b223085c8438c61d2f5b7351068df7c2"
+    ],
+    "chipyard": [
+      "ucb-bar/chipyard",
+      "e02074414158c85059c1dcb231ff2f8941254b9a"
+    ]
+  },
+  "image": "sha256:a41dbaec6a62de25cd0738092b9fc73adcd0a8df72bc914c41faa5942ca2f146",
+  "probes": {
+    "gemmini": [
+      "Gemmini 1x256x256 commands=11 blocks=1 useful/padded=0.0625",
+      "Gemmini 2x256x256 commands=11 blocks=1 useful/padded=0.1250",
+      "Gemmini 4x256x256 commands=11 blocks=1 useful/padded=0.2500",
+      "Gemmini 8x256x256 commands=11 blocks=1 useful/padded=0.5000",
+      "Gemmini 16x256x256 commands=11 blocks=1 useful/padded=1.0000",
+      "Gemmini 64x256x256 commands=17 blocks=2 useful/padded=1.0000",
+      "Gemmini 128x128x128 commands=29 blocks=4 useful/padded=1.0000",
+      "Gemmini 64x256x32 commands=17 blocks=2 useful/padded=1.0000",
+      "Gemmini 127x93x65 commands=17 blocks=2 useful/padded=0.7810"
+    ],
+    "ibex": [
+      "Ibex profile=0 fetched=4096 cycles=4097 requests=4097",
+      "Ibex profile=1 fetched=4096 cycles=14334 requests=4096",
+      "Ibex profile=2 fetched=4096 cycles=16511 requests=4718"
+    ],
+    "cpu": [
+      "CPU latency=1 cycles=1413 requests=1283 sum=32896",
+      "CPU latency=3 cycles=2647 requests=1282 sum=32896",
+      "CPU latency=5 cycles=3920 requests=1283 sum=32896"
+    ],
+    "axi": [
+      "AXI hot=0 responses=2048 cycles=1056 p99=5",
+      "AXI hot=1 responses=2048 cycles=4227 p99=17"
+    ],
+    "ibex_three_requests": [
+      "Ibex profile=0 fetched=4096 cycles=4097 requests=4097",
+      "Ibex profile=1 fetched=4096 cycles=9559 requests=4098",
+      "Ibex profile=2 fetched=4096 cycles=10980 requests=4707"
+    ],
+    "cpu_three_requests": [
+      "CPU latency=1 cycles=1413 requests=1283 sum=32896",
+      "CPU latency=3 cycles=2118 requests=1539 sum=32896",
+      "CPU latency=5 cycles=3134 requests=1539 sum=32896"
+    ]
+  }
+}

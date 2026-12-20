@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optimizing existing designs · ASIC Agent Bench</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="experiments.css">
+  <script defer src="experiments.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="./"><img src="assets/logo.png" width="34" height="34" alt="">ASIC Agent Bench</a>
+  <nav aria-label="Projects"><a href="#ibex">Ibex</a><a href="#axi">PULP AXI</a><a href="#gemmini">Gemmini</a><a href="#protocol">Scoring</a></nav>
+</div></header>
+<main class="wrap lab">
+  <p class="label">Experimental suite &nbsp; / &nbsp; Development measurements</p>
+  <h1>Optimizing existing designs</h1>
+  <p class="intro">Can an agent improve a working design without slowing down its other workloads? Three pinned projects put that trade-off to the test.</p>
+  <p>These are public engineering probes. No agent scores have been issued. Each challenge still needs private workload coverage, physical qualification and a demonstrated improvement within budget.</p>
+  <section id="ibex">
+    <div><p class="label">01 &nbsp; / &nbsp; CPU · RTL simulation</p>
+    <h2>Ibex</h2>
+    <p>Reduce execution time on branch-heavy code under delayed instruction fetch. Preserve the ISA, software, bus interfaces and the existing interrupt and exception behaviour. Keep the clock period fixed and added standard-cell area within 5%.</p>
+    <p>Run integer, control, DSP, memory, embedded, generated and interrupt workloads across fast, delayed and contended memory. Measure total cycles, bus requests and tail latency per fixed program.</p>
+    <a href="https://github.com/lowRISC/ibex/tree/b7dbf47a631d6b6485e3a06a8183d33dfc26c5d7">lowRISC contributors · b7dbf47 · Apache 2.0 ↗</a></div>
+    <figure>
+      <h3>Faster loop, more fetch traffic</h3>
+      <p>Instruction response latency in cycles</p>
+      <div class="switch" aria-label="Memory latency" role="group">
+        <button aria-pressed="false">1</button><button aria-pressed="false">3</button><button aria-pressed="true">5</button>
+      </div>
+      <div id="ibex-data" aria-live="polite"></div>
+      <figcaption>Verilator simulation of <code>ibex_top</code>. Sum 1 through 256 and check the final store of 32,896. The only RTL edit increases the prefetch request limit from two to three. Every eleventh cycle withholds the grant. The test stops at store acceptance.</figcaption>
+    </figure>
+  </section>
+  <section id="axi">
+    <div><p class="label">02 &nbsp; / &nbsp; Interconnect · RTL simulation</p>
+    <h2>PULP AXI</h2>
+    <p>Reduce completion latency under static and shifting hotspots and mixed CPU/DMA traffic. Preserve useful bandwidth on conflict-free traces, AXI ordering and fair service. Keep the 8×8 topology, 64-bit data ports, transaction limits and address map fixed.</p>
+    <p>Exercise uniform, conflict-free, hotspot, moving hotspot, DMA, CPU, mixed and stalled traffic from 10% to 120% offered load. Count from first offer through final response, including backpressure and drain.</p>
+    <a href="https://github.com/pulp-platform/axi/tree/5210dd43453c63c596d5bad32c4e751dec1396e3">PULP Platform · 5210dd4 · Solderpad 0.51 ↗</a></div>
+    <figure><h3>Where contention costs cycles</h3>
+      <p>Read response p99 · lower is better</p>
+      <div class="row"><span>Separate banks</span><strong>5 cycles</strong></div><div class="track"><i style="width:29.41%"></i></div>
+      <div class="row"><span>One shared bank</span><strong>17 cycles</strong></div><div class="track"><i class="warn" style="width:100%"></i></div>
+      <p>2,048 completed reads in <b>1,056</b> and <b>4,227</b> cycles respectively.</p>
+      <figcaption>Eight sources each issue 256 single-beat reads with one outstanding request and periodic response stalls. Each synthetic target accepts a new read after its response clears. This measures a latency-sensitive workload. Peak throughput, bursts and writes remain unqualified.</figcaption>
+    </figure>
+  </section>
+  <section id="gemmini">
+    <div><p class="label">03 &nbsp; / &nbsp; Accelerator · Host software</p>
+    <h2>Gemmini</h2>
+    <p>Accelerate small-batch INT8 matrix multiplication with the same MAC count, SRAM, external interface and programming model. Count setup, transfers, computation and drain. Protect large batches and square matrices against more than 3% slowdown on average.</p>
+    <p>Cover batches 1, 2–4, 8–16 and 32–64, square, skinny and irregular shapes and changing dimensions. Test resident weights, streaming, bandwidth limits, concurrent transfers and variable memory latency.</p>
+    <a href="https://github.com/ucb-bar/gemmini/tree/27e74cd9b676e24a904fd876fd841a81a9c9f429">UC Berkeley · 27e74cd · BSD 3-Clause ↗</a></div>
+    <figure><h3>How much of a tile is useful?</h3>
+      <p>Useful MACs divided by padded tile volume · K = N = 256</p>
+      <div id="tiles"></div>
+      <figcaption>The pinned <a href="https://github.com/ucb-bar/gemmini-rocc-tests/tree/a8e1f335b223085c8438c61d2f5b7351068df7c2">Gemmini software tiler</a> emits weight-stationary commands for 16×16 tiles. The host probe tracks their bounds and checks the CPU result against a scalar implementation. Tile coverage cannot establish hardware utilization or speedup. Chipyard RTL simulation is pending.</figcaption>
+    </figure>
+  </section>
+  <article id="protocol">
+    <p class="label">Provisional scoring protocol</p><h2>What counts as an improvement?</h2>
+    <p>Compare identical work at the same clock, resources and input schedule. Functional errors, protocol violations, failed timing, routing, progress or integrity checks invalidate a run. Incomplete evidence cannot qualify.</p>
+    <p>Compute the baseline-to-candidate cycle ratio. For AXI combine this with inverse p99 latency using a geometric mean. Average profiles geometrically inside each family, then weight the family gains. The index is 100 × overall gain ÷ √(relative area). An improvement must raise the index, overall performance and target performance together.</p>
+    <p>A 10% per-case throughput loss, 5% family loss and 2% average loss outside the target are the maximum permitted. Traffic and p99 may increase by at most 10% per case. Added area is capped at 10% for AXI and Gemmini. Energy is excluded pending comparable activity measurements.</p>
+    <p>Development, private validation and final holdout use separate fixtures. Only the holdout of a frozen submission can support a final score.</p>
+    <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/expert">Source pins, family weights, measurements and reproduction steps ↗</a>
+  </article>
+</main>
+</body></html>

@@ -1,0 +1,22 @@
+.lab {max-width:1070px;margin:3rem auto 6rem}
+.lab h1,.lab h2,.lab h3 {letter-spacing:-.035em;line-height:1.13;margin:.5rem 0 1rem}
+.lab h1 {font-size:clamp(2rem,5vw,3.8rem)}
+.lab h2 {font-size:2rem}
+.lab h3 {font-size:1.4rem}
+.lab p {max-width:76ch}
+.lab .intro {color:var(--muted);font-size:1.24rem;max-width:64ch}
+.lab .label {color:#11685e;text-transform:uppercase;letter-spacing:.085em;font-size:.78rem;font-weight:750}
+.lab section,.lab article {margin-top:2rem;border-top:1px solid #aebec5;padding:2rem 0 0;scroll-margin:1rem}
+.lab section {display:grid;grid-template-columns:1fr 1.16fr;gap:3rem}
+.lab figure {background:white;border:1px solid var(--line);margin:0;padding:1.5rem;align-self:start;min-width:0}
+.lab figure p,.lab figcaption,.lab a {font-size:.92rem}
+.lab figcaption {border-top:1px solid var(--line);padding-top:.9rem;margin-top:1.15rem;color:var(--muted)}
+.lab .row {display:flex;justify-content:space-between;gap:1rem;font-variant-numeric:tabular-nums;margin-top:.7rem;font-size:.92rem}
+.lab .track {height:9px;background:#e7edef;margin:.3rem 0 .7rem}
+.lab i {display:block;background:#10776a;height:100%}
+.lab .warn {background:#ae551e}
+.lab button {min-width:3rem;min-height:2.6rem;border:1px solid #aab9bb;background:white;color:var(--dark);font:inherit;cursor:pointer}
+.lab button[aria-pressed=true] {background:var(--dark);color:white}
+.lab .tiles {display:grid;grid-template-columns:repeat(16,1fr);height:12px;gap:2px;margin-top:.32rem}
+.lab .tiles i.off {background:#dde6e7}
+@media(max-width:800px){.lab section {grid-template-columns:1fr;gap:1rem}.lab figure {padding:1rem}.lab {margin-top:2rem}.lab .row {font-size:.85rem}}

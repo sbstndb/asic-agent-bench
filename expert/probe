@@ -1,0 +1,7 @@
+#!/bin/bash
+set -euo pipefail
+root=$(realpath "${1:?source root required}")
+here=$(cd "$(dirname "$0")" && pwd)
+docker run --network none --rm --cpus=2 --memory=5g --pids-limit=256 \
+  -v "$root:/sources:ro" -v "$here:/bench:ro" --entrypoint bash \
+  asic-agent-bench-systemc:local /bench/probe.sh "${2:?project required}"

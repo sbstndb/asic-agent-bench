@@ -233,3 +233,19 @@ revision, license, and changes. Track each task's origin and validation status.
 - [PULP common_cells](https://github.com/pulp-platform/common_cells)
 - [PULP AXI](https://github.com/pulp-platform/axi)
 - [OpenTitan](https://github.com/lowRISC/opentitan)
+
+## Optimization on existing projects
+
+The [experimental suite](expert/README.md) starts from working pinned projects.
+Use original improvement objectives and preserve existing capabilities. Keep
+the complete project available to the agent in a fresh VM without repository
+history, private inputs or network access to upstream answers. Compile and
+measure each frozen submission independently on the controller. Never combine
+the best metrics from different checkpoints. Separate development fixtures,
+private validation and a final holdout. Check individual workloads, families,
+non-target performance, memory traffic, latency tails and physical resources
+before ranking. Retain per-case values and publish regressions alongside gains.
+
+Keep experimental results outside existing scores. Promotion requires a
+reproducible baseline, a feasible improvement within budget, negative controls,
+private functional coverage and post-route qualification in the benchmark VM.

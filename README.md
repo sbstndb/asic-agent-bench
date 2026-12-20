@@ -10,6 +10,7 @@
   <a href="https://sbstndb.github.io/asic-agent-bench/docs/#compare">Compare models</a> ·
   <a href="https://sbstndb.github.io/asic-agent-bench/docs/#matrix">Task matrix</a> ·
   <a href="https://sbstndb.github.io/asic-agent-bench/docs/#catalogue">Task catalogue</a> ·
+  <a href="https://sbstndb.github.io/asic-agent-bench/docs/experiments.html">Experimental suite</a> ·
   <a href="RUNNING.md">Run a campaign</a>
 </p>
 
