@@ -25,7 +25,7 @@ tlm-dmi-cache,medium,Completed,Grader failed,0.063761739,,651.08921,672,62.26,62
 tlm-uart,medium,Completed,Valid,0.014258985,61,83.588577,105,25.58,14,3,2,0,263047,137344,9237,1,15,15,15,,,,,
 tlm-router,medium,Completed,Valid,0.03288096,92,137.791136,159,32.78,27,4,3,0,814508,598144,25605,1,28,28,28,,,,,
 axis-downsize,medium,Completed,Valid,0.093052005,181,482.909085,505,51.31,33,12,11,0,2602779,2171392,93757,1,34,34,34,,,,,
-rv32-mini,medium,Completed,Valid,0.19528604,935,1222.008023,1243,86.02,62,5,2,0,4534905,3484416,133501,1,61,62,62,,,,,Both test programs passed with fast and delayed responses. The control program retired 15 instructions in 50 and 106 cycles respectively.
+rv32-mini,medium,Completed,Valid,0.19528604,935,1222.008023,1243,86.02,62,5,2,0,4534905,3484416,133501,1,61,62,62,,,,,All three test programs passed with fast and delayed responses. The control program retired 15 instructions in 50 and 106 cycles respectively.
 sdc-generated-clock,medium,Completed,Valid,0.040338135,61,120.147373,142,30.72,12,4,3,0,364257,178944,10570,1,13,13,13,,,,,
 arbiter-formal,medium,Completed,Valid,0.038517685,181,221.649664,244,35.49,21,2,1,0,738591,545664,29544,1,22,22,22,,,,,
 formal-credit,medium,Completed,Valid,0.01932024,,126.699763,148,29.93,19,1,0,0,459276,328576,15297,1,20,20,20,,,,,

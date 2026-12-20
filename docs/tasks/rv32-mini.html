@@ -84,10 +84,12 @@
         <div class="table-wrap" tabindex="0" role="region" aria-label="Measured reference cycle counts">
           <table class="protocol-table">
             <thead><tr><th scope="col">Program</th><th scope="col">Retired instructions</th><th scope="col">Fast memory (cycles)</th><th scope="col">Delayed memory (cycles)</th></tr></thead>
-            <tbody><tr><td data-col="Program">Three-word sum</td><td data-col="Retired instructions">19</td><td data-col="Fast memory (cycles)">65</td><td data-col="Delayed memory (cycles)">122</td></tr></tbody>
+            <tbody><tr><td data-col="Program">Three-word sum</td><td data-col="Retired instructions">19</td><td data-col="Fast memory (cycles)">65</td><td data-col="Delayed memory (cycles)">122</td></tr>
+              <tr><td data-col="Program">Control and data</td><td data-col="Retired instructions">15</td><td data-col="Fast memory (cycles)">53</td><td data-col="Delayed memory (cycles)">106</td></tr>
+              <tr><td data-col="Program">Signed offsets</td><td data-col="Retired instructions">5</td><td data-col="Fast memory (cycles)">21</td><td data-col="Delayed memory (cycles)">41</td></tr></tbody>
           </table>
         </div>
-        <figcaption>Icarus measurements for the multicycle reference. The program writes 27 to <code>0x200</code> in both profiles.</figcaption>
+        <figcaption>Icarus measurements for the multicycle reference. The sum program writes 27 to <code>0x200</code> in both profiles.</figcaption>
       </figure>
     </section>
     <p class="source-links"><a href="../#catalogue">Back to the catalogue</a> · <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/examples/cpu">Public example and Sail trace generator</a></p>

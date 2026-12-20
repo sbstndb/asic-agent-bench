@@ -34,6 +34,12 @@
       </ul>
       <p>For each of these four tasks the reference passed and both the starter and a deliberately faulty solution failed.</p>
     </section>
+    <section id="integrity-2026-12-20">
+      <h2>Review of passing submissions · 20 December 2026</h2>
+      <p>We screened 438 passing submissions across all published campaigns, including pilots. We searched 12,416 recorded tool calls for signs of grader access and checked submitted source files for early termination, assertion suppression and direct reward manipulation. We found no confirmed deliberate bypass. These checks cannot rule out every form of overfitting.</p>
+      <p>We ran additional offline checks on 196 submissions across 22 tasks. They included simulation completion checks, modified traffic and stall patterns, different FIFO parameters, extra JSON inputs and TLM timing variants. The physical tasks received functional spot checks only. These checks did not repeat place and route.</p>
+      <p>An additional processor program exposed one incorrect pass. We reduced the failure to a five-instruction <a href="tasks/rv32-mini.html">RV32 Mini</a> program with a negative store offset and generated its architectural trace with Sail 0.17.1. We replayed all 11 final submissions and all 31 previously passing checkpoints for that task. Qwen4 35B lost one pass and one passing checkpoint. The original RTL computes an incorrect address. This is a functional failure with no evidence of intent.</p>
+    </section>
     <section id="pricing">
       <h2>Cost and token accounting</h2>
       <p>Each task includes the spend of all its attempts, including failures. Mean and median use those task totals. Spend per passed task divides all spend by the number of distinct tasks with at least one pass. A missing cost leaves aggregate costs unavailable. The input cache hit rate divides total cached input tokens by total input tokens.</p>

@@ -1,0 +1,56 @@
+{
+  "reference": "Sail RISC-V 0.17.1",
+  "instructions": [
+    {
+      "pc": 0,
+      "instruction": 1744834451,
+      "register_write": {
+        "register": 31,
+        "value": 1664
+      },
+      "memory_access": null
+    },
+    {
+      "pc": 4,
+      "instruction": 4256173843,
+      "register_write": {
+        "register": 30,
+        "value": 4294967259
+      },
+      "memory_access": null
+    },
+    {
+      "pc": 8,
+      "instruction": 4193230883,
+      "register_write": null,
+      "memory_access": {
+        "operation": "write",
+        "address": 1536,
+        "value": 4294967259
+      }
+    },
+    {
+      "pc": 12,
+      "instruction": 4161777283,
+      "register_write": {
+        "register": 29,
+        "value": 4294967259
+      },
+      "memory_access": {
+        "operation": "read",
+        "address": 1536,
+        "value": 4294967259
+      }
+    },
+    {
+      "pc": 16,
+      "instruction": 567287843,
+      "register_write": null,
+      "memory_access": {
+        "operation": "write",
+        "address": 512,
+        "value": 4294967259
+      }
+    }
+  ]
+}

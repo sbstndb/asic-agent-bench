@@ -31622,7 +31622,7 @@
           "model": "openrouter/qwen/qwen4-35b-a3b",
           "provider": "openrouter",
           "repeat": 1,
-          "verdict": "Valid",
+          "verdict": "Grader failed",
           "execution": "Completed",
           "wall_seconds": 431.932017,
           "grader_wall_seconds": 0.4466681641060859,
@@ -31634,8 +31634,8 @@
           "input_tokens": 3998790,
           "cached_tokens": 3881984,
           "output_tokens": 58640,
-          "first_qualified_wall_seconds": 423,
-          "first_qualified_cpu_seconds": 20.307694,
+          "first_qualified_wall_seconds": null,
+          "first_qualified_cpu_seconds": null,
           "turns": 61,
           "model_requests": 61,
           "tool_calls": 60,
@@ -31683,8 +31683,8 @@
             {
               "wall_seconds": 423,
               "cpu_seconds": 20.307694,
-              "qualified": true,
-              "quality": 1,
+              "qualified": false,
+              "quality": null,
               "logged_requests": 58,
               "logged_cost_usd": 0.037913796
             }
@@ -31710,7 +31710,7 @@
           "metric_direction": "max",
           "wall_seconds_including_export": 454,
           "checkpoint_count": 6,
-          "valid_checkpoints": 1,
+          "valid_checkpoints": 0,
           "observed_regressions": 0,
           "native_turns": 1,
           "provider_requests": 61,
@@ -31720,7 +31720,9 @@
             "iverilog": 44
           },
           "nonzero_shell_results": 24,
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "original_verdict": "Valid",
+          "finding": "Regraded on 2026-12-20. The original programs passed. A Sail regression for a negative store offset exposed a 31-bit unsigned concatenation in the S-type immediate. The core issued a store to 0x80000600 instead of 0x00000600. The same defect invalidated the 423 s checkpoint."
         },
         {
           "task": "sdc-generated-clock",
@@ -37331,7 +37333,7 @@
           },
           "nonzero_shell_results": 3,
           "difficulty": "medium",
-          "finding": "Both test programs passed with fast and delayed responses. The control program retired 15 instructions in 50 and 106 cycles respectively."
+          "finding": "All three test programs passed with fast and delayed responses. The control program retired 15 instructions in 50 and 106 cycles respectively."
         },
         {
           "task": "sdc-generated-clock",

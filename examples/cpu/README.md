@@ -24,3 +24,9 @@ ELF's `.text` section. The fixture hex files contain one little-endian-decoded
 end of the testbench's memory. The public sum program uses stop PC `0x24`.
 
 [Sail RISC-V 0.17.1](https://github.com/riscv/sail-riscv/releases/tag/0.17.1)
+
+The functional RV32 Mini suite also runs [offset.S](../../tasks/rv32-mini/tests/offset.S).
+Assemble with the same linker script and generate the trace with
+`--stop-pc 0x14 --exit-address 0x200`. The store and load use a displacement
+of −128 from 0x680. Both must address 0x600. The final store writes
+0xffffffdb to 0x200. The separate PPA task retains its original cycle budgets.
