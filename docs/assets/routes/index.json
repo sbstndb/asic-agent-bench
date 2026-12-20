@@ -379,6 +379,24 @@
       "width": 82.0,
       "wire_um": 12087
     },
+    "glimmer15-v1": {
+      "file": "tcm-macro-glimmer15-v1.json",
+      "gds_sha256": "3648dfe0adce04afcad46462cd2530de9d05ec7ca055b594ba49a37f15933fa5",
+      "height": 66.0,
+      "metal_pct": {
+        "M2": 4.393,
+        "M3": 1.5116,
+        "M4": 0.5744,
+        "M5": 5.2033,
+        "M6": 11.7992,
+        "M7": 0.0641
+      },
+      "sha256": "c149cff9997329b4107d848becf8938cd0173de726127de23c04264f2260389c",
+      "source": "archive",
+      "vias": 11663,
+      "width": 82.0,
+      "wire_um": 13717
+    },
     "inkling-hard-v1": {
       "file": "tcm-macro-inkling-hard-v1.json",
       "gds_sha256": "aace83dd9a83f7044181ba3b648171180868411e660583bcd98c7fd6cd016fd1",
