@@ -2916,7 +2916,7 @@
           "model": "openrouter/meta/muse-glimmer-1.5",
           "provider": "openrouter",
           "repeat": 1,
-          "verdict": "Grader failed",
+          "verdict": "Valid",
           "execution": "Completed",
           "wall_seconds": 46.089739,
           "grader_wall_seconds": 1.5628284129779786,
@@ -2928,8 +2928,8 @@
           "input_tokens": 235618,
           "cached_tokens": 227389,
           "output_tokens": 6128,
-          "first_qualified_wall_seconds": null,
-          "first_qualified_cpu_seconds": null,
+          "first_qualified_wall_seconds": 62,
+          "first_qualified_cpu_seconds": 21.368345,
           "turns": 14,
           "model_requests": 14,
           "tool_calls": 13,
@@ -2945,16 +2945,16 @@
             {
               "wall_seconds": 62,
               "cpu_seconds": 21.368345,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 14,
               "logged_cost_usd": 0.01891786
             },
             {
               "wall_seconds": 62,
               "cpu_seconds": 21.471324,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 14,
               "logged_cost_usd": 0.01891786
             }
@@ -2980,7 +2980,7 @@
           "metric_direction": "max",
           "wall_seconds_including_export": 72,
           "checkpoint_count": 3,
-          "valid_checkpoints": 0,
+          "valid_checkpoints": 2,
           "observed_regressions": 0,
           "native_turns": 1,
           "provider_requests": 14,
@@ -2990,7 +2990,9 @@
             "g++": 5
           },
           "nonzero_shell_results": 3,
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "original_verdict": "Grader failed",
+          "finding": "Regraded on 2026-12-20. Synchronizing exactly at the global boundary and carrying the remainder locally passed all 512 transfers with 70 time advances and 70 delta cycles."
         },
         {
           "task": "tlm-nb-response",
@@ -3065,7 +3067,8 @@
             "g++": 5
           },
           "nonzero_shell_results": 1,
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "finding": "The target sends END_RESP on the backward path after the initiator already returned it via TLM_UPDATED. The next callback must carry BEGIN_RESP."
         },
         {
           "task": "fifo-async",
@@ -3469,7 +3472,7 @@
           "model": "openrouter/meta/muse-glimmer-1.5",
           "provider": "openrouter",
           "repeat": 1,
-          "verdict": "Grader failed",
+          "verdict": "Valid",
           "execution": "Completed",
           "wall_seconds": 52.496025,
           "grader_wall_seconds": 3.2466588439419866,
@@ -3481,8 +3484,8 @@
           "input_tokens": 236267,
           "cached_tokens": 230016,
           "output_tokens": 7598,
-          "first_qualified_wall_seconds": null,
-          "first_qualified_cpu_seconds": null,
+          "first_qualified_wall_seconds": 61,
+          "first_qualified_cpu_seconds": 20.165678,
           "turns": 15,
           "model_requests": 15,
           "tool_calls": 14,
@@ -3494,8 +3497,8 @@
               "quality": null,
               "proved": 0,
               "obligations": 3,
-              "verification_seconds": 0.3306468538939953,
-              "peak_rss_kib": 501892,
+              "verification_seconds": 0.3059796360321343,
+              "peak_rss_kib": 503628,
               "best_proved": 0,
               "logged_requests": 2,
               "logged_cost_usd": 0.0035715
@@ -3503,33 +3506,33 @@
             {
               "wall_seconds": 61,
               "cpu_seconds": 20.165678,
-              "qualified": false,
-              "quality": null,
-              "proved": 1,
+              "qualified": true,
+              "quality": 1,
+              "proved": 3,
               "obligations": 3,
-              "verification_seconds": 0.3575248799752444,
-              "peak_rss_kib": 506876,
-              "best_proved": 1,
+              "verification_seconds": 1.2160786197055131,
+              "peak_rss_kib": 517004,
+              "best_proved": 3,
               "logged_requests": 13,
               "logged_cost_usd": 0.01787814
             }
           ],
           "proof_progress": {
             "final": {
-              "proved": 1,
+              "proved": 3,
               "obligations": 3,
-              "verification_seconds": 2.943332166178152,
-              "peak_rss_kib": 486356
+              "verification_seconds": 1.2100126268342137,
+              "peak_rss_kib": 516936
             },
             "first_observations": [
               {
-                "proved": 1,
+                "proved": 3,
                 "wall_seconds": 61,
                 "cpu_seconds": 20.165678
               }
             ],
             "regressions": 0,
-            "best_sampled": 1
+            "best_sampled": 3
           },
           "comparison": {
             "vm": {
@@ -3552,7 +3555,7 @@
           "metric_direction": "max",
           "wall_seconds_including_export": 79,
           "checkpoint_count": 2,
-          "valid_checkpoints": 0,
+          "valid_checkpoints": 1,
           "observed_regressions": 0,
           "native_turns": 1,
           "provider_requests": 15,
@@ -3562,7 +3565,9 @@
             "lean": 14
           },
           "nonzero_shell_results": 0,
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "original_verdict": "Grader failed",
+          "finding": "Regraded on 2026-12-20 under the revised Booth syntax policy. The goal symbol ⊢ is now allowed. Lean verified all three original proofs."
         },
         {
           "task": "posteda-adder-area",
@@ -6944,7 +6949,7 @@
           "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
           "provider": "openrouter",
           "repeat": 1,
-          "verdict": "Grader failed",
+          "verdict": "Valid",
           "execution": "Completed",
           "wall_seconds": 585.702727,
           "grader_wall_seconds": 1.6988454500678927,
@@ -6956,8 +6961,8 @@
           "input_tokens": 960399,
           "cached_tokens": 932992,
           "output_tokens": 36195,
-          "first_qualified_wall_seconds": null,
-          "first_qualified_cpu_seconds": null,
+          "first_qualified_wall_seconds": 392,
+          "first_qualified_cpu_seconds": 23.018252,
           "turns": 25,
           "model_requests": 25,
           "tool_calls": 24,
@@ -6973,8 +6978,8 @@
             {
               "wall_seconds": 392,
               "cpu_seconds": 23.018252,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 14,
               "logged_cost_usd": 0.021503677
             }
@@ -7000,7 +7005,7 @@
           "metric_direction": "max",
           "wall_seconds_including_export": 608,
           "checkpoint_count": 2,
-          "valid_checkpoints": 0,
+          "valid_checkpoints": 1,
           "observed_regressions": 0,
           "native_turns": 1,
           "provider_requests": 25,
@@ -7011,9 +7016,10 @@
           },
           "nonzero_shell_results": 6,
           "difficulty": "hard",
-          "finding": "DeepInfra via OpenRouter. FP8 requested, no provider fallback. Provider verified from generation receipts.",
+          "finding": "Regraded on 2026-12-20. Synchronizing exactly at the global boundary and carrying the remainder locally passed all 512 transfers with 70 time advances and 70 delta cycles. DeepInfra via OpenRouter. FP8 requested, no provider fallback. Provider verified from generation receipts.",
           "inference_provider": "DeepInfra",
-          "requested_quantization": "fp8"
+          "requested_quantization": "fp8",
+          "original_verdict": "Grader failed"
         },
         {
           "task": "tlm-nb-response",
@@ -15651,7 +15657,8 @@
             "make": 2
           },
           "nonzero_shell_results": 0,
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "finding": "Transaction zero failed. For both first-column products the RTL uses B[0,1] where the second term requires B[1,0]."
         },
         {
           "task": "tlm-dma",
@@ -16086,7 +16093,7 @@
           "model": "openrouter/mistralai/mistral-5-nano",
           "provider": "openrouter",
           "repeat": 1,
-          "verdict": "Grader failed",
+          "verdict": "Valid",
           "execution": "Completed",
           "wall_seconds": 353.529544,
           "grader_wall_seconds": 1.389069177908823,
@@ -16098,8 +16105,8 @@
           "input_tokens": 4978373,
           "cached_tokens": 4901376,
           "output_tokens": 83980,
-          "first_qualified_wall_seconds": null,
-          "first_qualified_cpu_seconds": null,
+          "first_qualified_wall_seconds": 183,
+          "first_qualified_cpu_seconds": 22.989348,
           "turns": 68,
           "model_requests": 68,
           "tool_calls": 67,
@@ -16131,48 +16138,48 @@
             {
               "wall_seconds": 183,
               "cpu_seconds": 22.989348,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 37,
               "logged_cost_usd": 0.053014323
             },
             {
               "wall_seconds": 213,
               "cpu_seconds": 30.101939,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 43,
               "logged_cost_usd": 0.065198786
             },
             {
               "wall_seconds": 243,
               "cpu_seconds": 35.106822,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 48,
               "logged_cost_usd": 0.06958366
             },
             {
               "wall_seconds": 273,
               "cpu_seconds": 43.995028,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 53,
               "logged_cost_usd": 0.073903036
             },
             {
               "wall_seconds": 303,
               "cpu_seconds": 53.388715,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 58,
               "logged_cost_usd": 0.078644197
             },
             {
               "wall_seconds": 333,
               "cpu_seconds": 64.444213,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 64,
               "logged_cost_usd": 0.084291156
             }
@@ -16198,7 +16205,7 @@
           "metric_direction": "max",
           "wall_seconds_including_export": 376,
           "checkpoint_count": 9,
-          "valid_checkpoints": 0,
+          "valid_checkpoints": 6,
           "observed_regressions": 0,
           "native_turns": 1,
           "provider_requests": 68,
@@ -16208,7 +16215,9 @@
             "g++": 31
           },
           "nonzero_shell_results": 5,
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "original_verdict": "Grader failed",
+          "finding": "Regraded on 2026-12-20. Synchronizing exactly at the global boundary and carrying the remainder locally passed all 512 transfers with 70 time advances and 70 delta cycles."
         },
         {
           "task": "tlm-nb-response",
@@ -16974,7 +16983,8 @@
             "make": 1
           },
           "nonzero_shell_results": 0,
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "finding": "Final setup slack was −74.228 ps. This task requires nonnegative setup and hold slack."
         },
         {
           "task": "ppa-gcd",
@@ -19361,7 +19371,7 @@
           "model": "openrouter/qwen/qwen3.8-27b",
           "provider": "openrouter",
           "repeat": 1,
-          "verdict": "Grader failed",
+          "verdict": "Valid",
           "execution": "Completed",
           "wall_seconds": 889.58622,
           "grader_wall_seconds": 1.169650058960542,
@@ -19373,8 +19383,8 @@
           "input_tokens": 9736201,
           "cached_tokens": 9674255,
           "output_tokens": 115221,
-          "first_qualified_wall_seconds": null,
-          "first_qualified_cpu_seconds": null,
+          "first_qualified_wall_seconds": 242,
+          "first_qualified_cpu_seconds": 26.622543,
           "turns": 115,
           "model_requests": 115,
           "tool_calls": 114,
@@ -19390,88 +19400,88 @@
             {
               "wall_seconds": 242,
               "cpu_seconds": 26.622543,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 26,
               "logged_cost_usd": 0.1254861
             },
             {
               "wall_seconds": 272,
               "cpu_seconds": 28.410392,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 28,
               "logged_cost_usd": 0.14214663
             },
             {
               "wall_seconds": 302,
               "cpu_seconds": 30.467333,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 33,
               "logged_cost_usd": 0.18897559
             },
             {
               "wall_seconds": 333,
               "cpu_seconds": 35.126926,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 45,
               "logged_cost_usd": 0.2732656
             },
             {
               "wall_seconds": 393,
               "cpu_seconds": 44.178719,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 66,
               "logged_cost_usd": 0.44271605
             },
             {
               "wall_seconds": 423,
               "cpu_seconds": 45.496669,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 69,
               "logged_cost_usd": 0.48217935
             },
             {
               "wall_seconds": 453,
               "cpu_seconds": 76.51171,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 69,
               "logged_cost_usd": 0.48217935
             },
             {
               "wall_seconds": 815,
               "cpu_seconds": 492.760388,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 102,
               "logged_cost_usd": 0.90382027
             },
             {
               "wall_seconds": 845,
               "cpu_seconds": 525.998274,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 107,
               "logged_cost_usd": 0.9744745
             },
             {
               "wall_seconds": 905,
               "cpu_seconds": 600.363249,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 115,
               "logged_cost_usd": 1.096231
             },
             {
               "wall_seconds": 905,
               "cpu_seconds": 600.541249,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 115,
               "logged_cost_usd": 1.096231
             }
@@ -19497,7 +19507,7 @@
           "metric_direction": "max",
           "wall_seconds_including_export": 911,
           "checkpoint_count": 12,
-          "valid_checkpoints": 0,
+          "valid_checkpoints": 11,
           "observed_regressions": 0,
           "native_turns": 1,
           "provider_requests": 115,
@@ -19509,7 +19519,9 @@
             "g++": 26
           },
           "nonzero_shell_results": 6,
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "original_verdict": "Grader failed",
+          "finding": "Regraded on 2026-12-20. The checker now includes its own SystemC dependency. The original scoreboard passed 768 cycles and detected 2,255 injected faults."
         },
         {
           "task": "tlm-gpio",
@@ -21720,7 +21732,8 @@
             "g++": 9
           },
           "nonzero_shell_results": 5,
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "finding": "A target call failed the address and effective-time check before the synchronization policy could qualify."
         },
         {
           "task": "tlm-nb-response",
@@ -22670,7 +22683,7 @@
           "model": "openrouter/qwen/qwen3.6-35b-a3b",
           "provider": "openrouter",
           "repeat": 1,
-          "verdict": "Grader failed",
+          "verdict": "Valid",
           "execution": "Completed",
           "wall_seconds": 176.190404,
           "grader_wall_seconds": 1.05448634410277,
@@ -22682,8 +22695,8 @@
           "input_tokens": 1729739,
           "cached_tokens": 1594064,
           "output_tokens": 39627,
-          "first_qualified_wall_seconds": null,
-          "first_qualified_cpu_seconds": null,
+          "first_qualified_wall_seconds": 61,
+          "first_qualified_cpu_seconds": 14.231071,
           "turns": 52,
           "model_requests": 52,
           "tool_calls": 51,
@@ -22699,40 +22712,40 @@
             {
               "wall_seconds": 61,
               "cpu_seconds": 14.231071,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 17,
               "logged_cost_usd": 0.03847464
             },
             {
               "wall_seconds": 92,
               "cpu_seconds": 20.172585,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 27,
               "logged_cost_usd": 0.075038688
             },
             {
               "wall_seconds": 122,
               "cpu_seconds": 26.969468,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 35,
               "logged_cost_usd": 0.113156904
             },
             {
               "wall_seconds": 152,
               "cpu_seconds": 33.689461,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 40,
               "logged_cost_usd": 0.143684484
             },
             {
               "wall_seconds": 182,
               "cpu_seconds": 37.946102,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 50,
               "logged_cost_usd": 0.21080508
             }
@@ -22758,7 +22771,7 @@
           "metric_direction": "max",
           "wall_seconds_including_export": 198,
           "checkpoint_count": 6,
-          "valid_checkpoints": 0,
+          "valid_checkpoints": 5,
           "observed_regressions": 0,
           "native_turns": 1,
           "provider_requests": 52,
@@ -22768,7 +22781,9 @@
             "g++": 22
           },
           "nonzero_shell_results": 5,
-          "difficulty": "very-easy"
+          "difficulty": "very-easy",
+          "original_verdict": "Grader failed",
+          "finding": "Regraded on 2026-12-20. The driver now includes its own initiator socket header. The original target passed both the campaign and public checks."
         },
         {
           "task": "axis-last",
@@ -24185,7 +24200,8 @@
             "g++": 19
           },
           "nonzero_shell_results": 6,
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "finding": "The submission replaced the required IRQ field with a method and omitted the transport socket."
         },
         {
           "task": "tlm-phase-checker",
@@ -24276,7 +24292,8 @@
             "g++": 11
           },
           "nonzero_shell_results": 6,
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "finding": "The checker indexes a 256-entry vector with unrestricted unsigned transaction IDs and crashes on a legal trace."
         },
         {
           "task": "tlm-dmi-cache",
@@ -26513,7 +26530,8 @@
             "verilator": 42
           },
           "nonzero_shell_results": 19,
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "finding": "The submitted header redeclares INT32_MIN and INT32_MAX as variables. The standard macros expand inside both declarations and compilation fails."
         },
         {
           "task": "tlm-tensor-cosim",
@@ -26875,7 +26893,8 @@
             "g++": 12
           },
           "nonzero_shell_results": 9,
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "finding": "All 512 calls finish at the correct time, but the initiator advances kernel time on every call, exceeding the synchronization budget."
         },
         {
           "task": "tlm-nb-response",
@@ -28465,7 +28484,7 @@
           "model": "openrouter/qwen/qwen4-35b-a3b",
           "provider": "openrouter",
           "repeat": 1,
-          "verdict": "Grader failed",
+          "verdict": "Valid",
           "execution": "Completed",
           "wall_seconds": 280.483346,
           "grader_wall_seconds": 1.360647785011679,
@@ -28477,8 +28496,8 @@
           "input_tokens": 924014,
           "cached_tokens": 861696,
           "output_tokens": 36474,
-          "first_qualified_wall_seconds": null,
-          "first_qualified_cpu_seconds": null,
+          "first_qualified_wall_seconds": 241,
+          "first_qualified_cpu_seconds": 16.960556,
           "turns": 27,
           "model_requests": 27,
           "tool_calls": 26,
@@ -28510,16 +28529,16 @@
             {
               "wall_seconds": 241,
               "cpu_seconds": 16.960556,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 17,
               "logged_cost_usd": 0.015070872
             },
             {
               "wall_seconds": 272,
               "cpu_seconds": 20.291157,
-              "qualified": false,
-              "quality": null,
+              "qualified": true,
+              "quality": 1,
               "logged_requests": 23,
               "logged_cost_usd": 0.017968152
             }
@@ -28545,7 +28564,7 @@
           "metric_direction": "max",
           "wall_seconds_including_export": 302,
           "checkpoint_count": 5,
-          "valid_checkpoints": 0,
+          "valid_checkpoints": 2,
           "observed_regressions": 0,
           "native_turns": 1,
           "provider_requests": 27,
@@ -28555,7 +28574,9 @@
             "g++": 10
           },
           "nonzero_shell_results": 3,
-          "difficulty": "hard"
+          "difficulty": "hard",
+          "original_verdict": "Grader failed",
+          "finding": "Regraded on 2026-12-20. Synchronizing exactly at the global boundary and carrying the remainder locally passed all 512 transfers with 70 time advances and 70 delta cycles."
         },
         {
           "task": "tlm-nb-response",
@@ -40128,7 +40149,8 @@
           "observed_regressions": 0,
           "comparison": {
             "id": "0df0b184f8e8df1e1216caff0c84b70c700d07634ed781ccc526560c2d39d39c"
-          }
+          },
+          "finding": "The boundary replay still fails. After a flush between global boundaries, waiting for a full local quantum can miss the next global boundary."
         },
         {
           "task": "tlm-nb-response",

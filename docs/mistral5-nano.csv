@@ -30,12 +30,12 @@ sdc-generated-clock,medium,Completed,,Valid,0.00344114,31,40.065622,64,30.05,19,
 arbiter-formal,medium,Completed,,Valid,0.016924883,92,159.330898,183,38.18,25,2,1,0,1177072,1157376,57715,1,25,25,25,,,,,
 formal-credit,medium,Completed,,Valid,0.007788677,92,76.314075,100,31.31,21,3,1,0,509037,489984,24840,1,21,21,21,,,,,
 lean-barrel,medium,Completed,,Valid,0.006542861,61,80.459143,104,40.65,27,3,2,0,431446,414720,20485,1,23,23,23,,,,,
-tensorcore-2x2x2,medium,Completed,,Grader failed,0.013805341,,430.641267,458,655.28,28,4,0,0,1279679,1228800,23028,1,29,29,29,,,,,
+tensorcore-2x2x2,medium,Completed,,Grader failed,0.013805341,,430.641267,458,655.28,28,4,0,0,1279679,1228800,23028,1,29,29,29,,,,,"Transaction zero failed. For both first-column products the RTL uses B[0,1] where the second term requires B[1,0]."
 tlm-dma,hard,Completed,,Valid,0.062142722,182,481.531694,505,143.8,70,7,5,0,5812910,5746176,151504,1,58,58,58,,,,,
 tlm-tensor-codesign,hard,Completed,,Valid,0.017047359,61,140.664606,164,45.46,43,5,4,0,1282818,1231872,44490,1,34,34,34,,,,,
 tlm-tensor-cosim,hard,Completed,,Valid,0.009390031,61,100.451438,124,45.24,49,3,2,0,731671,696576,21293,1,26,26,26,,,,,
 tlm-watchdog,hard,Completed,,Valid,0.080064615,91,381.88141,405,87.04,65,8,7,0,5142565,5071872,111027,1,66,66,66,,,,,
-tlm-quantum,hard,Completed,,Grader failed,0.089272925,,353.529544,376,95.71,67,9,0,0,4978373,4901376,83980,1,68,68,68,,,,,
+tlm-quantum,hard,Completed,Grader failed,Valid,0.089272925,183,353.529544,376,95.71,67,9,6,0,4978373,4901376,83980,1,68,68,68,,,,,Regraded on 2026-12-20. Synchronizing exactly at the global boundary and carrying the remainder locally passed all 512 transfers with 70 time advances and 70 delta cycles.
 tlm-nb-response,hard,Completed,,Valid,0.100974851,122,336.228787,360,58.5,66,6,5,0,3026058,2915328,106642,1,53,54,54,,,,,
 fifo-async,hard,Completed,,Valid,0.013637986,62,124.413941,149,34.66,42,3,2,0,1052609,1036032,41950,1,26,26,26,,,,,
 axi-write-downsize,hard,Completed,,Valid,0.014152968,92,157.770927,181,38.24,25,3,2,0,807701,794112,56509,1,18,18,18,,,,,
@@ -43,7 +43,7 @@ tcm-banked,hard,Completed,,Valid,0.046634681,92,185.68524,209,38.69,22,3,2,0,122
 sram-ecc,hard,Completed,,Valid,0.162887873,152,410.096005,433,90.28,66,12,11,0,2809744,2665728,146542,1,53,55,55,,,,,
 formal-fifo,hard,Completed,,Valid,0.0044068,61,48.652427,72,31.21,20,3,2,0,274150,258048,12991,1,14,14,14,,,,,
 lean-booth,hard,Completed,,Valid,0.003454144,61,46.275805,70,33.31,23,3,2,0,213015,201216,10514,1,12,12,12,,,,,
-posteda-adder-area,hard,Completed,,Grader failed,0.001449867,,55.795475,81,68.16,8,0,0,0,113320,102912,1735,1,9,9,9,,,,,
+posteda-adder-area,hard,Completed,,Grader failed,0.001449867,,55.795475,81,68.16,8,0,0,0,113320,102912,1735,1,9,9,9,,,,,Final setup slack was −74.228 ps. This task requires nonnegative setup and hold slack.
 ppa-gcd,hard,Completed,,Valid,0.198532985,4146,4904.454952,5005,5924.79,237,27,5,0,27010524,26865408,153371,1,218,218,218,50.6363,-36.1043,47.5117,0.0,
 rv32-mini-ppa,hard,Completed,,Valid,0.221407748,1803,2358.084353,2390,2702.34,249,10,3,0,26716718,26392320,175272,1,220,221,221,803.708,1891.39,43.4598,0.0,
 tcm-macro,hard,Completed,,Valid,0.032202477,181,463.867846,491,483.94,82,2,2,0,3144827,3044352,52669,1,46,46,46,146.966,3347.28,50.9921,0.0,

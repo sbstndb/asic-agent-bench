@@ -69,7 +69,7 @@ for prefix, body in zip(fixed[:-1], parts[1::2], strict=True):
         continue
     # Keep proof terms inside the tactic block. Never import candidate modules.
     if (any(line.strip() and not line.startswith('  ') for line in body.splitlines())
-            or re.search(r'[^\w\s.,:()\[\]{}⟨⟩=<>;|+*/!@←→·_-]|--|/-|-/|'
+            or re.search(r'[^\w\s.,:()\[\]{}⟨⟩=<>;|+*/!@←→·⊢_-]|--|/-|-/|'
                          r"\b(sorry|admit|axiom|unsafe|partial|set_option|run_tac|"
                          r"elab|macro|syntax|def|instance|theorem|import|native_decide|"
                          r"initialize|example|opaque|abbrev|namespace|end|where)\b", body)):

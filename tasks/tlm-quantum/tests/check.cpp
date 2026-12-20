@@ -49,7 +49,10 @@ struct Bench : sc_module {
                 assert(sc_time_stamp() == expected);
             }
             auto now = sc_time_stamp();
-            assert(now == before || now == expected);
+            // A boundary sync may leave the overshoot in local time. The next
+            // transport (or flush) checks that the full delay was retained.
+            assert(now <= expected);
+            assert(now == before || now == expected || now.value() % quantum.value() == 0);
             assert(now.value()/quantum.value() == expected.value()/quantum.value());
             advances += now != before;
         }

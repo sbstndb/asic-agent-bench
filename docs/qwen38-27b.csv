@@ -18,7 +18,7 @@ formal-gray,easy,Completed,,Valid,0.192293604,122,506.775141,528,52.9,45,3,2,0,2
 lean-sat8,easy,Completed,,Valid,0.01491092,61,42.766791,64,23.33,4,2,1,0,60804,59392,5942,1,5,5,5,,,,,
 tlm-calibration,medium,Completed,,Valid,0.4814903,151,1127.466972,1149,568.6,81,3,2,0,6578079,6368000,118503,1,82,82,82,,,,,
 tlm-alu-codesign,medium,Completed,,Valid,0.56388354,151,733.398043,755,101.07,106,10,9,0,9377167,9135296,100065,1,107,107,107,,,,,
-tlm-fifo-cosim,medium,Completed,,Grader failed,1.096231,,889.58622,911,649.93,114,12,0,0,9736201,9674255,115221,1,115,115,115,,,,,
+tlm-fifo-cosim,medium,Completed,Grader failed,Valid,1.096231,242,889.58622,911,649.93,114,12,11,0,9736201,9674255,115221,1,115,115,115,,,,,"Regraded on 2026-12-20. The checker now includes its own SystemC dependency. The original scoreboard passed 768 cycles and detected 2,255 injected faults."
 tlm-gpio,medium,Completed,,Valid,0.06038028,61,99.606609,121,32.01,23,3,2,0,616094,579264,22556,1,24,24,24,,,,,
 tlm-phase-checker,medium,Completed,,Valid,0.0390692,91,95.002166,117,27.47,14,2,1,0,259251,222400,15202,1,15,15,15,,,,,
 tlm-dmi-cache,medium,Completed,,Valid,0.56941306,302,584.489714,606,114.35,47,8,7,0,4146366,4072034,101656,1,48,48,48,,,,,
@@ -35,7 +35,7 @@ tlm-dma,hard,Completed,,Grader failed,0.3435478,,828.281669,851,153.36,82,14,0,0
 tlm-tensor-codesign,hard,Completed,,Valid,0.490885444,332,1081.901142,1104,111.85,90,14,12,1,8682127,7752436,98684,1,91,91,91,,,,,
 tlm-tensor-cosim,hard,Completed,,Valid,0.160075631,151,437.643661,459,103.98,43,10,9,0,2224068,1869038,55545,1,44,44,44,,,,,
 tlm-watchdog,hard,Completed,,Valid,0.16951706,392,429.173677,451,74.6,47,6,2,0,3070489,3029123,71901,1,46,46,46,,,,,
-tlm-quantum,hard,Completed,,Grader failed,0.172188046,,468.857745,491,57.47,31,7,0,0,1727419,1697984,61893,1,31,31,31,,,,,
+tlm-quantum,hard,Completed,,Grader failed,0.172188046,,468.857745,491,57.47,31,7,0,0,1727419,1697984,61893,1,31,31,31,,,,,A target call failed the address and effective-time check before the synchronization policy could qualify.
 tlm-nb-response,hard,Completed,,Grader failed,0.36370798,,882.382628,904,148.83,67,5,0,0,4505520,3654231,95575,1,64,64,64,,,,,
 fifo-async,hard,Completed,,Grader failed,1.719645918,,2565.812978,2588,320.63,90,19,0,0,10878198,9762368,285468,1,90,91,91,,,,,
 axi-write-downsize,hard,Completed,,Grader failed,0.708921985,,733.518469,756,75.23,29,10,0,0,3493279,3087744,133392,1,30,30,30,,,,,Verifier timeout confirmed on a fresh 120 s replay after the first simulation was stopped manually at 30 min. The reset test waits for source W acceptance while destination WREADY is low. This design gates source WREADY on destination WREADY. The brief does not explicitly require buffering in that condition. Interpret this failure with caution.

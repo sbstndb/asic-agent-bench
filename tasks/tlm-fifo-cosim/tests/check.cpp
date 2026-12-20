@@ -1,9 +1,9 @@
 #include "model.hpp"
+#include <systemc>
 #include <cassert>
 #include <iostream>
 
 using namespace sc_core;
-using namespace tlm;
 
 #include "Vfifo.h"
 #include <random>

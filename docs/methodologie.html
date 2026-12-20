@@ -24,6 +24,16 @@
       <p>Median time measures the agent session. Total cost uses reported inference charges or a labelled API estimate. A dash means that the cost is unavailable or incomplete. A measured zero is displayed as zero.</p>
       <p>The final verdict comes from the submitted files. Checkpoint curves show periodic replays and can miss the final edit. A pass on a relative timing target can still have negative slack. See the task specification for the exact acceptance rule.</p>
     </section>
+    <section id="audit-2026-12-20">
+      <h2>Score review · 20 December 2026</h2>
+      <p>We replayed 20 archived submissions and 93 checkpoints offline, reusing identical files within each task. Seven final verdicts changed. The original verdict is retained in the JSON and CSV exports. Session times, model usage and costs are unchanged.</p>
+      <ul>
+        <li><strong>TLM quantum.</strong> The checker now accepts synchronization at a global boundary with residual time carried locally. It still checks effective timestamps, boundary crossings, flushes and synchronization limits. Glimmer 1.5, DeepSeek, Mistral Nano and Qwen4 gained one pass each.</li>
+        <li><strong>TLM delay and FIFO co-simulation.</strong> Each driver now includes the headers it uses. Qwen 3.6 passed delay under both the original campaign variant with this fix and the corrected public checker. Qwen 3.8 passed FIFO co-simulation.</li>
+        <li><strong>Booth multiplier, revised syntax policy.</strong> The original alphabet excluded the Lean goal symbol <code>⊢</code>. We added it to the brief and checker and replayed all eight entries. Glimmer’s three proofs passed with the same axiom checks. This is a retrospective rule change.</li>
+      </ul>
+      <p>For each of these four tasks the reference passed and both the starter and a deliberately faulty solution failed.</p>
+    </section>
     <section id="pricing">
       <h2>Cost and token accounting</h2>
       <p>Each task includes the spend of all its attempts, including failures. Mean and median use those task totals. Spend per passed task divides all spend by the number of distinct tasks with at least one pass. A missing cost leaves aggregate costs unavailable. The input cache hit rate divides total cached input tokens by total input tokens.</p>

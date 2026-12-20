@@ -35,14 +35,14 @@ tlm-dma,hard,Completed,,Valid,0.04190404,91,95.17356,120,61.01,19,3,1,0,482722,4
 tlm-tensor-codesign,hard,Completed,,Valid,0.04034656,60,110.020106,143,64.29,20,4,3,0,479644,457024,12733,1,21,21,21,,,,,
 tlm-tensor-cosim,hard,Completed,,Valid,0.03896044,61,83.988523,111,58.3,23,2,1,0,481714,459256,11544,1,24,24,24,,,,,
 tlm-watchdog,hard,Completed,,Valid,0.02604316,60,60.043006,85,41.68,15,2,1,0,306979,299299,9806,1,16,16,16,,,,,
-tlm-quantum,hard,Completed,,Grader failed,0.01891786,,46.089739,72,37.45,13,3,0,0,235618,227389,6128,1,14,14,14,,,,,
-tlm-nb-response,hard,Completed,,Grader failed,0.02226302,,48.007233,73,36.36,10,2,0,0,214416,206033,9589,1,11,11,11,,,,,
+tlm-quantum,hard,Completed,Grader failed,Valid,0.01891786,62,46.089739,72,37.45,13,3,2,0,235618,227389,6128,1,14,14,14,,,,,Regraded on 2026-12-20. Synchronizing exactly at the global boundary and carrying the remainder locally passed all 512 transfers with 70 time advances and 70 delta cycles.
+tlm-nb-response,hard,Completed,,Grader failed,0.02226302,,48.007233,73,36.36,10,2,0,0,214416,206033,9589,1,11,11,11,,,,,The target sends END_RESP on the backward path after the initiator already returned it via TLM_UPDATED. The next callback must carry BEGIN_RESP.
 fifo-async,hard,Completed,,Valid,0.01769116,61,40.693442,66,31.48,8,3,2,0,151014,146284,8684,1,9,9,9,,,,,
 axi-write-downsize,hard,Completed,,Valid,0.0290264,62,48.059671,74,31.7,10,3,2,0,203236,175040,11305,1,11,11,11,,,,,
 tcm-banked,hard,Completed,,Valid,0.01030012,,26.552363,53,29.81,6,1,0,0,85802,81568,4806,1,7,7,7,,,,,
 sram-ecc,hard,Completed,,Valid,0.019967,61,44.385661,70,30.87,11,3,2,0,193854,189440,9221,1,12,12,12,,,,,
 formal-fifo,hard,Completed,,Valid,0.01108308,31,26.1765,52,29.49,8,1,1,0,121158,112812,3389,1,9,9,9,,,,,
-lean-booth,hard,Completed,,Grader failed,0.02019354,,52.496025,79,42.25,14,2,0,0,236267,230016,7598,1,15,15,15,,,,,
+lean-booth,hard,Completed,Grader failed,Valid,0.02019354,61,52.496025,79,42.25,14,2,1,0,236267,230016,7598,1,15,15,15,,,,,Regraded on 2026-12-20 under the revised Booth syntax policy. The goal symbol ⊢ is now allowed. Lean verified all three original proofs.
 posteda-adder-area,hard,Completed,,Valid,0.07499446,,491.111838,517,524.61,38,2,0,0,1289906,1267219,14583,1,39,39,39,37.0769,26.6874,233.257,0.0,
 ppa-gcd,hard,Trial failed,,Valid,0.0924286,,3440.007982,3530,4289.78,49,19,0,0,1568246,1510480,12233,1,50,50,50,50.7967,-39.0726,47.2779,0.0,The agent submitted candidate.json before guest disk exhaustion interrupted Harbor cleanup. The independent grader passed the final configuration. Setup slack improved against the reference but remained negative.
 rv32-mini-ppa,hard,Completed,,Valid,0.22696886,361,2004.842867,2046,3150.11,37,4,3,0,1325840,747809,19706,1,38,38,38,947.015,2517.58,34.0748,0.0,

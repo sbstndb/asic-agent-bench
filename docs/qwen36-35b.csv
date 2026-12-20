@@ -3,7 +3,7 @@ signed-add,very-easy,Completed,,Valid,0.010037892,30,19.048944,41,22.34,6,1,1,0,
 modulo-seven,very-easy,Completed,,Valid,0.007076376,32,15.29489,38,22.3,6,2,2,0,55689,38592,952,1,6,6,6,,,,,
 stall-register,very-easy,Completed,,Grader failed,0.00991274,,74.893506,96,25.99,7,3,0,0,76213,54400,6313,1,7,7,7,,,,,
 tlm-axi-id,very-easy,Completed,,Valid,0.02558706,31,32.242124,54,23.08,13,1,1,0,185832,155440,5725,1,14,14,14,,,,,
-tlm-delay,very-easy,Completed,,Grader failed,0.224104212,,176.190404,198,57.17,51,6,0,0,1729739,1594064,39627,1,52,52,52,,,,,
+tlm-delay,very-easy,Completed,Grader failed,Valid,0.224104212,61,176.190404,198,57.17,51,6,5,0,1729739,1594064,39627,1,52,52,52,,,,,Regraded on 2026-12-20. The driver now includes its own initiator socket header. The original target passed both the campaign and public checks.
 axis-last,very-easy,Completed,,Valid,0.013011744,32,25.51141,48,23.01,8,1,1,0,86447,68608,3846,1,8,8,8,,,,,
 yosys-top,very-easy,Completed,,Valid,0.0076805,30,19.590173,42,22.5,7,1,1,0,69490,35632,770,1,7,7,7,,,,,
 report-units,very-easy,Completed,,Valid,0.007819008,31,17.883501,41,22.56,5,1,1,0,57483,46096,1638,1,6,6,6,,,,,
@@ -19,8 +19,8 @@ lean-sat8,easy,Completed,,Valid,0.009952416,62,42.401746,65,24.48,6,2,1,0,85711,
 tlm-calibration,medium,Trial failed,,Grader failed,0.06223704,,169.230669,191,29.16,3,1,0,0,27511,21440,65770,1,2,3,3,,,,,
 tlm-alu-codesign,medium,Completed,,Valid,0.095092152,91,113.852038,136,43.33,29,5,2,0,728932,648560,26048,1,27,27,27,,,,,
 tlm-fifo-cosim,medium,Completed,,Valid,0.1972025,121,343.000172,367,102.99,51,10,9,0,1674428,1184240,31326,1,51,51,51,,,,,
-tlm-gpio,medium,Completed,,Grader failed,0.145751865,,181.26861,204,39.11,29,5,0,0,961049,852704,32948,1,30,30,30,,,,,
-tlm-phase-checker,medium,Completed,,Grader failed,0.088933821,,104.418255,127,36.01,32,4,0,0,688635,611040,17877,1,32,32,32,,,,,
+tlm-gpio,medium,Completed,,Grader failed,0.145751865,,181.26861,204,39.11,29,5,0,0,961049,852704,32948,1,30,30,30,,,,,The submission replaced the required IRQ field with a method and omitted the transport socket.
+tlm-phase-checker,medium,Completed,,Grader failed,0.088933821,,104.418255,127,36.01,32,4,0,0,688635,611040,17877,1,32,32,32,,,,,The checker indexes a 256-entry vector with unrestricted unsigned transaction IDs and crashes on a legal trace.
 tlm-dmi-cache,medium,Completed,,Grader failed,0.891550557,,491.744782,517,453.92,136,14,0,0,7948263,7639072,60675,1,134,134,134,,,,,
 tlm-uart,medium,Completed,,Grader failed,0.145033524,,173.178611,196,81.33,40,6,0,0,1259333,1111664,41433,1,41,41,41,,,,,
 tlm-router,medium,Completed,,Valid,0.16468405,272,534.102377,556,68.15,41,10,5,0,1191496,689584,47931,1,33,33,33,,,,,
@@ -32,10 +32,10 @@ formal-credit,medium,Completed,,Valid,1.2994456,1116,1136.726286,1159,514.98,182
 lean-barrel,medium,Completed,,Valid,0.04044745,152,149.476271,172,39.33,10,2,1,0,245169,134144,16769,1,11,11,11,,,,,
 tensorcore-2x2x2,medium,Completed,,Valid,7.076836227,1992,2376.868735,2401,623.17,454,73,15,0,61321652,59827968,564137,1,446,448,448,587.822,997.302,45.1927,0.0,
 tlm-dma,hard,Completed,,Grader failed,0.37832625,,704.767436,728,107.53,40,10,0,0,2965056,2140016,86127,1,37,37,37,,,,,
-tlm-tensor-codesign,hard,Completed,,Grader failed,1.188444516,,651.666778,674,203.89,105,22,0,0,9824380,9386432,135729,1,102,102,102,,,,,
+tlm-tensor-codesign,hard,Completed,,Grader failed,1.188444516,,651.666778,674,203.89,105,22,0,0,9824380,9386432,135729,1,102,102,102,,,,,The submitted header redeclares INT32_MIN and INT32_MAX as variables. The standard macros expand inside both declarations and compilation fails.
 tlm-tensor-cosim,hard,Completed,,Valid,0.0722271,302,381.999229,404,49.4,25,8,3,0,560676,345840,17010,1,25,25,25,,,,,
 tlm-watchdog,hard,Completed,,Grader failed,0.606708408,,330.048873,352,94.37,74,10,0,0,4893816,4671776,83902,1,75,75,75,,,,,
-tlm-quantum,hard,Completed,,Grader failed,0.200044548,,148.489411,170,36.34,61,5,0,0,1662698,1536176,21061,1,57,57,57,,,,,
+tlm-quantum,hard,Completed,,Grader failed,0.200044548,,148.489411,170,36.34,61,5,0,0,1662698,1536176,21061,1,57,57,57,,,,,"All 512 calls finish at the correct time, but the initiator advances kernel time on every call, exceeding the synchronization budget."
 tlm-nb-response,hard,Completed,,Grader failed,0.851144892,,523.063541,545,456.24,107,8,0,0,7169129,6879024,81553,1,106,106,106,,,,,
 fifo-async,hard,Completed,,Grader failed,1.688171478,,1034.927873,1057,1334.29,159,28,0,0,14399361,13788064,186769,1,160,160,160,,,,,
 axi-write-downsize,hard,Trial failed,,Grader failed,0.0631656,,518.155954,540,65.42,0,1,0,0,9064,0,65536,1,0,1,1,,,,,
