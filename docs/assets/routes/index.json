@@ -123,6 +123,24 @@
       "width": 8.652,
       "wire_um": 957
     },
+    "glimmer15-v1": {
+      "file": "ppa-gcd-glimmer15-v1.json",
+      "gds_sha256": "c2bb7ba2cfc8c1dcd59289df3c5f5cafd3872bac5662bef7f4ef2976d66ea024",
+      "height": 9.973,
+      "metal_pct": {
+        "M2": 13.6823,
+        "M3": 6.3644,
+        "M4": 3.7296,
+        "M5": 4.7627,
+        "M6": 12.558,
+        "M7": 0.8072
+      },
+      "sha256": "558e12d41968e785cf89387fcc62d043139b5a517b6c479290bb3419b17920a8",
+      "source": "archive",
+      "vias": 3626,
+      "width": 9.973,
+      "wire_um": 1008
+    },
     "inkling-hard-v1": {
       "file": "ppa-gcd-inkling-hard-v1.json",
       "gds_sha256": "66a64ba08b02ea4b4b6b16169e11d4a517fee0bd07b2b1e9e6317d5e8c7c876a",
