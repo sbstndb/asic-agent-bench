@@ -79,3 +79,12 @@ if (gem.routed) {
   document.getElementById("gchecks").textContent = Object.entries(gem.routed).map(([key,row]) =>
     (key==="dma" ? "DMA" : "4×4") + " · " + row.violations + " routing violations").join(" / ");
 }
+
+for (const panel of document.querySelectorAll("[data-brief]")) {
+  for (const paragraph of evidence.briefs[panel.dataset.brief].split("\n\n")) {
+    const heading = paragraph.startsWith("## ");
+    const element = document.createElement(heading ? "h4" : "p");
+    element.textContent = heading ? paragraph.slice(3) : paragraph;
+    panel.append(element);
+  }
+}

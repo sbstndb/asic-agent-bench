@@ -25,7 +25,9 @@ axi = parse(probes["axi"][2:])
 dma = json.loads((base / "chisel/results.json").read_text())
 if len(axi)!=4 or not dma["early_completion_rejected"]:
     raise SystemExit("Invalid evidence")
-figures = dict(cpu=cpu, mixed=axi, dma=dma["profiles"],
+briefs = {name: (base / "gemmini" / f"{name}.md").read_text().strip()
+          for name in ("common", "dma", "bank", "batch")}
+figures = dict(briefs=briefs, cpu=cpu, mixed=axi, dma=dma["profiles"],
                gemmini=json.loads((base / "gemmini/results.json").read_text()),
                physical=json.loads((base / "physical/floorplan.json").read_text()))
 (base.parent / "docs/experiment-data.js").write_text(

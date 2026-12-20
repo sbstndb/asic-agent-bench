@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Optimizing existing designs · ASIC Agent Bench</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="experiments.css?v=2">
-  <script defer src="experiment-data.js?v=3"></script>
-  <script defer src="experiments.js?v=3"></script>
+  <link rel="stylesheet" href="experiments.css?v=4">
+  <script defer src="experiment-data.js?v=4"></script>
+  <script defer src="experiments.js?v=4"></script>
 </head>
 <body>
 <header class="top"><div class="wrap bar">
@@ -69,16 +69,21 @@
     <p>Three independent optimization tasks use Chisel-generated blocks from
       <a href="https://github.com/ucb-bar/gemmini/tree/27e74cd9b676e24a904fd876fd841a81a9c9f429">UC Berkeley Gemmini · 27e74cd ↗</a>.
       Results below are public reference measurements, seed 137. Each replay also runs two private seeds.</p>
+    <p>These simulation pilots compare cycles at fixed work. Every profile must pass. Both target and overall throughput must improve on each input set. The shared rules and each task contract below come directly from the agent instructions.</p>
+    <details data-brief="common"><summary>Shared rules and scoring</summary></details>
     <h3>01 · DMA beat assembly</h3>
     <p>Reassemble 128-bit beats into masked rows under backpressure. Keep one descriptor in flight and 64 bytes of payload storage. Each row below covers 256 descriptors. P99 counts cycles from first offer to final accepted output.</p>
     <div id="assembly"></div>
+    <details data-brief="dma"><summary>DMA contract</summary></details>
     <h3>02 · Scratchpad conflicts</h3>
     <p>Change the address mapping across four single-port 64 KiB banks. All 16,384 addresses must remain distinct. Preserve initialization, conflict-free throughput and full readback. P99 includes the wait for arbitration and read response.</p>
     <div id="banks"></div>
+    <details data-brief="bank"><summary>Scratchpad contract</summary></details>
     <h3>03 · Small batches</h3>
     <p>Schedule eight successive INT8 products on a fixed weight-stationary mesh. Reduce cycles at batches 1, 2 and 4 while retaining 97% of throughput at 32 and 64. One vector port carries weights and activations.</p>
     <div id="batches"></div>
-    <p>Cycles include weight loading through final output. The 16×16 determines speedup. The 4×4 checks portability. Host software, DMA and SRAM transfers are outside this measurement.</p>
+    <details data-brief="batch"><summary>Scheduler contract</summary></details>
+    <p>Cycles include initial gaps, weight loading and final drain. The 16×16 determines speedup. The 4×4 checks portability. Host software, DMA and SRAM transfers are outside this measurement.</p>
     <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/expert/gemmini">Task contracts and verification code ↗</a></div>
     <figure>
       <h3>Can the blocks meet 1 GHz?</h3>
@@ -90,6 +95,8 @@
       <div id="gchecks"></div>
       <a href="assets/gemmini-mesh4.png"><img src="assets/gemmini-mesh4.png" alt="Open the 4×4 INT8 mesh routing layers at full resolution" loading="lazy" style="width:100%;margin-top:1rem"></a>
       <figcaption>Top-level routing polygons from the 4×4 reference GDS. Open the image to inspect individual layers and the physical scale.</figcaption>
+      <a href="assets/gemmini-dma.png"><img src="assets/gemmini-dma.png" alt="Open the DMA beat assembler routing layers at full resolution" loading="lazy" style="width:100%;margin-top:1rem"></a>
+      <figcaption>The DMA reference still misses setup by 7.8 ps after routing. Timing is a separate engineering measurement.</figcaption>
       <h3>How much of a tile is useful?</h3>
       <p>Useful MACs divided by padded tile volume · K = N = 256</p>
       <div id="tiles"></div>
@@ -100,7 +107,8 @@
     </figure>
   </section>
   <article id="protocol">
-    <p class="label">Provisional scoring protocol</p><h2>What counts as an improvement?</h2>
+    <p class="label">Proposed physical qualification</p><h2>What would qualify for a final score?</h2>
+    <p>These proposed requirements apply to future physical qualification. Current RTL pilots use their own simulation contracts above.</p>
     <p>Compare identical work at the same clock, resources and input schedule. Functional errors, protocol violations, failed timing, routing, progress or integrity checks invalidate a run. Incomplete evidence cannot qualify.</p>
     <p>Compute the baseline-to-candidate cycle ratio. For AXI combine this with inverse p99 latency using a geometric mean. Average profiles geometrically inside each family, then weight the family gains. The index is 100 × overall gain ÷ √(relative area). An improvement must raise the index, overall performance and target performance together.</p>
     <p>A 10% per-case throughput loss, 5% family loss and 2% average loss outside the target are the maximum permitted. Traffic and p99 may increase by at most 10% per case. Added area is capped at 10% for AXI and Gemmini. Energy is excluded pending comparable activity measurements.</p>

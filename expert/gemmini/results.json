@@ -279,6 +279,12 @@
     }
   },
   "routed": {
+    "dma": {
+      "area": 1924.87,
+      "setup": -7.79543,
+      "hold": 39.1331,
+      "violations": 0
+    },
     "mesh4": {
       "area": 1098.53,
       "setup": 20.9172,

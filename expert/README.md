@@ -253,6 +253,14 @@ kept separately for comparison.
 
 ## Gemmini block pilots
 
+The task-specific brief and shared submission rules are the source for both
+the VM instructions and the expandable contracts on the experiments page.
+Regenerate the page data with `python3 expert/publish.py` after editing either.
+Freeze a new pilot directory for each change. Keep earlier runs with their
+original instruction, image and digest. Revision 9f33f0d predates the narrow
+accumulator and mixed-job checks. Both checks are mandatory for new builds
+and excluded from the timed means.
+
 Start with the verified checkout and tracker cache above. Run these commands
 from the repository root. Choose fresh output paths. The physical steps use
 the local physical image and run one block at a time.

@@ -26,3 +26,11 @@
 .lab figure th,.lab figure td {padding:.45rem .15rem;text-align:right;border-bottom:1px solid var(--line);white-space:normal}
 .lab figure :is(th,td):first-child {text-align:left}
 @media(max-width:450px){.lab figure table {font-size:.78rem}}
+.lab details {border-block:1px solid var(--line);margin:1rem 0;overflow-wrap:anywhere}
+.lab summary {cursor:pointer;padding:.85rem 0;color:#11685e;font-weight:700}
+.lab details h4 {margin:1rem 0 .4rem}
+.lab details p {font-size:.94rem;line-height:1.55}
+.lab #gemmini table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.88rem}
+.lab #gemmini :is(th,td) {padding:.45rem .15rem;text-align:right;border-bottom:1px solid var(--line)}
+.lab #gemmini :is(th,td):first-child {text-align:left}
+@media(max-width:450px){.lab #gemmini table {font-size:.78rem}}

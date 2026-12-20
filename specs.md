@@ -157,12 +157,35 @@ Technical diagrams show signals, fields, or measurement steps. Reserve plots
 for measured result trajectories. Generate Harbor instructions from the public
 section of the task description.
 
+### What the agent may change
+
+Write the brief as an interface contract. Specify the editable boundary,
+legal inputs, ordering and progress guarantees, observable outputs, resource
+budget and deliverables. Explain which constraints protect compatibility,
+fair comparison or the intended skill. Leave other implementation choices
+open. Include a small example at an ambiguous boundary and describe at least
+one legitimate design choice without prescribing a solution.
+
+Separate functional validity, performance goals and diagnostic metrics.
+For each optimization goal specify the unit, direction, measurement interval,
+baseline, protected workloads and permitted trade-offs. Disclose required
+engineering limits. A hidden workload can exercise a public requirement
+but must never introduce a new obligation.
+
+Before freezing a task, replay the unchanged design and a distinct legal
+implementation, then deliberately violate a boundary to check rejection.
+If the unchanged design is intentionally broken, document the expected
+failure. Audit each rejection against the written contract. Version changes
+to the contract or verifier separately from past runs.
+
 ## Independent validation
 
 The agent receives the design contract, engineering constraints, and expected
 deliverables. It writes its own verification and can use tool reports.
-**Scoring criteria, official tests, assertions, vectors, and thresholds stay
-outside the agent environment and brief.**
+**Official grading logic, private assertions, vectors, holdouts and blind
+scoring thresholds stay outside the agent environment and brief.** Public
+development pilots can expose a practice harness and its regression limits.
+Label their results separately from blind scores.
 
 After the session, the grader evaluates submitted sources and artifacts from
 an independent state. Recompute physical metrics with the task's platform,

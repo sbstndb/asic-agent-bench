@@ -54,6 +54,8 @@ def compare(base, candidate):
     good = True
     for key, row in candidate.items():
         ref = base[key]
+        if row.keys() != ref.keys() or ("p99" in ref and row["p99"] < 1):
+            raise ValueError(f"{key} missing or invalid metric")
         for field in ref:
             if field not in ("cycles", "p99", "input_stalls", "conflicts", "blocked") and ref[field]!=row[field]:
                 raise ValueError(f"{key} changed useful work or traffic")
@@ -64,7 +66,7 @@ def compare(base, candidate):
             minimum = 1
         if kind == "batch" and p in (5,6):
             minimum = .97
-        ok = gain>=minimum and row.get("p99",1)*10<=11*ref.get("p99",1)
+        ok = gain>=minimum and ("p99" not in ref or row["p99"]*10<=11*ref["p99"])
         good &= ok
         if kind != "batch" or row["n"]==16:
             if p in {"dma": [1,2,3,4], "bank": [2,3,4], "batch": [0,1,2]}[kind]:
