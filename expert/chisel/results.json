@@ -1,0 +1,29 @@
+{
+  "profiles": [
+    {
+      "profile": 0,
+      "commands": 256,
+      "bytes": 132480,
+      "returns": 2196,
+      "cycles": 2198,
+      "blocked": 1910
+    },
+    {
+      "profile": 1,
+      "commands": 256,
+      "bytes": 132480,
+      "returns": 2196,
+      "cycles": 2204,
+      "blocked": 1914
+    },
+    {
+      "profile": 2,
+      "commands": 256,
+      "bytes": 132480,
+      "returns": 2196,
+      "cycles": 3661,
+      "blocked": 3353
+    }
+  ],
+  "early_completion_rejected": true
+}

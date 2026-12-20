@@ -1,0 +1,10 @@
+#!/bin/bash
+set -euo pipefail
+src=$(cd "$(dirname "$0")" && pwd)
+rtl=$(realpath -e "$1/tracker.sv")
+docker run --network none --rm --cpus=2 --memory=3g --pids-limit=256 \
+  -v "$rtl:/tmp/tracker.sv:ro" -v "$src/tracker_tb.sv:/tmp/tb.sv:ro" \
+  --entrypoint bash asic-agent-bench-systemc:local -ec '
+    cd /tmp
+    verilator --binary --timing --assert -j 1 --top-module tracker_tb tracker.sv tb.sv
+    ./obj_dir/Vtracker_tb'

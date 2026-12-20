@@ -1,0 +1,21 @@
+#!/bin/bash
+set -euo pipefail
+export TRACKER_SOURCE=$(realpath -e "$1/gemmini/src/main/scala/gemmini/DMACommandTracker.scala")
+work=$(realpath -m "$2")
+src=$(cd "$(dirname "$0")" && pwd)
+python3 "$src/../prepare.py" --check "$1"
+mkdir -p "$work/project"
+cp "$src/project/build.properties" "$work/project/"
+cp "$src"/{build.sbt,Generate.scala,repositories} "$work/"
+cd "$work"
+if [[ ! -f sbt.jar ]]; then
+  curl -fsSL https://repo.maven.apache.org/maven2/org/scala-sbt/sbt-launch/1.10.11/sbt-launch-1.10.11.jar -o sbt.jar
+fi
+echo 'e988d533a020e5b60ec22c3b5df4cd3e3df465f4fdc3951c63036e21483978e4  sbt.jar' | sha256sum -c -
+export COURSIER_REPOSITORIES=https://repo.maven.apache.org/maven2
+export COURSIER_CACHE="$work/cache"
+export XDG_CACHE_HOME="$work/cache"
+java -Xmx2g -XX:ActiveProcessorCount=2 -Dsbt.override.build.repos=true \
+  -Dsbt.repository.config="$work/repositories" -Dsbt.global.base="$work/global" \
+  -Dsbt.boot.directory="$work/boot" -Dsbt.ivy.home="$work/ivy" -Dsbt.supershell=false \
+  -jar sbt.jar 'runMain Generate'

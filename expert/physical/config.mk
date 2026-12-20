@@ -1,0 +1,13 @@
+export PLATFORM = asap7
+export DESIGN_NAME = ibex_top
+export DESIGN_NICKNAME = expert_ibex
+ROOT := /sources/ibex
+PRIM := $(ROOT)/vendor/lowrisc_ip/ip/prim/rtl
+GENERIC := $(ROOT)/vendor/lowrisc_ip/ip/prim_generic/rtl
+export VERILOG_FILES = $(addprefix $(PRIM)/,prim_util_pkg.sv prim_mubi_pkg.sv prim_secded_pkg.sv prim_cipher_pkg.sv prim_count_pkg.sv) $(GENERIC)/prim_ram_1p_pkg.sv $(ROOT)/rtl/ibex_cheriot_pkg.sv $(ROOT)/rtl/ibex_pkg.sv $(ROOT)/rtl/ibex_top.sv
+export SYNTH_HDL_FRONTEND = slang
+export SYNTH_SLANG_ARGS = -I$(PRIM) -I$(ROOT)/vendor/lowrisc_ip/dv/sv/dv_utils -y $(PRIM) -y $(GENERIC) -y $(ROOT)/rtl --libext .sv
+export SDC_FILE = /bench/physical/constraint.sdc
+export CORE_UTILIZATION = 40
+export PLACE_DENSITY_LB_ADDON = 0.15
+export TNS_END_PERCENT = 100

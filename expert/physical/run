@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+root=$(realpath "${1:?sources}")
+out=$(realpath -m "${2:?new output directory}")
+here=$(cd "$(dirname "$0")/.." && pwd)
+stage=${3:-synth}
+case "$stage" in
+  synth) mkdir "$out" ;;
+  floorplan|place|grt|finish) test -f "$out/results/asap7/expert_ibex/base/1_synth.odb" ;;
+  *) exit 2 ;;
+esac
+docker run --rm --network none --cpus=2 --memory=7g --pids-limit=512 \
+  -v "$root:/sources:ro" -v "$here:/bench:ro" -v "$out:/work" \
+  --entrypoint bash asic-agent-bench-physical:local -ec \
+  'make -C "$ORFS_FLOW" DESIGN_CONFIG=/bench/physical/config.mk WORK_HOME=/work NUM_CORES=2 "$1"' bash "$stage"

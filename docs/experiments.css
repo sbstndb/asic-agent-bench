@@ -20,3 +20,9 @@
 .lab .tiles {display:grid;grid-template-columns:repeat(16,1fr);height:12px;gap:2px;margin-top:.32rem}
 .lab .tiles i.off {background:#dde6e7}
 @media(max-width:800px){.lab section {grid-template-columns:1fr;gap:1rem}.lab figure {padding:1rem}.lab {margin-top:2rem}.lab .row {font-size:.85rem}}
+.lab select {width:100%;font:inherit;padding:.45rem;background:white;color:var(--ink);border:1px solid #aab9bb}
+.lab figcaption + h3 {margin-top:2rem}
+.lab figure table {width:100%;min-width:0;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.88rem}
+.lab figure th,.lab figure td {padding:.45rem .15rem;text-align:right;border-bottom:1px solid var(--line);white-space:normal}
+.lab figure :is(th,td):first-child {text-align:left}
+@media(max-width:450px){.lab figure table {font-size:.78rem}}

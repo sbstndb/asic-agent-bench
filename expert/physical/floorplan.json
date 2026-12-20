@@ -1,0 +1,16 @@
+{
+  "baseline": {
+    "synthesis_cells": 19542,
+    "synthesis_um2": 2370.94128,
+    "floorplan_um2": 2461.35,
+    "setup_ps": -25.1469,
+    "hold_ps": 17.6765
+  },
+  "three_requests": {
+    "synthesis_cells": 19932,
+    "synthesis_um2": 2426.06826,
+    "floorplan_um2": 2514.06,
+    "setup_ps": -11.5511,
+    "hold_ps": 17.6765
+  }
+}

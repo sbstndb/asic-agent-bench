@@ -4,11 +4,13 @@ cd /sources
 flags=(--binary --timing -j 1 -Wno-fatal --top-module probe --Mdir /tmp/build)
 case "$1" in
 axi)
-  verilator "${flags[@]}" -DSYNTHESIS -Iaxi/include -Icommon_cells/include \
+  verilator "${flags[@]}" -DSYNTHESIS -I/bench -Iaxi/include -Icommon_cells/include \
     -y common_cells/src -y axi/src -y tech_cells_generic/src/rtl \
     common_cells/src/cc_pkg.sv axi/src/axi_pkg.sv /bench/axi.sv
   /tmp/build/Vprobe
-  /tmp/build/Vprobe +hot ;;
+  /tmp/build/Vprobe +hot
+  /tmp/build/Vprobe +mixed
+  /tmp/build/Vprobe +mixed +moving ;;
 cpu)
   prim=ibex/vendor/lowrisc_ip/ip/prim/rtl
   generic=ibex/vendor/lowrisc_ip/ip/prim_generic/rtl

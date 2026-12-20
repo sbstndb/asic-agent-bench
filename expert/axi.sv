@@ -31,10 +31,15 @@ module probe;
         .slv_ports_req_i(req),.slv_ports_resp_o(rsp),.mst_ports_req_o(out_req),
         .mst_ports_resp_i(out_rsp),.addr_map_i(rules),
         .en_default_mst_port_i('0),.default_mst_port_i('0));
+  `include "mixed.svh"
   int sent[8], done[8], cycle, total;
   bit hot;
   int start[8], hist[5001], cumulative;
   initial begin
+    if ($test$plusargs("mixed")) begin
+      mixed($test$plusargs("moving"));
+      $finish;
+    end
     hot=$test$plusargs("hot");
     req='0; out_rsp='0;
     for(int i=0;i<8;i++) begin

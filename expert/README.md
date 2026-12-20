@@ -29,23 +29,56 @@ memory ceiling. Logs stay in the output directory. To test a local development
 copy use `expert/probe /data/expert-copy cpu` or replace `cpu` with `ibex`,
 `axi` or `gemmini`. The latter runs host code from gemmini-rocc-tests.
 
+For the optional Ibex comparison, build the physical image once and use a
+fresh directory. Each ORFS job is limited to two cores and 7 GiB. Keep
+the logs and databases for both designs.
+
+```sh
+make physical-image
+python3 expert/measure.py --physical /data/expert-sources /data/probe-02
+diff -u expert/physical/floorplan.json /data/probe-02/floorplan.json
+```
+
+Generate the isolated Gemmini tracker with JDK 21, curl and Maven Central
+access. This executes Scala on the host. Use only trusted upstream sources
+and a fresh work directory, never agent submissions. The simulation includes
+a negative control that must fail on premature completion.
+
+```sh
+expert/chisel/generate /data/expert-sources /data/tracker
+python3 expert/chisel/check.py /data/tracker > /data/tracker/results.json
+diff -u expert/chisel/results.json /data/tracker/results.json
+```
+
+Run `python3 expert/publish.py` to rebuild the web dataset from the three
+reviewed JSON files in this directory.
+
 ## Scope of the evidence
 
 - Ibex uses the default RV32 core and separately tests aligned prefetch traffic.
   The controls use a temporary source copy. Raising the prefetch request limit
   from two to three is a sensitivity experiment. Integration limits, ISA
   regression and physical viability remain open. No clock rate is inferred
-  from the simulation time step.
+  from the simulation time step. The three programs sum consecutive integers,
+  execute a straight addition chain or skip odd terms. Compare the same
+  program and memory delay. ASAP7 setup and hold estimates at a 1 ns target
+  use pre-placement floorplan data. Neither design meets setup there.
+  Routed timing, power and physical verification remain open.
 - PULP AXI uses the actual AXI crossbar with ATOPs disabled. The development
   fixture models read responses with a synthetic target, no SRAM macros.
+  Mixed profiles combine four readers and four writers with four-beat INCR
+  writes. Hotspots move by transaction count, independent of DUT speed.
+  The fixture checks write payload and routing without read-after-write coherence.
   Verilator 5.020 reports upstream width and UNOPTFLAT warnings. Simulation
   completion does not certify timing or the absence of combinational loops.
 - Gemmini uses the upstream software revision recorded by its gitlink. The
   adapter replaces RISC-V command emission and the fence with host instrumentation.
   It checks CPU arithmetic and descriptor bounds. No accelerator cycles are
-  reported. The Chipyard revision comes from Gemmini's CHIPYARD.hash. Its
-  default Gemmini gitlink differs from our selected generator. Integrating the
-  chosen generator, its transitive dependencies and the RTL simulator is pending.
+  reported for that probe. A separate Chisel build emits the upstream
+  DMACommandTracker alone. Its cycles cover byte returns and completions
+  across four slots, with no compute array or memory system. The Chipyard revision comes from Gemmini's CHIPYARD.hash. Its
+  default Gemmini gitlink differs from our selected generator. Full integration
+  with [MxGen](https://github.com/ucb-bar/MxGen) and Chipyard remains pending.
 
 ## Controller report contract
 

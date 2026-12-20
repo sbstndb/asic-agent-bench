@@ -4,6 +4,7 @@
   "common_cells": ["pulp-platform/common_cells", "db42769334b4589b4b3fc671b34513bdb98be565"],
   "tech_cells_generic": ["pulp-platform/tech_cells_generic", "55cb54513e2d426be5992d311cb9d5dbcad10c78"],
   "gemmini": ["ucb-bar/gemmini", "27e74cd9b676e24a904fd876fd841a81a9c9f429"],
+  "mxgen": ["ucb-bar/MxGen", "51d37b79a2e49a93c171bb6788847610448107bb"],
   "gemmini-rocc-tests": ["ucb-bar/gemmini-rocc-tests", "a8e1f335b223085c8438c61d2f5b7351068df7c2"],
   "chipyard": ["ucb-bar/chipyard", "e02074414158c85059c1dcb231ff2f8941254b9a"]
 }

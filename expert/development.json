@@ -20,6 +20,10 @@
       "ucb-bar/gemmini",
       "27e74cd9b676e24a904fd876fd841a81a9c9f429"
     ],
+    "mxgen": [
+      "ucb-bar/MxGen",
+      "51d37b79a2e49a93c171bb6788847610448107bb"
+    ],
     "gemmini-rocc-tests": [
       "ucb-bar/gemmini-rocc-tests",
       "a8e1f335b223085c8438c61d2f5b7351068df7c2"
@@ -48,13 +52,23 @@
       "Ibex profile=2 fetched=4096 cycles=16511 requests=4718"
     ],
     "cpu": [
-      "CPU latency=1 cycles=1413 requests=1283 sum=32896",
-      "CPU latency=3 cycles=2647 requests=1282 sum=32896",
-      "CPU latency=5 cycles=3920 requests=1283 sum=32896"
+      "CPU workload=0 latency=1 cycles=1413 requests=1283 sum=32896",
+      "CPU workload=0 latency=3 cycles=2647 requests=1282 sum=32896",
+      "CPU workload=0 latency=5 cycles=3920 requests=1283 sum=32896",
+      "CPU workload=1 latency=1 cycles=288 requests=260 sum=256",
+      "CPU workload=1 latency=3 cycles=537 requests=260 sum=256",
+      "CPU workload=1 latency=5 cycles=792 requests=260 sum=256",
+      "CPU workload=2 latency=1 cycles=2117 requests=1923 sum=16512",
+      "CPU workload=2 latency=3 cycles=3967 requests=1922 sum=16512",
+      "CPU workload=2 latency=5 cycles=5875 requests=1923 sum=16512"
     ],
     "axi": [
       "AXI hot=0 responses=2048 cycles=1056 p99=5",
-      "AXI hot=1 responses=2048 cycles=4227 p99=17"
+      "AXI hot=1 responses=2048 cycles=4227 p99=17",
+      "AXI moving=0 write=0 responses=512 cycles=1405 p99=5",
+      "AXI moving=0 write=1 responses=512 cycles=1405 p99=13",
+      "AXI moving=1 write=0 responses=512 cycles=3313 p99=13",
+      "AXI moving=1 write=1 responses=512 cycles=3313 p99=43"
     ],
     "ibex_three_requests": [
       "Ibex profile=0 fetched=4096 cycles=4097 requests=4097",
@@ -62,9 +76,15 @@
       "Ibex profile=2 fetched=4096 cycles=10980 requests=4707"
     ],
     "cpu_three_requests": [
-      "CPU latency=1 cycles=1413 requests=1283 sum=32896",
-      "CPU latency=3 cycles=2118 requests=1539 sum=32896",
-      "CPU latency=5 cycles=3134 requests=1539 sum=32896"
+      "CPU workload=0 latency=1 cycles=1413 requests=1283 sum=32896",
+      "CPU workload=0 latency=3 cycles=2118 requests=1539 sum=32896",
+      "CPU workload=0 latency=5 cycles=3134 requests=1539 sum=32896",
+      "CPU workload=1 latency=1 cycles=288 requests=260 sum=256",
+      "CPU workload=1 latency=3 cycles=361 requests=261 sum=256",
+      "CPU workload=1 latency=5 cycles=531 requests=261 sum=256",
+      "CPU workload=2 latency=1 cycles=2117 requests=1923 sum=16512",
+      "CPU workload=2 latency=3 cycles=3174 requests=2307 sum=16512",
+      "CPU workload=2 latency=5 cycles=4698 requests=2307 sum=16512"
     ]
   }
 }

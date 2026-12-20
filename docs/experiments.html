@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Optimizing existing designs · ASIC Agent Bench</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="experiments.css">
-  <script defer src="experiments.js"></script>
+  <link rel="stylesheet" href="experiments.css?v=2">
+  <script defer src="experiment-data.js?v=2"></script>
+  <script defer src="experiments.js?v=2"></script>
 </head>
 <body>
 <header class="top"><div class="wrap bar">
@@ -19,19 +20,24 @@
   <p class="intro">Can an agent improve a working design without slowing down its other workloads? Three pinned projects put that trade-off to the test.</p>
   <p>These are public engineering probes. No agent scores have been issued. Each challenge still needs private workload coverage, physical qualification and a demonstrated improvement within budget.</p>
   <section id="ibex">
-    <div><p class="label">01 &nbsp; / &nbsp; CPU · RTL simulation</p>
+    <div><p class="label">01 &nbsp; / &nbsp; CPU · RTL and floorplan</p>
     <h2>Ibex</h2>
     <p>Reduce execution time on branch-heavy code under delayed instruction fetch. Preserve the ISA, software, bus interfaces and the existing interrupt and exception behaviour. Keep the clock period fixed and added standard-cell area within 5%.</p>
     <p>Run integer, control, DSP, memory, embedded, generated and interrupt workloads across fast, delayed and contended memory. Measure total cycles, bus requests and tail latency per fixed program.</p>
     <a href="https://github.com/lowRISC/ibex/tree/b7dbf47a631d6b6485e3a06a8183d33dfc26c5d7">lowRISC contributors · b7dbf47 · Apache 2.0 ↗</a></div>
     <figure>
-      <h3>Faster loop, more fetch traffic</h3>
+      <h3>What did the speedup cost?</h3>
+      <label for="workload">Program</label>
+      <select id="workload"><option>Sum 1 to 256</option><option>256 consecutive additions</option><option>Sum even numbers only</option></select>
       <p>Instruction response latency in cycles</p>
       <div class="switch" aria-label="Memory latency" role="group">
         <button aria-pressed="false">1</button><button aria-pressed="false">3</button><button aria-pressed="true">5</button>
       </div>
       <div id="ibex-data" aria-live="polite"></div>
-      <figcaption>Verilator simulation of <code>ibex_top</code>. Sum 1 through 256 and check the final store of 32,896. The only RTL edit increases the prefetch request limit from two to three. Every eleventh cycle withholds the grant. The test stops at store acceptance.</figcaption>
+      <figcaption>Verilator simulation of <code>ibex_top</code>. Check the final store for each program. The only RTL edit increases the prefetch request limit from two to three. Every eleventh cycle withholds the grant. The test stops at store acceptance.</figcaption>
+      <h3>ASAP7 at a 1 ns target period</h3>
+      <div id="floor"></div>
+      <figcaption>Standard cells before placement. Both designs have negative estimated setup slack. The floorplan uses wire-load estimates. Neither design has a post-route timing result.</figcaption>
     </figure>
   </section>
   <section id="axi">
@@ -45,11 +51,14 @@
       <div class="row"><span>Separate banks</span><strong>5 cycles</strong></div><div class="track"><i style="width:29.41%"></i></div>
       <div class="row"><span>One shared bank</span><strong>17 cycles</strong></div><div class="track"><i class="warn" style="width:100%"></i></div>
       <p>2,048 completed reads in <b>1,056</b> and <b>4,227</b> cycles respectively.</p>
-      <figcaption>Eight sources each issue 256 single-beat reads with one outstanding request and periodic response stalls. Each synthetic target accepts a new read after its response clears. This measures a latency-sensitive workload. Peak throughput, bursts and writes remain unqualified.</figcaption>
+      <figcaption>Eight sources each issue 256 single-beat reads with one outstanding request and periodic response stalls. Each synthetic target accepts a new read after its response clears. This measures a latency-sensitive workload. Peak throughput remains unqualified.</figcaption>
+      <h3>Mixed traffic under contention</h3>
+      <div id="mixed"></div>
+      <figcaption>Four readers and four writers share synthetic targets. Each trial completes 512 reads and 512 four-beat writes. The hotspot moves every 16 transactions per source, independent of design speed. Both p99 columns include waiting before acceptance.</figcaption>
     </figure>
   </section>
   <section id="gemmini">
-    <div><p class="label">03 &nbsp; / &nbsp; Accelerator · Host software</p>
+    <div><p class="label">03 &nbsp; / &nbsp; Accelerator · Software and DMA RTL</p>
     <h2>Gemmini</h2>
     <p>Accelerate small-batch INT8 matrix multiplication with the same MAC count, SRAM, external interface and programming model. Count setup, transfers, computation and drain. Protect large batches and square matrices against more than 3% slowdown on average.</p>
     <p>Cover batches 1, 2–4, 8–16 and 32–64, square, skinny and irregular shapes and changing dimensions. Test resident weights, streaming, bandwidth limits, concurrent transfers and variable memory latency.</p>
@@ -57,7 +66,10 @@
     <figure><h3>How much of a tile is useful?</h3>
       <p>Useful MACs divided by padded tile volume · K = N = 256</p>
       <div id="tiles"></div>
-      <figcaption>The pinned <a href="https://github.com/ucb-bar/gemmini-rocc-tests/tree/a8e1f335b223085c8438c61d2f5b7351068df7c2">Gemmini software tiler</a> emits weight-stationary commands for 16×16 tiles. The host probe tracks their bounds and checks the CPU result against a scalar implementation. Tile coverage cannot establish hardware utilization or speedup. Chipyard RTL simulation is pending.</figcaption>
+      <figcaption>The pinned <a href="https://github.com/ucb-bar/gemmini-rocc-tests/tree/a8e1f335b223085c8438c61d2f5b7351068df7c2">Gemmini software tiler</a> emits weight-stationary commands for 16×16 tiles. The host probe tracks their bounds and checks the CPU result against a scalar implementation. Tile coverage cannot establish hardware utilization or speedup. Full Chipyard simulation is pending.</figcaption>
+      <h3>DMA command completion</h3>
+      <div id="dma"></div>
+      <figcaption>Verilator simulation of Gemmini’s four-slot <code>DMACommandTracker</code> generated with Chisel. Each scenario returns 132,480 bytes across 256 commands. Blocked cycles count valid allocation requests waiting for space. The checker rejected an early completion injected after a partial return.</figcaption>
     </figure>
   </section>
   <article id="protocol">
