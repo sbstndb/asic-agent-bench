@@ -1,0 +1,14 @@
+#!/bin/bash
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/../.." && pwd)
+case "$2" in
+  mesh4) top=IntMesh; title="Gemmini · 4×4 INT8 mesh" ;;
+  dma) top=BeatMerger; title="Gemmini · DMA beat assembly" ;;
+  *) exit 2 ;;
+esac
+layout=$(realpath -e "$1/results/asap7/$2/base")
+docker run --rm --network none --memory 1g --cpus 1 \
+  -v "$layout:/data:ro" -v "$repo/scripts/export-route.py:/export.py:ro" \
+  --entrypoint bash asic-agent-bench-physical:local -ec \
+  'python3 /export.py /data/6_final.gds /data/6_final.def "$ORFS_FLOW/platforms/asap7/KLayout/asap7.lyp" "$1"' export "$top" |
+  python3 "$repo/scripts/render-route.py" "$3" --title "$title"

@@ -1,0 +1,24 @@
+#!/bin/bash
+set -euo pipefail
+rtl=$(realpath "$1")
+block=${2:?block}
+extra=()
+case "$block" in
+  batch4|batch16) testbench=batch; dim=${block#batch}; block=mesh$dim; extra=(schedule.sv) ;;
+  bank) testbench=bank; dim=1 ;;
+  mesh4|mesh16) testbench=mesh; dim=${2#mesh} ;;
+  dma) testbench=$2; dim=1 ;;
+  *) exit 2 ;;
+esac
+here=$(cd "$(dirname "$0")" && pwd)
+docker run --network=none --cpus=2 --memory=2g --pids-limit=256 --cap-drop=ALL \
+  --read-only --tmpfs /tmp:rw,exec,nosuid,size=768m --rm \
+  -v "$rtl/$block.sv:/tmp/block.sv:ro" -v "$here:/bench:ro" \
+  --entrypoint bash asic-agent-bench-systemc:local -ec '
+    cd /tmp
+    extra=()
+    if [[ -n ${4:-} ]]; then extra=(/bench/"$4"); fi
+    verilator -I/bench --binary --timing --assert -j 1 -Wno-fatal --top-module tb -DDIM="$2" \
+      /tmp/block.sv "${extra[@]}" /bench/"$1"_tb.sv >build.log 2>&1 || { tail -60 build.log; exit 1; }
+    timeout 45 ./obj_dir/Vtb "+seed=$3"
+  ' bash "$testbench" "$dim" "${3:-137}" "${extra[@]}"

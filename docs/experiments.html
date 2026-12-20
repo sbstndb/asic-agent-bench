@@ -6,8 +6,8 @@
   <title>Optimizing existing designs · ASIC Agent Bench</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="experiments.css?v=2">
-  <script defer src="experiment-data.js?v=2"></script>
-  <script defer src="experiments.js?v=2"></script>
+  <script defer src="experiment-data.js?v=3"></script>
+  <script defer src="experiments.js?v=3"></script>
 </head>
 <body>
 <header class="top"><div class="wrap bar">
@@ -64,12 +64,33 @@
     </figure>
   </section>
   <section id="gemmini">
-    <div><p class="label">03 &nbsp; / &nbsp; Accelerator · Software and DMA RTL</p>
+    <div><p class="label">03 &nbsp; / &nbsp; Accelerator · RTL pilots</p>
     <h2>Gemmini</h2>
-    <p>Accelerate small-batch INT8 matrix multiplication with the same MAC count, SRAM, external interface and programming model. Count setup, transfers, computation and drain. Protect large batches and square matrices against more than 3% slowdown on average.</p>
-    <p>Cover batches 1, 2–4, 8–16 and 32–64, square, skinny and irregular shapes and changing dimensions. Test resident weights, streaming, bandwidth limits, concurrent transfers and variable memory latency.</p>
-    <a href="https://github.com/ucb-bar/gemmini/tree/27e74cd9b676e24a904fd876fd841a81a9c9f429">UC Berkeley · 27e74cd · BSD 3-Clause ↗</a></div>
-    <figure><h3>How much of a tile is useful?</h3>
+    <p>Three independent optimization tasks use Chisel-generated blocks from
+      <a href="https://github.com/ucb-bar/gemmini/tree/27e74cd9b676e24a904fd876fd841a81a9c9f429">UC Berkeley Gemmini · 27e74cd ↗</a>.
+      Results below are public reference measurements, seed 137. Each replay also runs two private seeds.</p>
+    <h3>01 · DMA beat assembly</h3>
+    <p>Reassemble 128-bit beats into masked rows under backpressure. Keep one descriptor in flight and 64 bytes of payload storage. Each row below covers 256 descriptors. P99 counts cycles from first offer to final accepted output.</p>
+    <div id="assembly"></div>
+    <h3>02 · Scratchpad conflicts</h3>
+    <p>Change the address mapping across four single-port 64 KiB banks. All 16,384 addresses must remain distinct. Preserve initialization, conflict-free throughput and full readback. P99 includes the wait for arbitration and read response.</p>
+    <div id="banks"></div>
+    <h3>03 · Small batches</h3>
+    <p>Schedule eight successive INT8 products on a fixed weight-stationary mesh. Reduce cycles at batches 1, 2 and 4 while retaining 97% of throughput at 32 and 64. One vector port carries weights and activations.</p>
+    <div id="batches"></div>
+    <p>Cycles include weight loading through final output. The 16×16 determines speedup. The 4×4 checks portability. Host software, DMA and SRAM transfers are outside this measurement.</p>
+    <a href="https://github.com/sbstndb/asic-agent-bench/tree/main/expert/gemmini">Task contracts and verification code ↗</a></div>
+    <figure>
+      <h3>Can the blocks meet 1 GHz?</h3>
+      <div id="gfloors"></div>
+      <figcaption>ASAP7 floorplan estimates. Area in µm² and worst slack in ps. The DMA misses setup at floorplan. The 4×4 is the bare array without its scheduler. No timing inference for 16×16 or byte-masked SRAM.</figcaption>
+      <h3>After detailed routing</h3>
+      <div id="grouted"></div>
+      <figcaption>Final standard-cell area (µm²) and worst setup and hold slack (ps) at 1 GHz. OpenROAD detailed routing violations are reported separately from foundry sign-off.</figcaption>
+      <div id="gchecks"></div>
+      <a href="assets/gemmini-mesh4.png"><img src="assets/gemmini-mesh4.png" alt="Open the 4×4 INT8 mesh routing layers at full resolution" loading="lazy" style="width:100%;margin-top:1rem"></a>
+      <figcaption>Top-level routing polygons from the 4×4 reference GDS. Open the image to inspect individual layers and the physical scale.</figcaption>
+      <h3>How much of a tile is useful?</h3>
       <p>Useful MACs divided by padded tile volume · K = N = 256</p>
       <div id="tiles"></div>
       <figcaption>The pinned <a href="https://github.com/ucb-bar/gemmini-rocc-tests/tree/a8e1f335b223085c8438c61d2f5b7351068df7c2">Gemmini software tiler</a> emits weight-stationary commands for 16×16 tiles. The host probe tracks their bounds and checks the CPU result against a scalar implementation. Tile coverage cannot establish hardware utilization or speedup. Full Chipyard simulation is pending.</figcaption>

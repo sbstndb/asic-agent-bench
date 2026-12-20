@@ -130,6 +130,295 @@ const evidence = {
       "blocked": 3353
     }
   ],
+  "gemmini": {
+    "dma": {
+      "1-0": {
+        "profile": 0,
+        "cycles": 1025,
+        "bytes": 16384,
+        "beats": 1024,
+        "rows": 1024,
+        "blocked": 765,
+        "p99": 8
+      },
+      "1-1": {
+        "profile": 1,
+        "cycles": 700,
+        "bytes": 4912,
+        "beats": 599,
+        "rows": 427,
+        "blocked": 439,
+        "p99": 8
+      },
+      "1-2": {
+        "profile": 2,
+        "cycles": 1024,
+        "bytes": 2551,
+        "beats": 599,
+        "rows": 402,
+        "blocked": 762,
+        "p99": 12
+      },
+      "1-3": {
+        "profile": 3,
+        "cycles": 941,
+        "bytes": 2551,
+        "beats": 599,
+        "rows": 295,
+        "blocked": 681,
+        "p99": 11
+      },
+      "1-4": {
+        "profile": 4,
+        "cycles": 1017,
+        "bytes": 2551,
+        "beats": 599,
+        "rows": 337,
+        "blocked": 757,
+        "p99": 13
+      }
+    },
+    "bank": {
+      "1-0": {
+        "profile": 0,
+        "operations": 16384,
+        "reads": 0,
+        "cycles": 4096,
+        "conflicts": 0,
+        "blocked": 0,
+        "p99": 1
+      },
+      "1-1": {
+        "profile": 1,
+        "operations": 2048,
+        "reads": 2048,
+        "cycles": 1024,
+        "conflicts": 0,
+        "blocked": 0,
+        "p99": 2
+      },
+      "1-2": {
+        "profile": 2,
+        "operations": 2048,
+        "reads": 2048,
+        "cycles": 2049,
+        "conflicts": 4094,
+        "blocked": 4094,
+        "p99": 4
+      },
+      "1-3": {
+        "profile": 3,
+        "operations": 2048,
+        "reads": 2048,
+        "cycles": 1027,
+        "conflicts": 6,
+        "blocked": 6,
+        "p99": 2
+      },
+      "1-4": {
+        "profile": 4,
+        "operations": 2048,
+        "reads": 1364,
+        "cycles": 1350,
+        "conflicts": 632,
+        "blocked": 1036,
+        "p99": 7
+      },
+      "1-5": {
+        "profile": 5,
+        "operations": 16384,
+        "reads": 16384,
+        "cycles": 8192,
+        "conflicts": 0,
+        "blocked": 0,
+        "p99": 2
+      }
+    },
+    "batch": {
+      "4-0": {
+        "n": 4,
+        "profile": 0,
+        "batch": 1,
+        "jobs": 8,
+        "cycles": 103,
+        "useful": 128,
+        "input_stalls": 56
+      },
+      "4-1": {
+        "n": 4,
+        "profile": 1,
+        "batch": 2,
+        "jobs": 8,
+        "cycles": 111,
+        "useful": 256,
+        "input_stalls": 56
+      },
+      "4-2": {
+        "n": 4,
+        "profile": 2,
+        "batch": 4,
+        "jobs": 8,
+        "cycles": 127,
+        "useful": 512,
+        "input_stalls": 56
+      },
+      "4-3": {
+        "n": 4,
+        "profile": 3,
+        "batch": 8,
+        "jobs": 8,
+        "cycles": 159,
+        "useful": 1024,
+        "input_stalls": 56
+      },
+      "4-4": {
+        "n": 4,
+        "profile": 4,
+        "batch": 16,
+        "jobs": 8,
+        "cycles": 223,
+        "useful": 2048,
+        "input_stalls": 56
+      },
+      "4-5": {
+        "n": 4,
+        "profile": 5,
+        "batch": 32,
+        "jobs": 8,
+        "cycles": 351,
+        "useful": 4096,
+        "input_stalls": 56
+      },
+      "4-6": {
+        "n": 4,
+        "profile": 6,
+        "batch": 64,
+        "jobs": 8,
+        "cycles": 607,
+        "useful": 8192,
+        "input_stalls": 56
+      },
+      "4-7": {
+        "n": 4,
+        "profile": 7,
+        "batch": 3,
+        "jobs": 8,
+        "cycles": 119,
+        "useful": 144,
+        "input_stalls": 56
+      },
+      "4-8": {
+        "n": 4,
+        "profile": 8,
+        "batch": 3,
+        "jobs": 8,
+        "cycles": 144,
+        "useful": 384,
+        "input_stalls": 56
+      },
+      "16-0": {
+        "n": 16,
+        "profile": 0,
+        "batch": 1,
+        "jobs": 8,
+        "cycles": 391,
+        "useful": 2048,
+        "input_stalls": 224
+      },
+      "16-1": {
+        "n": 16,
+        "profile": 1,
+        "batch": 2,
+        "jobs": 8,
+        "cycles": 399,
+        "useful": 4096,
+        "input_stalls": 224
+      },
+      "16-2": {
+        "n": 16,
+        "profile": 2,
+        "batch": 4,
+        "jobs": 8,
+        "cycles": 415,
+        "useful": 8192,
+        "input_stalls": 224
+      },
+      "16-3": {
+        "n": 16,
+        "profile": 3,
+        "batch": 8,
+        "jobs": 8,
+        "cycles": 447,
+        "useful": 16384,
+        "input_stalls": 224
+      },
+      "16-4": {
+        "n": 16,
+        "profile": 4,
+        "batch": 16,
+        "jobs": 8,
+        "cycles": 511,
+        "useful": 32768,
+        "input_stalls": 224
+      },
+      "16-5": {
+        "n": 16,
+        "profile": 5,
+        "batch": 32,
+        "jobs": 8,
+        "cycles": 639,
+        "useful": 65536,
+        "input_stalls": 224
+      },
+      "16-6": {
+        "n": 16,
+        "profile": 6,
+        "batch": 64,
+        "jobs": 8,
+        "cycles": 895,
+        "useful": 131072,
+        "input_stalls": 224
+      },
+      "16-7": {
+        "n": 16,
+        "profile": 7,
+        "batch": 3,
+        "jobs": 8,
+        "cycles": 407,
+        "useful": 5040,
+        "input_stalls": 224
+      },
+      "16-8": {
+        "n": 16,
+        "profile": 8,
+        "batch": 3,
+        "jobs": 8,
+        "cycles": 470,
+        "useful": 6144,
+        "input_stalls": 215
+      }
+    },
+    "floor": {
+      "dma": {
+        "area": 1792.65,
+        "setup": -144.118,
+        "hold": 35.7315
+      },
+      "mesh4": {
+        "area": 1061.69,
+        "setup": 88.9971,
+        "hold": 34.0179
+      }
+    },
+    "routed": {
+      "mesh4": {
+        "area": 1098.53,
+        "setup": 20.9172,
+        "hold": 30.2724,
+        "violations": 0
+      }
+    }
+  },
   "physical": {
     "baseline": {
       "synthesis_cells": 19542,

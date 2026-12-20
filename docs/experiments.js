@@ -56,3 +56,26 @@ document.querySelector("#tiles").innerHTML = [1,2,4,8,16,64].map(m =>
   `<div class="row"><span>Batch ${m}</span><strong>${Math.min(m,16)*6.25}%</strong></div>
     <div class="tiles" aria-hidden="true">${Array.from({length:16},(_,i) =>
       i<m ? "<i></i>" : '<i class="off"></i>').join("")}</div>`).join("");
+
+const gem = evidence.gemmini;
+function profileTable(id, profiles, names, count, label) {
+  table(id, ["Profile", label, "Cycles", "P99"], names.map((name, i) => {
+    const row = profiles["1-" + i];
+    return [name, row[count], row.cycles, row.p99];
+  }));
+}
+profileTable("assembly", gem.dma, ["Aligned","Shifted","Offset","Accumulator","Mixed"], "bytes", "Bytes");
+profileTable("banks", gem.bank, ["Initialize","Separate","Conflict","Stride 17","Mixed","Readback"], "operations", "Ops");
+table("batches", ["Batch","4×4","16×16"], Array.from({length:9}, (_,i) => [
+  [1,2,4,8,16,32,64,"3 · ragged","3 · gaps"][i], gem.batch["4-"+i].cycles, gem.batch["16-"+i].cycles
+]));
+function physicalBlocks(id, blocks) {
+  table(id, ["Block","Area","Setup","Hold"], Object.entries(blocks).map(([key,row]) =>
+    [key==="dma" ? "DMA" : "4×4", row.area.toFixed(2), row.setup.toFixed(2), row.hold.toFixed(2)]));
+}
+physicalBlocks("gfloors", gem.floor);
+if (gem.routed) {
+  physicalBlocks("grouted", gem.routed);
+  document.getElementById("gchecks").textContent = Object.entries(gem.routed).map(([key,row]) =>
+    (key==="dma" ? "DMA" : "4×4") + " · " + row.violations + " routing violations").join(" / ");
+}

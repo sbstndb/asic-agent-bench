@@ -1,0 +1,20 @@
+#!/bin/bash
+set -euo pipefail
+root=$(realpath "$1")
+cache=$(realpath "$2")
+work=$(realpath -m "$3")
+here=$(cd "$(dirname "$0")" && pwd)
+python3 "$here/../prepare.py" --check "$root"
+python3 "$here/extract.py" "$root" "$work"
+mkdir -p "$work/project"
+cp "$here/../chisel/project/build.properties" "$work/project/"
+sed '/^Compile \/ unmanagedSources/d' "$here/../chisel/build.sbt" > "$work/build.sbt"
+cp "$here/Generate.scala" "$work/"
+cd "$work"
+echo "e988d533a020e5b60ec22c3b5df4cd3e3df465f4fdc3951c63036e21483978e4  $cache/sbt.jar" | sha256sum -c -
+export COURSIER_REPOSITORIES=https://repo.maven.apache.org/maven2
+export COURSIER_CACHE="$cache/cache" XDG_CACHE_HOME="$cache/cache"
+java -Xmx2g -XX:ActiveProcessorCount=2 -Dsbt.override.build.repos=true \
+  -Dsbt.repository.config="$cache/repositories" -Dsbt.global.base="$cache/global" \
+  -Dsbt.boot.directory="$cache/boot" -Dsbt.ivy.home="$cache/ivy" -Dsbt.supershell=false \
+  -jar "$cache/sbt.jar" 'runMain Generate'

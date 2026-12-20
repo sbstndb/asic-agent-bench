@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Development measurements. The external controller always rebuilds from source."""
+import json
+import math
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+root = Path("/bench")
+kind = (root / "kind").read_text().strip()
+
+
+def build(work, dim):
+    rtl = Path("/workspace/rtl")
+    files = {"dma": [rtl/"dma.sv"], "bank": [root/"bank.sv"],
+             "batch": [root/f"mesh{dim}.sv", rtl/"schedule.sv"]}[kind]
+    log = Path("/tmp") / f"build-{dim}.log"
+    with log.open("w") as stream:
+        result = subprocess.run(["verilator", "-I/workspace/rtl", "--binary", "--timing", "--assert",
+                                 "-j", "1", "-Wno-fatal", "--top-module", "tb", f"-DDIM={dim}",
+                                 "--Mdir", work, *files, root/f"{kind}_tb.sv"],
+                                stdout=stream, stderr=subprocess.STDOUT)
+    if result.returncode:
+        sys.exit(log.read_text()[-3000:])
+
+
+def run(seeds):
+    results = [{} for _ in seeds]
+    for dim in ([4, 16] if kind == "batch" else [1]):
+        with tempfile.TemporaryDirectory() as work:
+            build(work, dim)
+            for seed, result in zip(seeds, results):
+                proc = subprocess.run([Path(work)/"Vtb", f"+seed={seed}"], timeout=45,
+                                      capture_output=True, text=True)
+                if proc.returncode:
+                    sys.exit(proc.stdout[-1200:] + proc.stderr[-500:])
+                lines = [line for line in proc.stdout.splitlines() if line.startswith(kind.upper()+" ")]
+                if len(lines) != {"dma": 5, "bank": 6, "batch": 9}[kind]:
+                    sys.exit("Missing profile")
+                for i, line in enumerate(lines):
+                    row = {k:int(v) for k,v in re.findall(r"(\w+)=(\d+)", line)}
+                    if row["profile"] != i or row["cycles"] <= 0:
+                        sys.exit("Invalid profile")
+                    result[f"{dim}-{i}"] = row
+    return results
+
+
+def compare(base, candidate):
+    if base.keys() != candidate.keys():
+        raise ValueError("Mismatched profiles")
+    target, overall = [], []
+    good = True
+    for key, row in candidate.items():
+        ref = base[key]
+        for field in ref:
+            if field not in ("cycles", "p99", "input_stalls", "conflicts", "blocked") and ref[field]!=row[field]:
+                raise ValueError(f"{key} changed useful work or traffic")
+        p = row["profile"]
+        gain = ref["cycles"]/row["cycles"]
+        minimum = .90
+        if kind == "bank" and p in (0,1,5):
+            minimum = 1
+        if kind == "batch" and p in (5,6):
+            minimum = .97
+        ok = gain>=minimum and row.get("p99",1)*10<=11*ref.get("p99",1)
+        good &= ok
+        if kind != "batch" or row["n"]==16:
+            if p in {"dma": [1,2,3,4], "bank": [2,3,4], "batch": [0,1,2]}[kind]:
+                target.append(gain)
+            overall.append(gain)
+        print(key, "cycles", ref["cycles"], "->", row["cycles"],
+              "p99", ref.get("p99","-"), "->", row.get("p99","-"), "OK" if ok else "REGRESSION")
+    for label, group in (("target",target),("overall",overall)):
+        print(label,"factor",round(math.prod(group)**(1/len(group)),6))
+    return good
+
+
+if __name__ == "__main__":
+    plan = Path("/plan.json")
+    seeds = json.loads(plan.read_text()) if plan.exists() else [137]
+    results = run(seeds)
+    if sys.argv[1:] == ["baseline"]:
+        print(json.dumps(results))
+    else:
+        references = json.loads((Path("/reference.json") if plan.exists() else root/"public.json").read_text())
+        if len(references) != len(results):
+            sys.exit("Incomplete plan")
+        sys.exit(int(not all([compare(a,b) for a,b in zip(references,results)])))

@@ -251,6 +251,63 @@ kept separately for comparison.
   default Gemmini gitlink differs from our selected generator. Full integration
   with [MxGen](https://github.com/ucb-bar/MxGen) and Chipyard remains pending.
 
+## Gemmini block pilots
+
+Start with the verified checkout and tracker cache above. Run these commands
+from the repository root. Choose fresh output paths. The physical steps use
+the local physical image and run one block at a time.
+
+```sh
+src=/data/expert-sources
+out=/data/gemmini-study
+mkdir -p "$out"
+expert/gemmini/generate "$src" /data/tracker "$out/gblocks"
+for kind in dma bank batch; do
+  dir="$out/$kind"
+  python3 expert/gemmini/pilot.py "$dir" --build "$kind" --sources "$src" --rtl "$out/gblocks"
+  python3 expert/gemmini/pilot.py "$dir" --replay "$dir/public/environment" --digest "$(cat "$dir/digest")"
+done
+for block in mesh4 dma; do
+  for stage in synth floorplan route finish; do
+    expert/gemmini/physical "$out/gblocks" "$block" "$out/gppa-$block" "$stage"
+  done
+done
+# Optional layout figure with host Pillow and DejaVu Sans
+expert/gemmini/layout "$out/gppa-mesh4" mesh4 "$out/mesh4.png"
+python3 expert/gemmini/collect.py "$out" "$out" > "$out/public-results.json"
+```
+
+The extraction keeps Gemmini's signed integer path and excludes unused MX
+branches and Chipyard integration. The hash list in `gemmini/rtl.json`
+pins the four generated files. Chisel reports two W002 dynamic index
+warnings in Arithmetic.scala during each mesh elaboration. The tests cover
+the selected unshifted integer configuration only. Upstream BSD terms travel with the workspace.
+The four-bank adapter and the stream scheduler are benchmark code.
+`expert/gemmini/run "$out/gblocks" mesh16` checks the bare mesh with direct
+skewed inputs. Its single-job timings have different boundaries from the
+eight-job scheduler measurements.
+
+Give the agent only `public/` with the supplied environment in a fresh VM.
+Keep the controller's original digest, image and seed plan outside the guest.
+Replay the exported workspace against that original digest. The public seed
+and two private seeds exercise the same profile families, varying values,
+offsets or stall phases. They do not prove generality. The three pilots
+cover 5 DMA, 6 bank and 18 scheduler profiles per seed. A successful replay
+means all functional and regression checks passed. Improvement requires
+both geometric factors above one on every seed. An unchanged submission
+must print `No consistent improvement`. Review the diff, report and hardware
+resource constraints separately. The simulation runner is for development
+with reviewed RTL. It cannot certify synthesizability or resist arbitrary
+hostile simulator code. Never publish private plans or mount agent projects
+into the controller.
+
+The physical runs cover BeatMerger and the bare 4×4 mesh. The 16×16 mesh,
+scheduler and four banks have simulation evidence only. A single whole-word
+write enable cannot implement the required byte masks directly. The ASAP7
+flow uses a 1 ns clock and 200 ps I/O delays. These estimates do not establish
+full-accelerator timing. Review `public-results.json` before updating
+`gemmini/results.json` and running `python3 expert/publish.py`.
+
 ## Controller report contract
 
 `python3 expert/score.py reference.json candidate.json` compares reports

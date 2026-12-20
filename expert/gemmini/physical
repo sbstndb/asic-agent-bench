@@ -1,0 +1,19 @@
+#!/bin/bash
+set -eu
+here=$(cd "$(dirname "$0")" && pwd)
+rtl=$(realpath -e "$1/$2.sv")
+case "$2" in
+  dma) top=BeatMerger ;;
+  mesh4) top=IntMesh ;;
+  *) echo "Use dma or mesh4" >&2; exit 2 ;;
+esac
+out=$(realpath -m "$3")
+case "${4:-synth}" in
+  synth) mkdir "$out"; sha256sum "$rtl" >"$out/design.sha256" ;;
+  floorplan|place|grt|route|finish) test "$(sha256sum "$rtl")" = "$(cat "$out/design.sha256")" ;;
+  *) exit 2 ;;
+esac
+docker run --network=none --cpus=2 --memory=3g --pids-limit=512 --rm \
+  -v "$rtl:/design/block.sv:ro" -v "$here:/bench:ro" -v "$out:/work" \
+  --entrypoint bash asic-agent-bench-physical:local -ec \
+  'exec nice -n 15 make -C "$ORFS_FLOW" DESIGN_CONFIG=/bench/config.mk DESIGN_NAME="$1" DESIGN_NICKNAME="$2" WORK_HOME=/work NUM_CORES=2 "$3"' bash "$top" "$2" "${4:-synth}"
