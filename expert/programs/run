@@ -1,0 +1,11 @@
+#!/bin/bash
+set -eu
+root=$(realpath "$1")
+programs=$(realpath "$2")
+rtl=$(realpath "${3:-$root/ibex/rtl}")
+suite=$(dirname "$(realpath "$0")")
+exec docker run --rm --cpus=2 --memory=3g --pids-limit=256 --network=none --cap-drop=ALL \
+  --security-opt=no-new-privileges --read-only --tmpfs /tmp:rw,exec,nosuid,size=1g \
+  -v "$rtl:/sources/ibex/rtl:ro" -v "$root/ibex/vendor:/sources/ibex/vendor:ro" \
+  -v "$programs:/programs:ro" -v "$suite:/suite:ro" --entrypoint bash \
+  asic-agent-bench-systemc:local /suite/run.sh

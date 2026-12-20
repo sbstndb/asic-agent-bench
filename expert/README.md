@@ -76,6 +76,65 @@ and repeats both probes. This is diagnostic feedback. Inspect RTL changes,
 verify submission integrity and run independent qualification before scoring.
 No private holdout or physical signoff is included in this pilot.
 
+## Ibex upstream program regression
+
+The controller can replay [riscv-tests](https://github.com/riscv-software-src/riscv-tests/tree/f163ddfc9b0bf78fb8180012ffcfc93427f780f0)
+from the [pinned Ibex vendor directory](https://github.com/lowRISC/ibex/tree/b7dbf47a631d6b6485e3a06a8183d33dfc26c5d7/vendor/riscv-tests).
+Credit goes to the Regents of the University of California and the RISC-V
+contributors. Build inputs retain their upstream license. Only our bare-metal
+adapter and measurements live here. These public programs do not belong in
+a secret holdout. The pilot guest does not receive this controller harness.
+
+Use Clang and LLD with the RISC-V target (tested with Ubuntu 20.1.8 of both
+tools), the SystemC image and a fresh output directory. Build once and share
+the exact same images between designs. For a submission, stage only reviewed
+regular RTL files in a readable directory. Keep vendor files pinned.
+
+```sh
+python3 expert/programs/build.py /data/expert-sources /data/programs
+diff -u expert/programs/sha256.json /data/programs/sha256.json
+expert/programs/run /data/expert-sources /data/programs > base.log
+expert/programs/run /data/expert-sources /data/programs /data/candidate/rtl > candidate.log
+python3 expert/programs/compare.py /data/programs base.log candidate.log
+python3 expert/programs/test_compare.py
+```
+
+A failing simulation makes the runner exit nonzero after the suite. Retain the
+log for diagnosis. The comparison rejects missing cases and requires a clean
+baseline. Compiler changes may alter the image hashes. Rebuild the baseline
+and all candidates together before comparing any new compiler configuration.
+
+- Check all 39 RV32UI, eight RV32UM and one RV32UC assembly programs with
+  adapted startup and pass/fail reporting. These include self-modifying
+  code with FENCE.I and compressed instruction fetch across a page boundary.
+- Run the upstream median filter, software multiply, quicksort, radix sort,
+  Towers of Hanoi and vector addition on their original inputs. Retain the
+  program result checks. Measure cycles and granted instruction reads between
+  the two setStats writes, excluding initialization and result checking.
+  Only completed self-checks count. The diagnostic speedup is the geometric
+  mean of the 18 baseline-to-candidate kernel cycle ratios. A failure anywhere
+  suppresses it. Apply the 10% instruction traffic cap separately to each kernel
+  and delay. Short ISA tests do not contribute performance ratios.
+- The model uses 128 KiB unified zero-initialized RAM, byte writes, one-cycle
+  data responses, fixed 1/3/5-cycle instruction responses and a denied fetch
+  grant every eleventh cycle. Every simulation starts with a fresh process.
+  The cycle limit is five million per case. A 25-second wall timeout protects
+  the runner. Inspect timeouts separately from functional mismatches.
+- These are directed regression tests with a custom runtime. They do not
+  provide architectural certification, instruction-by-instruction comparison,
+  interrupt coverage, p99 latency or physical timing evidence. The upstream
+  [Spike adapter](https://github.com/lowRISC/ibex/tree/b7dbf47a631d6b6485e3a06a8183d33dfc26c5d7/dv/cosim)
+  and Sail formal flow are separate verification paths.
+
+[Pilot measurements](programs/luna-pilot.csv) cover the upstream design
+and four archived GPT-6 Luna xhigh submissions, in trial order. Each row
+reports kernel-only counts for C and whole-program counts for assembly.
+FAIL means the program did not complete successfully, including simulation
+timeouts. This retrospective replay does not change the leaderboard.
+The second trial passes functional checks but exceeds the traffic cap on
+15 of 18 kernels and delays. The third forces the predictor on internally,
+so its configuration compatibility is disputed.
+
 ## Scope of the evidence
 
 - Ibex uses the default RV32 core and separately tests aligned prefetch traffic.
