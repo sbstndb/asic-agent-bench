@@ -1,0 +1,7 @@
+#!/bin/bash
+set -eu
+cd /workspace
+verilator --binary --timing -j 1 -Wno-fatal --top-module probe --Mdir /tmp/build \
+  -DAXI_PILOT -DSYNTHESIS -I/bench -Iaxi/include -Icommon_cells/include \
+  -y common_cells/src -y axi/src -y tech_cells_generic/src/rtl \
+  common_cells/src/cc_pkg.sv axi/src/axi_pkg.sv /bench/axi.sv

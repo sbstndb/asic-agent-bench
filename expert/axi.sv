@@ -32,6 +32,14 @@ module probe;
         .mst_ports_resp_i(out_rsp),.addr_map_i(rules),
         .en_default_mst_port_i('0),.default_mst_port_i('0));
   `include "mixed.svh"
+`ifdef AXI_PILOT
+  `include "stream.svh"
+  initial begin
+    if ($test$plusargs("mixed")) mixed($test$plusargs("moving"));
+    else stream();
+    $finish;
+  end
+`else
   int sent[8], done[8], cycle, total;
   bit hot;
   int start[8], hist[5001], cumulative;
@@ -96,4 +104,5 @@ module probe;
     end
     $finish;
   end
+`endif
 endmodule

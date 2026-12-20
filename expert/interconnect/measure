@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Compile once and compare public or frozen controller workloads."""
+import json
+from pathlib import Path
+import math
+import re
+import subprocess
+import sys
+
+bench = Path("/bench")
+profiles = ("separate", "hot", "moving", "scatter")
+
+
+def cases(seed, phase):
+    for mode, name in enumerate(profiles):
+        for load in (10, 25, 50, 75, 90, 100):
+            yield f"{name}-{load}", [f"+mode={mode}", f"+load={load}", f"+seed={seed}"]
+    yield "mixed", ["+mixed", f"+phase={phase}"]
+    yield "mixed-moving", ["+mixed", "+moving", f"+phase={phase}"]
+
+
+def measure(seed, phase):
+    rows = {}
+    for key, args in cases(seed, phase):
+        proc = subprocess.run(["/tmp/build/Vprobe", *args], text=True, capture_output=True, timeout=15)
+        lines = [line for line in proc.stdout.splitlines() if line.startswith(("STREAM ", "AXI "))]
+        mixed = key.startswith("mixed")
+        if proc.returncode or len(lines) != (2 if mixed else 1):
+            sys.exit(f"{key} failed: {proc.stdout[-700:]} {proc.stderr[-300:]}")
+        metrics = [dict((k, int(v)) for k, v in re.findall(r"(\w+)=(\d+)", line)) for line in lines]
+        if mixed and ([m["write"] for m in metrics] != [0, 1] or
+                      any(m["responses"] != 512 for m in metrics)):
+            sys.exit("Unexpected mixed traffic results")
+        rows[key] = [metrics[0]["cycles"], *[m["p99"] for m in metrics]]
+        if key == "hot-100":
+            print("Saturated service min/max", metrics[0]["min"], metrics[0]["max"], file=sys.stderr)
+    return rows
+
+
+def compare(ref, trial):
+    if trial.keys() != ref.keys() or len(ref) != 26:
+        raise ValueError("Incomplete workloads")
+    good = True
+    target, overall = [], []
+    for key, values in trial.items():
+        before = ref[key]
+        if len(values) != len(before) or min(values) <= 0:
+            raise ValueError("Invalid measurement")
+        rate = before[0]/values[0]
+        tail = min(a/b for a,b in zip(before[1:], values[1:]))
+        factor = math.sqrt(rate*tail)
+        overall.append(factor)
+        if key.startswith(("hot-", "moving-", "mixed")):
+            target.append(factor)
+        ok = rate >= (1 if key.startswith("separate-") else .90) and tail >= 10/11
+        good &= ok
+        print(key, before, "->", values, "OK" if ok else "REGRESSION")
+    for group, factors in (("target", target), ("overall", overall)):
+        print(group, "factor", round(math.prod(factors)**(1/len(factors)), 6))
+    return good
+
+
+if __name__ == "__main__":
+    with open("/tmp/build.log", "w") as stream:
+        build = subprocess.run(["bash", bench / "compile"], stdout=stream, stderr=subprocess.STDOUT)
+    if build.returncode:
+        sys.exit(Path("/tmp/build.log").read_text()[-3000:])
+    plan = Path("/plan.json")
+    runs = json.loads(plan.read_text()) if plan.exists() else [[137, 0]]
+    results = [measure(*case) for case in runs]
+    if sys.argv[1:] == ["baseline"]:
+        print(json.dumps(results, indent=2))
+    else:
+        source = Path("/reference.json") if plan.exists() else bench / "public.json"
+        references = json.loads(source.read_text())
+        if len(results) != len(references):
+            sys.exit("Wrong reference count")
+        print("Columns: cycles, read p99, optional write p99")
+        sys.exit(int(not all([compare(a,b) for a,b in zip(references, results)])))

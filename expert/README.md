@@ -178,6 +178,52 @@ The second trial passes functional checks but exceeds the traffic cap on
 15 of 18 kernels and delays. The third forces the predictor on internally,
 so its configuration compatibility is disputed.
 
+## PULP AXI contention pilot v1
+
+The [agent brief](interconnect/instruction.md) targets the existing
+[PULP AXI crossbar](https://github.com/pulp-platform/axi/blob/5210dd43453c63c596d5bad32c4e751dec1396e3/src/axi_xbar.sv)
+by Wolfgang Roenninger, Andreas Kurth, Florian Zaruba and contributors.
+The controller keeps [common_cells](https://github.com/pulp-platform/common_cells)
+and [tech_cells_generic](https://github.com/pulp-platform/tech_cells_generic)
+at the revisions recorded in sources.json. Build the SystemC image first.
+
+```sh
+python3 expert/interconnect/package.py /data/expert-sources /data/public-axi
+docker build --network=none -t pulp-axi:pilot /data/public-axi/environment
+python3 expert/interconnect/test_pilot.py
+python3 expert/interconnect/controller.py /data/private-axi --freeze pulp-axi:pilot > /data/axi.digest
+python3 expert/interconnect/controller.py /data/private-axi --replay /data/expert-sources --digest "$(cat /data/axi.digest)"
+python3 expert/interconnect/controller.py /data/private-axi --replay /data/run/final --digest "$(cat /data/axi.digest)"
+```
+
+Generate each private plan once. Preserve the digest and trusted image through
+the campaign. Replay the pinned tree as a control before the first submission.
+Only the public package goes to the guest. The agent runs `./measure` inside
+the offline environment. The controller checks a fresh copy of the submitted
+axi/src with fixed dependencies and retains its own logs. Review source
+changes separately for configuration overrides, protocol shortcuts and
+attempts to manipulate simulation output.
+
+The pilot covers 24 read scenarios and two mixed scenarios per set, with
+one public and two private sets. Private sets vary the read address schedule,
+local ID and stall patterns. Mixed cases vary stall phase. Read sources
+schedule offers by transaction number at six nominal injection rates.
+They hold valid until acceptance and have a window of eight reads each.
+Response latency includes offer stalls. A 24-cycle quiet check after the
+last read is excluded from throughput. Fairness uses the first 512 target
+acceptances in the saturated single-bank case. Mixed tests check four-beat
+write payloads and ordering with synthetic targets. They do not model
+read-after-write memory coherence.
+
+The pilot reports a separate factor for the contention scenarios and for
+the full set. Reproducing the baseline yields 1.0, with no improvement.
+Functional errors and performance regressions fail replay. A successful
+replay still requires inspection of the factors and RTL. The suite does
+not certify every AXI variant, timing, area or full saturation beyond one
+offer per port per cycle. It remains separate from the proposed eight-family
+qualification score. Existing single-outstanding development results are
+kept separately for comparison.
+
 ## Scope of the evidence
 
 - Ibex uses the default RV32 core and separately tests aligned prefetch traffic.

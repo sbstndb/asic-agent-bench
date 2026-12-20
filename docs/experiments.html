@@ -45,14 +45,19 @@
     <div><p class="label">02 &nbsp; / &nbsp; Interconnect · RTL simulation</p>
     <h2>PULP AXI</h2>
     <p>Reduce completion latency under static and shifting hotspots and mixed CPU/DMA traffic. Preserve useful bandwidth on conflict-free traces, AXI ordering and fair service. Keep the 8×8 topology, 64-bit data ports, transaction limits and address map fixed.</p>
-    <p>Exercise uniform, conflict-free, hotspot, moving hotspot, DMA, CPU, mixed and stalled traffic from 10% to 120% offered load. Count from first offer through final response, including backpressure and drain.</p>
+    <p>Pilot v1 covers 26 public scenarios and 52 private variants. Each source can have eight reads in flight. Six injection rates range from 10% to 100%. The saturated hotspot checks fair service over the first 512 target accepts. <a href="https://github.com/sbstndb/asic-agent-bench/blob/main/expert/interconnect/instruction.md">Read the agent brief ↗</a></p>
     <a href="https://github.com/pulp-platform/axi/tree/5210dd43453c63c596d5bad32c4e751dec1396e3">PULP Platform · 5210dd4 · Solderpad 0.51 ↗</a></div>
     <figure><h3>Where contention costs cycles</h3>
-      <p>Read response p99 · lower is better</p>
+      <p>Single outstanding read per source · p99 cycles</p>
       <div class="row"><span>Separate banks</span><strong>5 cycles</strong></div><div class="track"><i style="width:29.41%"></i></div>
       <div class="row"><span>One shared bank</span><strong>17 cycles</strong></div><div class="track"><i class="warn" style="width:100%"></i></div>
       <p>2,048 completed reads in <b>1,056</b> and <b>4,227</b> cycles respectively.</p>
       <figcaption>Eight sources each issue 256 single-beat reads with one outstanding request and periodic response stalls. Each synthetic target accepts a new read after its response clears. This measures a latency-sensitive workload. Peak throughput remains unqualified.</figcaption>
+      <h3>Eight outstanding reads per source</h3>
+      <p>Cycles to complete 1,024 reads at full injection</p>
+      <div class="row"><span>Separate banks</span><strong>131 cycles</strong></div><div class="track"><i style="width:12.76%"></i></div>
+      <div class="row"><span>One shared bank</span><strong>1,027 cycles</strong></div><div class="track"><i class="warn" style="width:100%"></i></div>
+      <figcaption>The shared bank accepted 64 requests per source in its first 512 transfers. The targets here can queue eight responses. Work count and target buffering differ from the earlier probe.</figcaption>
       <h3>Mixed traffic under contention</h3>
       <div id="mixed"></div>
       <figcaption>Four readers and four writers share synthetic targets. Each trial completes 512 reads and 512 four-beat writes. The hotspot moves every 16 transactions per source, independent of design speed. Both p99 columns include waiting before acceptance.</figcaption>

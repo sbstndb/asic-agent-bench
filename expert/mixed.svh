@@ -3,11 +3,14 @@
 task automatic mixed(input bit moving);
   int issued[8], received[8], first[8], srcbeat[8], dstbeat[8], bank[8];
   int hist[2][20001], acc, cycle, total, beats;
+  int phase;
   int reads[8], writes[8];
   bit writing[8];
   m_aw_chan_t dest[8];
   m_req_t [7:0] snapshot;
   s_resp_t [7:0] accepted;
+  phase=0;
+  if($value$plusargs("phase=%d",phase) && phase<0) $fatal(1,"invalid phase");
   req='0; out_rsp='0; total=0; cycle=0; beats=0;
   for(int i=0;i<8;i++) begin
     rules[i]='{idx:i,start_addr:i*4096,end_addr:(i+1)*4096};
@@ -32,13 +35,13 @@ task automatic mixed(input bit moving);
         end
         issued[i]++;
       end
-      req[i].r_ready=(cycle+i)%9>=2;
-      req[i].b_ready=(cycle+i)%13>=3;
+      req[i].r_ready=(cycle+i+phase)%9>=2;
+      req[i].b_ready=(cycle+i+phase)%13>=3;
       req[i].w.data={i[7:0],21'b0,req[i].aw.addr,srcbeat[i][2:0]};
       req[i].w.last=srcbeat[i]==3;
-      out_rsp[i].ar_ready=!out_rsp[i].r_valid && (cycle+i)%7!=2;
-      out_rsp[i].aw_ready=!writing[i] && !out_rsp[i].b_valid && (cycle+i)%5!=1;
-      out_rsp[i].w_ready=writing[i] && (cycle+i)%11>=3;
+      out_rsp[i].ar_ready=!out_rsp[i].r_valid && (cycle+i+phase)%7!=2;
+      out_rsp[i].aw_ready=!writing[i] && !out_rsp[i].b_valid && (cycle+i+phase)%5!=1;
+      out_rsp[i].w_ready=writing[i] && (cycle+i+phase)%11>=3;
     end
     @(posedge clk);
     snapshot=out_req; accepted=rsp;
