@@ -1,4 +1,5 @@
 {
+  "plan_sha256": "d219c3c10da716cb3f4b04431373c738d8423237a90a843e7595be1dab1329c7",
   "dma": {
     "1-0": {
       "profile": 0,
@@ -107,163 +108,181 @@
       "n": 4,
       "profile": 0,
       "batch": 1,
-      "jobs": 8,
-      "cycles": 103,
-      "useful": 128,
-      "input_stalls": 56
+      "jobs": 24,
+      "cycles": 195,
+      "useful": 384,
+      "input_stalls": 165,
+      "packets": 120
     },
     "4-1": {
       "n": 4,
       "profile": 1,
       "batch": 2,
-      "jobs": 8,
-      "cycles": 111,
-      "useful": 256,
-      "input_stalls": 56
+      "jobs": 24,
+      "cycles": 236,
+      "useful": 768,
+      "input_stalls": 211,
+      "packets": 144
     },
     "4-2": {
       "n": 4,
       "profile": 2,
       "batch": 4,
-      "jobs": 8,
-      "cycles": 127,
-      "useful": 512,
-      "input_stalls": 56
+      "jobs": 24,
+      "cycles": 304,
+      "useful": 1536,
+      "input_stalls": 272,
+      "packets": 192
     },
     "4-3": {
       "n": 4,
       "profile": 3,
       "batch": 8,
-      "jobs": 8,
-      "cycles": 159,
-      "useful": 1024,
-      "input_stalls": 56
+      "jobs": 24,
+      "cycles": 480,
+      "useful": 3072,
+      "input_stalls": 443,
+      "packets": 288
     },
     "4-4": {
       "n": 4,
       "profile": 4,
       "batch": 16,
-      "jobs": 8,
-      "cycles": 223,
-      "useful": 2048,
-      "input_stalls": 56
+      "jobs": 24,
+      "cycles": 1088,
+      "useful": 6144,
+      "input_stalls": 1277,
+      "packets": 480
     },
     "4-5": {
       "n": 4,
       "profile": 5,
       "batch": 32,
-      "jobs": 8,
-      "cycles": 351,
-      "useful": 4096,
-      "input_stalls": 56
+      "jobs": 24,
+      "cycles": 944,
+      "useful": 12288,
+      "input_stalls": 969,
+      "packets": 864
     },
     "4-6": {
       "n": 4,
       "profile": 6,
       "batch": 64,
-      "jobs": 8,
-      "cycles": 607,
-      "useful": 8192,
-      "input_stalls": 56
+      "jobs": 24,
+      "cycles": 1808,
+      "useful": 24576,
+      "input_stalls": 1893,
+      "packets": 1632
     },
     "4-7": {
       "n": 4,
       "profile": 7,
       "batch": 3,
-      "jobs": 8,
-      "cycles": 119,
-      "useful": 144,
-      "input_stalls": 56
+      "jobs": 24,
+      "cycles": 294,
+      "useful": 432,
+      "input_stalls": 255,
+      "packets": 168
     },
     "4-8": {
       "n": 4,
       "profile": 8,
-      "batch": 3,
-      "jobs": 8,
-      "cycles": 144,
-      "useful": 384,
-      "input_stalls": 56
+      "batch": 0,
+      "jobs": 24,
+      "cycles": 592,
+      "useful": 3504,
+      "input_stalls": 612,
+      "packets": 315
     },
     "16-0": {
       "n": 16,
       "profile": 0,
       "batch": 1,
-      "jobs": 8,
-      "cycles": 391,
-      "useful": 2048,
-      "input_stalls": 224
+      "jobs": 24,
+      "cycles": 699,
+      "useful": 6144,
+      "input_stalls": 635,
+      "packets": 408
     },
     "16-1": {
       "n": 16,
       "profile": 1,
       "batch": 2,
-      "jobs": 8,
-      "cycles": 399,
-      "useful": 4096,
-      "input_stalls": 224
+      "jobs": 24,
+      "cycles": 746,
+      "useful": 12288,
+      "input_stalls": 669,
+      "packets": 432
     },
     "16-2": {
       "n": 16,
       "profile": 2,
       "batch": 4,
-      "jobs": 8,
-      "cycles": 415,
-      "useful": 8192,
-      "input_stalls": 224
+      "jobs": 24,
+      "cycles": 825,
+      "useful": 24576,
+      "input_stalls": 753,
+      "packets": 480
     },
     "16-3": {
       "n": 16,
       "profile": 3,
       "batch": 8,
-      "jobs": 8,
-      "cycles": 447,
-      "useful": 16384,
-      "input_stalls": 224
+      "jobs": 24,
+      "cycles": 989,
+      "useful": 49152,
+      "input_stalls": 911,
+      "packets": 576
     },
     "16-4": {
       "n": 16,
       "profile": 4,
       "batch": 16,
-      "jobs": 8,
-      "cycles": 511,
-      "useful": 32768,
-      "input_stalls": 224
+      "jobs": 24,
+      "cycles": 1315,
+      "useful": 98304,
+      "input_stalls": 1204,
+      "packets": 768
     },
     "16-5": {
       "n": 16,
       "profile": 5,
       "batch": 32,
-      "jobs": 8,
-      "cycles": 639,
-      "useful": 65536,
-      "input_stalls": 224
+      "jobs": 24,
+      "cycles": 1184,
+      "useful": 196608,
+      "input_stalls": 1104,
+      "packets": 1152
     },
     "16-6": {
       "n": 16,
       "profile": 6,
       "batch": 64,
-      "jobs": 8,
-      "cycles": 895,
-      "useful": 131072,
-      "input_stalls": 224
+      "jobs": 24,
+      "cycles": 1976,
+      "useful": 393216,
+      "input_stalls": 1887,
+      "packets": 1920
     },
     "16-7": {
       "n": 16,
       "profile": 7,
       "batch": 3,
-      "jobs": 8,
-      "cycles": 407,
-      "useful": 5040,
-      "input_stalls": 224
+      "jobs": 24,
+      "cycles": 777,
+      "useful": 15120,
+      "input_stalls": 692,
+      "packets": 456
     },
     "16-8": {
       "n": 16,
       "profile": 8,
-      "batch": 3,
-      "jobs": 8,
-      "cycles": 470,
-      "useful": 6144,
-      "input_stalls": 215
+      "batch": 0,
+      "jobs": 24,
+      "cycles": 996,
+      "useful": 56064,
+      "input_stalls": 906,
+      "packets": 603
     }
   },
   "floor": {

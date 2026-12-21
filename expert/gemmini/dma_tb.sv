@@ -187,10 +187,12 @@ module tb;
       for(int j=1;j<=20000;j++) begin
         cumulative+=hist[j];
         if(cumulative>=254) begin
-          $display("DMA profile=%0d cycles=%0d bytes=%0d beats=%0d rows=%0d blocked=%0d p99=%0d",profile,cycles,useful,beats,rows,blocked,j);
+          $write("DMA profile=%0d cycles=%0d bytes=%0d beats=%0d rows=%0d blocked=%0d p99=%0d hist=",profile,cycles,useful,beats,rows,blocked,j);
           break;
         end
       end
+      for(int j=1;j<=cycles;j++) if(hist[j]>0) $write("%0d:%0d,",j,hist[j]);
+      $display("");
     end
     $finish;
   end

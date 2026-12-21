@@ -136,10 +136,12 @@ module tb;
       for(int j=1;j<=30000;j++) begin
         acc+=hist[j];
         if(acc*100>=99*done) begin
-          $display("BANK profile=%0d operations=%0d reads=%0d cycles=%0d conflicts=%0d blocked=%0d p99=%0d",p,done,responses,cycle,conflicts,blocked,j);
+          $write("BANK profile=%0d operations=%0d reads=%0d cycles=%0d conflicts=%0d blocked=%0d p99=%0d hist=",p,done,responses,cycle,conflicts,blocked,j);
           break;
         end
       end
+      for(int j=1;j<=cycle;j++) if(hist[j]>0) $write("%0d:%0d,",j,hist[j]);
+      $display("");
     end
     $finish;
   end

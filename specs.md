@@ -272,3 +272,14 @@ before ranking. Retain per-case values and publish regressions alongside gains.
 Keep experimental results outside existing scores. Promotion requires a
 reproducible baseline, a feasible improvement within budget, negative controls,
 private functional coverage and post-route qualification in the benchmark VM.
+
+### Gemmini V3 comparison
+
+Freeze one campaign plan before any model runs. Use the same public input
+and 20 private seeds for all candidates. Publish the plan digest and keep
+the inputs outside the VM. Changing the plan or task revision starts a
+new comparison. Pool latency observations within a profile before computing
+private p99. Preserve the mean and worst-seed checks specified in the shared
+contract. Report functional validity independently from optimization gains.
+The two-client scheduler has a different interface and baseline from the
+single-client pilots. Keep those results separate.

@@ -1,5 +1,7 @@
 """Publish public profiles only. Arguments are the pilot and ORFS parent directories."""
+import hashlib
 import json
+from scoring import validate_plan
 from pathlib import Path
 import sys
 
@@ -7,9 +9,16 @@ pilots, physical = map(Path, sys.argv[1:])
 data = {}
 for kind, count in (("dma", 5), ("bank", 6), ("batch", 18)):
     root = pilots / kind
+    plan = (root / "plan.json").read_bytes()
+    validate_plan(json.loads(plan))
+    digest = hashlib.sha256(plan).hexdigest()
+    if data.setdefault("plan_sha256", digest) != digest:
+        raise ValueError("Mixed campaigns")
     public, = json.loads((root / "public/environment/bench/public.json").read_text())
     if len(public) != count or any(r["cycles"] <= 0 for r in public.values()):
         raise ValueError(f"Incomplete {kind} calibration")
+    for row in public.values():
+        row.pop("hist", None)
     data[kind] = public
 
 data["floor"] = {}

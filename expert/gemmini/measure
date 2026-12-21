@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Development measurements. The external controller always rebuilds from source."""
 import json
-import math
 from pathlib import Path
-import re
 import subprocess
 import sys
 import tempfile
 
 root = Path("/bench")
+sys.path.insert(0, str(root))
+import scoring
 kind = (root / "kind").read_text().strip()
 
 
@@ -36,57 +36,17 @@ def run(seeds):
                                       capture_output=True, text=True)
                 if proc.returncode:
                     sys.exit(proc.stdout[-1200:] + proc.stderr[-500:])
-                lines = [line for line in proc.stdout.splitlines() if line.startswith(kind.upper()+" ")]
-                if len(lines) != {"dma": 5, "bank": 6, "batch": 9}[kind]:
-                    sys.exit("Missing profile")
-                for i, line in enumerate(lines):
-                    row = {k:int(v) for k,v in re.findall(r"(\w+)=(\d+)", line)}
-                    if row["profile"] != i or row["cycles"] <= 0:
-                        sys.exit("Invalid profile")
-                    result[f"{dim}-{i}"] = row
+                result.update(scoring.parse(kind, dim, proc.stdout))
     return results
-
-
-def compare(base, candidate):
-    if base.keys() != candidate.keys():
-        raise ValueError("Mismatched profiles")
-    target, overall = [], []
-    good = True
-    for key, row in candidate.items():
-        ref = base[key]
-        if row.keys() != ref.keys() or ("p99" in ref and row["p99"] < 1):
-            raise ValueError(f"{key} missing or invalid metric")
-        for field in ref:
-            if field not in ("cycles", "p99", "input_stalls", "conflicts", "blocked") and ref[field]!=row[field]:
-                raise ValueError(f"{key} changed useful work or traffic")
-        p = row["profile"]
-        gain = ref["cycles"]/row["cycles"]
-        minimum = .90
-        if kind == "bank" and p in (0,1,5):
-            minimum = 1
-        if kind == "batch" and p in (5,6):
-            minimum = .97
-        ok = gain>=minimum and ("p99" not in ref or row["p99"]*10<=11*ref["p99"])
-        good &= ok
-        if kind != "batch" or row["n"]==16:
-            if p in {"dma": [1,2,3,4], "bank": [2,3,4], "batch": [0,1,2]}[kind]:
-                target.append(gain)
-            overall.append(gain)
-        print(key, "cycles", ref["cycles"], "->", row["cycles"],
-              "p99", ref.get("p99","-"), "->", row.get("p99","-"), "OK" if ok else "REGRESSION")
-    for label, group in (("target",target),("overall",overall)):
-        print(label,"factor",round(math.prod(group)**(1/len(group)),6))
-    return good
 
 
 if __name__ == "__main__":
     plan = Path("/plan.json")
-    seeds = json.loads(plan.read_text()) if plan.exists() else [137]
+    seeds = scoring.validate_plan(json.loads(plan.read_text())) if plan.exists() else [scoring.PUBLIC]
     results = run(seeds)
     if sys.argv[1:] == ["baseline"]:
         print(json.dumps(results))
     else:
-        references = json.loads((Path("/reference.json") if plan.exists() else root/"public.json").read_text())
-        if len(references) != len(results):
-            sys.exit("Incomplete plan")
-        sys.exit(int(not all([compare(a,b) for a,b in zip(references,results)])))
+        references = json.loads((root/"public.json").read_text())
+        ok, improved = scoring.compare(kind, references, results)
+        sys.exit(int(not ok))

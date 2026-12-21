@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Optimizing existing designs · ASIC Agent Bench</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="experiments.css?v=4">
-  <script defer src="experiment-data.js?v=4"></script>
-  <script defer src="experiments.js?v=4"></script>
+  <link rel="stylesheet" href="experiments.css?v=5">
+  <script defer src="experiment-data.js?v=5"></script>
+  <script defer src="experiments.js?v=5"></script>
 </head>
 <body>
 <header class="top"><div class="wrap bar">
@@ -64,13 +64,18 @@
     </figure>
   </section>
   <section id="gemmini">
-    <div><p class="label">03 &nbsp; / &nbsp; Accelerator · RTL pilots</p>
+    <div><p class="label">03 &nbsp; / &nbsp; Accelerator · RTL pilots V3</p>
     <h2>Gemmini</h2>
     <p>Three independent optimization tasks use Chisel-generated blocks from
       <a href="https://github.com/ucb-bar/gemmini/tree/27e74cd9b676e24a904fd876fd841a81a9c9f429">UC Berkeley Gemmini · 27e74cd ↗</a>.
-      Results below are public reference measurements, seed 137. Each replay also runs two private seeds.</p>
-    <p>These simulation pilots compare cycles at fixed work. Every profile must pass. Both target and overall throughput must improve on each input set. The shared rules and each task contract below come directly from the agent instructions.</p>
+      Results below are public reference measurements, seed 137. All models replay the same 20 private seeds.</p>
+    <p>These simulation pilots compare cycles at fixed work. Every profile must pass. Target and overall throughput must improve across the private suite. Each profile retains its per-seed throughput floor. The shared rules and each task contract below come directly from the agent instructions.</p>
     <details data-brief="common"><summary>Shared rules and scoring</summary></details>
+    <p>For each profile we pool individual latencies before taking p99. For example, 20 × 256 DMA requests give 5,120 samples. A single extra cycle at short latencies is allowed only if mean and per-seed limits also hold.</p>
+    <details><summary>How to identify this workload</summary>
+      <p>V3 uses 29 timed profiles across one public and 20 private inputs. Compare candidate results only within a matching task revision and seed plan. The SHA-256 digest below identifies the frozen inputs without publishing them.</p>
+      <code id="plan-digest"></code>
+    </details>
     <h3>01 · DMA beat assembly</h3>
     <p>Reassemble 128-bit beats into masked rows under backpressure. Keep one descriptor in flight and 64 bytes of payload storage. Each row below covers 256 descriptors. P99 counts cycles from first offer to final accepted output.</p>
     <div id="assembly"></div>
@@ -79,8 +84,9 @@
     <p>Change the address mapping across four single-port 64 KiB banks. All 16,384 addresses must remain distinct. Preserve initialization, conflict-free throughput and full readback. P99 includes the wait for arbitration and read response.</p>
     <div id="banks"></div>
     <details data-brief="bank"><summary>Scratchpad contract</summary></details>
-    <h3>03 · Small batches</h3>
-    <p>Schedule eight successive INT8 products on a fixed weight-stationary mesh. Reduce cycles at batches 1, 2 and 4 while retaining 97% of throughput at 32 and 64. One vector port carries weights and activations.</p>
+    <h3>03 · Two clients, one mesh</h3>
+    <p>Schedule 12 INT8 jobs per client on a shared mesh. Inputs can pause and the two result sinks can stall independently. Preserve order within each stream and prevent starvation. The reference already overlaps adjacent jobs.</p>
+    <p>Reduce cycles at batches 1, 2, 4 and mixed lengths. Preserve at least 97% throughput at 32 and 64. Each table entry counts cycles for all 24 jobs.</p>
     <div id="batches"></div>
     <details data-brief="batch"><summary>Scheduler contract</summary></details>
     <p>Cycles include initial gaps, weight loading and final drain. The 16×16 determines speedup. The 4×4 checks portability. Host software, DMA and SRAM transfers are outside this measurement.</p>

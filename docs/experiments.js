@@ -58,6 +58,7 @@ document.querySelector("#tiles").innerHTML = [1,2,4,8,16,64].map(m =>
       i<m ? "<i></i>" : '<i class="off"></i>').join("")}</div>`).join("");
 
 const gem = evidence.gemmini;
+document.querySelector("#plan-digest").textContent = gem.plan_sha256;
 function profileTable(id, profiles, names, count, label) {
   table(id, ["Profile", label, "Cycles", "P99"], names.map((name, i) => {
     const row = profiles["1-" + i];
@@ -67,7 +68,7 @@ function profileTable(id, profiles, names, count, label) {
 profileTable("assembly", gem.dma, ["Aligned","Shifted","Offset","Accumulator","Mixed"], "bytes", "Bytes");
 profileTable("banks", gem.bank, ["Initialize","Separate","Conflict","Stride 17","Mixed","Readback"], "operations", "Ops");
 table("batches", ["Batch","4×4","16×16"], Array.from({length:9}, (_,i) => [
-  [1,2,4,8,16,32,64,"3 · ragged","3 · gaps"][i], gem.batch["4-"+i].cycles, gem.batch["16-"+i].cycles
+  [1,2,4,8,16,32,64,"3 · ragged","Mixed 1–16"][i], gem.batch["4-"+i].cycles, gem.batch["16-"+i].cycles
 ]));
 function physicalBlocks(id, blocks) {
   table(id, ["Block","Area","Setup","Hold"], Object.entries(blocks).map(([key,row]) =>

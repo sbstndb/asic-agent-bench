@@ -257,9 +257,9 @@ The task-specific brief and shared submission rules are the source for both
 the VM instructions and the expandable contracts on the experiments page.
 Regenerate the page data with `python3 expert/publish.py` after editing either.
 Freeze a new pilot directory for each change. Keep earlier runs with their
-original instruction, image and digest. Revision 9f33f0d predates the narrow
-accumulator and mixed-job checks. Both checks are mandatory for new builds
-and excluded from the timed means.
+original instruction, image, digest and verifier. Use revision 03fe0bf for V2
+and 9f33f0d for V1. V3 changes the scheduler interface and scoring population.
+Earlier scheduler submissions cannot be scored against the new workload.
 
 Start with the verified checkout and tracker cache above. Run these commands
 from the repository root. Choose fresh output paths. The physical steps use
@@ -270,10 +270,13 @@ src=/data/expert-sources
 out=/data/gemmini-study
 mkdir -p "$out"
 expert/gemmini/generate "$src" /data/tracker "$out/gblocks"
+python3 expert/gemmini/test_scoring.py
+# Once per campaign. Reuse the same frozen directories for ALL candidates.
+python3 expert/gemmini/pilot.py "$out/shared.json" --init-plan
 for kind in dma bank batch; do
   dir="$out/$kind"
-  python3 expert/gemmini/pilot.py "$dir" --build "$kind" --sources "$src" --rtl "$out/gblocks"
-  python3 expert/gemmini/pilot.py "$dir" --replay "$dir/public/environment" --digest "$(cat "$dir/digest")"
+  python3 expert/gemmini/pilot.py "$dir" --build "$kind" --plan "$out/shared.json" --sources "$src" --rtl "$out/gblocks"
+  python3 expert/gemmini/pilot.py "$dir" --replay "$dir/public/environment" --digest "$(cat "$dir/digest")" --evidence "$dir/self-check.json"
 done
 for block in mesh4 dma; do
   for stage in synth floorplan route finish; do
@@ -293,17 +296,40 @@ the selected unshifted integer configuration only. Upstream BSD terms travel wit
 The four-bank adapter and the stream scheduler are benchmark code.
 `expert/gemmini/run "$out/gblocks" mesh16` checks the bare mesh with direct
 skewed inputs. Its single-job timings have different boundaries from the
-eight-job scheduler measurements.
+two-client scheduler measurements.
 
 Give the agent only `public/` with the supplied environment in a fresh VM.
 Keep the controller's original digest, image and seed plan outside the guest.
-Replay the exported workspace against that original digest. The public seed
-and two private seeds exercise the same profile families, varying values,
-offsets or stall phases. They do not prove generality. The three pilots
-cover 5 DMA, 6 bank and 18 scheduler profiles per seed. A successful replay
-means all functional and regression checks passed. Improvement requires
-both geometric factors above one on every seed. An unchanged submission
-must print `No consistent improvement`. Review the diff, report and hardware
+Replay the exported workspace against that original digest. Record the printed
+plan SHA-256 before opening submissions. A different plan defines a different
+campaign. Use a fresh `--evidence` path outside the submission for each
+replay to retain paired raw measurements and the RTL hash, including on
+performance regressions. Keep these records private. Store the seed plan securely
+for later model comparisons. The
+initializer refuses to replace an existing plan. Twenty distinct private seeds
+cover every phase of the nine-cycle bank stall pattern at least twice.
+Profiles include deterministic controls. Repetition there checks consistency
+and does not create independent observations.
+
+The 29 public profiles and 580 private profiles must finish correctly.
+The public run enforces regression limits but carries no weight in the
+improvement factors. Private profile throughput uses the ratio of total
+reference cycles to total candidate cycles on matched inputs. Each profile
+gets one vote in its geometric mean. Both target and overall means must
+exceed one. Retain the per-seed throughput floors and the large-batch
+and scratchpad protections. The unmodified submission prints
+`No consistent improvement` with exit code zero. A regression exits nonzero.
+
+For each DMA or bank profile, sum sparse transaction histograms across all
+private seeds and take rank ceil(0.99 × count). This yields 5,120 DMA
+observations per profile and at least 40,960 bank observations. A one-cycle
+increase at 6 cycles can be acceptable even though the relative change is
+16.7%. Require mean latency within 10% and enforce an additional per-seed
+tail limit. The public diagnostic reports its own distribution. See the
+shared rules in `gemmini/common.md` for the exact limits. These engineering
+tolerances do not estimate statistical confidence.
+
+Review the diff, report and hardware
 resource constraints separately. The simulation runner is for development
 with reviewed RTL. It cannot certify synthesizability or resist arbitrary
 hostile simulator code. Never publish private plans or mount agent projects
